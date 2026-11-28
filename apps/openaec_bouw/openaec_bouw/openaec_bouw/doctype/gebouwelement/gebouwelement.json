@@ -1,0 +1,359 @@
+{
+ "actions": [],
+ "creation": "2026-11-28 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-11-28 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Gebouwelement",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "field_order": [
+  "naam",
+  "soort",
+  "status",
+  "kolom_plek",
+  "locatie",
+  "gebouw",
+  "bedrijf",
+  "sectie_indeling",
+  "nlsfb",
+  "nlsfb_omschrijving",
+  "kolom_indeling",
+  "kenmerk",
+  "barcode",
+  "sectie_product",
+  "merk",
+  "type_aanduiding",
+  "artikelnummer",
+  "serienummer",
+  "bouwjaar",
+  "kolom_product",
+  "leverancier",
+  "installatiedatum",
+  "garantie_tot",
+  "levensduur",
+  "vervangen_in",
+  "vervangingswaarde",
+  "sectie_staat",
+  "conditie",
+  "conditie_datum",
+  "kolom_staat",
+  "asset",
+  "opmerking",
+  "sectie_ifc",
+  "ifc_klasse",
+  "ifc_soort",
+  "ifc_type",
+  "kolom_ifc",
+  "ifc_globalid",
+  "ifc_project",
+  "niet_in_model_sinds",
+  "sectie_eigenschappen",
+  "eigenschappen"
+ ],
+ "fields": [
+  {
+   "fieldname": "naam",
+   "fieldtype": "Data",
+   "label": "Naam",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Data",
+   "label": "Soort",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Bijvoorbeeld Verlichtingsarmatuur, Warmtepomp, Sensor."
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "In gebruik\nBuiten gebruik\nVervangen\nGesloopt\nNiet meer in het model",
+   "default": "In gebruik",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_plek",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "locatie",
+   "fieldtype": "Link",
+   "label": "Plek",
+   "options": "Location",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "De ruimte, bouwlaag of het gebouw waar het staat."
+  },
+  {
+   "fieldname": "gebouw",
+   "fieldtype": "Link",
+   "label": "Gebouw",
+   "options": "Location",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sectie_indeling",
+   "fieldtype": "Section Break",
+   "label": "Indeling"
+  },
+  {
+   "fieldname": "nlsfb",
+   "fieldtype": "Data",
+   "label": "NL/SfB",
+   "in_standard_filter": 1,
+   "description": "De code van de elementenmethode, bijvoorbeeld 63.2."
+  },
+  {
+   "fieldname": "nlsfb_omschrijving",
+   "fieldtype": "Data",
+   "label": "NL/SfB-omschrijving"
+  },
+  {
+   "fieldname": "kolom_indeling",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "kenmerk",
+   "fieldtype": "Data",
+   "label": "Kenmerk",
+   "description": "Het eigen nummer of de code op het ding (tag)."
+  },
+  {
+   "fieldname": "barcode",
+   "fieldtype": "Data",
+   "label": "Barcode"
+  },
+  {
+   "fieldname": "sectie_product",
+   "fieldtype": "Section Break",
+   "label": "Product"
+  },
+  {
+   "fieldname": "merk",
+   "fieldtype": "Data",
+   "label": "Merk"
+  },
+  {
+   "fieldname": "type_aanduiding",
+   "fieldtype": "Data",
+   "label": "Type"
+  },
+  {
+   "fieldname": "artikelnummer",
+   "fieldtype": "Data",
+   "label": "Artikelnummer"
+  },
+  {
+   "fieldname": "serienummer",
+   "fieldtype": "Data",
+   "label": "Serienummer"
+  },
+  {
+   "fieldname": "bouwjaar",
+   "fieldtype": "Int",
+   "label": "Bouwjaar"
+  },
+  {
+   "fieldname": "kolom_product",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "leverancier",
+   "fieldtype": "Link",
+   "label": "Leverancier",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "installatiedatum",
+   "fieldtype": "Date",
+   "label": "Installatiedatum"
+  },
+  {
+   "fieldname": "garantie_tot",
+   "fieldtype": "Date",
+   "label": "Garantie tot"
+  },
+  {
+   "fieldname": "levensduur",
+   "fieldtype": "Int",
+   "label": "Levensduur (jaren)",
+   "description": "De te verwachten levensduur (NEN-ISO 15686)."
+  },
+  {
+   "fieldname": "vervangen_in",
+   "fieldtype": "Int",
+   "label": "Vervangen in (jaar)",
+   "read_only": 1,
+   "description": "Installatiedatum plus levensduur."
+  },
+  {
+   "fieldname": "vervangingswaarde",
+   "fieldtype": "Currency",
+   "label": "Vervangingswaarde"
+  },
+  {
+   "fieldname": "sectie_staat",
+   "fieldtype": "Section Break",
+   "label": "Staat"
+  },
+  {
+   "fieldname": "conditie",
+   "fieldtype": "Select",
+   "label": "Conditie",
+   "options": "\n1 - Uitstekend\n2 - Goed\n3 - Redelijk\n4 - Matig\n5 - Slecht\n6 - Zeer slecht",
+   "in_standard_filter": 1,
+   "description": "Conditiescore volgens NEN 2767: 1 is nieuwbouw, 6 is zeer slecht."
+  },
+  {
+   "fieldname": "conditie_datum",
+   "fieldtype": "Date",
+   "label": "Conditie gemeten op"
+  },
+  {
+   "fieldname": "kolom_staat",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "asset",
+   "fieldtype": "Link",
+   "label": "Vast actief",
+   "options": "Asset",
+   "description": "Alleen als dit ding op de balans staat."
+  },
+  {
+   "fieldname": "opmerking",
+   "fieldtype": "Small Text",
+   "label": "Opmerking"
+  },
+  {
+   "fieldname": "sectie_ifc",
+   "fieldtype": "Section Break",
+   "label": "Model (IFC)",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "ifc_klasse",
+   "fieldtype": "Data",
+   "label": "IFC-klasse",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ifc_soort",
+   "fieldtype": "Data",
+   "label": "IFC-soort",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ifc_type",
+   "fieldtype": "Data",
+   "label": "IFC-type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_ifc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ifc_globalid",
+   "fieldtype": "Data",
+   "label": "GlobalId",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "ifc_project",
+   "fieldtype": "Data",
+   "label": "Model (GlobalId van het project)",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "niet_in_model_sinds",
+   "fieldtype": "Date",
+   "label": "Niet meer in het model sinds",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_eigenschappen",
+   "fieldtype": "Section Break",
+   "label": "Eigenschappen uit het model",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "eigenschappen",
+   "fieldtype": "Table",
+   "label": "Eigenschappen",
+   "options": "IFC Eigenschap",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Maintenance Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Maintenance User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "title_field": "naam",
+ "autoname": "format:ELM-{#####}",
+ "search_fields": "naam,soort,locatie,serienummer",
+ "show_title_field_in_link": 1,
+ "track_changes": 1
+}

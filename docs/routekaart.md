@@ -60,13 +60,14 @@ de eigenaar modules aan en uit in Beheer → Inrichting.
 | Administratie Nederland | Rekeningschema met RGS, btw buitenland en ICP, auditfile (0.3); SEPA, bankafschriften, UBL en Peppol (0.4); jaarafsluiting | iedereen |
 | Koppelingen | Exact Online, AFAS en Twinfield; loonpakket | wie zijn pakket (nog) houdt |
 | Uren en verlof | Weekstaat per project, goedkeuren, verlof en declaraties (Frappe HR), doorbelasten | iedereen met personeel |
-| Loon | Zie de loonkoppeling (0.9) | iedereen met personeel |
+| Loon | Zie de loonkoppeling (0.10) | iedereen met personeel |
 | Calculatie | Begroting met hoofdstukken en staartkosten, van calculatie naar projectbudget en inkoop | aannemers, installateurs |
 | Termijnen en meerwerk | Termijnstaat per project, meer- en minderwerk met akkoord van de opdrachtgever, opleverpunten | aannemers, installateurs |
 | Onderaanneming | Wet ketenaansprakelijkheid: G-rekening, verklaring betalingsgedrag, mandagenregister; inkoopcontracten | aannemers |
 | Projectbewaking | Budget tegen werkelijk, prognose einde werk, onderhanden werk per periode | middelgroot en groot |
 | Installatietechniek | Installaties en objecten per adres, keuringen met vervaldatum, artikeldata van de groothandel | installateurs |
 | Service en onderhoud | Onderhoudscontracten, storingen, werkbonnen op de telefoon, terugkerende taken | installateurs, onderhoud |
+| Vastgoed en beheer | Locaties, percelen, gebouwen, ruimten en installaties in ERPNext, gekoppeld aan IFC op `GlobalId` (0.8); kaart van Nederland tot de lamp in een ruimte, live meetwaarden, keuringen en inspecties volgens NEN 2767 (`docs/vastgoed-en-beheer.md`) | wie panden heeft of beheert, installateurs |
 | Handel en voorraad | Zet voorraad weer aan, magazijnen, prijslijsten, afhalen en bezorgen | handel, installateurs |
 | Materieel | Eigen materieel en verhuur, keuringen, doorbelasten aan projecten | aannemers |
 | Concern | Meerdere bedrijven, onderlinge facturen, consolidatie | groot |
@@ -83,17 +84,18 @@ de eigenaar modules aan en uit in Beheer → Inrichting.
 | 0.5 | **Fundament voor een groep**: btw-aangifte als document, dochters onder een holding, en het demonstratiebedrijf (`docs/demonstratiebedrijf.md`) | klaar; voorraad, activa en onderhanden werk volgen |
 | 0.6 | **Personeel en het bedrijf leeg**: Frappe HR standaard, cao's met looptijd, arbeidscontract, verlof in uren, bedrijfskalender; Bedrijfsinstellingen in plaats van de velden van Z op het bedrijf (`docs/personeel-cao-verlof.md`) | klaar, uitgerold op klant0 |
 | 0.7 | **Klantenportaal** (standaard in elke omgeving): volg je woning of project met een verborgen link, inloggen met Apple, Microsoft of Google, voortgang, mijlpalen, foto's en berichten (`docs/klantenportaal.md`) | stap 1 klaar; tekeningen, facturen, kopersopties en oplevering volgen |
-| 0.8 | **De assistent boekt voor**: inkoopfactuur lezen en een boeking voorstellen (project, kostensoort, btw-code); één lijst "nog te doen" | Hier zit het verschil met een gewoon boekhoudpakket |
-| 0.9 | **Koppelingen**: Exact Online, AFAS en Twinfield (stamgegevens en journaalposten heen en terug), en de loonkoppeling | Een klant hoeft zijn pakket niet op dag één te vervangen |
-| 0.10 | **Beheer → Inrichting** met profielen per sector, en **Uren en verlof** (weekstaat, goedkeuren, doorbelasten; het verlof zelf zit in 0.6) | |
-| 0.11 | **XYZ**: Y-Next en Z-Next erin. Y-Next als de werkschermen (projecten, uren, agenda); Z-Next als modules (termijnen en meerwerk, calculatie, planning, terugkerende taken) | Bestaat al; wordt samen de basis van alle sectoren |
-| 0.12 | **Installatietechniek** en **Service en onderhoud** | Eerste sector naast de aannemer |
-| 0.13 | **Onderaanneming** en **Projectbewaking** | Middelgrote en grote aannemers |
-| 0.14 | **Handel en voorraad**, **Materieel** | Handel |
-| 0.15 | **Concern**, **Kwaliteit en veiligheid** | Grote aannemers |
+| 0.8 | **Vastgoed en beheer**, stap 1: locaties, percelen, gebouwen, bouwlagen en ruimten in ERPNext, installaties als gebouwelement, een IFC-model inlezen op `GlobalId`, en het vastgoed van het demonstratiebedrijf (`docs/vastgoed-en-beheer.md`, normen in `docs/vastgoed-normen.md`) | klaar; de kaart met 3D, meetpunten, keuringen en inspecties volgen |
+| 0.9 | **De assistent boekt voor**: inkoopfactuur lezen en een boeking voorstellen (project, kostensoort, btw-code); één lijst "nog te doen" | Hier zit het verschil met een gewoon boekhoudpakket |
+| 0.10 | **Koppelingen**: Exact Online, AFAS en Twinfield (stamgegevens en journaalposten heen en terug), en de loonkoppeling | Een klant hoeft zijn pakket niet op dag één te vervangen |
+| 0.11 | **Beheer → Inrichting** met profielen per sector, en **Uren en verlof** (weekstaat, goedkeuren, doorbelasten; het verlof zelf zit in 0.6) | |
+| 0.12 | **XYZ**: Y-Next en Z-Next erin. Y-Next als de werkschermen (projecten, uren, agenda); Z-Next als modules (termijnen en meerwerk, calculatie, planning, terugkerende taken) | Bestaat al; wordt samen de basis van alle sectoren |
+| 0.13 | **Installatietechniek** en **Service en onderhoud** | Eerste sector naast de aannemer |
+| 0.14 | **Onderaanneming** en **Projectbewaking** | Middelgrote en grote aannemers |
+| 0.15 | **Handel en voorraad**, **Materieel** | Handel |
+| 0.16 | **Concern**, **Kwaliteit en veiligheid** | Grote aannemers |
 | 1.0 | Alle klanten op de app, profielen per sector vast | |
 
-## Koppelingen met boekhoudpakketten (0.9)
+## Koppelingen met boekhoudpakketten (0.10)
 
 Niet elke klant wil zijn boekhouding meteen in ERPNext voeren. Daarom één koppellaag met een stekker per pakket:
 
@@ -107,7 +109,7 @@ Niet elke klant wil zijn boekhouding meteen in ERPNext voeren. Daarom één kopp
   met een toets door Exact voordat klanten hem mogen gebruiken), en een proefadministratie om tegen te testen.
 - **Zonder koppeling kan al:** de auditfile uit 0.3 is in elk van deze pakketten in te lezen door de accountant.
 
-## Keuze bij de loonkoppeling (0.9)
+## Keuze bij de loonkoppeling (0.10)
 
 Twee wegen, met een groot verschil in werk en risico.
 
@@ -117,7 +119,7 @@ Twee wegen, met een groot verschil in werk en risico.
 - **B. Zelf verlonen in het ERP.** Loonheffingstabellen, de cao Bouw en Infra, pensioen bij bpfBOUW, de loonaangifte
   naar de Belastingdienst, en elk jaar de nieuwe cijfers. Fouten raken het loon van mensen.
 
-Voorstel: A eerst, samen met de koppelingen in 0.8. De module van 0.2 legt de structuur klaar die voor beide nodig is.
+Voorstel: A eerst, samen met de koppelingen in 0.10. De module van 0.2 legt de structuur klaar die voor beide nodig is.
 
 ## Y-Next en Z-Next gaan op in XYZ
 
@@ -133,7 +135,7 @@ De samenvoeging gaat in stappen, zodat geen klant iets kwijtraakt:
   nu al dezelfde records: een projecttype of uursoort uit de app is in Y-Next direct te kiezen. De code staat in een
   eigen repo en draait bij elke klant; dat is de grootste verhuizing en vraagt een eigen ontwerp.
 - **Z-Next** is nu het maatwerk van één klant in een eigen app: projectadministratie, planning, offertes,
-  termijnstaten, terugkerende taken en de koppeling met Bouw7. In 0.8 gaan de algemene delen als modules naar OpenAEC
+  termijnstaten, terugkerende taken en de koppeling met Bouw7. In 0.12 gaan de algemene delen als modules naar OpenAEC
   Bouw; wat alleen voor die klant geldt, blijft in Z-Next of wordt een klantmodule. Let op: Z-Next zet 370 eigen
   velden; op een omgeving met Z-Next past Frappe HR nu niet meer in de tabel van het bedrijf (lokaal gezien op
   21 november). Dat moet opgelost zijn voordat loon en Z-Next samen op één omgeving staan.
