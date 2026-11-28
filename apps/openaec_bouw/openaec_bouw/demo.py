@@ -1117,6 +1117,10 @@ def maak(zaad: int = 2026, jaren: str | list | None = None, alleen: str | None =
 		tel["btw_aangiftes"] = _btw_aangiftes(bedrijf, jaren, vandaag)
 		frappe.db.commit()
 		uit[sleutel] = tel
+	# Het vastgoed van de groep: locaties, gebouwen met een IFC-model, ruimten en installaties.
+	from openaec_bouw import demo_vastgoed
+
+	uit["vastgoed"] = demo_vastgoed.maak(zaad)
 	return uit
 
 

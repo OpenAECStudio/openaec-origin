@@ -1,12 +1,15 @@
 # Vastgoed en beheer: van de kaart van Nederland tot de lamp in een ruimte
 
-Stand 28 november 2026. Ontwerp, nog niet gebouwd. Een standaardmodule van XYZ, **Vastgoed en beheer**: alles wat een
+Stand 28 november 2026. Stap 1 is gebouwd (0.8.0); de rest is ontwerp. Een standaardmodule van XYZ, **Vastgoed en beheer**: alles wat een
 bedrijf aan plekken, gebouwen en installaties heeft, in ERPNext vastgelegd en op een kaart te zien. Op de kaart van
 Nederland zie je de locaties, je klikt op een locatie en ziet de gebouwen in 3D, je gaat een gebouw in, een verdieping,
 een ruimte, en ziet daar de verlichting, de installatie en hoe warm het is.
 
 Het is de beheerkant (FM) van wat de BIM Suite aan de ontwerpkant doet. Hetzelfde geldt voor een bedrijf dat zijn eigen
 panden beheert (de eigen vestigingen) als voor een installateur of beheerder die het voor zijn klanten doet.
+
+De normen en regels waar dit op steunt (NEN 2580, NEN 2767, NEN 2660, NL/SfB, BIM basis ILS, BAG en Kadaster, de
+keuringen en de plicht tot gebouwautomatisering) staan in `docs/vastgoed-normen.md`.
 
 ## De grens tussen ERPNext en IFC
 
@@ -33,23 +36,31 @@ Gevolgen:
 
 ## De boom
 
-ERPNext heeft er al de bouwstenen voor: `Location` (een boom, met coördinaten en een kaartvlak) en `Asset` (een ding met
-een plek, een categorie, afschrijving en onderhoud). XYZ legt er de Nederlandse indeling en de koppeling met IFC op.
+De plekken staan in `Location` van ERPNext (een boom, met coördinaten en een kaartvlak). De dingen staan in een eigen
+doctype, **Gebouwelement**. Dat is geen `Asset`: een `Asset` in ERPNext is een regel in het register van vaste activa,
+met een aanschafwaarde en afschrijving, en staat op de balans. Een lamp in een gehuurd pand hoort daar niet. Een
+element dat wél op de balans staat (de eigen warmtepomp, het gebouw zelf) verwijst naar zijn `Asset`. Zo volgt de
+indeling ook NEN 2660: een plek en een ding zijn verschillende soorten dingen, elk met een eigen boom.
 
 | Niveau | In ERPNext | IFC | Wat XYZ erbij vastlegt |
 |---|---|---|---|
 | **Portefeuille** of vestiging | `Location` (groep), gekoppeld aan `Branch` en `Company` | – | Bedrijf, vestiging, kostenplaats |
 | **Locatie** (terrein, complex) | `Location` met kaartvlak | `IfcSite` | Adres, coördinaten (WGS 84 en RD), eigendom of huur, contract |
 | **Perceel** | `Location` | `IfcSite` (deel) | Kadastrale gemeente, sectie, nummer, oppervlakte, grens uit PDOK; bestemming |
-| **Gebouw** | `Location` én een `Asset` (het gebouw als bezit, met afschrijving) | `IfcBuilding` | BAG-pand en verblijfsobjecten, bouwjaar, gebruiksfunctie, BVO/GO (NEN 2580), energielabel, monument, het model (Docs-bestand, versie) |
+| **Gebouw** | `Location`; in eigendom ook een `Asset` (het gebouw als bezit, met afschrijving) | `IfcBuilding` | BAG-pand en verblijfsobjecten, WOZ, bouwjaar, gebruiksfunctie (BBL), BVO, NVO, VVO en GO (NEN 2580), energielabel, monument, asbest, conditie, het model |
 | **Bouwlaag** | `Location` | `IfcBuildingStorey` | Peil, oppervlakte |
-| **Ruimte** | `Location` | `IfcSpace` | Ruimtenummer, functie, NEN 2580-oppervlakten, bezetting, schoonmaakklasse, gewenste temperatuur |
-| **Element en installatie** | `Asset` (of een onderdeel van een installatie-asset) | `IfcElement`, vooral `IfcDistributionElement` (verlichting, ketel, warmtepomp, luchtbehandeling, sensor) | NL-SfB, merk, type, serienummer, vermogen, garantie, levensduur, conditie, onderhoudsplan, keuringen |
+| **Ruimte** | `Location` | `IfcSpace`, zone uit `IfcZone` | Ruimtenummer, functie, zone, NEN 2580-oppervlakten, hoogte, bezetting, gewenste temperatuur, conditie |
+| **Element en installatie** | `Gebouwelement`, met een verwijzing naar een `Asset` als het op de balans staat | `IfcElement`, vooral `IfcDistributionElement` (verlichting, ketel, warmtepomp, luchtbehandeling, sensor) | NL/SfB, merk, type, artikelnummer, serienummer, leverancier, installatiedatum, garantie, levensduur, vervangingswaarde, conditie (NEN 2767), en elke eigenschap uit het model als regel |
 | **Meetpunt** | `Meetpunt` (nieuw) bij een asset of ruimte | `IfcSensor` (als het in het model staat) | Grootheid en eenheid, bron (GBS, sensor, meter), adres in de bron, laatste waarde, grenzen, melding bij overschrijding |
 
-De velden komen als vaste velden op `Location` en `Asset` (zoals de andere velden van XYZ), niet in een eigen doctype
-per niveau: zo blijven afschrijving, onderhoud (`Asset Maintenance`), reparaties (`Asset Repair`) en verplaatsingen
-(`Asset Movement`) van ERPNext gewoon werken. Een veld `soort` op `Location` zegt welk niveau het is.
+De velden van een plek komen als vaste velden op `Location` (zoals de andere velden van XYZ), niet in een eigen
+doctype per niveau; het veld Soort zegt welk niveau het is. Omdat een naam in `Location` maar één keer mag voorkomen,
+heet een bouwlaag of ruimte voluit ("Kantoor Hessenpoort - 0.03 Spreekkamer") en staat de korte naam in een eigen veld.
+
+**IFC lezen.** Op een locatie of gebouw: de knop *IFC inlezen*. De lezer (`openaec_bouw/ifc.py`, eigen code, geen
+afhankelijkheid) leest IFC 2x3 en IFC 4: de ruimtelijke boom, de elementen met hun type, eigenschappen, hoeveelheden,
+NL/SfB-code en zone, het adres en de ligging (breedte en lengte, of RD via `IfcMapConversion`). De schil van het
+gebouw (wanden, vloeren, daken, kolommen) wordt standaard niet als element aangemaakt; dat kan wel, met een vinkje.
 
 ## Wat je ziet
 
@@ -86,29 +97,43 @@ De viewer is de viewer die de werkplek al heeft (het model uit Docs of Speckle v
 
 ## In de demo
 
-Bij het demonstratiebedrijf (`docs/demonstratiebedrijf.md`) krijgt de groep zijn eigen vastgoed, verzonnen maar op
-plekken die op de kaart bestaan:
+Bij het demonstratiebedrijf (`docs/demonstratiebedrijf.md`) heeft de groep zijn eigen vastgoed: vier locaties met zes
+gebouwen, 58 ruimten en 538 installaties. Verzonnen, maar op bedrijventerreinen die bestaan; de adressen, de
+kadastrale nummers en de merken zijn verzonnen, en alles is gehuurd (zo staat er geen gebouw op de balans).
 
-| Locatie | Van | Wat er staat |
+| Locatie | Van | Gebouwen |
 |---|---|---|
-| Hoofdkantoor | Holding, Bouw, Advies | Kantoor met twee bouwlagen, kantine, serverruimte |
-| Vestiging Zwolle | Installatietechniek | Kantoor met werkplaats en magazijn |
-| Vestiging Deventer | Installatietechniek | Kleine vestiging met magazijn |
-| Houtwerf | Hout, Materieel | Loods, overkapte opslag, zagerij, werfkantoor; buitenterrein met materieel |
+| Hoofdkantoor Zwolle | Holding, Bouw, Materieel | Kantoor Hessenpoort (twee bouwlagen, kantine, serverruimte, lift, warmtepomp, zonnepanelen) en de Materieelloods |
+| Vestiging Zwolle Installatietechniek | Installatietechniek | Bedrijfspand Voorst: kantoor, werkplaats en magazijn |
+| Vestiging Deventer | Installatietechniek, Advies | Bedrijfspand Bergweide: beneden installatie, boven het adviesbureau |
+| Houtwerf Kampen | Hout, Sonderingen | Loods en zagerij, en het werfkantoor |
 
-Per gebouw een eenvoudig IFC-model (gemaakt met IfcOpenShell: bouwlagen, ruimten, wanden, ramen, verlichting,
-radiatoren, een warmtepomp of ketel, sensoren), de assets en meetpunten in ERPNext, onderhoudsplannen en een paar
-storingen, en meetwaarden van een gesimuleerde week (dag en nacht, weekend, één ruimte die te warm wordt).
+`openaec_bouw.demo_vastgoed.maak` (draait mee met `demo.maak`) schrijft per gebouw een IFC 4-model en leest dat in met
+dezelfde lezer als de knop. De modellen zijn eenvoudig (blokken) maar geldig: ze zijn met IfcOpenShell gecontroleerd
+(geen schemafouten, elke vorm tekenbaar), staan op hun plek in RD en bevatten ruimten met nummer, functie en zone, de
+schil, en de installaties met type, merk, serienummer, garantie, levensduur en NL/SfB-code. Daarna zet de demo erbij wat
+alleen het beheer weet: conditie, leverancier, vervangingswaarde, huur en energielabel. Meetpunten en meetwaarden
+(de gesimuleerde week met een ruimte die te warm wordt) komen in stap 3.
+
+## Wat er nog niet is (na stap 1)
+
+- **Geen kaart en geen 3D in het scherm.** De plekken staan in de boom van ERPNext en hebben coördinaten; het
+  werkscherm met kaart en viewer is stap 2.
+- **Het model komt als bestand bij het gebouw**, nog niet uit Docs of Speckle van de omgeving.
+- **Een groot model** (boven 5 MB) wordt op de achtergrond gelezen. De lezer is eigen code in Python en is getest op de
+  demomodellen, niet op een groot model uit de praktijk.
+- **Oppervlakten uit het model zijn geen meting** volgens NEN 2580; ze staan er als "uit het model, niet gemeten".
+- **Keuringen, inspecties, MJOP en meetpunten** zijn ontwerp (stap 3 tot en met 5).
 
 ## Stappen
 
 | Stap | Wat |
 |---|---|
-| 1 | De boom en de velden op `Location` en `Asset`; IFC lezen naar ERPNext op `GlobalId` (sites, gebouwen, bouwlagen, ruimten, installatie-elementen); het demovastgoed |
+| 1 | **Gebouwd (0.8.0).** De boom en de velden op `Location`, het doctype Gebouwelement; IFC lezen naar ERPNext op `GlobalId` (locaties, gebouwen, bouwlagen, ruimten, installatie-elementen); het demovastgoed met zes gebouwen |
 | 2 | Het werkscherm Vastgoed: kaart, locatie met 3D BAG, gebouw en ruimte in de viewer, de kaart van een ding |
 | 3 | Meetpunten en de tijdreeks, met gesimuleerde waarden in de demo; kleuren per ruimte |
 | 4 | Een echte bron (eerst één GBS of één fabrikant), meldingen bij overschrijding |
-| 5 | Terugschrijven naar IFC (`Pset_OpenAEC_Beheer`), onderhoud en storingen vanuit het model, NEN 2767-inspecties op de telefoon |
+| 5 | Keuringen met vervaldatum (de lijst in `docs/vastgoed-normen.md`), inspecties volgens NEN 2767 met gebreken (ernst, omvang, intensiteit) op de telefoon, meerjarenonderhoudsplan uit levensduur en conditie, terugschrijven naar IFC (`Pset_OpenAEC_Beheer`), onderhoud en storingen vanuit het model |
 
 ## Open vragen
 

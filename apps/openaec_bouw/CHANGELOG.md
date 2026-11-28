@@ -4,6 +4,24 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.8.0 (28 november 2026): vastgoed en beheer, stap 1
+
+Ontwerp: `docs/vastgoed-en-beheer.md`; de normen achter de velden: `docs/vastgoed-normen.md`.
+
+- **De boom van plekken** in `Location`: portefeuille, locatie, perceel, gebouw, bouwlaag en ruimte, met velden voor
+  adres en eigendom, kadaster, BAG en WOZ, gebruiksfunctie (BBL), energielabel, asbest, de vier oppervlakten van
+  NEN 2580 (BVO, NVO, VVO, GO) met meetdatum, peil, ruimtefunctie, zone en conditie (NEN 2767).
+- **Gebouwelement:** nieuw doctype voor de dingen in een gebouw (lamp, radiator, warmtepomp, sensor, lift), met
+  NL/SfB, merk, type, serienummer, leverancier, installatiedatum, garantie, levensduur, vervangingswaarde en conditie,
+  en elke eigenschap uit het model als regel. Geen `Asset`: dat is in ERPNext het register van vaste activa; een
+  element kan er wel naar verwijzen.
+- **IFC inlezen** (knop op een locatie of gebouw): leest IFC 2x3 en IFC 4 zonder afhankelijkheden. Plekken en
+  elementen worden herkend aan hun `GlobalId`; wat in ERPNext is ingevuld blijft staan, wat uit het model verdwijnt
+  wordt "niet meer in het model". Merk, serienummer, garantie, levensduur, NL/SfB, zone en ligging (ook RD) komen
+  uit het model. Een groot model gaat naar de achtergrond.
+- **In het menu Bouwbedrijf:** Vastgoed → Plekken en Elementen.
+- **Demonstratiebedrijf:** vier locaties met zes gebouwen, elk met een eigen IFC-model (`demo_vastgoed`).
+
 ## 0.7.0 (27 november 2026): klantenportaal, stap 1
 
 Standaard in elke omgeving met OpenAEC Bouw. Ontwerp: `docs/klantenportaal.md`.

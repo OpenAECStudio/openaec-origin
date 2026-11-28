@@ -1,0 +1,45 @@
+{
+ "actions": [],
+ "creation": "2026-11-28 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-11-28 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "IFC Eigenschap",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "field_order": [
+  "groep",
+  "naam",
+  "waarde"
+ ],
+ "fields": [
+  {
+   "fieldname": "groep",
+   "fieldtype": "Data",
+   "label": "Set",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "naam",
+   "fieldtype": "Data",
+   "label": "Eigenschap",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "waarde",
+   "fieldtype": "Small Text",
+   "label": "Waarde",
+   "in_list_view": 1,
+   "columns": 4
+  }
+ ],
+ "permissions": [],
+ "istable": 1,
+ "editable_grid": 1
+}
