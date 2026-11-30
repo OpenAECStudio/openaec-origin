@@ -4,6 +4,23 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.8.1 (30 november 2026): vastgoed en beheer, stap 2: kaart en 3D
+
+- **Werkscherm Vastgoed** (`/desk/vastgoed`, in het menu Vastgoed → Kaart en 3D): de kaart van Nederland (PDOK) met
+  de locaties, te kleuren naar energielabel, conditie of eigendom. Klikken op een locatie toont haar gebouwen in 3D
+  op de luchtfoto, tussen de panden uit 3D BAG. Klikken op een gebouw gaat erin: per bouwlaag, bouwlagen uit elkaar,
+  ruimten gekleurd naar functie, zone of gewenste temperatuur. Klikken op een ruimte en dan op een ding toont de
+  gegevens uit ERPNext ernaast. De route in de adresbalk volgt mee, dus terug in de browser werkt.
+- **Vormen uit het IFC-model** (`ifc_vorm.py`, eigen code zonder afhankelijkheden): uitgetrokken profielen,
+  vlakkenmodellen en herhaalde vormen, met kleur en doorzicht uit het model. Geen volledige geometriekern: gaten,
+  bogen en gebogen vlakken worden niet getekend, en het scherm zegt hoeveel onderdelen ontbreken.
+- **Toon in 3D** op een plek en **Toon in het model** op een gebouwelement springen naar het ding in het werkscherm.
+- **Demonstratiebedrijf:** de gebouwen staan nu op een kavel (gedraaid naar de straat), niet meer op een
+  willekeurig punt: op Hessenpoort op een open kavel, elders op de plek van een bestaand bedrijfspand.
+- three.js 0.170 (MIT) staat in de app (`public/js/lib`); de kaart gebruikt Leaflet uit Frappe.
+
+Nog niet: percelen op de kaart, de viewer van de werkplek voor zware modellen, en alles wat live is (stap 3).
+
 ## 0.8.0 (28 november 2026): vastgoed en beheer, stap 1
 
 Ontwerp: `docs/vastgoed-en-beheer.md`; de normen achter de velden: `docs/vastgoed-normen.md`.

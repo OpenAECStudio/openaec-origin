@@ -1,5 +1,7 @@
 """Vastgoed en beheer: IFC lezen naar plekken en gebouwelementen, bijwerken op GlobalId, en wat ERPNext weet blijft."""
 
+from unittest.mock import patch
+
 import frappe
 from frappe.tests import IntegrationTestCase
 
@@ -134,7 +136,9 @@ class TestVastgoed(IntegrationTestCase):
 
 	def test_groot_model_op_de_achtergrond(self):
 		bestand = frappe.get_doc({"doctype": "File", "file_name": "proefpand.ifc", "is_private": 1, "content": self.tekst.encode()}).insert()
-		vastgoed.lees_op_achtergrond(bestand.file_url, self.onder, None, 0, "Administrator")
+		# De achtergrondtaak legt zelf vast; in de test blijft alles binnen de transactie die `tearDown` terugdraait.
+		with patch.object(frappe.db, "commit"), patch.object(frappe.db, "rollback"):
+			vastgoed.lees_op_achtergrond(bestand.file_url, self.onder, None, 0, "Administrator")
 		melding = frappe.get_last_doc("Notification Log", {"for_user": "Administrator"})
 		self.assertIn("Model ingelezen", melding.subject)
 		self.assertEqual(melding.document_name, self.gebouw)
