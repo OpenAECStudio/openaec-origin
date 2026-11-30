@@ -1,7 +1,17 @@
 // Vastgoed en beheer: een IFC-model inlezen naar de boom van plekken en naar gebouwelementen, en zien wat er hangt.
 frappe.ui.form.on("Location", {
 	refresh(frm) {
-		if (frm.is_new() || !["Portefeuille", "Locatie", "Gebouw"].includes(frm.doc.soort_locatie)) return;
+		if (frm.is_new()) return;
+		// Naar het werkscherm Vastgoed: de locatie op de kaart, het gebouw in 3D, de ruimte in het gebouw.
+		if (["Locatie", "Gebouw", "Bouwlaag", "Ruimte"].includes(frm.doc.soort_locatie)) {
+			frm.add_custom_button(__("Toon in 3D"), () => {
+				frappe.call({ method: "openaec_bouw.vastgoed_scherm.waar", args: { doctype: "Location", naam: frm.doc.name } }).then((r) => {
+					const w = r.message;
+					frappe.set_route(...["vastgoed", w.locatie, w.gebouw, w.plek].filter(Boolean));
+				});
+			});
+		}
+		if (!["Portefeuille", "Locatie", "Gebouw"].includes(frm.doc.soort_locatie)) return;
 
 		frm.add_custom_button(__("IFC inlezen"), () => {
 			const d = new frappe.ui.Dialog({

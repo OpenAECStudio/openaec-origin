@@ -10,6 +10,7 @@ nummers en merken zijn verzonnen. Elke `GlobalId` volgt uit de naam, zodat opnie
 """
 
 import datetime
+import math
 import random
 
 import frappe
@@ -88,16 +89,18 @@ def R(naam: str, functie: str, breedte: float, zone: str = "") -> tuple:
 	return (naam, functie, breedte, zone)
 
 
-# De locaties. Coördinaten liggen op bestaande bedrijventerreinen; de adressen zijn verzonnen.
+# De locaties. Elk gebouw staat op een kavel van een bestaand bedrijventerrein en niet op de weg: op Hessenpoort op
+# een open kavel, elders op de plek van een bestaand bedrijfspand van ongeveer dezelfde maat (`rd` is de hoek
+# linksonder in RD, `hoek` de draaiing in graden). De adressen, de kadastrale nummers en de gebruiker zijn verzonnen.
 # Een bouwlaag heeft een rij ruimten `voor` en eventueel `achter` (dan met een gang ertussen); breedtes tellen op tot
 # de breedte van het gebouw.
 LOCATIES = [
 	{
 		"sleutel": "hessenpoort", "naam": "Hoofdkantoor Zwolle", "bedrijf": "holding", "vestiging": None,
-		"adres": ("Kade 12", "8028 PM", "Zwolle"), "breedte": 52.5560, "lengte": 6.1290, "perceel": ("Zwolle", "ZZ", "9012", 6400),
+		"adres": ("Kade 12", "8028 PM", "Zwolle"), "breedte": 52.53897, "lengte": 6.17265, "perceel": ("Zwolle", "ZZ", "9012", 6400),
 		"gebouwen": [
 			{
-				"sleutel": "kantoor", "naam": "Kantoor Hessenpoort", "b": 36.0, "d": 15.0, "bouwjaar": 2009, "functie": "Kantoor", "label": "A", "plek": (0, 0),
+				"sleutel": "kantoor", "naam": "Kantoor Hessenpoort", "b": 36.0, "d": 15.0, "bouwjaar": 2009, "functie": "Kantoor", "label": "A", "rd": (208274.0, 505978.0), "hoek": 23.1,
 				"extra": [("Technische ruimte", "warmtepomp"), ("Technische ruimte", "lbk"), ("Technische ruimte", "omvormer"), ("Entree en receptie", "lift"), ("dak", "pv")],
 				"lagen": [
 					{"naam": "00 Begane grond", "hoogte": 3.4, "voor": [R("Entree en receptie", "Entree", 6), R("Spreekkamer", "Vergaderruimte", 4), R("Kantoortuin uitvoering", "Kantoor", 14, "Bouw"), R("Calculatie", "Kantoor", 8, "Bouw"), R("Toiletten", "Toiletruimte", 4)],
@@ -107,7 +110,7 @@ LOCATIES = [
 				],
 			},
 			{
-				"sleutel": "materieelloods", "naam": "Materieelloods Hessenpoort", "b": 30.0, "d": 18.0, "bouwjaar": 2012, "functie": "Industrie", "label": "C", "plek": (44, 0), "bedrijf": "materieel",
+				"sleutel": "materieelloods", "naam": "Materieelloods Hessenpoort", "b": 30.0, "d": 18.0, "bouwjaar": 2012, "functie": "Industrie", "label": "C", "rd": (208316.3, 505996.0), "hoek": 23.1, "bedrijf": "materieel",
 				"extra": [("Werkplaats materieel", "ketel")],
 				"lagen": [{"naam": "00 Begane grond", "hoogte": 7.0, "voor": [R("Stalling materieel", "Stalling", 16), R("Werkplaats materieel", "Werkplaats", 8), R("Magazijn klein materieel", "Magazijn", 6)]}],
 			},
@@ -115,10 +118,10 @@ LOCATIES = [
 	},
 	{
 		"sleutel": "voorst", "naam": "Vestiging Zwolle Installatietechniek", "bedrijf": "installatie", "vestiging": "Zwolle",
-		"adres": ("Industrieweg 48", "8013 NK", "Zwolle"), "breedte": 52.5215, "lengte": 6.0560, "perceel": ("Zwolle", "ZZ", "9048", 2900),
+		"adres": ("Industrieweg 48", "8013 NK", "Zwolle"), "breedte": 52.51475, "lengte": 6.05561, "perceel": ("Zwolle", "ZZ", "9048", 2900),
 		"gebouwen": [
 			{
-				"sleutel": "bedrijfspand", "naam": "Bedrijfspand Voorst", "b": 30.0, "d": 20.0, "bouwjaar": 2003, "functie": "Industrie", "label": "B", "plek": (0, 0),
+				"sleutel": "bedrijfspand", "naam": "Bedrijfspand Voorst", "b": 30.0, "d": 20.0, "bouwjaar": 2003, "functie": "Industrie", "label": "B", "rd": (200390.17, 503215.87), "hoek": 141.6,
 				"extra": [("Technische ruimte", "warmtepomp"), ("Technische ruimte", "omvormer"), ("dak", "pv")],
 				"lagen": [{"naam": "00 Begane grond", "hoogte": 5.0, "voor": [R("Balie en kantoor", "Kantoor", 8), R("Kantoor service", "Kantoor", 8), R("Kantine", "Kantine", 6), R("Toiletten", "Toiletruimte", 3), R("Technische ruimte", "Technische ruimte", 5)],
 				           "achter": [R("Werkplaats", "Werkplaats", 12), R("Magazijn", "Magazijn", 18)]}],
@@ -127,10 +130,10 @@ LOCATIES = [
 	},
 	{
 		"sleutel": "bergweide", "naam": "Vestiging Deventer", "bedrijf": "installatie", "vestiging": "Deventer",
-		"adres": ("Havenweg 7", "7418 EP", "Deventer"), "breedte": 52.2440, "lengte": 6.1880, "perceel": ("Deventer", "ZZ", "9007", 1800),
+		"adres": ("Havenweg 7", "7418 EP", "Deventer"), "breedte": 52.25223, "lengte": 6.18557, "perceel": ("Deventer", "ZZ", "9007", 1800),
 		"gebouwen": [
 			{
-				"sleutel": "bedrijfspand", "naam": "Bedrijfspand Bergweide", "b": 24.0, "d": 12.0, "bouwjaar": 1998, "functie": "Kantoor", "label": "C", "plek": (0, 0),
+				"sleutel": "bedrijfspand", "naam": "Bedrijfspand Bergweide", "b": 24.0, "d": 12.0, "bouwjaar": 1998, "functie": "Kantoor", "label": "C", "rd": (209528.98, 474102.54), "hoek": 167.65,
 				"extra": [("Technische ruimte", "ketel")],
 				"lagen": [
 					{"naam": "00 Begane grond", "hoogte": 3.6, "voor": [R("Balie", "Entree", 6), R("Kantoor monteurs", "Kantoor", 8), R("Toiletten", "Toiletruimte", 4), R("Technische ruimte", "Technische ruimte", 6)],
@@ -143,15 +146,15 @@ LOCATIES = [
 	},
 	{
 		"sleutel": "haatland", "naam": "Houtwerf Kampen", "bedrijf": "hout", "vestiging": None,
-		"adres": ("Dijkweg 31", "8263 AK", "Kampen"), "breedte": 52.5700, "lengte": 5.9100, "perceel": ("Kampen", "ZZ", "9031", 11200),
+		"adres": ("Dijkweg 31", "8263 AK", "Kampen"), "breedte": 52.56338, "lengte": 5.87562, "perceel": ("Kampen", "ZZ", "9031", 11200),
 		"gebouwen": [
 			{
-				"sleutel": "loods", "naam": "Loods en zagerij Haatland", "b": 40.0, "d": 20.0, "bouwjaar": 1994, "functie": "Industrie", "label": "D", "plek": (0, 0),
+				"sleutel": "loods", "naam": "Loods en zagerij Haatland", "b": 40.0, "d": 20.0, "bouwjaar": 1994, "functie": "Industrie", "label": "D", "rd": (188128.57, 508550.0), "hoek": -145.92,
 				"extra": [("Zagerij", "verdeelkast"), ("dak", "pv")],
 				"lagen": [{"naam": "00 Begane grond", "hoogte": 8.0, "voor": [R("Zagerij", "Zagerij", 14), R("Opslag hardhout", "Magazijn", 14), R("Grijpvoorraad en afhaalbalie", "Magazijn", 12)]}],
 			},
 			{
-				"sleutel": "werfkantoor", "naam": "Werfkantoor Haatland", "b": 15.0, "d": 8.0, "bouwjaar": 2016, "functie": "Kantoor", "label": "A", "plek": (0, 28),
+				"sleutel": "werfkantoor", "naam": "Werfkantoor Haatland", "b": 15.0, "d": 8.0, "bouwjaar": 2016, "functie": "Kantoor", "label": "A", "rd": (188114.19, 508507.06), "hoek": -55.9,
 				"extra": [("Technische ruimte", "warmtepomp")],
 				"lagen": [{"naam": "00 Begane grond", "hoogte": 3.0, "voor": [R("Kantoor verkoop", "Kantoor", 5), R("Kantoor sonderingen", "Kantoor", 4), R("Kantine", "Kantine", 3), R("Toilet", "Toiletruimte", 1.5), R("Technische ruimte", "Technische ruimte", 1.5)]}],
 			},
@@ -209,7 +212,7 @@ def _waarde(w) -> T:
 class Model:
 	"""Eén IFC 4-bestand in opbouw."""
 
-	def __init__(self, sleutel: str, naam: str, rd: tuple[float, float]):
+	def __init__(self, sleutel: str, naam: str, rd: tuple[float, float], hoek: float = 0.0):
 		self.sleutel, self.regels, self._stijl, self._types = sleutel, [], {}, {}
 		self.oorsprong = self.r("IfcAxis2Placement3D", self.r("IfcCartesianPoint", (0.0, 0.0, 0.0)), None, None)
 		self.plaatsing = self.r("IfcLocalPlacement", None, self.oorsprong)
@@ -219,7 +222,7 @@ class Model:
 		self.body = self.r("IfcGeometricRepresentationSubContext", "Body", "Model", STER, STER, STER, STER, context, None, Keuze("MODEL_VIEW"), None)
 		self.project = self.r("IfcProject", self.gid("project"), None, naam, None, None, None, None, (context,), self.r("IfcUnitAssignment", eenheden))
 		crs = self.r("IfcProjectedCRS", "EPSG:28992", "Amersfoort / RD New", "Amersfoort", "NAP", None, None, eenheden[0])
-		self.r("IfcMapConversion", context, crs, float(rd[0]), float(rd[1]), 0.0, 1.0, 0.0, None)
+		self.r("IfcMapConversion", context, crs, float(rd[0]), float(rd[1]), 0.0, round(math.cos(math.radians(hoek)), 6), round(math.sin(math.radians(hoek)), 6), None)
 		nlsfb = self.r("IfcClassification", "BNA", "2005", None, "NL/SfB", None, None, None)
 		self._nlsfb = lambda code, naam_: self.r("IfcClassificationReference", None, code, naam_, nlsfb, None, None)
 
@@ -318,7 +321,8 @@ def schrijf_model(locatie: dict, gebouw: dict, zonder: tuple[str, ...] = ()) -> 
 	"""Het IFC-model van één gebouw, als tekst. `zonder` laat producten weg (om een verbouwing na te spelen)."""
 	sleutel = f"{locatie['sleutel']}/{gebouw['sleutel']}"
 	x0, y0 = ifc.wgs_naar_rd(locatie["breedte"], locatie["lengte"])
-	m = Model(sleutel, gebouw["naam"], (x0 + gebouw["plek"][0], y0 + gebouw["plek"][1]))
+	dx, dy = gebouw.get("plek", (0, 0))
+	m = Model(sleutel, gebouw["naam"], gebouw.get("rd") or (x0 + dx, y0 + dy), gebouw.get("hoek", 0.0))
 	rng = random.Random(sleutel)
 	b, d, bouwjaar = gebouw["b"], gebouw["d"], gebouw["bouwjaar"]
 	straat, postcode, plaats = locatie["adres"]
@@ -479,6 +483,13 @@ def maak(zaad: int = 2026) -> dict:
 			url = _bestand(f"{gebouw['naam']}.ifc", tekst, None)
 			uit = vastgoed.lees_model(tekst, onder=plek, bedrijf=van, bestand=url)
 			naam = uit["gebouwen"][0]
+			# De ligging volgt de demo, ook als het gebouw er al stond: het midden van het gebouw.
+			if gebouw.get("rd"):
+				hoek = math.radians(gebouw.get("hoek", 0.0))
+				mx = gebouw["rd"][0] + gebouw["b"] / 2 * math.cos(hoek) - gebouw["d"] / 2 * math.sin(hoek)
+				my = gebouw["rd"][1] + gebouw["b"] / 2 * math.sin(hoek) + gebouw["d"] / 2 * math.cos(hoek)
+				# Breedte en lengte neemt ERPNext over van de plek erboven; RD is van het gebouw zelf.
+				frappe.db.set_value("Location", naam, {"rd_x": round(mx, 2), "rd_y": round(my, 2)})
 			frappe.db.set_value("File", {"file_url": url}, {"attached_to_doctype": "Location", "attached_to_name": naam})
 			tel["gebouwen"] += 1
 			tel["plekken"] += uit["locaties_nieuw"] + uit["locaties_bijgewerkt"]

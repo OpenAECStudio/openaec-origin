@@ -1,6 +1,6 @@
 # Vastgoed en beheer: van de kaart van Nederland tot de lamp in een ruimte
 
-Stand 28 november 2026. Stap 1 is gebouwd (0.8.0); de rest is ontwerp. Een standaardmodule van XYZ, **Vastgoed en beheer**: alles wat een
+Stand 30 november 2026. Stap 1 en 2 zijn gebouwd (0.8.0 en 0.8.1); de rest is ontwerp. Een standaardmodule van XYZ, **Vastgoed en beheer**: alles wat een
 bedrijf aan plekken, gebouwen en installaties heeft, in ERPNext vastgelegd en op een kaart te zien. Op de kaart van
 Nederland zie je de locaties, je klikt op een locatie en ziet de gebouwen in 3D, je gaat een gebouw in, een verdieping,
 een ruimte, en ziet daar de verlichting, de installatie en hoe warm het is.
@@ -81,8 +81,16 @@ Een werkscherm in XYZ, **Vastgoed**, voor wie de module heeft:
 
 Het omgekeerde werkt ook: vanuit een asset of storing in ERPNext "Toon in het model" opent de viewer op dat ding.
 
-De viewer is de viewer die de werkplek al heeft (het model uit Docs of Speckle van de omgeving); de kaart en de
-3D BAG-omgeving zijn nieuw. De BIM Suite rekent al met RD-coördinaten en vraagt PDOK om percelen en gebouwen
+**Wat er staat (0.8.1).** Het werkscherm `/desk/vastgoed` doet de kaart (1), de locatie in 3D op de luchtfoto met de
+panden uit 3D BAG eromheen (2), het gebouw per bouwlaag (3), de ruimten gekleurd naar functie, zone of gewenste
+temperatuur (4) en de kaart van een ding uit ERPNext (5), en "Toon in 3D" vanaf een plek of element. De vormen komen
+uit het IFC-model zelf, met een eigen eenvoudige lezer (`ifc_vorm.py`): blokken, uitgetrokken profielen en
+vlakkenmodellen, geen gaten, bogen of gebogen vlakken. Kleuren op de kaart naar storingen, keuringen en temperatuur,
+de live waarde bij een ding en een storing melden wachten op stap 3 tot en met 5. De kaart en de luchtfoto haalt de
+browser bij PDOK; de panden van 3D BAG haalt de server op (en bewaart ze een week).
+
+Voor zware of ingewikkelde modellen blijft het doel de viewer die de werkplek al heeft (het model uit Docs of Speckle
+van de omgeving); de kaart en de 3D BAG-omgeving zijn nieuw. De BIM Suite rekent al met RD-coördinaten en vraagt PDOK om percelen en gebouwen
 (`bim-gis`); dat gebruiken we ook hier, zodat een model op de goede plek op de kaart staat.
 
 ## Live gegevens
@@ -98,7 +106,8 @@ De viewer is de viewer die de werkplek al heeft (het model uit Docs of Speckle v
 ## In de demo
 
 Bij het demonstratiebedrijf (`docs/demonstratiebedrijf.md`) heeft de groep zijn eigen vastgoed: vier locaties met zes
-gebouwen, 58 ruimten en 538 installaties. Verzonnen, maar op bedrijventerreinen die bestaan; de adressen, de
+gebouwen, 58 ruimten en 538 installaties. Verzonnen, maar elk gebouw staat op een kavel van een bestaand bedrijventerrein (op Hessenpoort een open kavel, elders
+de plek van een bestaand bedrijfspand van ongeveer dezelfde maat); de adressen, de
 kadastrale nummers en de merken zijn verzonnen, en alles is gehuurd (zo staat er geen gebouw op de balans).
 
 | Locatie | Van | Gebouwen |
@@ -115,10 +124,11 @@ schil, en de installaties met type, merk, serienummer, garantie, levensduur en N
 alleen het beheer weet: conditie, leverancier, vervangingswaarde, huur en energielabel. Meetpunten en meetwaarden
 (de gesimuleerde week met een ruimte die te warm wordt) komen in stap 3.
 
-## Wat er nog niet is (na stap 1)
+## Wat er nog niet is (na stap 2)
 
-- **Geen kaart en geen 3D in het scherm.** De plekken staan in de boom van ERPNext en hebben coördinaten; het
-  werkscherm met kaart en viewer is stap 2.
+- **De 3D-weergave is eenvoudig.** Ze tekent wat de eigen lezer uit het model haalt; een model met veel gebogen of
+  uitgesneden vormen komt er onvolledig uit (het scherm zegt hoeveel onderdelen ontbreken). Percelen staan nog niet
+  op de kaart.
 - **Het model komt als bestand bij het gebouw**, nog niet uit Docs of Speckle van de omgeving.
 - **Een groot model** (boven 5 MB) wordt op de achtergrond gelezen. De lezer is eigen code in Python en is getest op de
   demomodellen, niet op een groot model uit de praktijk.
@@ -130,7 +140,7 @@ alleen het beheer weet: conditie, leverancier, vervangingswaarde, huur en energi
 | Stap | Wat |
 |---|---|
 | 1 | **Gebouwd (0.8.0).** De boom en de velden op `Location`, het doctype Gebouwelement; IFC lezen naar ERPNext op `GlobalId` (locaties, gebouwen, bouwlagen, ruimten, installatie-elementen); het demovastgoed met zes gebouwen |
-| 2 | Het werkscherm Vastgoed: kaart, locatie met 3D BAG, gebouw en ruimte in de viewer, de kaart van een ding |
+| 2 | **Gebouwd (0.8.1).** Het werkscherm Vastgoed: kaart, locatie in 3D met luchtfoto en 3D BAG, gebouw per bouwlaag, ruimte, de kaart van een ding. Nog niet: percelen op de kaart, de viewer van de werkplek voor zware modellen |
 | 3 | Meetpunten en de tijdreeks, met gesimuleerde waarden in de demo; kleuren per ruimte |
 | 4 | Een echte bron (eerst één GBS of één fabrikant), meldingen bij overschrijding |
 | 5 | Keuringen met vervaldatum (de lijst in `docs/vastgoed-normen.md`), inspecties volgens NEN 2767 met gebreken (ernst, omvang, intensiteit) op de telefoon, meerjarenonderhoudsplan uit levensduur en conditie, terugschrijven naar IFC (`Pset_OpenAEC_Beheer`), onderhoud en storingen vanuit het model |
@@ -139,4 +149,3 @@ alleen het beheer weet: conditie, leverancier, vervangingswaarde, huur en energi
 
 - Waar de tijdreeks staat: een kleine eigen dienst per server, of een bestaande (TimescaleDB, InfluxDB).
 - Welke bron eerst: een GBS bij een klant, of een fabrikant met een open API.
-- Of 3D BAG als omgeving genoeg is, of ook de luchtfoto (PDOK) onder de gebouwen.
