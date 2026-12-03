@@ -1,0 +1,40 @@
+{
+ "actions": [],
+ "creation": "2026-12-03 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-03 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "name": "Intranet Snelkoppeling",
+ "istable": 1,
+ "editable_grid": 1,
+ "field_order": [
+  "titel",
+  "adres"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "adres",
+   "fieldtype": "Data",
+   "label": "Adres",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 6,
+   "description": "Een adres op deze omgeving (/desk/...) of een volledig webadres (https://...)."
+  }
+ ],
+ "permissions": []
+}

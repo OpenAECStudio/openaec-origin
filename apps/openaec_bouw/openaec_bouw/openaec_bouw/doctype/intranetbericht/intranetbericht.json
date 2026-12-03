@@ -1,0 +1,150 @@
+{
+ "actions": [],
+ "creation": "2026-12-03 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-03 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "name": "Intranetbericht",
+ "autoname": "format:IB-{#####}",
+ "title_field": "titel",
+ "field_order": [
+  "titel",
+  "bedrijf",
+  "voor_groep",
+  "kolom_bericht",
+  "gepubliceerd",
+  "datum",
+  "tot",
+  "vastgepind",
+  "sectie_tekst",
+  "samenvatting",
+  "tekst",
+  "afbeelding",
+  "auteur"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Het bericht staat op het intranet van dit bedrijf."
+  },
+  {
+   "fieldname": "voor_groep",
+   "fieldtype": "Check",
+   "label": "Voor de hele groep",
+   "default": "0",
+   "in_standard_filter": 1,
+   "description": "Aan: het bericht staat op het intranet van elk bedrijf in deze omgeving."
+  },
+  {
+   "fieldname": "kolom_bericht",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gepubliceerd",
+   "fieldtype": "Check",
+   "label": "Gepubliceerd",
+   "default": "0",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "datum",
+   "fieldtype": "Date",
+   "label": "Vanaf",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tot",
+   "fieldtype": "Date",
+   "label": "Tot en met",
+   "description": "Leeg: het bericht blijft staan."
+  },
+  {
+   "fieldname": "vastgepind",
+   "fieldtype": "Check",
+   "label": "Bovenaan vastzetten",
+   "default": "0"
+  },
+  {
+   "fieldname": "sectie_tekst",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "samenvatting",
+   "fieldtype": "Small Text",
+   "label": "Samenvatting",
+   "description": "Eén of twee zinnen voor het overzicht."
+  },
+  {
+   "fieldname": "tekst",
+   "fieldtype": "Text Editor",
+   "label": "Bericht",
+   "reqd": 1
+  },
+  {
+   "fieldname": "afbeelding",
+   "fieldtype": "Attach Image",
+   "label": "Afbeelding",
+   "description": "Zet het bestand op openbaar, anders ziet een medewerker het niet."
+  },
+  {
+   "fieldname": "auteur",
+   "fieldtype": "Data",
+   "label": "Geschreven door"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1
+  }
+ ]
+}

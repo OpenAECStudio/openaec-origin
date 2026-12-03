@@ -3,7 +3,7 @@
  "creation": "2026-11-27 12:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-12-03 09:00:00.000000",
+ "modified": "2026-12-03 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -102,6 +102,12 @@
   "projectnummer_uitbesteed",
   "tab_voorraad",
   "voorraadbeheer",
+  "tab_website",
+  "huisstijl_logo",
+  "huisstijl_kleur",
+  "sectie_intranet",
+  "intranet_welkom",
+  "intranet_koppelingen",
   "tab_overgang",
   "administratie",
   "dagboek_inkoop",
@@ -604,6 +610,40 @@
    "label": "Dit bedrijf houdt voorraad bij",
    "default": "0",
    "description": "Aan: de magazijnen van dit bedrijf staan in de scanner (/magazijn) en in het werkscherm Voorraad en magazijn, en een project kan een magazijn op de bouwplaats krijgen. Uit: dit bedrijf koopt in op het project en houdt niets op voorraad. Werkt alleen als de module Voorraad en magazijn aan staat."
+  },
+  {
+   "fieldname": "tab_website",
+   "fieldtype": "Tab Break",
+   "label": "Huisstijl en intranet"
+  },
+  {
+   "fieldname": "huisstijl_logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo",
+   "description": "Staat op het klantenportaal en het intranet van dit bedrijf. Leeg: het logo van het bedrijf. Zet het bestand op openbaar."
+  },
+  {
+   "fieldname": "huisstijl_kleur",
+   "fieldtype": "Color",
+   "label": "Kleur",
+   "description": "De kleur van knoppen, balken en koppen op het klantenportaal en het intranet."
+  },
+  {
+   "fieldname": "sectie_intranet",
+   "fieldtype": "Section Break",
+   "label": "Intranet"
+  },
+  {
+   "fieldname": "intranet_welkom",
+   "fieldtype": "Small Text",
+   "label": "Welkomsttekst",
+   "description": "Staat bovenaan het intranet (/intranet) van dit bedrijf."
+  },
+  {
+   "fieldname": "intranet_koppelingen",
+   "fieldtype": "Table",
+   "label": "Eigen snelkoppelingen",
+   "options": "Intranet Snelkoppeling"
   },
   {
    "fieldname": "tab_overgang",

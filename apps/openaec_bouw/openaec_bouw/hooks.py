@@ -22,8 +22,8 @@ add_to_apps_screen = [
 
 # Installeren zet de standaardmodules; elke migratie (uitrol) vult aan met wat een nieuwe versie van een module brengt.
 # Eerst de velden van de boekhouding (RGS-code, btw-code) en de bedrijfsinstellingen, dan het profiel, dan de btw-codes op wat het profiel zette.
-after_install = ["openaec_bouw.boekhouding.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_installatie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.voorraad.na_migratie"]
-after_migrate = ["openaec_bouw.boekhouding.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_migratie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.voorraad.na_migratie"]
+after_install = ["openaec_bouw.boekhouding.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_installatie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.voorraad.na_migratie", "openaec_bouw.intranet.na_migratie"]
+after_migrate = ["openaec_bouw.boekhouding.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_migratie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.voorraad.na_migratie", "openaec_bouw.intranet.na_migratie"]
 
 # Op het bedrijf: de auditfile downloaden en het Nederlandse rekeningschema zetten.
 doctype_js = {
@@ -60,7 +60,9 @@ override_doctype_class = {"Leave Application": "openaec_bouw.verlofaanvraag.Verl
 scheduler_events = {"daily": ["openaec_bouw.personeel.dagelijks"]}
 
 # Klantenportaal: /portaal (mijn projecten), /portaal/p/<project> na inloggen, /portaal/l/<sleutel> met een verborgen link.
+# Intranet: /intranet (het bedrijf van de medewerker) en /intranet/b/<naam> voor één bericht.
 website_route_rules = [
 	{"from_route": "/portaal/p/<project>", "to_route": "portaal/project"},
 	{"from_route": "/portaal/l/<sleutel>", "to_route": "portaal/project"},
+	{"from_route": "/intranet/b/<naam>", "to_route": "intranet/bericht"},
 ]

@@ -2,7 +2,7 @@
 
 {% block page_content %}
 {% include "openaec_bouw/templates/includes/portaal_stijl.html" %}
-<div class="portaal">
+<div class="portaal"{% if bedrijf and bedrijf.kleur %} style="--primary: {{ bedrijf.kleur }}"{% endif %}>
 {% if geen_toegang %}
 	<h1>{{ _("Niet gevonden") }}</h1>
 	<p class="portaal-leeg">{{ _("Deze pagina bestaat niet of de link is verlopen. Vraag het bedrijf om een nieuwe link.") }}</p>

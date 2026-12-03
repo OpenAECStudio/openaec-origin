@@ -1,0 +1,136 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+{% include "openaec_bouw/templates/includes/intranet_stijl.html" %}
+<div class="intranet"{% if huisstijl and huisstijl.kleur %} style="--kleur: {{ huisstijl.kleur }}"{% endif %}>
+{% if geen_toegang %}
+	<h1>{{ _("Intranet") }}</h1>
+	<p class="intranet-leeg">{{ _("Het intranet is voor medewerkers. Dit account is aan geen medewerker gekoppeld; vraag personeelszaken om dat te doen.") }}</p>
+{% else %}
+	<header class="intranet-kop">
+		{% if huisstijl.logo %}<img src="{{ huisstijl.logo }}" alt="{{ huisstijl.naam | e }}">{% endif %}
+		<div>
+			<h1>{{ huisstijl.naam | e }}</h1>
+			<small>{% if medewerker and eigen_bedrijf %}{{ _("Welkom, {0}").format(medewerker.first_name or medewerker.employee_name) | e }}{% else %}{{ _("Intranet") }}{% endif %}</small>
+		</div>
+		{% if bedrijven | length > 1 %}
+		<label>
+			<span class="sr-only">{{ _("Intranet van") }}</span>
+			<select onchange="location.href = '/intranet?bedrijf=' + encodeURIComponent(this.value)">
+				{% for b in bedrijven %}<option value="{{ b.naam | e }}"{% if b.naam == bedrijf %} selected{% endif %}>{{ b.titel | e }}</option>{% endfor %}
+			</select>
+		</label>
+		{% endif %}
+	</header>
+	{% if welkom %}<p class="intranet-welkom">{{ welkom | e }}</p>{% endif %}
+
+	<div class="intranet-raster">
+		<div>
+			<section class="intranet-vak">
+				<h2>{{ _("Nieuws") }}{% if mag_schrijven %} <small><a href="/desk/intranetbericht/new">{{ _("Bericht schrijven") }}</a></small>{% endif %}</h2>
+				{% if nieuws %}
+				<ul class="intranet-nieuws">
+					{% for n in nieuws %}
+					<li>
+						{% if n.afbeelding %}<img src="{{ n.afbeelding }}" alt="">{% endif %}
+						<div>
+							<h3><a href="/intranet/b/{{ n.name | urlencode }}{% if not eigen_bedrijf %}?bedrijf={{ bedrijf | urlencode }}{% endif %}">{{ n.titel | e }}</a></h3>
+							<small>
+								{% if n.vastgepind %}<span class="intranet-merk">{{ _("Vastgezet") }}</span>{% endif %}
+								{% if n.van_groep %}<span class="intranet-merk">{{ _("Groep") }}</span>{% endif %}
+								{{ frappe.format(n.datum, {"fieldtype": "Date"}) }}{% if n.auteur %} · {{ n.auteur | e }}{% endif %}
+							</small>
+							{% if n.samenvatting %}<p>{{ n.samenvatting | e }}</p>{% endif %}
+						</div>
+					</li>
+					{% endfor %}
+				</ul>
+				{% else %}
+				<p class="intranet-leeg">{{ _("Er is nog geen nieuws.") }}</p>
+				{% endif %}
+			</section>
+
+			<section class="intranet-vak">
+				<h2>{{ _("Collega's") }} <small>{{ collegas | length }}</small></h2>
+				{% if collegas %}
+				<input type="search" class="intranet-zoek" placeholder="{{ _('Zoek op naam, functie of afdeling') }}" oninput="intranetZoek(this.value)">
+				<ul class="intranet-collegas">
+					{% for c in collegas %}
+					<li data-zoek="{{ ((c.naam or '') ~ ' ' ~ (c.functie or '') ~ ' ' ~ (c.afdeling or '')) | lower | e }}">
+						{% if c.foto %}<img class="foto" src="{{ c.foto }}" alt="">{% else %}<span class="foto" aria-hidden="true">{{ c.letters | e }}</span>{% endif %}
+						<div>
+							<strong>{{ c.naam | e }}</strong>
+							<small>{{ (c.functie or "") | e }}{% if c.afdeling %} · {{ c.afdeling | e }}{% endif %}</small>
+							{% if c.mail %}<small><a href="mailto:{{ c.mail | e }}">{{ c.mail | e }}</a></small>{% endif %}
+							{% if c.telefoon %}<small><a href="tel:{{ c.telefoon | replace(' ', '') | e }}">{{ c.telefoon | e }}</a></small>{% endif %}
+						</div>
+					</li>
+					{% endfor %}
+				</ul>
+				{% else %}
+				<p class="intranet-leeg">{{ _("Er staan nog geen medewerkers bij dit bedrijf.") }}</p>
+				{% endif %}
+			</section>
+		</div>
+
+		<aside>
+			{% if voor_jou %}
+			<section class="intranet-vak">
+				<h2>{{ _("Voor jou") }}</h2>
+				<ul class="intranet-lijst">
+					{% for s in voor_jou.saldo %}
+					<li><span>{{ s.soort | e }}</span><span class="getal">{{ frappe.format(s.uren, {"fieldtype": "Float", "precision": 1}) }} {{ _("uur") }}</span></li>
+					{% endfor %}
+					<li><span>{{ _("Open taken") }}</span><span class="getal">{{ voor_jou.taken }}</span></li>
+				</ul>
+			</section>
+			{% endif %}
+
+			{% if snelkoppelingen %}
+			<section class="intranet-vak">
+				<h2>{{ _("Snel naar") }}</h2>
+				<div class="intranet-knoppen">
+					{% for s in snelkoppelingen %}<a href="{{ s.adres | e }}"{% if s.adres.startswith("https://") %} target="_blank" rel="noopener"{% endif %}>{{ s.titel | e }}</a>{% endfor %}
+				</div>
+			</section>
+			{% endif %}
+
+			<section class="intranet-vak">
+				<h2>{{ _("Kalender") }}</h2>
+				{% if kalender %}
+				<ul class="intranet-lijst">
+					{% for d in kalender %}
+					<li><span>{{ d.omschrijving | e }}{% if d.soort != "Feestdag" %} <small>{{ _(d.soort) }}</small>{% endif %}</span><span class="getal">{{ frappe.format(d.datum, {"fieldtype": "Date"}) }}</span></li>
+					{% endfor %}
+				</ul>
+				{% else %}
+				<p class="intranet-leeg">{{ _("Er is nog geen kalender vastgesteld.") }}</p>
+				{% endif %}
+			</section>
+
+			{% if jarig or nieuw %}
+			<section class="intranet-vak">
+				<h2>{{ _("Mensen") }}</h2>
+				<ul class="intranet-lijst">
+					{% for m in jarig %}
+					<li><span>{{ m.naam | e }}</span><span>{% if m.jarig_over == 0 %}{{ _("vandaag jarig") }}{% else %}{{ _("jarig op {0}").format(m.jarig_op) }}{% endif %}</span></li>
+					{% endfor %}
+					{% for m in nieuw %}
+					<li><span>{{ m.naam | e }}</span><span>{{ _("nieuw in dienst") }}</span></li>
+					{% endfor %}
+				</ul>
+			</section>
+			{% endif %}
+		</aside>
+	</div>
+	<script>
+	function intranetZoek(tekst) {
+		tekst = tekst.trim().toLowerCase();
+		document.querySelectorAll(".intranet-collegas li").forEach(function (li) {
+			li.hidden = !!tekst && li.getAttribute("data-zoek").indexOf(tekst) === -1;
+		});
+	}
+	</script>
+{% endif %}
+</div>
+{% endblock %}

@@ -4,6 +4,27 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.10.0 (3 december 2026): intranet per bedrijf en huisstijl
+
+Ontwerp: `docs/website-portaal-intranet.md` (website per bedrijf met het klantenportaal en het intranet eronder, en
+zelf een variant of een eigen app bouwen). Dit is stap 1.
+
+- **Intranet op `/intranet`.** Nieuws, collega's, kalender, wat voor jou klaarstaat (verlofsaldo in uren, open taken)
+  en snelkoppelingen. Een medewerker ziet het intranet van het bedrijf waar hij in dienst is; HR, de beheerder en wie
+  de rol **Intranet alle bedrijven** heeft, zien elk intranet en kiezen bovenaan. Een klant uit het portaal komt er
+  niet in.
+- **Nieuws** (`Intranetbericht`, in de zijbalk): een bericht hoort bij één bedrijf of is voor de hele groep, heeft
+  een begindatum en naar keuze een einddatum, en kan bovenaan worden vastgezet. Alleen gepubliceerde berichten staan
+  op het intranet. De tekst wordt schoongemaakt voor hij op de pagina komt.
+- **Collega's**: naam, functie, afdeling, zakelijke mail en telefoon, met zoeken. Van een verjaardag staat alleen de
+  dag; geboortejaar, privémail en adres komen niet op de pagina.
+- **Huisstijl per bedrijf.** In de Bedrijfsinstellingen, tabblad Huisstijl en intranet: logo, kleur, een
+  welkomsttekst en eigen snelkoppelingen. Logo en kleur gelden ook op het klantenportaal van dat bedrijf.
+- **Demonstratiebedrijf** (`demo_intranet.maak`): elk van de zeven bedrijven een eigen kleur, een welkomsttekst en
+  verzonnen nieuws, met berichten van de holding voor de hele groep.
+- **Boom van mogelijkheden**: een nieuwe tak Website en portalen, met het klantenportaal, het intranet, de huisstijl
+  en wat nog komt (website per bedrijf, eigen variant uit de Git-server, eigen app).
+
 ## 0.9.0 (3 december 2026): voorraad en magazijn, stap 1, en de boom van mogelijkheden
 
 **Mogelijkheden** (`/desk/mogelijkheden`, bovenaan in de zijbalk). XYZ wordt een grote app; dit scherm is de kaart

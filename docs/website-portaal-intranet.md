@@ -1,6 +1,6 @@
 # Website, klantenportaal en intranet per bedrijf, en er zelf op bouwen
 
-Stand 3 december 2026. Ontwerp, nog niet gebouwd. Het klantenportaal bestaat (0.7.0, `docs/klantenportaal.md`); de
+Stand 3 december 2026. Stap 1 (intranet en huisstijl) is gebouwd in 0.10.0; de rest is ontwerp. Het klantenportaal bestaat (0.7.0, `docs/klantenportaal.md`); de
 website per bedrijf en het intranet stonden als wens bij het demonstratiebedrijf (`docs/demonstratiebedrijf.md`, regel
 16, en het intranet per bedrijf). Dit stuk maakt er één geheel van en voegt toe wat nieuw is: een bedrijf bouwt zijn
 eigen variant, in de SuperCloud zelf.
@@ -104,7 +104,7 @@ intranet, eigen variant uit de Git-server, eigen app. Elk met zijn stand, zoals 
 
 | Stap | Wat | Waar |
 |---|---|---|
-| 1 | **Intranet** op `/intranet` met nieuws, collega's, kalender, voor jou en snelkoppelingen; toegang per bedrijf; huisstijl per bedrijf (logo, kleur) op portaal en intranet; verzonnen nieuws voor het demonstratiebedrijf | XYZ |
+| 1 (klaar, 0.10.0) | **Intranet** op `/intranet` met nieuws, collega's, kalender, voor jou en snelkoppelingen; toegang per bedrijf; huisstijl per bedrijf (logo, kleur) op portaal en intranet; verzonnen nieuws voor het demonstratiebedrijf | XYZ |
 | 2 | **Website per bedrijf**: een voorpagina uit de Bedrijfsinstellingen met de subpagina's eronder; de omgeving kent het bedrijf aan het adres; per bedrijf een subdomein van de omgeving | XYZ; de subdomeinen vragen een wijziging aan de ingang van de SuperCloud (eigen plan) |
 | 3 | **Eigen variant uit de Git-server**: de sjabloon-repository, koppelen aan een bedrijf, publiceren bij een push, voorbeeldadres, terugzetten | XYZ en Beheer (Git-dienst) |
 | 4 | **App zonder eigen Python**: een repository met doctypes, pagina's en afgeschermde scripts die de omgeving inleest; "Nieuwe app" in Beheer; proefsite in de code-omgeving | Beheer en de code-omgeving |
