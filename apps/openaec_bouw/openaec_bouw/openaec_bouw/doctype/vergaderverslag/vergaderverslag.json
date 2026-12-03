@@ -1,0 +1,298 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "format:VV-{YYYY}-{#####}",
+ "creation": "2026-10-10 13:46:23.150577",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "soort",
+  "status",
+  "volgnummer",
+  "kolom_1",
+  "meeting_date",
+  "begin",
+  "einde",
+  "locatie",
+  "vergaderlink",
+  "sectie_project",
+  "project",
+  "bedrijf",
+  "kolom_2",
+  "voorzitter",
+  "notulist",
+  "vorige",
+  "sectie_deelnemers",
+  "deelnemers",
+  "participants",
+  "sectie_verslag",
+  "agenda_tekst",
+  "notes",
+  "sectie_acties",
+  "actiepunten",
+  "action_points",
+  "sectie_opname",
+  "bron",
+  "opname",
+  "transcriptie",
+  "agenda",
+  "linked_doctype",
+  "linked_name"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Onderwerp",
+   "reqd": 1
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Select",
+   "label": "Soort",
+   "options": "Bouwvergadering\nOntwerpoverleg\nWerkoverleg\nOpleveringsoverleg\nKick-off\nIntern overleg\nAnders",
+   "default": "Bouwvergadering",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Concept\nVastgesteld",
+   "default": "Concept",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Vastgesteld: goedgekeurd in de volgende vergadering"
+  },
+  {
+   "fieldname": "volgnummer",
+   "fieldtype": "Int",
+   "label": "Volgnummer",
+   "description": "Het hoeveelste verslag van deze soort in dit project; leeg is automatisch"
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "meeting_date",
+   "fieldtype": "Date",
+   "label": "Datum",
+   "in_list_view": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "begin",
+   "fieldtype": "Time",
+   "label": "Begin"
+  },
+  {
+   "fieldname": "einde",
+   "fieldtype": "Time",
+   "label": "Einde"
+  },
+  {
+   "fieldname": "locatie",
+   "fieldtype": "Data",
+   "label": "Locatie"
+  },
+  {
+   "fieldname": "vergaderlink",
+   "fieldtype": "Data",
+   "label": "Vergaderlink",
+   "options": "URL",
+   "description": "Videobellen (Jitsi Meet) of een andere link"
+  },
+  {
+   "fieldname": "sectie_project",
+   "fieldtype": "Section Break",
+   "label": "Project"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "fetch_from": "project.company",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "kolom_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "voorzitter",
+   "fieldtype": "Link",
+   "label": "Voorzitter",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "notulist",
+   "fieldtype": "Link",
+   "label": "Notulist",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "vorige",
+   "fieldtype": "Link",
+   "label": "Vorig verslag",
+   "options": "Vergaderverslag",
+   "description": "Leeg: het vorige verslag van deze soort in dit project"
+  },
+  {
+   "fieldname": "sectie_deelnemers",
+   "fieldtype": "Section Break",
+   "label": "Deelnemers"
+  },
+  {
+   "fieldname": "deelnemers",
+   "fieldtype": "Table",
+   "label": "Deelnemers",
+   "options": "Vergaderdeelnemer"
+  },
+  {
+   "fieldname": "participants",
+   "fieldtype": "Long Text",
+   "label": "Deelnemers (vrije tekst)",
+   "hidden": 1
+  },
+  {
+   "fieldname": "sectie_verslag",
+   "fieldtype": "Section Break",
+   "label": "Verslag"
+  },
+  {
+   "fieldname": "agenda_tekst",
+   "fieldtype": "Small Text",
+   "label": "Agenda"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Verslag"
+  },
+  {
+   "fieldname": "sectie_acties",
+   "fieldtype": "Section Break",
+   "label": "Actiepunten"
+  },
+  {
+   "fieldname": "actiepunten",
+   "fieldtype": "Table",
+   "label": "Actiepunten",
+   "options": "Vergaderactiepunt"
+  },
+  {
+   "fieldname": "action_points",
+   "fieldtype": "Long Text",
+   "label": "Actiepunten (vrije tekst)",
+   "hidden": 1
+  },
+  {
+   "fieldname": "sectie_opname",
+   "fieldtype": "Section Break",
+   "label": "Opname en transcriptie",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "bron",
+   "fieldtype": "Select",
+   "label": "Bron",
+   "options": "Handmatig\nTranscriptie",
+   "default": "Handmatig",
+   "description": "Transcriptie: het verslag is gemaakt uit de opname van de vergadering"
+  },
+  {
+   "fieldname": "opname",
+   "fieldtype": "Attach",
+   "label": "Opname"
+  },
+  {
+   "fieldname": "transcriptie",
+   "fieldtype": "Long Text",
+   "label": "Transcriptie"
+  },
+  {
+   "fieldname": "agenda",
+   "fieldtype": "Link",
+   "label": "In de agenda",
+   "options": "Event",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "linked_doctype",
+   "fieldtype": "Data",
+   "label": "Linked Doctype",
+   "hidden": 1
+  },
+  {
+   "fieldname": "linked_name",
+   "fieldtype": "Data",
+   "label": "Linked Name",
+   "hidden": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-04 00:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "name": "Vergaderverslag",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Projects User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "meeting_date",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "track_changes": 1
+}

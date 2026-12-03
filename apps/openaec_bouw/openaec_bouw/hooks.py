@@ -22,8 +22,8 @@ add_to_apps_screen = [
 
 # Installeren zet de standaardmodules; elke migratie (uitrol) vult aan met wat een nieuwe versie van een module brengt.
 # Eerst de velden van de boekhouding (RGS-code, btw-code) en de bedrijfsinstellingen, dan het profiel, dan de btw-codes op wat het profiel zette.
-after_install = ["openaec_bouw.boekhouding.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_installatie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.voorraad.na_migratie", "openaec_bouw.intranet.na_migratie"]
-after_migrate = ["openaec_bouw.boekhouding.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_migratie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.voorraad.na_migratie", "openaec_bouw.intranet.na_migratie"]
+after_install = ["openaec_bouw.patches.y_naar_het_model.execute", "openaec_bouw.boekhouding.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_installatie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.voorraad.na_migratie", "openaec_bouw.intranet.na_migratie", "openaec_bouw.scherm_y.na_migratie"]
+after_migrate = ["openaec_bouw.boekhouding.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_migratie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.voorraad.na_migratie", "openaec_bouw.intranet.na_migratie", "openaec_bouw.scherm_y.na_migratie"]
 
 # Op het bedrijf: de auditfile downloaden en het Nederlandse rekeningschema zetten.
 doctype_js = {
@@ -51,11 +51,15 @@ doc_events = {
 	},
 	"Purchase Invoice": {"validate": "openaec_bouw.sepa.vul_g_bedrag"},
 	"Sales Invoice": {"validate": "openaec_bouw.sepa.controleer_g_verkoop"},
-	"Task": {"on_update": "openaec_bouw.vergunningen.taak_bijgewerkt"},
+	"Task": {"on_update": ["openaec_bouw.vergunningen.taak_bijgewerkt", "openaec_bouw.vergaderingen.taak_bijgewerkt"]},
 }
 
-# Bij een project: de vergunningen onder de verbindingen.
-override_doctype_dashboards = {"Project": "openaec_bouw.vergunningen.project_dashboard"}
+# Het berichtenarchief van het scherm van Y: alleen afzender en ontvanger (zie chatberichten.py).
+permission_query_conditions = {"Chatbericht": "openaec_bouw.chatberichten.query"}
+has_permission = {"Chatbericht": "openaec_bouw.chatberichten.has_permission"}
+
+# Bij een project: de vergunningen en de vergaderverslagen onder de verbindingen.
+override_doctype_dashboards = {"Project": ["openaec_bouw.vergunningen.project_dashboard", "openaec_bouw.vergaderingen.project_dashboard"]}
 
 # Verlof in uren: de verlofaanvraag slaat voor die soorten de controles in dagen over.
 override_doctype_class = {"Leave Application": "openaec_bouw.verlofaanvraag.Verlofaanvraag"}

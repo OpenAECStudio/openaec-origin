@@ -1,0 +1,92 @@
+{
+ "actions": [],
+ "creation": "2026-12-03 23:30:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": [
+  "naam",
+  "organisatie",
+  "rol",
+  "soort",
+  "aanwezig",
+  "medewerker",
+  "contact",
+  "email"
+ ],
+ "fields": [
+  {
+   "fieldname": "naam",
+   "fieldtype": "Data",
+   "label": "Naam",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "organisatie",
+   "fieldtype": "Data",
+   "label": "Organisatie",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "rol",
+   "fieldtype": "Data",
+   "label": "Rol",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Select",
+   "label": "Intern of extern",
+   "options": "Intern\nExtern",
+   "default": "Extern",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "aanwezig",
+   "fieldtype": "Select",
+   "label": "Aanwezig",
+   "options": "Aanwezig\nAfgemeld\nAfwezig",
+   "default": "Aanwezig",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "medewerker",
+   "fieldtype": "Link",
+   "label": "Medewerker",
+   "options": "Employee",
+   "depends_on": "eval:doc.soort==\"Intern\""
+  },
+  {
+   "fieldname": "contact",
+   "fieldtype": "Link",
+   "label": "Contactpersoon",
+   "options": "Contact",
+   "depends_on": "eval:doc.soort==\"Extern\""
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "E-mail",
+   "options": "Email"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-03 23:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "name": "Vergaderdeelnemer",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

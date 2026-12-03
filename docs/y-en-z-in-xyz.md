@@ -1,6 +1,6 @@
 # Y en Z gaan op in XYZ: één app, één model
 
-Stand 3 december 2026. Ontwerp, nog niet gebouwd. Besluit van de eigenaar op 3 december 2026: de gegevens van
+Stand 4 december 2026. Ontwerp; 0.11 en 0.12 zijn lokaal gebouwd. Besluit van de eigenaar op 3 december 2026: de gegevens van
 Y-Next en Z-Next gaan op in XYZ, zodat er één datamodel is. Alles wat Y en Z aanvullend op ERPNext bijhouden, komt in
 XYZ; ook nieuwe onderwerpen zoals vergunningen worden een object in dat ene model.
 
@@ -75,8 +75,14 @@ patch; dat hernoemt de tabel en alle verwijzingen). Een paar voorbeelden:
 | `Zapp Termijnstaat`, `Zapp Termijn` | `Termijnstaat`, `Termijn` |
 | `Z App Bewakingscode` (met hoofdstuk en object) | `Bewakingscode` |
 | `Zapp Klacht` | `Klacht` |
-| `Y Bericht`, `Y Onkosten`, `Y Km Registratie` | `Bericht`, `Onkosten`, `Kilometerregistratie` |
-| `Y Next Setting` | onderdeel van de instellingen van XYZ |
+| `Y Bericht`, `Y Onkosten`, `Y Km Registratie` | `Chatbericht`, `Onkosten`, `Kilometerregistratie` |
+| `Y Meeting Note` | `Vergaderverslag`, met deelnemers en actiepunten als tabellen |
+| `Y Next Setting` | `Instelling` |
+| `Y Werkplek`, `Y Werkplek Boeking`, `Y Werkplek Persoon` | `Flexplek`, `Flexplekboeking`, `Flexplek Persoon` |
+| `Y App`, `Y App Lid` | `Ecosysteemapp`, `Ecosysteemapp Lid` |
+
+Gebouwd in 0.12 (zie hieronder): alle 17 doctypes van Y. `Bericht` en `App` bestaan al in de regelkamer, vandaar
+`Chatbericht` en `Ecosysteemapp`; `Flexplek` voorkomt verwarring met de werkplek van de SuperCloud.
 
 Wat in `docs/velden-harmonisatie.md` al een standaard van ERPNext krijgt (`Zapp Uurtarief` wordt `Activity Cost`,
 `Zapp Contacturenlog` wordt `Timesheet`, de offerte-sjablonen worden `Terms and Conditions`), wordt niet hernoemd maar
@@ -152,6 +158,114 @@ Een module **Vergunningen** in de tak Projecten van de boom (standaard aan voor 
 soorten als stamgegevens. Het werkscherm: een lijst over alle projecten met wat binnenkort verloopt, en een tabblad
 Vergunningen in het project.
 
+## Y op het model (0.12): hoe het gebouwd is
+
+- **Doctypes.** De 17 doctypes van Y staan in `openaec_bouw`, module OpenAEC Bouw, met de namen hierboven. De
+  lijst oud → nieuw staat één keer, in `openaec_bouw/scherm_y.py` (`NAMEN`).
+- **Overzetten.** De patch `y_naar_het_model` (vóór het synchroniseren) hernoemt elk oud doctype met `rename_doc`:
+  de tabel en alle verwijzingen gaan mee, er wordt geen rij gekopieerd, en hij telt de rijen voor en na. Wie XYZ
+  later op een site met Y installeert, krijgt dezelfde stap na `install-app`. Getest op de lokale testsite met de
+  oude Y en proefgegevens.
+- **Y zonder doctypes.** `y_next` vereist `erpnext` en `openaec_bouw`. Een eigen patch stopt de migratie als XYZ er
+  nog niet staat, zodat de gegevens niet wees raken. Api, scherm en tests gebruiken de nieuwe namen; de rechten van
+  het berichtenarchief staan in het model. De REST-route (Y op een ERPNext zonder de apps) leest de definities uit
+  het model van XYZ.
+- **Niet in 0.12.** De eigen velden van Y op ERPNext-doctypes (32, `custom_*`) en de regels rond concepten in de
+  post: die gaan in 0.13 mee met de velden van Z.
+- **Bekend punt voor fase 2.** De gehoste Y-app (meerdere klanten, ook buiten de SuperCloud) heeft bij sites via de
+  REST-route nog de oude namen als maatwerk-doctypes. Die sites hebben een eigen overzetstap nodig voordat de nieuwe
+  versie van het scherm daar draait.
+
+## Vergaderverslagen: één object voor elke vergadering
+
+Toegevoegd op 3 december 2026. De vergadernotitie van Y wordt het **Vergaderverslag** van XYZ: de bouwvergadering,
+het ontwerpoverleg, het werkoverleg, de oplevering. Gebouwd in 0.12.
+
+| Onderdeel | Wat |
+|---|---|
+| Kop | Onderwerp, soort, status (concept of vastgesteld), volgnummer per project en soort, datum, begin en einde, locatie, vergaderlink (videobellen), project en bedrijf, voorzitter en notulist (medewerkers), vorig verslag |
+| Deelnemers | Tabel: naam, organisatie, rol, intern of extern, aanwezig of afgemeld; intern met de medewerker, extern met de contactpersoon |
+| Verslag | Agenda en het verslag zelf |
+| Actiepunten | Tabel: nummer, actie, intern of extern, de actiehouder (medewerker, of de externe partij), uiterlijk, status, de taak |
+| Opname | Bron (handmatig of transcriptie), de opname en de transcriptie |
+
+Wat het doet:
+
+- **Actiepunten worden taken** in het project. Intern: toegewezen aan de actiehouder. Extern: de notulist bewaakt de
+  taak, met de externe partij in het onderwerp. Een afgeronde taak zet het actiepunt op gereed, in elk verslag waar
+  het in staat.
+- **Open punten schuiven door.** In het volgende verslag van dezelfde soort neemt één knop de open punten over, met
+  dezelfde taak. Zo heeft elk verslag de actielijst die op dat moment gold.
+- **In de agenda**, met de vergaderlink; bij het project onder de verbindingen; in de boom en de zijbalk.
+- **Het scherm van Y** toont dezelfde verslagen. Y schrijft zijn eigen JSON-velden; het model houdt die gelijk met
+  de tabellen, zodat een punt dat in Y wordt afgevinkt, ook in het bureaublad gereed is, en andersom.
+- **De demo** maakt per lopend werk drie bouwvergaderingen (open punten schuiven door, de laatste is een concept),
+  een ontwerpoverleg bij het adviesbureau en een werkoverleg per bedrijf. Eén verslag komt uit een transcriptie.
+
+### Transcriptie: videobellen en Open Speech Studio
+
+Open Speech Studio (OpenAEC Foundation) zet spraak lokaal om met Whisper, en neemt online vergaderingen op (microfoon
+en het geluid van de pc). De app kan ook een **transcriptieserver** gebruiken: `POST /api/v1/transcribe` met een
+geluidsbestand, achter de login van OpenAEC. Die server is de API die XYZ nodig heeft.
+
+Voorstel, in drie stappen:
+
+1. **Opname naar verslag.** Een opname (uit Open Speech Studio, of een bestand) aan het verslag hangen; XYZ stuurt
+   hem naar de transcriptieserver en zet de tekst in `transcriptie`. De assistent maakt daar een concept van: het
+   verslag per agendapunt en de actiepunten met actiehouder en termijn. Een mens stelt het vast; niets gaat vanzelf
+   de deur uit.
+2. **Transcriptie in videobellen.** Jitsi Meet kan een gesprek transcriberen met Jigasi; die praat met een
+   Whisper-server. Een kleine brug laat Jigasi de transcriptieserver van Open Speech Studio gebruiken. Met de knop
+   "Transcriptie" in de vergadering komt de tekst na afloop vanzelf in het verslag van die vergaderlink.
+3. **Sprekers.** De transcriptieserver herkent sprekers (diarisatie); de deelnemerslijst van het verslag geeft ze
+   hun naam.
+
+Infrastructuur: de transcriptieserver draait als dienst op de SuperCloud, net als de rekendiensten (op Fargate, met
+de GPU waar nodig). Dat is een uitrolstap en een kostenkeuze; die komt pas na fase 1, met een plan en jouw akkoord.
+
+## Kwaliteitsborging (Wkb): borgen, vastleggen en bewaken
+
+Toegevoegd op 3 december 2026. De Wet kwaliteitsborging voor het bouwen geldt sinds 1 januari 2024 voor
+gevolgklasse 1. Wat er nu is: de bouwmelding en de gereedmelding als termijn bij een vergunning (0.11). Wat erbij
+komt, is het werk van de aannemer: aantonen dat gebouwd is volgens het Besluit bouwwerken leefomgeving, met bewijs.
+
+### Objecten
+
+| Object | Wat |
+|---|---|
+| **Borgingsplan** | Per project (en vergunning): het instrument, de kwaliteitsborger, de risicobeoordeling en de borgingsmomenten. Versies: wat bij de bouwmelding is ingediend, blijft staan |
+| **Risico** | Per bouwdeel: het artikel uit het Bbl, het risico, de beheersmaatregel. Uit een bibliotheek per gebouwtype, aan te vullen |
+| **Borgingsmoment** | Wat er wanneer gecontroleerd wordt, door wie (aannemer, onderaannemer, kwaliteitsborger), welk bewijs nodig is (foto, meting, document, verklaring). Gekoppeld aan een planitem (Z) en een taak |
+| **Waarneming** | Het bewijs: foto (de bestaande Bouwfoto), meting, document, met tijd, plek en wie. In het veld te maken met de telefoon (scherm van Y) |
+| **Afwijking** | Wat niet klopt: een herstelpunt met een taak; pas gesloten met nieuw bewijs |
+| **Dossiers** | Het dossier voor het bevoegd gezag (bij de gereedmelding) en het consumentendossier voor de opdrachtgever (bij de oplevering), samengesteld uit het bovenstaande als PDF in de huisstijl |
+
+### Bewaken
+
+- Per project een stand: hoeveel borgingsmomenten gedaan, open, te laat; wat ontbreekt voor de gereedmelding.
+- Meldingen zoals bij de vergunningen: een borgingsmoment dat eraan komt, bewijs dat ontbreekt, een afwijking die
+  open staat.
+- De kwaliteitsborger krijgt een eigen ingang (zoals het klantenportaal): hij ziet het plan, het bewijs en de
+  afwijkingen, en zet zijn akkoord; hij ziet niets anders van het bedrijf.
+- In de bouwvergadering staat "Kwaliteit en veiligheid (Wkb)" als vast agendapunt; open afwijkingen komen er als
+  actiepunt in.
+
+### In het IFCX-model
+
+Het bewijs hoort bij het bouwdeel. Zoals bij Vastgoed staat de metadata in ERPNext en de geometrie in het model,
+verbonden op de GlobalId:
+
+- **Lezen.** Uit het .ifcx-model komen de bouwdelen die ertoe doen (brandwerende scheidingen en doorvoeringen,
+  constructie, gevel, installaties). Per soort bouwdeel stelt XYZ de borgingsmomenten voor.
+- **Schrijven.** De stand gaat terug het model in: per element een eigen component (bijvoorbeeld
+  `openaec::borging`) met de status, de datum, wie het controleerde en een verwijzing naar het bewijs. Het model is
+  dan zelf het opleverdossier: in de viewer kleurt wat gecontroleerd, open of afwijkend is.
+- **Toetsen.** Open Requirements Studio leest dezelfde eisen (Bbl, PvE, bestek) uit en in IFC en toetst ze; de
+  borging levert het bewijs bij die toets.
+
+Het schrijven in het model komt na de objecten: eerst borgen en vastleggen in XYZ (met de GlobalId erbij), dan het
+model als weergave en als dossier.
+
 ## Volgorde
 
 Twee fasen. **Fase 1: bouwen bij de voorbeeldklant.** Alles wordt gebouwd en getest op de lokale ontwikkelbench,
@@ -164,11 +278,15 @@ fase 1 af is en goedgekeurd: per omgeving, eerst op een kopie.
 | Versie | Wat |
 |---|---|
 | 0.11 | **Vergunningen** als module in het model, met de demogegevens; meteen in het bureaublad en in het scherm van Y |
-| 0.12 | **Y op het model**: de doctypes van Y in `openaec_bouw`, namen zonder voorvoegsel; de api en het scherm van Y op die doctypes; `y_next` zonder eigen doctypes |
-| 0.13 | **Het bedrijf leeg en Z naar standaard**: de velden van Z naar Bedrijfsinstellingen en standaardvelden, de Nederlandse administratie op de namen van X; Frappe HR blijft passen |
-| 0.14 | **Z op het model**, per module: planning, bouwdagboek en mandagenregister, termijnen en meerwerk, calculatie en offerte, projectbewaking met bewakingscodes. Bouw7 als klantmodule |
-| 0.15 | **Het scherm van Z**, per module, op dezelfde gegevens; Y en Z delen hun bouwstenen |
-| 0.16 | **De demo compleet**: het demonstratiebedrijf vult Y, Z en X met dezelfde projecten, zodat op klant0 te zien is dat het één model is; opruimen van Server Scripts en oude doctypes |
+| 0.12 | **Y op het model**: de doctypes van Y in `openaec_bouw`, namen zonder voorvoegsel; de api en het scherm van Y op die doctypes; `y_next` zonder eigen doctypes. **Vergaderverslagen** met deelnemers en actiepunten (intern en extern) als taken, met de demo |
+| 0.13 | **Kwaliteitsborging (Wkb)**: borgingsplan, risico's, borgingsmomenten, waarnemingen en afwijkingen, de dossiers; de GlobalId bij het bewijs. Daarna in stappen het IFCX-model (lezen, schrijven, kleuren in de viewer) |
+| 0.14 | **Het bedrijf leeg en Z naar standaard**: de velden van Z (en de 32 van Y) naar Bedrijfsinstellingen en standaardvelden, de Nederlandse administratie op de namen van X; Frappe HR blijft passen |
+| 0.15 | **Z op het model**, per module: planning, bouwdagboek en mandagenregister, termijnen en meerwerk, calculatie en offerte, projectbewaking met bewakingscodes. Bouw7 als klantmodule |
+| 0.16 | **Het scherm van Z**, per module, op dezelfde gegevens; Y en Z delen hun bouwstenen |
+| 0.17 | **De demo compleet**: het demonstratiebedrijf vult Y, Z en X met dezelfde projecten, zodat op klant0 te zien is dat het één model is; opruimen van Server Scripts en oude doctypes |
+
+De transcriptie (Open Speech Studio, videobellen) is een dienst op de SuperCloud; het model is er in 0.12 al op
+voorbereid (opname, transcriptie, bron). De dienst zelf volgt na fase 1, met een plan.
 
 Op klant0 staan Y en Z nu niet met eigen gegevens; daar wordt het model dus gebouwd zonder overzetting. De patches
 die gegevens van een bestaande omgeving omzetten, worden in fase 1 wel geschreven en getest: op een kopie van

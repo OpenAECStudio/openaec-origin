@@ -4,6 +4,32 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.12.0 (4 december 2026): Y op het model, vergaderverslagen
+
+Ontwerp: `docs/y-en-z-in-xyz.md` (Y op het model; Vergaderverslagen). Fase 1: alleen gebouwd en getest op de lokale
+ontwikkelbench, niet uitgerold. Hoort bij de versie van Y-Next zonder eigen doctypes (Y-app-ERPNext, branch
+`feat/model-in-xyz`).
+
+- **De doctypes van Y in het model**, zonder het voorvoegsel Y: Instelling, Onkosten, Onkostensoort,
+  Kilometerregistratie, Vergaderverslag, Chatbericht, Agenda Koppeling, Agenda Deellink, Office Opslag, Flexplek,
+  Flexplekboeking, Flexplek Persoon, Brainstorm Idee, Brainstorm Label, Brainstorm Punt, Ecosysteemapp en
+  Ecosysteemapp Lid. De oude en nieuwe namen staan in `scherm_y.NAMEN`.
+- **Overzetten zonder kopiëren**: de patch `y_naar_het_model` hernoemt op een site met Y elk doctype (tabel en
+  verwijzingen) en telt de rijen voor en na. Ook na `install-app` op een site waar Y al stond.
+- **Rechten van het berichtenarchief** (Chatbericht: alleen afzender en ontvanger) in het model; de stamgegevens van
+  het scherm (onkostensoorten, kilometertarief) zet XYZ na elke migratie, zonder wat de beheerder veranderde te raken.
+- **Vergaderverslag** (in de zijbalk, bij de verbindingen van een project): soort, status (concept of vastgesteld),
+  volgnummer en vorig verslag, datum en tijd, locatie en vergaderlink, voorzitter en notulist, agenda en verslag.
+  **Deelnemers** intern en extern, **actiepunten** intern (een medewerker) of extern (een partij) met een termijn.
+- **Actiepunten worden taken** in het project (intern toegewezen aan de actiehouder, extern bewaakt door de notulist);
+  een afgeronde taak zet het punt op gereed. **Open punten overnemen** zet de open punten van het vorige verslag in
+  het nieuwe, met dezelfde taak. De vergadering staat in de agenda met de vergaderlink.
+- **Het scherm van Y** toont dezelfde verslagen: wat Y schrijft, komt in de tabellen, en andersom.
+- **Opname en transcriptie** bij het verslag, als voorbereiding op de transcriptie met Open Speech Studio.
+- **Demonstratiebedrijf** (`demo_vergaderingen.maak`): bouwvergaderingen per lopend werk met doorschuivende punten,
+  een ontwerpoverleg bij het adviesbureau en een werkoverleg per bedrijf; één verslag uit een transcriptie.
+- **Boom van mogelijkheden**: Vergaderverslagen in de tak Projecten.
+
 ## 0.11.0 (3 december 2026): vergunningen
 
 Ontwerp: `docs/y-en-z-in-xyz.md` (Vergunningen: een nieuw object). De eerste versie van fase 1 van de samenvoeging van
