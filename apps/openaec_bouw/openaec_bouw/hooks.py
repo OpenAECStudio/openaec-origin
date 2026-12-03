@@ -51,7 +51,7 @@ doc_events = {
 	},
 	"Purchase Invoice": {"validate": "openaec_bouw.sepa.vul_g_bedrag"},
 	"Sales Invoice": {"validate": "openaec_bouw.sepa.controleer_g_verkoop"},
-	"Task": {"on_update": ["openaec_bouw.vergunningen.taak_bijgewerkt", "openaec_bouw.vergaderingen.taak_bijgewerkt"]},
+	"Task": {"on_update": ["openaec_bouw.vergunningen.taak_bijgewerkt", "openaec_bouw.vergaderingen.taak_bijgewerkt", "openaec_bouw.borging.taak_bijgewerkt"]},
 }
 
 # Het berichtenarchief van het scherm van Y: alleen afzender en ontvanger (zie chatberichten.py).
@@ -59,19 +59,21 @@ permission_query_conditions = {"Chatbericht": "openaec_bouw.chatberichten.query"
 has_permission = {"Chatbericht": "openaec_bouw.chatberichten.has_permission"}
 
 # Bij een project: de vergunningen en de vergaderverslagen onder de verbindingen.
-override_doctype_dashboards = {"Project": ["openaec_bouw.vergunningen.project_dashboard", "openaec_bouw.vergaderingen.project_dashboard"]}
+override_doctype_dashboards = {"Project": ["openaec_bouw.vergunningen.project_dashboard", "openaec_bouw.vergaderingen.project_dashboard", "openaec_bouw.borging.project_dashboard"]}
 
 # Verlof in uren: de verlofaanvraag slaat voor die soorten de controles in dagen over.
 override_doctype_class = {"Leave Application": "openaec_bouw.verlofaanvraag.Verlofaanvraag"}
 
 # Opbouw aan het eind van de maand, verval, contracten en cao-periodes bijwerken, kalenders een jaar vooruit; de
 # meldingen over de termijnen van vergunningen.
-scheduler_events = {"daily": ["openaec_bouw.personeel.dagelijks", "openaec_bouw.vergunningen.dagelijks"]}
+scheduler_events = {"daily": ["openaec_bouw.personeel.dagelijks", "openaec_bouw.vergunningen.dagelijks", "openaec_bouw.borging.dagelijks"]}
 
+# Kwaliteitsborging: /borging/<sleutel> is het plan voor de kwaliteitsborger (alleen lezen, de sleutel verloopt).
 # Klantenportaal: /portaal (mijn projecten), /portaal/p/<project> na inloggen, /portaal/l/<sleutel> met een verborgen link.
 # Intranet: /intranet (het bedrijf van de medewerker) en /intranet/b/<naam> voor één bericht.
 website_route_rules = [
 	{"from_route": "/portaal/p/<project>", "to_route": "portaal/project"},
 	{"from_route": "/portaal/l/<sleutel>", "to_route": "portaal/project"},
 	{"from_route": "/intranet/b/<naam>", "to_route": "intranet/bericht"},
+	{"from_route": "/borging/<sleutel>", "to_route": "borging/plan"},
 ]

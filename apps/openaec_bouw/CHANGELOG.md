@@ -4,6 +4,25 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.13.0 (4 december 2026): kwaliteitsborging (Wkb)
+
+Ontwerp en onderzoek: `docs/y-en-z-in-xyz.md` (Kwaliteitsborging). Fase 1: alleen lokaal gebouwd en getest, niet
+uitgerold.
+
+- **Borgingsplan** per project met de Wkb-check (gevolgklasse 1, nieuwbouw), de controle op een volledige bouwmelding,
+  het toegelaten instrument, risicobeoordeling (kans, gevolg, klasse, aspect van het Bbl), steekproef van
+  referentiewoningen en de stand tot en met "klaar voor de gereedmelding".
+- **Bibliotheek** voor woningbouw: veertien risico's met hun borgingsmomenten, per referentiewoning, met stoppunten.
+- **Borgingsmoment** met verplicht bewijs: waarnemingen (foto, meting, document, verklaring) met tijd, plek en wie;
+  het akkoord van de kwaliteitsborger.
+- **Afwijking** met herstel en bewijs, heropenen, akkoord van de borger en zijn meldplicht aan het bevoegd gezag.
+- **Taken en meldingen** voor momenten en afwijkingen.
+- **Dossiers**: dossier bevoegd gezag (art. 2.21 Bbl, d tot en met i) en consumentendossier (art. 7:757a BW) als
+  checklist, samengesteld als HTML en als zip met genummerde mappen.
+- **Leeslink** voor de kwaliteitsborger (`/borging/<sleutel>`), zonder account, met een vervaldatum.
+- **Het model**: bouwdelen uit IFC of IFCX aan de momenten (GlobalId), en de stand als IFCX-laag `oxyz::borging`.
+- **Module Kwaliteitsborging (Wkb)** (standaard aan), in de boom en de zijbalk; demo `demo_borging.maak`.
+
 ## 0.12.0 (4 december 2026): Y op het model, vergaderverslagen
 
 Ontwerp: `docs/y-en-z-in-xyz.md` (Y op het model; Vergaderverslagen). Fase 1: alleen gebouwd en getest op de lokale

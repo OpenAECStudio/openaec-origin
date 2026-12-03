@@ -1,0 +1,74 @@
+{
+ "actions": [],
+ "creation": "2026-12-04 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": [
+  "dossier",
+  "code",
+  "onderdeel",
+  "status",
+  "bestand",
+  "toelichting"
+ ],
+ "fields": [
+  {
+   "fieldname": "dossier",
+   "fieldtype": "Select",
+   "label": "Dossier",
+   "options": "Bevoegd gezag\nConsument",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "code",
+   "fieldtype": "Data",
+   "label": "Onderdeel",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Art. 2.21 Bbl (d tot en met i) of 7:757a BW"
+  },
+  {
+   "fieldname": "onderdeel",
+   "fieldtype": "Small Text",
+   "label": "Wat",
+   "in_list_view": 1,
+   "columns": 4,
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Stand",
+   "options": "Ontbreekt\nAanwezig\nn.v.t.",
+   "default": "Ontbreekt",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "bestand",
+   "fieldtype": "Attach",
+   "label": "Bestand",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "toelichting",
+   "fieldtype": "Small Text",
+   "label": "Toelichting"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-04 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "name": "Dossieronderdeel",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

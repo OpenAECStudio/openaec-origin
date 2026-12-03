@@ -1,0 +1,126 @@
+{
+ "actions": [],
+ "creation": "2026-12-04 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "bouwdeel",
+  "aspect",
+  "bbl_hoofdstuk",
+  "bbl_artikel",
+  "risico",
+  "kans",
+  "gevolg",
+  "klasse",
+  "maatregel",
+  "bewijs",
+  "status",
+  "ifc_klasse"
+ ],
+ "fields": [
+  {
+   "fieldname": "bouwdeel",
+   "fieldtype": "Select",
+   "label": "Bouwdeel",
+   "options": "Fundering\nVloeren\nDraagconstructie\nWanden en scheidingen\nGevel en kozijnen\nDak\nTrappen en hekwerken\nInstallaties\nAfbouw\nTerrein\nAlgemeen",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "aspect",
+   "fieldtype": "Select",
+   "label": "Aspect (Bbl)",
+   "options": "Constructieve veiligheid\nBrandveiligheid\nGebruiksveiligheid\nGezondheid\nBruikbaarheid\nEnergiezuinigheid en milieu\nSociale veiligheid\nAnders",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "bbl_hoofdstuk",
+   "fieldtype": "Select",
+   "label": "Bbl",
+   "options": "4 (nieuwbouw)\n5 (verbouw)",
+   "default": "4 (nieuwbouw)"
+  },
+  {
+   "fieldname": "bbl_artikel",
+   "fieldtype": "Data",
+   "label": "Bbl-artikel"
+  },
+  {
+   "fieldname": "risico",
+   "fieldtype": "Small Text",
+   "label": "Risico",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "kans",
+   "fieldtype": "Select",
+   "label": "Kans",
+   "options": "Laag\nMidden\nHoog",
+   "default": "Midden"
+  },
+  {
+   "fieldname": "gevolg",
+   "fieldtype": "Select",
+   "label": "Gevolg",
+   "options": "Laag\nMidden\nHoog",
+   "default": "Midden"
+  },
+  {
+   "fieldname": "klasse",
+   "fieldtype": "Select",
+   "label": "Klasse",
+   "options": "\nLaag\nMidden\nHoog",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Uit kans en gevolg"
+  },
+  {
+   "fieldname": "maatregel",
+   "fieldtype": "Small Text",
+   "label": "Beheersmaatregel",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "bewijs",
+   "fieldtype": "Select",
+   "label": "Bewijs nodig",
+   "options": "Foto\nMeting\nDocument\nVerklaring\nFoto en meting",
+   "default": "Foto"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Stand",
+   "options": "Open\nIn uitvoering\nGeborgd",
+   "default": "Open",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Uit de momenten bij dit risico"
+  },
+  {
+   "fieldname": "ifc_klasse",
+   "fieldtype": "Data",
+   "label": "IFC-klassen",
+   "description": "Bijvoorbeeld IfcSlab, IfcFooting: de bouwdelen in het model"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-04 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "name": "Borgingsrisico",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

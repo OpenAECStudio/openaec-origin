@@ -1,0 +1,131 @@
+{
+ "actions": [],
+ "creation": "2026-12-04 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "soort",
+  "omschrijving",
+  "meetwaarde",
+  "eenheid",
+  "eis",
+  "voldoet",
+  "bestand",
+  "bouwfoto",
+  "datum",
+  "door",
+  "breedte",
+  "lengte",
+  "beoordeling_borger",
+  "ifc_globalid"
+ ],
+ "fields": [
+  {
+   "fieldname": "soort",
+   "fieldtype": "Select",
+   "label": "Soort",
+   "options": "Foto\nMeting\nDocument\nVerklaring\nOpmerking",
+   "default": "Foto",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "omschrijving",
+   "fieldtype": "Small Text",
+   "label": "Wat",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "meetwaarde",
+   "fieldtype": "Float",
+   "label": "Meetwaarde",
+   "in_list_view": 1,
+   "columns": 1,
+   "depends_on": "eval:doc.soort==\"Meting\""
+  },
+  {
+   "fieldname": "eenheid",
+   "fieldtype": "Data",
+   "label": "Eenheid",
+   "depends_on": "eval:doc.soort==\"Meting\""
+  },
+  {
+   "fieldname": "eis",
+   "fieldtype": "Data",
+   "label": "Eis",
+   "description": "Wat het moet zijn, bijvoorbeeld ≥ 4,7 of 30 mm"
+  },
+  {
+   "fieldname": "voldoet",
+   "fieldtype": "Select",
+   "label": "Voldoet",
+   "options": "Ja\nNee\nn.v.t.",
+   "default": "Ja",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "bestand",
+   "fieldtype": "Attach",
+   "label": "Bestand",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "bouwfoto",
+   "fieldtype": "Link",
+   "label": "Bouwfoto",
+   "options": "Bouwfoto"
+  },
+  {
+   "fieldname": "datum",
+   "fieldtype": "Datetime",
+   "label": "Wanneer",
+   "default": "now"
+  },
+  {
+   "fieldname": "door",
+   "fieldtype": "Link",
+   "label": "Door",
+   "options": "User",
+   "default": "__user"
+  },
+  {
+   "fieldname": "breedte",
+   "fieldtype": "Float",
+   "label": "Breedtegraad",
+   "precision": "6"
+  },
+  {
+   "fieldname": "lengte",
+   "fieldtype": "Float",
+   "label": "Lengtegraad",
+   "precision": "6"
+  },
+  {
+   "fieldname": "beoordeling_borger",
+   "fieldtype": "Select",
+   "label": "Oordeel kwaliteitsborger",
+   "options": "\nAkkoord\nAfgekeurd"
+  },
+  {
+   "fieldname": "ifc_globalid",
+   "fieldtype": "Data",
+   "label": "IFC GlobalId"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-04 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "name": "Borgingswaarneming",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}
