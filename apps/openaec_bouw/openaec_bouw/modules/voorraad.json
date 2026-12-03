@@ -1,0 +1,65 @@
+{
+ "id": "voorraad",
+ "titel": "Voorraad en magazijn",
+ "omschrijving": "Het magazijn op de werf en de container op de bouwplaats: producten met een streepjescode, pakken en terugleggen met de telefoon (/magazijn), een magazijn bij een project met een standaardvoorraad, en een overzicht van wat er ligt en wat het waard is. Zet de eenheden voor verpakkingen. Per bedrijf staat in de Bedrijfsinstellingen of het voorraad bijhoudt. Bouwt op de voorraad van ERPNext.",
+ "standaard": false,
+ "versie": 1,
+ "records": [
+  {
+   "doctype": "UOM",
+   "naam": "stuk",
+   "velden": {
+    "uom_name": "stuk"
+   }
+  },
+  {
+   "doctype": "UOM",
+   "naam": "doos",
+   "velden": {
+    "uom_name": "doos"
+   }
+  },
+  {
+   "doctype": "UOM",
+   "naam": "koker",
+   "velden": {
+    "uom_name": "koker"
+   }
+  },
+  {
+   "doctype": "UOM",
+   "naam": "rol",
+   "velden": {
+    "uom_name": "rol"
+   }
+  },
+  {
+   "doctype": "UOM",
+   "naam": "emmer",
+   "velden": {
+    "uom_name": "emmer"
+   }
+  },
+  {
+   "doctype": "UOM",
+   "naam": "bundel",
+   "velden": {
+    "uom_name": "bundel"
+   }
+  },
+  {
+   "doctype": "UOM",
+   "naam": "plaat",
+   "velden": {
+    "uom_name": "plaat"
+   }
+  },
+  {
+   "doctype": "UOM",
+   "naam": "paar",
+   "velden": {
+    "uom_name": "paar"
+   }
+  }
+ ]
+}

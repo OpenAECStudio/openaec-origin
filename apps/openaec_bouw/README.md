@@ -14,6 +14,8 @@ Versies: `CHANGELOG.md`.
   terug naar deze bestanden.
 - Het rapport **Btw-aangifte** (`.../report/btw_aangifte`).
 - Met de module **Rustig menu** aan: een navigatie zonder productie, voorraad, activa en dergelijke.
+- Met de module **Voorraad en magazijn** aan (staat standaard uit): producten met een streepjescode, de scanner op
+  `/magazijn`, een magazijn bij een project en het werkscherm met wat er ligt en wat het waard is.
 
 ## Modules
 

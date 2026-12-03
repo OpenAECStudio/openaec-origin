@@ -3,7 +3,7 @@
  "creation": "2026-11-27 12:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-11-27 12:00:00.000000",
+ "modified": "2026-12-03 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -100,6 +100,8 @@
   "projectnummer_manurenstaat",
   "projectnummer_oplever",
   "projectnummer_uitbesteed",
+  "tab_voorraad",
+  "voorraadbeheer",
   "tab_overgang",
   "administratie",
   "dagboek_inkoop",
@@ -590,6 +592,18 @@
    "fieldtype": "Check",
    "label": "Toon projectnummer op werk uitbesteed PDF",
    "default": "0"
+  },
+  {
+   "fieldname": "tab_voorraad",
+   "fieldtype": "Tab Break",
+   "label": "Voorraad"
+  },
+  {
+   "fieldname": "voorraadbeheer",
+   "fieldtype": "Check",
+   "label": "Dit bedrijf houdt voorraad bij",
+   "default": "0",
+   "description": "Aan: de magazijnen van dit bedrijf staan in de scanner (/magazijn) en in het werkscherm Voorraad en magazijn, en een project kan een magazijn op de bouwplaats krijgen. Uit: dit bedrijf koopt in op het project en houdt niets op voorraad. Werkt alleen als de module Voorraad en magazijn aan staat."
   },
   {
    "fieldname": "tab_overgang",

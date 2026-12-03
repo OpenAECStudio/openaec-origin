@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="nl">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+		<meta name="theme-color" content="#0f3d3e" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-title" content="Magazijn" />
+		<title>Magazijn</title>
+		<link rel="manifest" href="/assets/openaec_bouw/magazijn/manifest.webmanifest" />
+		<link rel="icon" type="image/png" href="/assets/openaec_bouw/magazijn/icoon-192.png" />
+		<link rel="apple-touch-icon" href="/assets/openaec_bouw/magazijn/icoon-180.png" />
+		<link rel="stylesheet" href="/assets/openaec_bouw/magazijn/scanner.css?v={{ versie }}" />
+	</head>
+	<body>
+		<div id="magazijn"></div>
+		<script>
+			window.magazijn_csrf = "{{ csrf_token }}";
+		</script>
+		<script src="/assets/openaec_bouw/magazijn/scanner.js?v={{ versie }}"></script>
+	</body>
+</html>

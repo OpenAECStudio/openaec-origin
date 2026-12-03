@@ -1,9 +1,13 @@
 # Voorraad en magazijn: scannen op de bouw, bestellen op kantoor
 
-Stand 3 december 2026. Ontwerp, nog niet gebouwd. Een module van XYZ, **Voorraad en magazijn**, die een bedrijf aan
+Stand 3 december 2026. Stap 1 is gebouwd (OpenAEC Bouw 0.9.0); de rest is ontwerp. Een module van XYZ, **Voorraad en magazijn**, die een bedrijf aan
 of uit zet. Aan: het magazijn op de werf en de container op de bouwplaats zijn met de telefoon te bedienen, en
 kantoor ziet op elk moment wat er ligt, wat het waard is, wat er per project is verbruikt en wat er besteld moet
 worden. Uit: er verandert niets; het rustige menu houdt voorraad uit beeld zoals nu.
+
+Naast de module is er een schakelaar per **bedrijf**: in de Bedrijfsinstellingen staat of een bedrijf voorraad
+bijhoudt. In een groep houdt de aannemer een werf en containers aan, en de holding of het ingenieursbureau niets;
+die kopen in op het project. Alleen de magazijnen van bedrijven die voorraad bijhouden doen mee.
 
 ## Het verhaal in het kort
 
@@ -118,9 +122,9 @@ module zet ze daarom bij het aanzetten, en vraagt alleen wat een bedrijf echt mo
 
 | Stap | Wat | Versie |
 |---|---|---|
-| 1 | Module aan en uit; `Voorraadproduct`; magazijn bij een project met standaardvoorraad; de scanner met Pakken, Terugleggen en onbekende code; overzicht per magazijn | 0.9.0 |
+| 1 | Module aan en uit; `Voorraadproduct`; magazijn bij een project met standaardvoorraad; de scanner met Pakken, Terugleggen en onbekende code; overzicht per magazijn | 0.9.0, gebouwd |
 | 2 | Aanvragen, besteladvies, bestellijst en versturen per leverancier; Levering in de scanner | 0.9.1 |
-| 3 | Telronde met meerdere mensen, teladvies, ongewaardeerde partij, rechten per project | 0.9.2 |
+| 3 | Telronde met meerdere mensen, teladvies, ongewaardeerde partij, rechten per project, grijpvoorraad | 0.9.2 |
 | 4 | Verbruik per project tegen budget; werken zonder bereik; verplaatsen | 0.9.3 |
 | 5 | Prijslijsten van leveranciers inlezen; de koppeling met het boekhoudpakket sluit aan in 0.10 | later |
 
