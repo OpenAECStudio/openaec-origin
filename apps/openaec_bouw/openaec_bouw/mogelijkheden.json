@@ -115,10 +115,31 @@
    "icoon": "handshake",
    "omschrijving": "Van eerste contact tot nazorg.",
    "onderdelen": [
-    {"id": "portaal", "titel": "Klantenportaal", "omschrijving": "De klant volgt zijn woning of project: voortgang, mijlpalen, foto's en berichten.", "altijd": true, "open": "/desk/portaaltoegang"},
     {"id": "crm", "titel": "CRM", "omschrijving": "Leads en kansen (Frappe CRM).", "app": "crm", "open": "/crm"},
     {"id": "helpdesk", "titel": "Helpdesk", "omschrijving": "Meldingen van klanten (Frappe Helpdesk).", "app": "helpdesk", "open": "/helpdesk"},
     {"id": "service", "titel": "Service en onderhoud", "omschrijving": "Onderhoudscontracten, storingen en werkbonnen op de telefoon.", "gepland": "0.13"}
+   ]
+  },
+  {
+   "id": "website",
+   "titel": "Website en portalen",
+   "icoon": "globe",
+   "omschrijving": "Eén website per bedrijf, met het klantenportaal en het intranet eronder.",
+   "onderdelen": [
+    {"id": "portaal", "titel": "Klantenportaal", "omschrijving": "De klant volgt zijn woning of project: voortgang, mijlpalen, foto's en berichten.", "altijd": true, "open": "/desk/portaaltoegang"},
+    {
+     "id": "intranet", "titel": "Intranet", "omschrijving": "Nieuws, collega's, kalender en snelkoppelingen voor de medewerkers van een bedrijf.", "altijd": true, "open": "/intranet",
+     "onderdelen": [
+      {"id": "nieuws", "titel": "Nieuws", "omschrijving": "Berichten per bedrijf of voor de hele groep, vastgezet of met een einddatum.", "open": "/desk/intranetbericht"},
+      {"id": "collegas", "titel": "Collega's", "omschrijving": "Wie is wie, met functie, afdeling en zakelijke gegevens; jarig en nieuw in dienst."},
+      {"id": "voor-jou", "titel": "Voor jou", "omschrijving": "Je verlofsaldo in uren en je open taken."},
+      {"id": "handboek", "titel": "Handboek", "omschrijving": "Werkinstructies en regelingen uit de kennisbank of Storage.", "gepland": ""}
+     ]
+    },
+    {"id": "huisstijl", "titel": "Huisstijl per bedrijf", "omschrijving": "Logo en kleur op het klantenportaal en het intranet.", "altijd": true, "open": "/desk/bedrijfsinstellingen"},
+    {"id": "website", "titel": "Website per bedrijf", "omschrijving": "Een voorpagina met de subpagina's eronder, op een eigen adres per bedrijf.", "gepland": "stap 2"},
+    {"id": "variant", "titel": "Eigen variant uit de Git-server", "omschrijving": "De sjablonen van website, portaal en intranet als repository; een push publiceert.", "gepland": "stap 3"},
+    {"id": "eigen-app", "titel": "Eigen app", "omschrijving": "Een eigen app op ERPNext, gebouwd in de code-omgeving; een push levert een nieuwe versie.", "gepland": "stap 4 en 5"}
    ]
   },
   {

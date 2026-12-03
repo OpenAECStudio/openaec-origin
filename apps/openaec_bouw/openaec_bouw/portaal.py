@@ -148,7 +148,11 @@ def gegevens(t: frappe._dict) -> frappe._dict:
 		["name", "project_name", "status", "percent_complete", "expected_start_date", "expected_end_date", "company"],
 		as_dict=True,
 	)
-	bedrijf = frappe.db.get_value("Company", p.company, ["company_name", "company_logo"], as_dict=True) if p.company else None
+	# Logo en kleur uit de Bedrijfsinstellingen; zonder die instellingen het logo van het bedrijf (`intranet.huisstijl`).
+	from openaec_bouw import intranet
+
+	stijl = intranet.huisstijl(p.company)
+	bedrijf = frappe._dict(company_name=stijl.naam, company_logo=stijl.logo, kleur=stijl.kleur) if p.company else None
 	mijlpalen = frappe.get_all(
 		"Task",
 		filters={"project": t.project, "zichtbaar_voor_klant": 1},

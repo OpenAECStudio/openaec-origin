@@ -1,0 +1,22 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+{% include "openaec_bouw/templates/includes/intranet_stijl.html" %}
+<div class="intranet"{% if huisstijl and huisstijl.kleur %} style="--kleur: {{ huisstijl.kleur }}"{% endif %}>
+{% if geen_toegang %}
+	<h1>{{ _("Niet gevonden") }}</h1>
+	<p class="intranet-leeg">{{ _("Dit bericht bestaat niet of staat niet op jouw intranet.") }} <a href="/intranet">{{ _("Naar het intranet") }}</a></p>
+{% else %}
+	<header class="intranet-kop">
+		{% if huisstijl.logo %}<img src="{{ huisstijl.logo }}" alt="{{ huisstijl.naam | e }}">{% endif %}
+		<div><a href="/intranet?bedrijf={{ bedrijf | urlencode }}">{{ _("Intranet {0}").format(huisstijl.naam) | e }}</a></div>
+	</header>
+	<article class="intranet-artikel">
+		<h1 style="margin-top: 18px">{{ bericht.titel | e }}</h1>
+		<small>{{ frappe.format(bericht.datum, {"fieldtype": "Date"}) }}{% if bericht.auteur %} · {{ bericht.auteur | e }}{% endif %}</small>
+		{% if bericht.afbeelding %}<img class="kop" src="{{ bericht.afbeelding }}" alt="">{% endif %}
+		<div class="tekst">{{ bericht.tekst | safe }}</div>
+	</article>
+{% endif %}
+</div>
+{% endblock %}

@@ -64,7 +64,8 @@ In deze volgorde. De eerste drie zijn fundament: ze moeten er zijn vóór er geb
 | 13 | **Projecten in Docs** | Elk project een map met contract, tekeningen, facturen en notulen |
 | 14 | **Uren** | Urenstaten per medewerker per project, als bron voor facturen en projectbewaking |
 | 15 | **De apps per bedrijf** | Y bij het adviesbureau, Z bij de aannemer, een eigen app bij de installateur; alle drie op dezelfde ERPNext |
-| 16 | **Website, domein en e-mail per bedrijf** | Elk bedrijf een eigen website in de SuperCloud, met de bron op de Git-server van de omgeving, een eigen domeinnaam en e-mailadressen voor de medewerkers. Zolang er geen echte domeinen geregistreerd zijn: een subdomein van de demo-omgeving per bedrijf, en e-mailadressen op dat domein |
+| 16a | **Intranet per bedrijf** | Elk bedrijf een eigen kleur en eigen nieuws, en berichten van de holding voor de hele groep: `bench --site <site> execute openaec_bouw.demo_intranet.maak` (0.10.0) |
+| 16 | **Website, domein en e-mail per bedrijf** | Elk bedrijf een eigen website in de SuperCloud, met de bron op de Git-server van de omgeving, een eigen domeinnaam en e-mailadressen voor de medewerkers. Zolang er geen echte domeinen geregistreerd zijn: een subdomein van de demo-omgeving per bedrijf, en e-mailadressen op dat domein. Ontwerp met het portaal en het intranet als subpagina's: `docs/website-portaal-intranet.md` |
 
 ## Boeken
 
