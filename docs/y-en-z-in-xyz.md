@@ -1,8 +1,13 @@
 # Y en Z gaan op in XYZ: één app, één model
 
-Stand 3 december 2026. Ontwerp, nog niet gebouwd. Besluit van de eigenaar op 3 december 2026: Y-Next en Z-Next worden
-samengevoegd in XYZ, zodat er één app met één datamodel is. Alles wat Y en Z aanvullend op ERPNext doen, komt in XYZ;
-ook nieuwe onderwerpen zoals vergunningen worden een object in die ene app.
+Stand 3 december 2026. Ontwerp, nog niet gebouwd. Besluit van de eigenaar op 3 december 2026: de gegevens van
+Y-Next en Z-Next gaan op in XYZ, zodat er één datamodel is. Alles wat Y en Z aanvullend op ERPNext bijhouden, komt in
+XYZ; ook nieuwe onderwerpen zoals vergunningen worden een object in dat ene model.
+
+Aangevuld dezelfde dag: **de schermen blijven apart.** Y houdt zijn eigen scherm, Z krijgt een eigen scherm; beide
+werken op dezelfde gegevens van XYZ. En **eerst wordt het helemaal gebouwd bij de voorbeeldklant** (klant0, het
+demonstratiebedrijf); pas als het daar af is, gaat het naar de andere omgevingen. Dat kost ontwikkeltijd, en die
+krijgt het.
 
 Dit stuk bouwt op drie eerdere: `docs/voorstel-xyz.md` (wat XYZ is), `docs/velden-harmonisatie.md` (welk veld blijft
 en welk vervalt) en `docs/routekaart.md` (de volgorde van de sectoren). Wat daar al besloten is, staat hier niet
@@ -30,15 +35,24 @@ Twee dingen maken het samenvoegen meer dan code verplaatsen:
 
 ## Het einde: wat er na de samenvoeging is
 
-- **Eén Frappe-app** op elke omgeving met ERPNext: `openaec_bouw` (de technische naam blijft tot een eigen
-  hernoemstap; voor de klant heet het product XYZ). `y_next` en `z_next` staan nergens meer.
-- **Eén bron**: de repo openaec-xyz, met de Python-app, de werkschermen (de React-app van Y) en de installer.
-- **Eén model**: elk begrip één keer, met één naam, zonder voorvoegsel van X, Y of Z. Waar ERPNext het begrip al
-  heeft, is het dat van ERPNext. Wat een omgeving niet gebruikt, staat uit als module.
-- **Eén ingang**: de werkschermen van Y zijn de app (`/xyz`; `/y-next` blijft werken als doorverwijzing). Het
-  bureaublad van ERPNext blijft voor de beheerder en de boekhouder.
-- **De boom van mogelijkheden** (`/desk/mogelijkheden`) toont alles, ook wat uit Y en Z kwam, als onderdelen van
-  XYZ in plaats van als "komt uit een andere app".
+Twee lagen: **één model eronder, aparte schermen erboven.**
+
+- **Eén model**: alle doctypes, eigen velden, rechten en bedrijfsregels in `openaec_bouw` (de technische naam blijft
+  tot een eigen hernoemstap; voor de klant heet het XYZ). Elk begrip één keer, met één naam, zonder voorvoegsel van
+  X, Y of Z. Waar ERPNext het begrip al heeft, is het dat van ERPNext. Wat een omgeving niet gebruikt, staat uit als
+  module.
+- **Het scherm van Y** blijft het scherm van Y: de React-app met zijn eigen adres (`/y-next`), tegel, Android- en
+  desktopvorm. Het leest en schrijft voortaan de doctypes van XYZ in plaats van eigen doctypes. `y_next` wordt een
+  app met alleen het scherm en zijn api, zonder eigen gegevens.
+- **Het scherm van Z** komt er nieuw bij: een eigen werkscherm voor het aannemersmaatwerk (planning, bouwdagboek,
+  termijnstaten, calculatie, projectbewaking), met een eigen adres en tegel. Wat Z nu in het bureaublad doet, verhuist
+  daarheen. `z_next` wordt net als Y een app met alleen het scherm.
+- **Het scherm van X** blijft wat het is: het bureaublad van ERPNext met de werkruimten van XYZ, de portalen en het
+  intranet. Voor de beheerder en de boekhouder.
+- **Wat in twee schermen voorkomt is één record.** Een project, een uur, een planitem of een vergunning die in Y wordt
+  gemaakt, staat meteen in Z en in het bureaublad, en andersom. Geen kopieën, geen koppeling tussen de schermen.
+- **De boom van mogelijkheden** (`/desk/mogelijkheden`) toont alles als onderdelen van XYZ, met per onderdeel in welk
+  scherm het te zien is.
 
 ## Hoe code en gegevens verhuizen
 
@@ -68,8 +82,8 @@ Wat in `docs/velden-harmonisatie.md` al een standaard van ERPNext krijgt (`Zapp 
 `Zapp Contacturenlog` wordt `Timesheet`, de offerte-sjablonen worden `Terms and Conditions`), wordt niet hernoemd maar
 overgezet: een patch maakt de standaardrecords en het oude doctype vervalt na de overgang.
 
-De werkschermen verwijzen naar doctypes op naam. Die verwijzingen gaan in dezelfde versie mee; een test in de
-schermen bewaakt dat er geen oude naam achterblijft.
+De schermen van Y en Z verwijzen naar doctypes op naam. Die verwijzingen gaan in dezelfde versie mee; een test in
+elk scherm bewaakt dat er geen oude naam achterblijft.
 
 ### Velden: van fixture naar code, en van het bedrijf af
 
@@ -80,14 +94,16 @@ schermen bewaakt dat er geen oude naam achterblijft.
 - Server Scripts en Client Scripts van Z worden Python en gewone JavaScript van de app. Een script dat alleen voor
   één klant werkt, gaat naar de klantmodule.
 
-### De werkschermen
+### De schermen
 
-De bron van de React-app van Y (`packages/frontend`) komt in openaec-xyz, naast de Python-app. Het bouwen gebeurt in
-de CI van openaec-xyz bij elke versie; het resultaat zit in de app, zoals nu bij `y_next`. Android en de desktopvorm
-van Y (`packages/android`, `packages/desktop`) gaan mee; de desktopvorm wordt "Eén app, twee vormen" uit het voorstel.
-
-Wat Z nu alleen in het bureaublad heeft (planning, termijnstaat, bouwdagboek), krijgt per module een scherm in de
-werkschermen. Tot dat scherm er is, opent het onderdeel het formulier in het bureaublad; er gaat niets verloren.
+- **Y** houdt zijn React-app (`packages/frontend`, met Android en de desktopvorm). De api van Y (`y_next/api`) gaat
+  over op de doctypes van XYZ; de schermen zelf veranderen alleen waar een naam of veld verandert. `y_next` hangt
+  daarna af van `openaec_bouw` (`required_apps`) en heeft zelf geen doctypes meer.
+- **Z** krijgt een eigen werkscherm, gebouwd zoals dat van Y (dezelfde bouwstenen, een eigen adres en tegel). Per
+  module komt er een stuk bij: planning, bouwdagboek en mandagenregister, termijnen en meerwerk, calculatie,
+  projectbewaking. Tot een stuk er is, opent het onderdeel het formulier in het bureaublad; er gaat niets verloren.
+- **Gedeelde bouwstenen** (inloggen, huisstijl, lijsten, de projectkiezer) staan één keer en worden door beide
+  schermen gebruikt, zodat Y en Z er hetzelfde uitzien zonder dezelfde code twee keer.
 
 ### Klantmodules
 
@@ -138,19 +154,32 @@ Vergunningen in het project.
 
 ## Volgorde
 
-Elke stap is een versie van XYZ, eerst op model en klant0, dan op een kopie van een klantomgeving, dan bij de klant.
+Twee fasen. **Fase 1: bouwen bij de voorbeeldklant.** Alles wordt gebouwd en getest op model en klant0, met de
+demogegevens van het demonstratiebedrijf als proef; geen andere omgeving krijgt iets. **Fase 2: uitrollen**, pas als
+fase 1 af is en goedgekeurd: per omgeving, eerst op een kopie.
 
-| Versie | Wat | Raakt klanten |
-|---|---|---|
-| 0.11 | **Bron samen**: de React-app en de Python-kant van Y in openaec-xyz, met hun tests in de CI. `y_next` wordt vanuit hier gebouwd en blijft als app bestaan; voor de klant verandert niets | Nee |
-| 0.12 | **Vergunningen** als module (kan los van de rest, want het is nieuw) | Nee, standaard aan alleen waar de module aan gaat |
-| 0.13 | **Y op in XYZ**: de doctypes, de api, de rechten en de schermen van Y in `openaec_bouw`; de namen zonder voorvoegsel; `/xyz` met `/y-next` als doorverwijzing; `y_next` van de site gehaald zonder tabellen te wissen | Ja: elke omgeving met Y. XYZ komt er voor in de plaats |
-| 0.14 | **Het bedrijf leeg en Z naar standaard**: de velden van Z naar Bedrijfsinstellingen en standaardvelden, de Nederlandse administratie op de namen van X; daarna past Frappe HR | Ja: de twee omgevingen met Z |
-| 0.15 | **Z op in XYZ**, per module: planning, bouwdagboek en mandagenregister, termijnen en meerwerk, calculatie en offerte, projectbewaking met bewakingscodes, onderaanneming. Bouw7 als klantmodule | Ja: de twee omgevingen met Z |
-| 0.16 | **Opruimen**: de laatste Server Scripts naar Python, oude doctypes na de overgangstermijn weg, de tegel en de naam XYZ | Ja, zonder iets wat de klant merkt |
+#### Fase 1: bouwen op klant0
 
-De routekaart schuift daarmee op: Installatietechniek, Onderaanneming en de andere sectoren komen na 0.16, en bouwen
-dan op het ene model. `docs/routekaart.md` wordt in dezelfde PR als 0.11 bijgewerkt.
+| Versie | Wat |
+|---|---|
+| 0.11 | **Vergunningen** als module in het model, met de demogegevens; meteen in het bureaublad en in het scherm van Y |
+| 0.12 | **Y op het model**: de doctypes van Y in `openaec_bouw`, namen zonder voorvoegsel; de api en het scherm van Y op die doctypes; `y_next` zonder eigen doctypes |
+| 0.13 | **Het bedrijf leeg en Z naar standaard**: de velden van Z naar Bedrijfsinstellingen en standaardvelden, de Nederlandse administratie op de namen van X; Frappe HR blijft passen |
+| 0.14 | **Z op het model**, per module: planning, bouwdagboek en mandagenregister, termijnen en meerwerk, calculatie en offerte, projectbewaking met bewakingscodes. Bouw7 als klantmodule |
+| 0.15 | **Het scherm van Z**, per module, op dezelfde gegevens; Y en Z delen hun bouwstenen |
+| 0.16 | **De demo compleet**: het demonstratiebedrijf vult Y, Z en X met dezelfde projecten, zodat op klant0 te zien is dat het één model is; opruimen van Server Scripts en oude doctypes |
+
+Op klant0 staan Y en Z nu niet met eigen gegevens; daar wordt het model dus gebouwd zonder overzetting. De patches
+die gegevens van een bestaande omgeving omzetten, worden in fase 1 wel geschreven en getest: op een kopie van
+klant0 met de oude Y en Z en de demogegevens erin.
+
+#### Fase 2: uitrollen naar de andere omgevingen
+
+Pas na fase 1. Volgorde: openaec-studio, dan de omgevingen met alleen Y, en de omgeving met Z als laatste, na een
+proef op een kopie van zijn gegevens. Elke omgeving volgt de stappen hieronder.
+
+De routekaart schuift daarmee op: Installatietechniek, Onderaanneming en de andere sectoren komen na fase 1, en
+bouwen dan op het ene model. `docs/routekaart.md` wordt in de PR van 0.11 bijgewerkt.
 
 ### Een omgeving overzetten
 
@@ -159,22 +188,23 @@ dan op het ene model. `docs/routekaart.md` wordt in dezelfde PR als 0.11 bijgewe
 3. De patches van de versie: doctypes omzetten, hernoemen, velden overzetten. Elke patch controleert achteraf: zoveel
    rijen voor, zoveel na, en stopt met een melding als het niet klopt.
 4. De oude app uit de lijst van de site.
-5. Nalopen met een vaste lijst per omgeving: aantal projecten, facturen, uren, planitems; de werkschermen openen;
+5. Nalopen met een vaste lijst per omgeving: aantal projecten, facturen, uren, planitems; de schermen van Y, Z en X openen;
    het foutenlogboek.
 
-Een omgeving met alleen Y (de meeste) krijgt in 0.13 XYZ voor het eerst. XYZ vult alleen aan: een bestaand
+Een omgeving met alleen Y (de meeste) krijgt in fase 2 XYZ voor het eerst. XYZ vult alleen aan: een bestaand
 rekeningschema, bestaande btw-sjablonen en stamgegevens blijven zoals ze zijn. Dat wordt per omgeving gecontroleerd
 op de kopie, voordat het bij de klant gebeurt.
 
 ## Wat jij moet beslissen
 
-1. **De bron van Y**: naar openaec-xyz (OpenAEC Studio) en de repo Y-app-ERPNext van de Foundation daarna alleen-lezen
-   met een verwijzing; of openaec-xyz naar de Foundation. Voorstel: alles in openaec-xyz, omdat de app daar nu
-   gebouwd en uitgegeven wordt.
+Besloten op 3 december 2026: schermen apart (Y, Z, X), gegevens één model; eerst alles op klant0, dan uitrollen.
+
+Nog open:
+
+1. **Waar de bron van het scherm van Y staat**: in de repo Y-app-ERPNext van de Foundation (zoals nu), of naast het
+   model en het scherm van Z in openaec-xyz. Voorstel: het scherm blijft in zijn eigen repo, omdat het een eigen
+   scherm blijft; alleen de doctypes verhuizen.
 2. **De namen zonder voorvoegsel** (de tabel hierboven), of de oude namen houden en alleen de module verhuizen.
    Voorstel: hernoemen, nu het nog op een handvol omgevingen staat.
-3. **Het adres van de werkschermen**: `/xyz`, of iets anders zolang de productnaam er nog niet is.
-4. **Volgorde van de klanten**: voorstel model en klant0, dan openaec-studio, dan de omgevingen met alleen Y, en de
-   klant met Z als laatste, na een proef op een kopie van zijn gegevens.
-5. **Vergunningen**: of de lijst soorten en velden klopt, en of de module standaard aan staat voor elke omgeving of
+3. **Vergunningen**: of de lijst soorten en velden klopt, en of de module standaard aan staat voor elke omgeving of
    alleen voor aannemers en adviesbureaus.
