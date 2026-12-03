@@ -1,0 +1,63 @@
+{
+ "actions": [],
+ "creation": "2026-12-03 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-03 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Standaardvoorraad Regel",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "field_order": [
+  "artikel",
+  "artikelnaam",
+  "aantal",
+  "eenheid"
+ ],
+ "fields": [
+  {
+   "fieldname": "artikel",
+   "fieldtype": "Link",
+   "label": "Artikel",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "artikelnaam",
+   "fieldtype": "Data",
+   "label": "Artikelnaam",
+   "fetch_from": "artikel.item_name",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "aantal",
+   "fieldtype": "Float",
+   "label": "Aantal",
+   "reqd": 1,
+   "non_negative": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "In de eenheid van het artikel."
+  },
+  {
+   "fieldname": "eenheid",
+   "fieldtype": "Link",
+   "label": "Eenheid",
+   "options": "UOM",
+   "fetch_from": "artikel.stock_uom",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}

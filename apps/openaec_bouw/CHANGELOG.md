@@ -4,6 +4,57 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.9.0 (3 december 2026): voorraad en magazijn, stap 1, en de boom van mogelijkheden
+
+**Mogelijkheden** (`/desk/mogelijkheden`, bovenaan in de zijbalk). XYZ wordt een grote app; dit scherm is de kaart
+ervan. Alles wat de app kan staat in takken (Bedrijf en inrichting, Projecten, Financiën, Personeel, Voorraad en
+inkoop, Klanten, Vastgoed en beheer, Communicatie, Documenten en modellen, AI, Codes en etiketten, Rapportage), en een
+onderdeel kan zelf weer onderdelen hebben. Per onderdeel staat of het aan staat, uit staat, niet op deze omgeving
+staat, of nog komt (met de versie of de stap). Een beheerder zet modules hier aan en uit; zoeken en kiezen op Aan,
+Uit en Komt nog. De boom staat in `openaec_bouw/mogelijkheden.json`: een onderdeel is een module van de app, zit er
+altijd in, komt uit een andere app op de omgeving (Y-Next, Storage, CRM, de assistent), of is gepland. Bij een
+onderdeel dat per bedrijf aan of uit kan, staat bij welke bedrijven het aan staat. Een nieuw onderdeel van de app
+krijgt een regel in dit bestand; de test bewaakt dat elke module in de boom hangt. `mogelijkheden.staat_aan(pad)`
+vraagt het vanuit code.
+
+**Voorraad en magazijn, stap 1.**
+
+Ontwerp: `docs/voorraad-en-magazijn.md`. Een module die een omgeving zelf aanzet (ERPNext → Voorraad → Overzicht
+magazijnen, of `profiel.zet_module`); uit verandert er niets.
+
+- **Per bedrijf aan of uit.** In de Bedrijfsinstellingen, tabblad Voorraad, staat of een bedrijf voorraad bijhoudt.
+  Een aannemer met een werf en containers wel; het ingenieursbureau of de holding in dezelfde groep niet. Alleen de
+  magazijnen van bedrijven die voorraad bijhouden staan in de scanner en in het werkscherm, en alleen hun projecten
+  krijgen een magazijn op de bouwplaats. Het werkscherm toont de bedrijven en zet het aan of uit. Op een omgeving
+  met één bedrijf gaat het vanzelf aan met de module.
+
+- **Artikel en product.** Op het artikel (`Item`) staat de voorraad. Een **Voorraadproduct** is wat je koopt en
+  scant: productnaam, merk, verpakking met het aantal erin, EAN-code, leverancier en laatste prijs. Een artikel heeft
+  meerdere producten; de code komt ook als streepjescode op het artikel.
+- **De scanner** op `/magazijn`: een pagina die zich als app op de telefoon laat zetten. Kies waar je staat en voor
+  welk project, scan de verpakking (of typ de code), kies het aantal en pak of leg terug. Eén doos van 200 boekt 200;
+  los tellen kan ook. De voorraad en het project worden meteen bijgewerkt (`Stock Entry`, uitgifte of ontvangst).
+  De camera leest codes met wat de browser heeft, en met ZXing waar die dat niet kan (Safari op de iPhone).
+- **Te veel gepakt houdt niemand tegen.** Ligt er volgens de voorraad te weinig, dan blijft de mutatie als concept
+  staan met een melding, en ziet kantoor haar onder "De scanner kon dit niet boeken".
+- **Onbekende code:** verder scannen, of het product aanmaken bij een bestaand of een nieuw artikel.
+- **Magazijn op de bouwplaats.** Op het project de knop Magazijn → Magazijn op de bouwplaats maken: een magazijn
+  dat bij het project hoort, naar keuze gevuld uit een **Standaardvoorraad** (een lijst artikelen met aantallen) en
+  een magazijn om uit te vullen. De verplaatsing staat klaar als concept, of wordt meteen geboekt.
+- **Werkscherm Voorraad en magazijn** (`/desk/magazijn`): de waarde van de voorraad, per magazijn hoeveel artikelen
+  er liggen en wat ze waard zijn, wat er in een magazijn ligt, en wat op kantoor wacht. Een bedrijf zonder
+  voorraadrekening wordt genoemd: daar valt niets te boeken.
+- **Demonstratiebedrijf** (`demo_magazijn.maak`): de aannemer en de houthandel houden voorraad bij, de andere
+  bedrijven niet. De aannemer krijgt een werf, 29 artikelen met 31 producten (verzonnen merken, codes uit de reeks
+  29), twee standaardvoorraden, en op zijn vier grootste lopende werken een container met dertig werkdagen verbruik.
+  Alles concept; met `boek=1` wordt het in volgorde geboekt en ligt de voorraad er echt.
+- **Rol Magazijnmedewerker**, zonder bureaublad: wie alleen scant, ziet alleen de scanner.
+- ZXing 0.21.3 (MIT) staat in de app (`public/js/lib`).
+
+Nog niet: aanvragen, besteladvies, bestellijst en leveringen (stap 2); telronde, ongewaardeerde partij en rechten per
+project (stap 3); verbruik tegen budget, werken zonder bereik en verplaatsen (stap 4). De grijpvoorraad (pakken
+zonder boeking) komt met de telronde. De scanner werkt alleen met verbinding.
+
 ## 0.8.1 (30 november 2026): vastgoed en beheer, stap 2: kaart en 3D
 
 - **Werkscherm Vastgoed** (`/desk/vastgoed`, in het menu Vastgoed → Kaart en 3D): de kaart van Nederland (PDOK) met

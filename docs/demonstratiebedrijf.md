@@ -48,6 +48,7 @@ In deze volgorde. De eerste drie zijn fundament: ze moeten er zijn vóór er geb
 | Nr | Wat | Toelichting |
 |---|---|---|
 | 1 | **Voorraad bij de houthandel** | Gebouwd: magazijnen, grijpvoorraad, voorraadartikelen met keurmerk, partijen met herkomst, beginvoorraad, inkoop met ontvangst, verkoop met aflevering, zaagwerk |
+| 1a | **Magazijn bij de aannemer** | Gebouwd (`demo_magazijn.maak`): de aannemer en de houthandel houden voorraad bij, de andere bedrijven niet (Bedrijfsinstellingen). De aannemer heeft een werf, artikelen met producten en een code, en op zijn vier grootste lopende werken een container uit een standaardvoorraad, met dertig werkdagen verbruik op het project. Nog niet: aanvragen, bestellingen en tellingen |
 | 2 | **Vaste activa** | Gebouwd: register per bedrijf met afschrijving. Nog niet: keuringen met vervaldatum |
 | 3 | **Onderhanden werk** | Gebouwd: stand per kwartaal met journaalpost. Nog niet: aansluiting op de termijnstaat van de Z-app |
 | 3a | **Vaste gezichten en portretten** | Gebouwd: per bedrijf een handvol mensen met naam, functie en karakter, en per medewerker een opdracht voor een beeldgenerator (`demo.portretten`). Nog niet: de foto's zelf en de accounts om in te loggen |
@@ -75,6 +76,12 @@ banktransacties tegen de facturen. Pas dan zijn de jaarrekeningen, de grafieken 
 
     bench --site <site> execute openaec_bouw.demo.maak
     bench --site <site> execute openaec_bouw.demo.stand
+    bench --site <site> execute openaec_bouw.demo_magazijn.maak
 
 De eerste maakt wat er nog niet is; de tweede geeft per bedrijf en per jaar de omzet, de inkoop, de lonen en het
 resultaat uit de concepten. Een startgetal (`zaad`) bepaalt de gegevens; hetzelfde getal geeft hetzelfde bedrijf.
+
+
+De derde zet de module Voorraad en magazijn aan en maakt het magazijn van de aannemer, ook als concept. Voorraad die als
+concept staat, ligt er nog niet: het werkscherm en de scanner tonen dan lege magazijnen. Met
+`--kwargs "{'boek': 1}"` worden alleen deze voorraadmutaties geboekt, in volgorde van datum.

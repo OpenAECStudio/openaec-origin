@@ -1,0 +1,483 @@
+// De scanner (/magazijn): pakken en terugleggen door de streepjescode te scannen. Het werk doet openaec_bouw.voorraad;
+// hier staat alleen het scherm. Geen bibliotheek behalve ZXing, en die alleen waar de browser zelf geen codes leest
+// (Safari op de iPhone).
+(function () {
+	"use strict";
+
+	const API = "/api/method/openaec_bouw.voorraad.";
+	const ZXING = "/assets/openaec_bouw/js/lib/zxing.min.js";
+	const SOORTEN = ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "code_39", "itf", "qr_code"];
+	const wortel = document.getElementById("magazijn");
+	const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+	const getal = (n) => new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 3 }).format(n);
+
+	const stand = {
+		begin: null,
+		terug: false,
+		magazijn: "",
+		project: "",
+		gevonden: null, // wat bij de laatste code hoort
+		onbekend: null, // een code die niet bekend is
+		aantal: 1,
+		los: false,
+		bezig: false,
+		melding: null,
+		zojuist: [],
+		camera: false, // de camera loopt
+		wil_camera: false, // de gebruiker heeft hem aangezet: terug in het scanbeeld gaat hij weer aan
+	};
+
+	// Onthouden per telefoon: waar je staat en voor welk project je pakt.
+	const onthoud = {
+		lees(sleutel) {
+			try {
+				return localStorage.getItem("magazijn." + sleutel) || "";
+			} catch {
+				return "";
+			}
+		},
+		zet(sleutel, waarde) {
+			try {
+				localStorage.setItem("magazijn." + sleutel, waarde || "");
+			} catch {
+				/* privévenster: dan onthouden we het niet */
+			}
+		},
+	};
+
+	async function roep(functie, gegevens, schrijven) {
+		const opties = { headers: { Accept: "application/json", "X-Frappe-CSRF-Token": window.magazijn_csrf }, credentials: "same-origin" };
+		let url = API + functie;
+		if (schrijven) {
+			opties.method = "POST";
+			opties.headers["Content-Type"] = "application/json";
+			opties.body = JSON.stringify(gegevens || {});
+		} else if (gegevens) {
+			url += "?" + new URLSearchParams(gegevens).toString();
+		}
+		let antwoord;
+		try {
+			antwoord = await fetch(url, opties);
+		} catch {
+			throw new Error("Geen verbinding. Probeer het opnieuw als je weer bereik hebt.");
+		}
+		const tekst = await antwoord.text();
+		let inhoud = {};
+		try {
+			inhoud = JSON.parse(tekst);
+		} catch {
+			/* geen JSON: de status zegt genoeg */
+		}
+		if (antwoord.status === 401 || antwoord.status === 403) {
+			if (inhoud.session_expired) location.href = "/login?redirect-to=/magazijn";
+		}
+		if (!antwoord.ok) throw new Error(foutmelding(inhoud) || "Het lukte niet (" + antwoord.status + ").");
+		return inhoud.message;
+	}
+
+	function foutmelding(inhoud) {
+		try {
+			const berichten = JSON.parse(inhoud._server_messages || "[]").map((b) => JSON.parse(b).message);
+			if (berichten.length) return berichten.join(" ").replace(/<[^>]+>/g, "");
+		} catch {
+			/* valt terug op de uitzondering */
+		}
+		return inhoud.exception ? String(inhoud.exception).split(":").slice(1).join(":").trim() : "";
+	}
+
+	// --- camera -------------------------------------------------------------------------------------------------
+
+	const camera = { stroom: null, lezer: null, lus: 0, laatste: "", laatst_op: 0 };
+
+	function zxing() {
+		if (window.ZXing) return Promise.resolve(window.ZXing);
+		return new Promise((klaar, mis) => {
+			const s = document.createElement("script");
+			s.src = ZXING;
+			s.onload = () => klaar(window.ZXing);
+			s.onerror = () => mis(new Error("De scanner kon niet geladen worden."));
+			document.head.appendChild(s);
+		});
+	}
+
+	function gelezen(code) {
+		// Dezelfde code blijft in beeld: niet twee keer achter elkaar verwerken.
+		const nu = Date.now();
+		if (code === camera.laatste && nu - camera.laatst_op < 2500) return;
+		camera.laatste = code;
+		camera.laatst_op = nu;
+		if (navigator.vibrate) navigator.vibrate(60);
+		// Uit zolang de kaart in beeld is: anders leest hij dezelfde doos nog een keer.
+		stop_camera();
+		zoek(code);
+	}
+
+	async function start_camera() {
+		if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+			stand.melding = { soort: "let-op", tekst: "Deze browser geeft geen camera. Typ de code in." };
+			return teken();
+		}
+		stand.camera = stand.wil_camera = true;
+		teken();
+		const video = wortel.querySelector("video");
+		try {
+			if ("BarcodeDetector" in window) {
+				camera.stroom = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+				video.srcObject = camera.stroom;
+				await video.play();
+				const kan = await window.BarcodeDetector.getSupportedFormats();
+				const detector = new window.BarcodeDetector({ formats: SOORTEN.filter((s) => kan.includes(s)) });
+				const kijk = async () => {
+					if (!stand.camera) return;
+					try {
+						const codes = await detector.detect(video);
+						if (codes.length) gelezen(codes[0].rawValue);
+					} catch {
+						/* een beeld dat niet te lezen is: volgende */
+					}
+					camera.lus = setTimeout(kijk, 250);
+				};
+				kijk();
+			} else {
+				const ZX = await zxing();
+				camera.lezer = new ZX.BrowserMultiFormatReader();
+				await camera.lezer.decodeFromConstraints({ video: { facingMode: { ideal: "environment" } }, audio: false }, video, (uitkomst) => {
+					if (uitkomst) gelezen(uitkomst.getText());
+				});
+			}
+		} catch (fout) {
+			stop_camera();
+			stand.wil_camera = false;
+			const geweigerd = fout && (fout.name === "NotAllowedError" || fout.name === "SecurityError");
+			stand.melding = { soort: "let-op", tekst: geweigerd ? "De camera is niet toegestaan. Sta hem toe in de browser, of typ de code in." : "De camera start niet. Typ de code in." };
+			teken();
+		}
+	}
+
+	function stop_camera() {
+		stand.camera = false;
+		clearTimeout(camera.lus);
+		if (camera.lezer) {
+			camera.lezer.reset();
+			camera.lezer = null;
+		}
+		if (camera.stroom) {
+			camera.stroom.getTracks().forEach((t) => t.stop());
+			camera.stroom = null;
+		}
+	}
+
+	// --- wat de gebruiker doet ----------------------------------------------------------------------------------
+
+	async function zoek(code) {
+		code = String(code || "").replace(/\s+/g, "");
+		if (!code || stand.bezig) return;
+		if (!stand.magazijn) {
+			stand.melding = { soort: "let-op", tekst: "Kies eerst het magazijn waar je staat." };
+			return teken();
+		}
+		stand.bezig = true;
+		stand.melding = null;
+		teken();
+		try {
+			const wat = await roep("zoek", { code, magazijn: stand.magazijn });
+			stand.gevonden = wat.gevonden ? wat : null;
+			stand.onbekend = wat.gevonden ? null : { code, stap: "vraag" };
+			stand.aantal = 1;
+			stand.los = false;
+		} catch (fout) {
+			stand.melding = { soort: "fout", tekst: fout.message };
+		}
+		stand.bezig = false;
+		teken();
+	}
+
+	async function boek() {
+		const wat = stand.gevonden;
+		if (!wat || stand.bezig) return;
+		stand.bezig = true;
+		teken();
+		try {
+			const uit = await roep("pak", { code: wat.code, aantal: stand.aantal, magazijn: stand.magazijn, project: stand.project || null, terug: stand.terug ? 1 : 0, los: stand.los ? 1 : 0 }, true);
+			const hoeveel = getal(uit.aantal) + " " + uit.eenheid;
+			stand.zojuist.unshift({ naam: uit.naam, hoeveel: (uit.terug ? "+" : "−") + hoeveel, geboekt: uit.geboekt });
+			stand.zojuist = stand.zojuist.slice(0, 8);
+			stand.melding = uit.geboekt
+				? { soort: "goed", tekst: (uit.terug ? "Teruggelegd: " : "Gepakt: ") + hoeveel + " " + uit.naam + ". Er ligt nu " + getal(uit.ligt) + " " + uit.eenheid + "." }
+				: { soort: "let-op", tekst: uit.melding + " Je kunt gewoon verder." };
+			stand.gevonden = null;
+		} catch (fout) {
+			stand.melding = { soort: "fout", tekst: fout.message };
+		}
+		stand.bezig = false;
+		teken();
+	}
+
+	async function zoek_artikel(tekst) {
+		const o = stand.onbekend;
+		if (!o) return;
+		o.zoektekst = tekst;
+		o.artikelen = tekst.trim().length < 2 ? [] : await roep("zoek_artikel", { tekst }).catch(() => []);
+		if (stand.onbekend === o && o.zoektekst === tekst) teken_keuzes();
+	}
+
+	async function maak_product() {
+		const o = stand.onbekend;
+		if (!o || stand.bezig) return;
+		const veld = (naam) => (wortel.querySelector(`[name="${naam}"]`) || {}).value || "";
+		const productnaam = veld("productnaam").trim();
+		if (!productnaam) {
+			stand.melding = { soort: "let-op", tekst: "Geef het product een naam, zoals het op de verpakking staat." };
+			return teken();
+		}
+		if (!o.artikel && !veld("nieuw_artikel").trim()) {
+			stand.melding = { soort: "let-op", tekst: "Kies het artikel waar dit bij hoort, of geef het nieuwe artikel een naam." };
+			return teken();
+		}
+		Object.assign(o, { productnaam, per: veld("per"), nieuw_artikel: veld("nieuw_artikel") });
+		stand.bezig = true;
+		teken();
+		try {
+			await roep("nieuw_product", { ean: o.code, productnaam, artikel: o.artikel || null, nieuw_artikel: o.artikel ? null : veld("nieuw_artikel").trim(), aantal_per_verpakking: parseFloat(String(o.per).replace(",", ".")) || 1 }, true);
+			stand.bezig = false;
+			stand.onbekend = null;
+			return zoek(o.code);
+		} catch (fout) {
+			stand.melding = { soort: "fout", tekst: fout.message };
+		}
+		stand.bezig = false;
+		teken();
+	}
+
+	// --- tekenen ------------------------------------------------------------------------------------------------
+
+	function kaart_gevonden(wat) {
+		const stand_ = stand.terug ? "terug" : "pak";
+		const eenheid = esc(wat.artikel.eenheid);
+		const verpakking = wat.product && wat.product.verpakking ? esc(wat.product.verpakking) : "verpakking";
+		const per = wat.per_verpakking;
+		const hoeveel = stand.los || per === 1 ? stand.aantal : stand.aantal * per;
+		return `
+			<section class="mz-kaart" aria-live="polite">
+				<div>
+					<h2>${esc(wat.product ? wat.product.productnaam : wat.artikel.naam)}</h2>
+					<p>${wat.product ? esc(wat.artikel.naam) + " · " : ""}${per !== 1 ? getal(per) + " " + eenheid + " per " + verpakking : "per " + eenheid}</p>
+					${wat.ligt == null ? "" : `<p class="mz-ligt">Er ligt ${getal(wat.ligt)} ${eenheid}</p>`}
+				</div>
+				<div class="mz-aantal">
+					<button type="button" data-doe="min" aria-label="Eén minder">−</button>
+					<input name="aantal" inputmode="decimal" value="${esc(String(stand.aantal).replace(".", ","))}" aria-label="Aantal" />
+					<button type="button" data-doe="plus" aria-label="Eén meer">+</button>
+				</div>
+				${per !== 1 ? `<label class="mz-los"><input type="checkbox" name="los" ${stand.los ? "checked" : ""} /> Los tellen (per ${eenheid})</label>` : ""}
+				<button type="button" class="mz-doe ${stand_}" data-doe="boek" ${stand.bezig ? "disabled" : ""}>${stand.terug ? "Leg terug" : "Pak"}: ${getal(hoeveel)} ${eenheid}</button>
+				<button type="button" class="mz-knop" data-doe="weg">Niet deze, verder scannen</button>
+			</section>`;
+	}
+
+	function kaart_onbekend(o) {
+		if (o.stap === "vraag") {
+			return `
+				<section class="mz-kaart" aria-live="polite">
+					<div><h2>Code niet herkend</h2><p>${esc(o.code)}</p></div>
+					<div class="mz-rij">
+						<button type="button" class="mz-knop vol" data-doe="weg">Verder scannen</button>
+						<button type="button" class="mz-knop" data-doe="nieuw">Product aanmaken</button>
+					</div>
+				</section>`;
+		}
+		return `
+			<section class="mz-kaart">
+				<div><h2>Nieuw product</h2><p>Code ${esc(o.code)}. Alleen als het echt in dit magazijn hoort.</p></div>
+				<label class="mz-veld">Naam op de verpakking<input name="productnaam" value="${esc(o.productnaam || "")}" autocomplete="off" /></label>
+				<label class="mz-veld">Aantal per verpakking<input name="per" inputmode="decimal" value="${esc(o.per || "1")}" /></label>
+				<label class="mz-veld">Bij welk artikel hoort het<input name="zoek_artikel" value="${esc(o.zoektekst || "")}" placeholder="Zoek op naam, bijvoorbeeld schroef 4x40" autocomplete="off" /></label>
+				<div class="mz-keuzes" data-keuzes></div>
+				<label class="mz-veld">Staat het er niet bij: naam van het nieuwe artikel<input name="nieuw_artikel" value="${esc(o.nieuw_artikel || "")}" autocomplete="off" ${o.artikel ? "disabled" : ""} /></label>
+				<div class="mz-rij">
+					<button type="button" class="mz-knop" data-doe="weg">Annuleren</button>
+					<button type="button" class="mz-knop vol" data-doe="maak" ${stand.bezig ? "disabled" : ""}>Aanmaken</button>
+				</div>
+			</section>`;
+	}
+
+	function teken_keuzes() {
+		const vak = wortel.querySelector("[data-keuzes]");
+		const o = stand.onbekend;
+		if (!vak || !o) return;
+		vak.innerHTML = (o.artikelen || [])
+			.map((a) => `<button type="button" data-artikel="${esc(a.code)}" aria-pressed="${o.artikel === a.code}">${esc(a.naam)}<br /><small>${esc(a.code)} · ${esc(a.eenheid)}</small></button>`)
+			.join("");
+		const nieuw = wortel.querySelector('[name="nieuw_artikel"]');
+		if (nieuw) nieuw.disabled = !!o.artikel;
+	}
+
+	function teken() {
+		const b = stand.begin;
+		if (!b) {
+			wortel.innerHTML = `<div class="mz-leeg"><p>Even geduld…</p></div>`;
+			return;
+		}
+		if (!b.aan || !b.mag) {
+			wortel.innerHTML = `
+				<header class="mz-kop"><h1>Magazijn</h1></header>
+				<div class="mz-leeg">
+					<h2>${b.aan ? "Je hebt nog geen toegang tot het magazijn" : "Het magazijn staat niet aan"}</h2>
+					<p>${b.aan ? "Vraag de beheerder om de rol Magazijnmedewerker." : "De module Voorraad en magazijn staat uit op deze omgeving. De beheerder zet haar aan in ERPNext, bij Voorraad en magazijn."}</p>
+					<p><a href="/">Terug</a></p>
+				</div>`;
+			return;
+		}
+		const meer_bedrijven = new Set(b.magazijnen.map((m) => m.bedrijf)).size > 1;
+		const optie = (waarde, tekst, gekozen) => `<option value="${esc(waarde)}" ${waarde === gekozen ? "selected" : ""}>${esc(tekst)}</option>`;
+		const midden = stand.gevonden
+			? kaart_gevonden(stand.gevonden)
+			: stand.onbekend
+				? kaart_onbekend(stand.onbekend)
+				: `
+					<div class="mz-beeld">
+						${stand.camera ? `<video playsinline muted></video><div class="mz-richt"></div>` : `<div><button type="button" data-doe="camera">Camera openen</button><p>Richt op de streepjescode van de verpakking.</p></div>`}
+					</div>
+					<form class="mz-code" data-doe="typ">
+						<input name="code" inputmode="numeric" autocomplete="off" placeholder="Of typ de code" aria-label="Code intypen" />
+						<button class="mz-knop" ${stand.bezig ? "disabled" : ""}>Zoek</button>
+					</form>`;
+		wortel.innerHTML = `
+			<header class="mz-kop">
+				<h1>Magazijn <small>${esc(b.gebruiker)}</small></h1>
+				<div class="mz-kies">
+					<label>Waar sta je
+						<select name="magazijn">${optie("", "Kies een magazijn", stand.magazijn)}${b.magazijnen.map((m) => optie(m.name, m.naam + (m.projectnaam ? " · " + m.projectnaam : meer_bedrijven ? " · " + m.bedrijf : ""), stand.magazijn)).join("")}</select>
+					</label>
+					<label>Voor welk project
+						<select name="project">${optie("", "Geen project", stand.project)}${b.projecten.map((p) => optie(p.name, p.naam || p.name, stand.project)).join("")}</select>
+					</label>
+				</div>
+			</header>
+			<div class="mz-stand" role="group" aria-label="Wat doe je">
+				<button type="button" class="pak" data-doe="pakken" aria-pressed="${!stand.terug}">Pakken</button>
+				<button type="button" class="terug" data-doe="terugleggen" aria-pressed="${stand.terug}">Terugleggen</button>
+			</div>
+			<main class="mz-werk">
+				${stand.melding ? `<div class="mz-melding ${stand.melding.soort}" role="status">${esc(stand.melding.tekst)}</div>` : ""}
+				${midden}
+				${
+					stand.zojuist.length
+						? `<section class="mz-zojuist"><h3>Zojuist</h3><ul>${stand.zojuist.map((z) => `<li class="${z.geboekt ? "" : "niet"}"><span>${esc(z.naam)}${z.geboekt ? "" : " (niet geboekt)"}</span><span>${esc(z.hoeveel)}</span></li>`).join("")}</ul></section>`
+						: ""
+				}
+			</main>`;
+		if (stand.onbekend && stand.onbekend.stap === "nieuw") teken_keuzes();
+		// Terug in het scanbeeld: de camera gaat weer aan als de gebruiker hem had aangezet.
+		const scanbeeld = !stand.gevonden && !stand.onbekend;
+		if (scanbeeld && stand.wil_camera && !stand.camera && !stand.bezig) start_camera();
+		else if (scanbeeld && stand.camera && camera.stroom) {
+			// Tekenen vervangt het videobeeld: de camera loopt door op het nieuwe element.
+			const video = wortel.querySelector("video");
+			video.srcObject = camera.stroom;
+			video.play().catch(() => {});
+		}
+	}
+
+	function lees_aantal() {
+		const veld = wortel.querySelector('[name="aantal"]');
+		const n = veld ? parseFloat(veld.value.replace(",", ".")) : stand.aantal;
+		stand.aantal = n > 0 ? n : 1;
+	}
+
+	// --- luisteren ----------------------------------------------------------------------------------------------
+
+	wortel.addEventListener("click", (e) => {
+		const artikel = e.target.closest("[data-artikel]");
+		if (artikel && stand.onbekend) {
+			stand.onbekend.artikel = stand.onbekend.artikel === artikel.dataset.artikel ? null : artikel.dataset.artikel;
+			return teken_keuzes();
+		}
+		const knop = e.target.closest("[data-doe]");
+		if (!knop || knop.tagName === "FORM") return;
+		const doe = knop.dataset.doe;
+		if (doe === "camera") return start_camera();
+		if (doe === "pakken" || doe === "terugleggen") {
+			lees_aantal();
+			stand.terug = doe === "terugleggen";
+			return teken();
+		}
+		if (doe === "min" || doe === "plus") {
+			lees_aantal();
+			stand.aantal = Math.max(1, stand.aantal + (doe === "plus" ? 1 : -1));
+			return teken();
+		}
+		if (doe === "boek") {
+			lees_aantal();
+			return boek();
+		}
+		if (doe === "weg") {
+			stand.gevonden = stand.onbekend = stand.melding = null;
+			return teken();
+		}
+		if (doe === "nieuw" && stand.onbekend) {
+			stand.onbekend.stap = "nieuw";
+			return teken();
+		}
+		if (doe === "maak") return maak_product();
+	});
+
+	wortel.addEventListener("submit", (e) => {
+		e.preventDefault();
+		const veld = e.target.querySelector('[name="code"]');
+		if (veld) zoek(veld.value);
+	});
+
+	wortel.addEventListener("change", (e) => {
+		const naam = e.target.name;
+		if (naam === "magazijn" || naam === "project") {
+			stand[naam] = e.target.value;
+			onthoud.zet(naam, e.target.value);
+			stand.gevonden = null;
+			teken();
+		} else if (naam === "los") {
+			lees_aantal();
+			stand.los = e.target.checked;
+			teken();
+		} else if (naam === "aantal") {
+			lees_aantal();
+			teken();
+		}
+	});
+
+	let wacht = 0;
+	wortel.addEventListener("input", (e) => {
+		if (e.target.name !== "zoek_artikel") return;
+		clearTimeout(wacht);
+		const tekst = e.target.value;
+		wacht = setTimeout(() => zoek_artikel(tekst), 250);
+	});
+
+	// De camera uit als de app naar de achtergrond gaat: de telefoon houdt hem anders vast.
+	document.addEventListener("visibilitychange", () => {
+		if (document.hidden && stand.camera) {
+			stop_camera();
+			stand.wil_camera = false;
+			teken();
+		}
+	});
+
+	// --- begin --------------------------------------------------------------------------------------------------
+
+	teken();
+	roep("start")
+		.then((begin) => {
+			stand.begin = begin;
+			if (begin.aan && begin.mag) {
+				const kent = (lijst, naam) => (lijst.some((x) => x.name === naam) ? naam : "");
+				stand.magazijn = kent(begin.magazijnen, onthoud.lees("magazijn"));
+				stand.project = kent(begin.projecten, onthoud.lees("project"));
+				// Eén magazijn bij jouw project: dan sta je daar.
+				if (!stand.magazijn && begin.magazijnen.length === 1) stand.magazijn = begin.magazijnen[0].name;
+			}
+			teken();
+		})
+		.catch((fout) => {
+			wortel.innerHTML = `<div class="mz-leeg"><h2>De scanner start niet</h2><p>${esc(fout.message)}</p><p><a href="/magazijn">Opnieuw proberen</a></p></div>`;
+		});
+})();

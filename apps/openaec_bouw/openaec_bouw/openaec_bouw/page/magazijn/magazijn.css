@@ -1,0 +1,25 @@
+/* Werkscherm Voorraad en magazijn: links de magazijnen, rechts wat er in het gekozen magazijn ligt. */
+.mg { display: grid; gap: 16px; }
+.mg-uit { max-width: 46rem; padding: 24px; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); background: var(--card-bg); }
+.mg-uit h3 { margin: 0 0 8px; }
+.mg-melding { padding: 10px 14px; border-radius: var(--border-radius); background: var(--bg-orange); color: var(--text-on-orange, var(--text-color)); font-size: var(--text-md); }
+.mg-tegels { display: flex; flex-wrap: wrap; gap: 12px; }
+.mg-tegel { flex: 1 1 11rem; padding: 12px 14px; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); background: var(--card-bg); }
+.mg-tegel small { display: block; color: var(--text-muted); font-size: var(--text-sm); }
+.mg-tegel strong { font-size: var(--text-2xl); font-variant-numeric: tabular-nums; }
+.mg-werk { display: grid; grid-template-columns: minmax(18rem, 2fr) 3fr; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .mg-werk { grid-template-columns: 1fr; } }
+.mg-vak { border: 1px solid var(--border-color); border-radius: var(--border-radius-md); background: var(--card-bg); overflow: hidden; }
+.mg-vak h4 { margin: 0; padding: 10px 14px; font-size: var(--text-md); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.mg-vak h4 a { font-weight: 400; font-size: var(--text-sm); }
+.mg-tabel { width: 100%; border-collapse: collapse; font-size: var(--text-md); }
+.mg-tabel th { text-align: left; font-weight: 500; color: var(--text-muted); font-size: var(--text-sm); padding: 6px 14px; border-bottom: 1px solid var(--border-color); }
+.mg-tabel td { padding: 7px 14px; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+.mg-tabel tr:last-child td { border-bottom: 0; }
+.mg-tabel .mg-getal { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mg-tabel tbody tr[data-magazijn] { cursor: pointer; }
+.mg-tabel tbody tr[data-magazijn]:hover { background: var(--subtle-fg); }
+.mg-tabel tbody tr.mg-gekozen { background: var(--subtle-accent); }
+.mg-tabel small { color: var(--text-muted); display: block; }
+.mg-negatief { color: var(--red-600, #c0392b); }
+.mg-leeg { padding: 18px 14px; color: var(--text-muted); }

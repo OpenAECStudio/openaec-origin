@@ -1,0 +1,153 @@
+// Mogelijkheden: de boom van alles wat XYZ kan, met per onderdeel of het op deze omgeving aan staat.
+// De boom zelf staat in mogelijkheden.json; dit scherm tekent hem en zet modules aan of uit.
+
+frappe.pages["mogelijkheden"].on_page_load = function (wrapper) {
+	const page = frappe.ui.make_app_page({ parent: wrapper, title: __("Mogelijkheden"), single_column: true });
+	wrapper.mogelijkheden = new Mogelijkheden(page);
+};
+frappe.pages["mogelijkheden"].on_page_show = function (wrapper) {
+	wrapper.mogelijkheden && wrapper.mogelijkheden.laad();
+};
+
+class Mogelijkheden {
+	constructor(page) {
+		this.page = page;
+		this.toon = "alles";
+		this.zoek = "";
+		this.dicht = new Set();
+		this.$body = $('<div class="mo"></div>').appendTo(page.body);
+		this.page.set_secondary_action(__("Vernieuwen"), () => this.laad(), "refresh");
+		this.$body.on("input", "[data-zoek]", (e) => {
+			this.zoek = $(e.currentTarget).val().trim().toLowerCase();
+			this.teken_takken();
+		});
+		this.$body.on("click", "[data-toon]", (e) => {
+			this.toon = $(e.currentTarget).attr("data-toon");
+			this.teken();
+		});
+		this.$body.on("click", "[data-tak]", (e) => {
+			const tak = $(e.currentTarget).attr("data-tak");
+			this.dicht.has(tak) ? this.dicht.delete(tak) : this.dicht.add(tak);
+			this.teken_takken();
+		});
+		this.$body.on("click", "[data-module]", (e) => {
+			const knop = $(e.currentTarget);
+			this.zet(knop.attr("data-module"), knop.attr("data-titel"), knop.attr("data-zet") === "1");
+		});
+	}
+
+	laad() {
+		return frappe.call({ method: "openaec_bouw.mogelijkheden.overzicht" }).then((r) => {
+			this.d = r.message;
+			this.teken();
+		});
+	}
+
+	zet(module, titel, aan) {
+		const vraag = aan
+			? __("{0} aanzetten? De stamgegevens van de module komen erbij; wat er al staat, blijft zoals het is.", [titel])
+			: __("{0} uitzetten? Wat de module zette en niemand wijzigde of gebruikt, gaat weg. Gegevens die je zelf invoerde blijven staan.", [titel]);
+		frappe.confirm(vraag, () =>
+			frappe.call({ method: "openaec_bouw.profiel.zet_module", args: { module, aan: aan ? 1 : 0 }, freeze: true }).then(() => {
+				frappe.show_alert({ message: aan ? __("{0} staat aan", [titel]) : __("{0} staat uit", [titel]), indicator: "green" });
+				this.laad();
+			}),
+		);
+	}
+
+	// Welke standen bij een keuze bovenaan horen.
+	past(stand) {
+		if (this.toon === "aan") return stand === "aan" || stand === "altijd";
+		if (this.toon === "uit") return stand === "uit" || stand === "ontbreekt";
+		if (this.toon === "komt") return stand === "komt";
+		return true;
+	}
+
+	// Een onderdeel blijft staan als het zelf past, of als er iets onder hangt dat past. Wie op "magazijn" zoekt, ziet
+	// ook wat onder het magazijn hangt: `gevonden` geeft de treffer van de ouder door.
+	filter(onderdelen, gevonden = false) {
+		return onderdelen
+			.map((o) => {
+				const raak = gevonden || !this.zoek || `${o.titel} ${o.omschrijving || ""}`.toLowerCase().includes(this.zoek);
+				const onder = this.filter(o.onderdelen, raak && !!this.zoek);
+				return (raak && this.past(o.stand)) || onder.length ? { ...o, onderdelen: onder } : null;
+			})
+			.filter(Boolean);
+	}
+
+	teken() {
+		const t = this.d.telling;
+		const aan = (t.aan || 0) + (t.altijd || 0);
+		const uit = (t.uit || 0) + (t.ontbreekt || 0);
+		const keuze = (id, tekst, aantal) =>
+			`<button class="mo-keuze${this.toon === id ? " mo-gekozen" : ""}" data-toon="${id}">${tekst} <span>${aantal}</span></button>`;
+		this.$body.html(`
+			<p class="mo-uitleg">${__("Alles wat XYZ kan, per tak. Wat aan staat gebruik je; wat uit staat zet een beheerder aan; wat nog komt staat erbij, zodat je ziet waar het heen gaat.")}</p>
+			<div class="mo-balk">
+				<input type="search" class="form-control mo-zoek" data-zoek placeholder="${__("Zoek een mogelijkheid")}">
+				<div class="mo-keuzes">
+					${keuze("alles", __("Alles"), aan + uit + (t.komt || 0))}
+					${keuze("aan", __("Aan"), aan)}
+					${keuze("uit", __("Uit"), uit)}
+					${keuze("komt", __("Komt nog"), t.komt || 0)}
+				</div>
+			</div>
+			<div class="mo-takken"></div>`);
+		this.$body.find("[data-zoek]").val(this.zoek);
+		this.teken_takken();
+	}
+
+	teken_takken() {
+		const esc = (v) => frappe.utils.escape_html(v == null ? "" : String(v));
+		const merk = (o) => {
+			if (o.stand === "aan") return `<span class="mo-merk mo-aan">${__("Aan")}</span>`;
+			if (o.stand === "altijd") return `<span class="mo-merk mo-aan">${__("Aan")}</span>`;
+			if (o.stand === "uit") return `<span class="mo-merk mo-uit">${__("Uit")}</span>`;
+			if (o.stand === "ontbreekt") return `<span class="mo-merk mo-uit" title="${__("De app {0} staat niet op deze omgeving", [esc(o.app)])}">${__("Niet op deze omgeving")}</span>`;
+			return `<span class="mo-merk mo-komt">${o.gepland ? __("Komt in {0}", [esc(o.gepland)]) : __("Komt nog")}</span>`;
+		};
+		const knop = (o) => {
+			if (!o.module) return "";
+			if (o.vereist && o.vereist.length) return `<small class="mo-wacht">${__("Wacht op {0}", [esc(o.vereist.join(", "))])}</small>`;
+			if (!o.schakelbaar) return "";
+			const aan = o.stand === "aan";
+			return `<button class="btn btn-xs ${aan ? "btn-default" : "btn-primary"}" data-module="${esc(o.module)}" data-titel="${esc(o.titel)}" data-zet="${aan ? 0 : 1}">${aan ? __("Uitzetten") : __("Aanzetten")}</button>`;
+		};
+		const bedrijven = (o) => {
+			if (!o.bedrijven || o.bedrijven.length < 2) return "";
+			const aan = o.bedrijven.filter((b) => b.aan);
+			return `<small class="mo-bedrijven">${aan.length ? __("Bij {0} van {1} bedrijven: {2}", [aan.length, o.bedrijven.length, esc(aan.map((b) => b.naam).join(", "))]) : __("Nog bij geen enkel bedrijf")}</small>`;
+		};
+		const rij = (o, diepte) => `
+			<li class="mo-rij mo-${o.stand}" style="--diepte:${diepte}">
+				<div class="mo-tekst">
+					${o.open ? `<a href="${esc(o.open)}">${esc(o.titel)}</a>` : `<strong>${esc(o.titel)}</strong>`}
+					<small>${esc(o.omschrijving)}</small>
+					${bedrijven(o)}
+				</div>
+				<div class="mo-stand">${knop(o)}${merk(o)}</div>
+			</li>
+			${o.onderdelen.map((k) => rij(k, diepte + 1)).join("")}`;
+		const takken = this.d.takken
+			.map((tak) => ({ ...tak, onderdelen: this.filter(tak.onderdelen) }))
+			.filter((tak) => tak.onderdelen.length)
+			.map((tak) => {
+				const t = tak.telling;
+				const aan = (t.aan || 0) + (t.altijd || 0);
+				const totaal = aan + (t.uit || 0) + (t.ontbreekt || 0) + (t.komt || 0);
+				// Bij zoeken of kiezen staat alles open: je zoekt iets, dus je wilt het zien.
+				const dicht = this.dicht.has(tak.id) && !this.zoek && this.toon === "alles";
+				return `
+					<section class="mo-tak">
+						<button class="mo-kop" data-tak="${esc(tak.id)}" aria-expanded="${!dicht}">
+							<span class="mo-icoon">${frappe.utils.icon(tak.icoon || "folder", "md")}</span>
+							<span class="mo-titel"><strong>${esc(tak.titel)}</strong><small>${esc(tak.omschrijving)}</small></span>
+							<span class="mo-teller">${__("{0} van {1} aan", [aan, totaal])}</span>
+						</button>
+						${dicht ? "" : `<ul class="mo-lijst">${tak.onderdelen.map((o) => rij(o, 0)).join("")}</ul>`}
+					</section>`;
+			})
+			.join("");
+		this.$body.find(".mo-takken").html(takken || `<p class="mo-leeg">${__("Niets gevonden.")}</p>`);
+	}
+}

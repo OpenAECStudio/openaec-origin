@@ -1,0 +1,208 @@
+{
+ "takken": [
+  {
+   "id": "bedrijf",
+   "titel": "Bedrijf en inrichting",
+   "icoon": "building-2",
+   "omschrijving": "Wat elk bedrijf nodig heeft: stamgegevens, een rustig menu en de instellingen per bedrijf.",
+   "onderdelen": [
+    {"id": "basis", "titel": "Basis", "omschrijving": "Groepen voor klanten, leveranciers en artikelen, eenheden en functies.", "module": "basis"},
+    {"id": "rust", "titel": "Rustig menu", "omschrijving": "Wat een bouwbedrijf niet gebruikt (productie, activa, kwaliteit, support) staat niet in de navigatie.", "module": "rust"},
+    {"id": "bedrijfsinstellingen", "titel": "Bedrijfsinstellingen", "omschrijving": "Per bedrijf: facturen, inkoop, projecten, tarieven, werktijden en documenten.", "altijd": true, "open": "/desk/bedrijfsinstellingen"},
+    {"id": "groep", "titel": "Groep met meerdere bedrijven", "omschrijving": "Dochters onder een holding, elk met een eigen administratie.", "altijd": true},
+    {"id": "concern", "titel": "Concern", "omschrijving": "Onderlinge facturen en consolidatie.", "gepland": "0.16"}
+   ]
+  },
+  {
+   "id": "projecten",
+   "titel": "Projecten",
+   "icoon": "folder-kanban",
+   "omschrijving": "Van ontwerp tot oplevering: types, fasen, sjablonen, calculatie, planning en bewaking.",
+   "onderdelen": [
+    {"id": "projecten", "titel": "Projecten", "omschrijving": "Projecttypes, uursoorten en projectsjablonen met fasen.", "module": "projecten"},
+    {"id": "ontwerp", "titel": "Ontwerp en engineering", "omschrijving": "Fasen en uursoorten voor ingenieurs- en architectenbureaus.", "module": "ontwerp"},
+    {"id": "uitvoering", "titel": "Uitvoering", "omschrijving": "Sjablonen en uursoorten voor de bouwplaats, de termijnstaat.", "module": "uitvoering"},
+    {"id": "werkschermen", "titel": "Werkschermen voor medewerkers", "omschrijving": "Projecten, uren, agenda en post in één scherm (Y-Next).", "app": "y_next", "open": "/y-next"},
+    {
+     "id": "aannemerij", "titel": "Aannemerij", "omschrijving": "Het aannemersdeel uit Z-Next; wordt in 0.12 modules van deze app.", "app": "z_next",
+     "onderdelen": [
+      {"id": "termijnen", "titel": "Termijnen en meerwerk", "omschrijving": "Termijnstaat per project, meer- en minderwerk met akkoord."},
+      {"id": "calculatie", "titel": "Calculatie", "omschrijving": "Begroting met hoofdstukken en staartkosten, naar budget en inkoop."},
+      {"id": "planning", "titel": "Planning", "omschrijving": "Mensen en werken in de tijd."},
+      {"id": "terugkerend", "titel": "Terugkerende taken", "omschrijving": "Taken die elke week, maand of jaar terugkomen."}
+     ]
+    },
+    {"id": "onderhanden-werk", "titel": "Onderhanden werk", "omschrijving": "De stand van het onderhanden werk per periode als document.", "altijd": true, "open": "/desk/onderhanden-werk"},
+    {"id": "onderaanneming", "titel": "Onderaanneming", "omschrijving": "Wet ketenaansprakelijkheid: verklaring betalingsgedrag, mandagenregister, inkoopcontracten.", "gepland": "0.14"},
+    {"id": "projectbewaking", "titel": "Projectbewaking", "omschrijving": "Budget tegen werkelijk en de prognose einde werk.", "gepland": "0.14"}
+   ]
+  },
+  {
+   "id": "financien",
+   "titel": "Financiën",
+   "icoon": "landmark",
+   "omschrijving": "Een Nederlandse administratie: rekeningschema, btw, bank en e-facturen.",
+   "onderdelen": [
+    {"id": "rekeningschema", "titel": "Rekeningschema met RGS", "omschrijving": "Eigen Nederlands schema met een RGS-code per rekening.", "altijd": true},
+    {
+     "id": "btw", "titel": "Btw", "omschrijving": "Btw-codes en de aangifte.", "altijd": true,
+     "onderdelen": [
+      {"id": "btw-codes", "titel": "Btw-codes", "omschrijving": "21%, 9%, 0%, verlegd, binnen en buiten de EU."},
+      {"id": "btw-aangifte", "titel": "Btw-aangifte", "omschrijving": "De aangifte als document per tijdvak.", "open": "/desk/btw-aangifte"},
+      {"id": "icp", "titel": "Opgaaf ICP", "omschrijving": "Leveringen en diensten binnen de EU."},
+      {"id": "digipoort", "titel": "Indienen via Digipoort", "omschrijving": "De aangifte rechtstreeks naar de Belastingdienst.", "gepland": ""}
+     ]
+    },
+    {"id": "auditfile", "titel": "Auditfile (XAF)", "omschrijving": "Per boekjaar, voor de accountant en de Belastingdienst.", "altijd": true},
+    {
+     "id": "bank", "titel": "Bank en betalen", "omschrijving": "Afschriften in, betalingen uit.", "altijd": true,
+     "onderdelen": [
+      {"id": "bankafschriften", "titel": "Bankafschriften", "omschrijving": "CAMT.053 inlezen, met regels om af te letteren."},
+      {"id": "sepa", "titel": "SEPA-betaalbestand", "omschrijving": "Inkoopfacturen in één bestand naar de bank."},
+      {"id": "g-rekening", "titel": "G-rekening", "omschrijving": "Het deel van een factuur dat naar de G-rekening gaat."},
+      {"id": "incasso", "titel": "Incasso", "omschrijving": "SEPA-incasso van klanten.", "gepland": ""}
+     ]
+    },
+    {
+     "id": "e-factuur", "titel": "E-factureren", "omschrijving": "Facturen als gegevens in plaats van als pdf.", "altijd": true,
+     "onderdelen": [
+      {"id": "ubl", "titel": "UBL in en uit", "omschrijving": "Een verkoopfactuur als UBL, een inkoopfactuur uit UBL."},
+      {"id": "peppol", "titel": "Peppol", "omschrijving": "Versturen en ontvangen over het Peppol-netwerk.", "gepland": ""}
+     ]
+    },
+    {"id": "koppelingen", "titel": "Koppeling met een boekhoudpakket", "omschrijving": "Exact Online, AFAS en Twinfield: stamgegevens en journaalposten heen en terug.", "gepland": "0.10"}
+   ]
+  },
+  {
+   "id": "personeel",
+   "titel": "Personeel",
+   "icoon": "users",
+   "omschrijving": "Mensen, contracten, cao's en verlof, op Frappe HR.",
+   "onderdelen": [
+    {"id": "loon", "titel": "Personeel en loon", "omschrijving": "Looncomponenten, verlofsoorten, dienstverbanden en declaratiesoorten.", "module": "loon"},
+    {"id": "cao", "titel": "Cao's en arbeidscontract", "omschrijving": "Cao's met een looptijd, werknemersgroepen en het contract van de medewerker.", "altijd": true, "open": "/desk/cao"},
+    {"id": "verlof", "titel": "Verlof in uren", "omschrijving": "Opbouw, verval en aanvragen in uren in plaats van dagen.", "altijd": true},
+    {"id": "kalender", "titel": "Bedrijfskalender", "omschrijving": "Feestdagen en collectieve dagen, een jaar vooruit.", "altijd": true, "open": "/desk/bedrijfskalender"},
+    {"id": "uren", "titel": "Uren en weekstaat", "omschrijving": "Weekstaat per project, goedkeuren en doorbelasten.", "gepland": "0.11"},
+    {"id": "loonkoppeling", "titel": "Loonkoppeling", "omschrijving": "Uren en mutaties naar het loonpakket, de loonjournaalpost terug.", "gepland": "0.10"}
+   ]
+  },
+  {
+   "id": "voorraad",
+   "titel": "Voorraad en inkoop",
+   "icoon": "package",
+   "omschrijving": "Het magazijn op de werf, de container op de bouwplaats, bestellen en materieel.",
+   "onderdelen": [
+    {
+     "id": "magazijn", "titel": "Voorraad en magazijn", "omschrijving": "Het magazijn bedienen met de telefoon. Per bedrijf aan of uit.", "module": "voorraad", "per_bedrijf": "voorraadbeheer", "open": "/desk/magazijn",
+     "onderdelen": [
+      {"id": "producten", "titel": "Producten met een streepjescode", "omschrijving": "Wat je koopt en scant: merk, verpakking, aantal en EAN-code."},
+      {"id": "scanner", "titel": "Scanner op de telefoon", "omschrijving": "Pakken en terugleggen door te scannen; laat zich als app op de telefoon zetten.", "open": "/magazijn"},
+      {"id": "bouwplaats", "titel": "Magazijn op de bouwplaats", "omschrijving": "Een container bij een project, gevuld uit een standaardvoorraad."},
+      {"id": "bestellijst", "titel": "Aanvragen, bestellijst en levering", "omschrijving": "Besteladvies, opsparen en per week versturen, een levering herkennen door te scannen.", "gepland": "stap 2"},
+      {"id": "telronde", "titel": "Telronde", "omschrijving": "Tellen met meerdere mensen, teladvies, en een partij zonder prijs.", "gepland": "stap 3"},
+      {"id": "verbruik", "titel": "Verbruik tegen budget", "omschrijving": "Wat een project verbruikt naast wat begroot is; scannen zonder bereik.", "gepland": "stap 4"},
+      {"id": "prijslijsten", "titel": "Prijslijsten van leveranciers", "omschrijving": "Artikelen en prijzen van de groothandel inlezen.", "gepland": "stap 5"}
+     ]
+    },
+    {"id": "handel", "titel": "Handel", "omschrijving": "Prijslijsten per klantgroep, afhalen en bezorgen, zaagwerk op maat.", "gepland": "0.15"},
+    {"id": "materieel", "titel": "Materieel", "omschrijving": "Eigen materieel en verhuur, keuringen, doorbelasten aan projecten.", "gepland": "0.15"}
+   ]
+  },
+  {
+   "id": "klanten",
+   "titel": "Klanten",
+   "icoon": "handshake",
+   "omschrijving": "Van eerste contact tot nazorg.",
+   "onderdelen": [
+    {"id": "portaal", "titel": "Klantenportaal", "omschrijving": "De klant volgt zijn woning of project: voortgang, mijlpalen, foto's en berichten.", "altijd": true, "open": "/desk/portaaltoegang"},
+    {"id": "crm", "titel": "CRM", "omschrijving": "Leads en kansen (Frappe CRM).", "app": "crm", "open": "/crm"},
+    {"id": "helpdesk", "titel": "Helpdesk", "omschrijving": "Meldingen van klanten (Frappe Helpdesk).", "app": "helpdesk", "open": "/helpdesk"},
+    {"id": "service", "titel": "Service en onderhoud", "omschrijving": "Onderhoudscontracten, storingen en werkbonnen op de telefoon.", "gepland": "0.13"}
+   ]
+  },
+  {
+   "id": "vastgoed",
+   "titel": "Vastgoed en beheer",
+   "icoon": "map",
+   "omschrijving": "Van de kaart van Nederland tot de lamp in een ruimte.",
+   "onderdelen": [
+    {
+     "id": "vastgoed", "titel": "Vastgoed", "omschrijving": "Locaties, percelen, gebouwen, bouwlagen, ruimten en installaties.", "altijd": true, "open": "/desk/vastgoed",
+     "onderdelen": [
+      {"id": "kaart", "titel": "Kaart en 3D", "omschrijving": "De kaart, de locatie in 3D en het gebouw van binnen."},
+      {"id": "ifc", "titel": "IFC-model inlezen", "omschrijving": "Ruimten en elementen uit het model, gekoppeld op GlobalId."},
+      {"id": "meetpunten", "titel": "Meetpunten", "omschrijving": "Live meetwaarden bij een ruimte of installatie.", "gepland": "stap 3"},
+      {"id": "keuringen", "titel": "Keuringen en inspecties", "omschrijving": "Keuringen met een vervaldatum en inspecties volgens NEN 2767.", "gepland": "stap 4"}
+     ]
+    },
+    {"id": "installatietechniek", "titel": "Installatietechniek", "omschrijving": "Installaties per adres en artikeldata van de groothandel.", "gepland": "0.13"},
+    {"id": "kwaliteit", "titel": "Kwaliteit en veiligheid", "omschrijving": "Werkplekinspecties, incidenten en certificaten van mensen.", "gepland": "0.16"}
+   ]
+  },
+  {
+   "id": "communicatie",
+   "titel": "Communicatie",
+   "icoon": "mail",
+   "omschrijving": "Mail, chat en bellen, gekoppeld aan het werk.",
+   "onderdelen": [
+    {
+     "id": "e-mail", "titel": "E-mail", "omschrijving": "Postvakken in ERPNext; elke mail bij de klant of het project.", "app": "frappe", "open": "/desk/email-account",
+     "onderdelen": [
+      {"id": "post", "titel": "Post in de werkschermen", "omschrijving": "Lezen, beantwoorden en concepten in Y-Next.", "app": "y_next"},
+      {"id": "mailserver", "titel": "Eigen mailserver koppelen", "omschrijving": "Postvakken van een externe mailserver, en mail vanzelf naar de projectmap.", "app": "openaec_beheer"}
+     ]
+    },
+    {"id": "chat", "titel": "Chat", "omschrijving": "Kanalen en berichten (Raven).", "app": "raven", "open": "/raven"},
+    {"id": "telefonie", "titel": "Telefonie", "omschrijving": "Bellen vanuit een contact (Frappe Telephony).", "app": "telephony"},
+    {"id": "kennisbank", "titel": "Kennisbank", "omschrijving": "Handboeken en werkinstructies (Wiki).", "app": "wiki"}
+   ]
+  },
+  {
+   "id": "documenten",
+   "titel": "Documenten en modellen",
+   "icoon": "files",
+   "omschrijving": "Bestanden, tekeningen en modellen bij het project.",
+   "onderdelen": [
+    {"id": "storage", "titel": "Storage", "omschrijving": "Bestanden in ruimten en mappen, delen met een link.", "app": "openaec_storage"},
+    {"id": "projectmappen", "titel": "Projectmappen", "omschrijving": "Elk project krijgt vanzelf een map.", "app": "openaec_beheer"},
+    {"id": "bim", "titel": "BIM", "omschrijving": "Modellen bekijken en uitwisselen.", "app": "openaec_bim"},
+    {"id": "werkplek", "titel": "Werkplek met tools", "omschrijving": "De OpenAEC-tools in de browser.", "app": "openaec_werkplek"}
+   ]
+  },
+  {
+   "id": "ai",
+   "titel": "AI",
+   "icoon": "sparkles",
+   "omschrijving": "Een assistent die meeleest en voorwerk doet; een mens beslist.",
+   "onderdelen": [
+    {"id": "assistent", "titel": "Assistent", "omschrijving": "Vragen stellen over de eigen administratie en documenten.", "app": "openaec_beheer"},
+    {"id": "ai-werkplek", "titel": "AI in de werkplek", "omschrijving": "AI-sessies in de tools van de werkplek.", "app": "openaec_werkplek"},
+    {"id": "voorboeken", "titel": "De assistent boekt voor", "omschrijving": "Een inkoopfactuur lezen en een boeking voorstellen: project, kostensoort en btw-code.", "gepland": ""},
+    {"id": "nog-te-doen", "titel": "Eén lijst nog te doen", "omschrijving": "Wat op iemand wacht, uit alle onderdelen bij elkaar.", "gepland": ""}
+   ]
+  },
+  {
+   "id": "codes",
+   "titel": "Codes en etiketten",
+   "icoon": "qr-code",
+   "omschrijving": "Scannen in plaats van zoeken.",
+   "onderdelen": [
+    {"id": "streepjescodes", "titel": "Streepjescodes scannen", "omschrijving": "EAN-codes op verpakkingen, in de scanner van het magazijn.", "module": "voorraad"},
+    {"id": "qr-magazijn", "titel": "QR-code op een magazijn of vak", "omschrijving": "Scan de container en de scanner weet waar je staat.", "gepland": ""},
+    {"id": "qr-object", "titel": "QR-code op een installatie of ruimte", "omschrijving": "Scan de sticker en open de installatie met haar keuringen.", "gepland": ""},
+    {"id": "qr-materieel", "titel": "QR-code op materieel", "omschrijving": "Wie heeft het, waar staat het, wanneer is de keuring.", "gepland": "0.15"},
+    {"id": "etiketten", "titel": "Etiketten afdrukken", "omschrijving": "Stickers met een code voor producten zonder streepjescode.", "gepland": ""}
+   ]
+  },
+  {
+   "id": "rapportage",
+   "titel": "Rapportage",
+   "icoon": "chart-column",
+   "omschrijving": "Cijfers over projecten, geld en mensen.",
+   "onderdelen": [
+    {"id": "insights", "titel": "Eigen overzichten", "omschrijving": "Zelf grafieken en tabellen maken op de eigen gegevens (Frappe Insights).", "app": "insights", "open": "/insights"}
+   ]
+  }
+ ]
+}

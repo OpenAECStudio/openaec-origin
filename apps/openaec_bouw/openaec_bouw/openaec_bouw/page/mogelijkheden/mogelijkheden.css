@@ -1,0 +1,34 @@
+/* Mogelijkheden: de boom van alles wat XYZ kan. Takken als vakken, onderdelen ingesprongen naar hun diepte. */
+.mo { display: grid; gap: 16px; }
+.mo-uitleg { max-width: 52rem; margin: 0; color: var(--text-muted); }
+.mo-balk { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.mo-zoek { flex: 1 1 16rem; max-width: 24rem; }
+.mo-keuzes { display: flex; flex-wrap: wrap; gap: 6px; }
+.mo-keuze { padding: 4px 10px; border: 1px solid var(--border-color); border-radius: 999px; background: var(--card-bg); color: var(--text-color); font-size: var(--text-sm); }
+.mo-keuze span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.mo-keuze.mo-gekozen { background: var(--subtle-accent); border-color: var(--primary); }
+.mo-takken { display: grid; grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr)); gap: 16px; align-items: start; }
+@media (max-width: 600px) { .mo-takken { grid-template-columns: 1fr; } }
+.mo-tak { border: 1px solid var(--border-color); border-radius: var(--border-radius-md); background: var(--card-bg); overflow: hidden; }
+.mo-kop { display: flex; gap: 12px; align-items: center; width: 100%; padding: 12px 14px; border: 0; background: none; color: var(--text-color); text-align: left; }
+.mo-kop:hover { background: var(--subtle-fg); }
+.mo-icoon { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--border-radius); background: var(--subtle-accent); }
+.mo-titel { flex: 1; min-width: 0; }
+.mo-titel strong { display: block; font-size: var(--text-lg); }
+.mo-titel small { display: block; color: var(--text-muted); font-size: var(--text-sm); }
+.mo-teller { flex: none; color: var(--text-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mo-lijst { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border-color); }
+.mo-rij { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 8px 14px 8px calc(14px + var(--diepte) * 20px); border-bottom: 1px solid var(--border-color); }
+.mo-rij:last-child { border-bottom: 0; }
+.mo-tekst { min-width: 0; }
+.mo-tekst strong, .mo-tekst a { font-weight: 500; font-size: var(--text-md); }
+.mo-tekst small { display: block; color: var(--text-muted); font-size: var(--text-sm); }
+.mo-tekst .mo-bedrijven { margin-top: 2px; color: var(--text-color); }
+.mo-rij.mo-komt .mo-tekst strong, .mo-rij.mo-uit .mo-tekst strong, .mo-rij.mo-ontbreekt .mo-tekst strong { color: var(--text-muted); }
+.mo-stand { flex: none; display: flex; gap: 8px; align-items: center; }
+.mo-merk { padding: 2px 8px; border-radius: 999px; font-size: var(--text-xs); white-space: nowrap; }
+.mo-merk.mo-aan { background: var(--bg-green); color: var(--text-on-green, var(--text-color)); }
+.mo-merk.mo-uit { background: var(--bg-gray); color: var(--text-on-gray, var(--text-color)); }
+.mo-merk.mo-komt { background: var(--bg-blue); color: var(--text-on-blue, var(--text-color)); }
+.mo-wacht { color: var(--text-muted); font-size: var(--text-sm); }
+.mo-leeg { color: var(--text-muted); }

@@ -1,0 +1,204 @@
+{
+ "actions": [],
+ "creation": "2026-12-03 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-03 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Voorraadproduct",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "field_order": [
+  "productnaam",
+  "artikel",
+  "artikelnaam",
+  "ean",
+  "actief",
+  "kolom_1",
+  "merk",
+  "verpakking",
+  "aantal_per_verpakking",
+  "eenheid",
+  "inkoop",
+  "leverancier",
+  "artikelnummer_leverancier",
+  "kolom_2",
+  "laatste_prijs",
+  "laatste_prijs_op",
+  "sectie_opmerking",
+  "opmerking"
+ ],
+ "fields": [
+  {
+   "fieldname": "productnaam",
+   "fieldtype": "Data",
+   "label": "Productnaam",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Zoals het op de verpakking staat, bijvoorbeeld Spax 4x40 A2 doos 200."
+  },
+  {
+   "fieldname": "artikel",
+   "fieldtype": "Link",
+   "label": "Artikel",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Wat je nodig hebt. Hierop staat de voorraad; een artikel heeft meerdere producten."
+  },
+  {
+   "fieldname": "artikelnaam",
+   "fieldtype": "Data",
+   "label": "Artikelnaam",
+   "fetch_from": "artikel.item_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ean",
+   "fieldtype": "Data",
+   "label": "EAN-code",
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "De streepjescode op de verpakking. Scannen vindt hiermee het product."
+  },
+  {
+   "fieldname": "actief",
+   "fieldtype": "Check",
+   "label": "Actief",
+   "default": "1",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "merk",
+   "fieldtype": "Data",
+   "label": "Merk",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "verpakking",
+   "fieldtype": "Data",
+   "label": "Verpakking",
+   "description": "Bijvoorbeeld doos, koker, emmer."
+  },
+  {
+   "fieldname": "aantal_per_verpakking",
+   "fieldtype": "Float",
+   "label": "Aantal per verpakking",
+   "default": "1",
+   "reqd": 1,
+   "non_negative": 1,
+   "description": "Hoeveel eenheden van het artikel er in één verpakking zitten. Eén scan boekt dit aantal."
+  },
+  {
+   "fieldname": "eenheid",
+   "fieldtype": "Link",
+   "label": "Eenheid van het artikel",
+   "options": "UOM",
+   "fetch_from": "artikel.stock_uom",
+   "read_only": 1
+  },
+  {
+   "fieldname": "inkoop",
+   "fieldtype": "Section Break",
+   "label": "Inkoop"
+  },
+  {
+   "fieldname": "leverancier",
+   "fieldtype": "Link",
+   "label": "Leverancier",
+   "options": "Supplier",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "artikelnummer_leverancier",
+   "fieldtype": "Data",
+   "label": "Artikelnummer bij de leverancier"
+  },
+  {
+   "fieldname": "kolom_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "laatste_prijs",
+   "fieldtype": "Currency",
+   "label": "Laatste inkoopprijs per verpakking"
+  },
+  {
+   "fieldname": "laatste_prijs_op",
+   "fieldtype": "Date",
+   "label": "Prijs van"
+  },
+  {
+   "fieldname": "sectie_opmerking",
+   "fieldtype": "Section Break",
+   "label": "Opmerking"
+  },
+  {
+   "fieldname": "opmerking",
+   "fieldtype": "Small Text",
+   "label": "Opmerking"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Stock Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Stock User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Purchase User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1
+  },
+  {
+   "role": "Magazijnmedewerker",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "title_field": "productnaam",
+ "autoname": "format:VP-{#####}",
+ "search_fields": "productnaam,ean,artikel,merk",
+ "show_title_field_in_link": 1,
+ "track_changes": 1
+}
