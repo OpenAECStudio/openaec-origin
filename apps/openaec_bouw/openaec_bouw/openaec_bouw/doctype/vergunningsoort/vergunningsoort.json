@@ -1,0 +1,113 @@
+{
+ "actions": [],
+ "creation": "2026-12-03 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-03 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Vergunningsoort",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "field_order": [
+  "soortnaam",
+  "categorie",
+  "procedure",
+  "kolom_soort",
+  "bevoegd_gezag",
+  "wkb",
+  "omschrijving"
+ ],
+ "fields": [
+  {
+   "fieldname": "soortnaam",
+   "fieldtype": "Data",
+   "label": "Soort",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "categorie",
+   "fieldtype": "Select",
+   "label": "Categorie",
+   "options": "Omgevingsvergunning\nMelding\nWkb-melding\nOntheffing\nAnders",
+   "default": "Omgevingsvergunning",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "procedure",
+   "fieldtype": "Select",
+   "label": "Procedure",
+   "options": "Regulier\nUitgebreid\nMelding\nGeen termijn",
+   "default": "Regulier",
+   "in_list_view": 1,
+   "description": "De procedure die een nieuwe vergunning van deze soort krijgt. Regulier: beslistermijn 8 weken, eenmaal met 6 weken te verlengen. Uitgebreid: 26 weken."
+  },
+  {
+   "fieldname": "kolom_soort",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bevoegd_gezag",
+   "fieldtype": "Select",
+   "label": "Bevoegd gezag",
+   "options": "\nGemeente\nProvincie\nWaterschap\nOmgevingsdienst\nRijk",
+   "default": "Gemeente"
+  },
+  {
+   "fieldname": "wkb",
+   "fieldtype": "Check",
+   "label": "Wkb (kwaliteitsborger)",
+   "description": "Bouwactiviteit in gevolgklasse 1: bouwmelding en gereedmelding, met een kwaliteitsborger."
+  },
+  {
+   "fieldname": "omschrijving",
+   "fieldtype": "Small Text",
+   "label": "Omschrijving"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "All",
+   "read": 1
+  }
+ ],
+ "autoname": "field:soortnaam",
+ "title_field": "soortnaam",
+ "search_fields": "categorie"
+}

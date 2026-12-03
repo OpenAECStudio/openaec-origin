@@ -4,6 +4,34 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.11.0 (3 december 2026): vergunningen
+
+Ontwerp: `docs/y-en-z-in-xyz.md` (Vergunningen: een nieuw object). De eerste versie van fase 1 van de samenvoeging van
+Y en Z in XYZ: alleen gebouwd en getest op de lokale ontwikkelbench, niet uitgerold.
+
+- **Vergunning** (in de zijbalk, en bij de verbindingen van een project): soort, project, plek uit Vastgoed,
+  aanvrager of opdrachtgever, bevoegd gezag, het nummer van het Omgevingsloket en het zaaknummer, de status, leges
+  met de factuur, notities en bijlagen.
+- **De uiterste beslisdatum** wordt berekend: regulier 8 weken vanaf de ontvangst (eenmaal 6 weken te verlengen),
+  uitgebreid 26 weken, plus de dagen dat de termijn was opgeschort. Wie de datum van het bevoegd gezag anders kent,
+  vult hem zelf in. Het formulier en de lijst tonen hoe lang het nog duurt en wanneer de termijn verstreken is.
+- **Wkb**: bij een soort met een kwaliteitsborger de borger, het borgingsplan, de bouwmelding uiterlijk 4 weken voor
+  de start en de gereedmelding uiterlijk 2 weken voor de ingebruikname.
+- **Voorwaarden uit het besluit** met een termijn en wie het doet; **Taken maken** zet ze als taken in het project.
+  Een taak die klaar is, zet de voorwaarde op gereed.
+- **Termijnen in de agenda**: elke termijn een afspraak voor de verantwoordelijke, die meeschuift als de termijn
+  verandert en weggaat na het besluit. **Meldingen** twee weken, een week en een dag vooraf, op de dag zelf, en als de
+  beslistermijn verstreken is zonder besluit.
+- **De module Vergunningen** (standaard aan) zet veertien soorten als stamgegevens: omgevingsvergunning
+  bouwactiviteit, bouwmelding en gereedmelding Wkb, omgevingsplanactiviteit (ook buitenplans), rijksmonument,
+  milieu, sloopmelding, kap, uitrit, watervergunning, ontheffing, melding activiteit en anders.
+- **Demonstratiebedrijf** (`demo_vergunningen.maak`): de aannemer met vergunningen in elke stand bij zijn lopende
+  werken, en het adviesbureau met een buitenplanse aanvraag voor een opdrachtgever.
+- **Boom van mogelijkheden**: Vergunningen in de tak Projecten.
+
+Nog niet: het scherm van Y (komt met 0.12, als Y op het model gaat), vergunningen in de planning van Z, op de kaart
+van Vastgoed en in het klantenportaal.
+
 ## 0.10.0 (3 december 2026): intranet per bedrijf en huisstijl
 
 Ontwerp: `docs/website-portaal-intranet.md` (website per bedrijf met het klantenportaal en het intranet eronder, en

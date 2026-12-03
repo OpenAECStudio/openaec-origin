@@ -32,6 +32,7 @@
       {"id": "terugkerend", "titel": "Terugkerende taken", "omschrijving": "Taken die elke week, maand of jaar terugkomen."}
      ]
     },
+    {"id": "vergunningen", "titel": "Vergunningen", "omschrijving": "Omgevingsvergunningen, meldingen en ontheffingen per project en plek, met de beslistermijn, voorwaarden als taken en de meldingen van de Wkb.", "module": "vergunningen", "open": "/desk/vergunning"},
     {"id": "onderhanden-werk", "titel": "Onderhanden werk", "omschrijving": "De stand van het onderhanden werk per periode als document.", "altijd": true, "open": "/desk/onderhanden-werk"},
     {"id": "onderaanneming", "titel": "Onderaanneming", "omschrijving": "Wet ketenaansprakelijkheid: verklaring betalingsgedrag, mandagenregister, inkoopcontracten.", "gepland": "0.14"},
     {"id": "projectbewaking", "titel": "Projectbewaking", "omschrijving": "Budget tegen werkelijk en de prognose einde werk.", "gepland": "0.14"}

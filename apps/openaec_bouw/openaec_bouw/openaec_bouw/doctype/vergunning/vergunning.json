@@ -1,0 +1,395 @@
+{
+ "actions": [],
+ "creation": "2026-12-03 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-03 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Vergunning",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "field_order": [
+  "titel",
+  "soort",
+  "status",
+  "kolom_kop",
+  "project",
+  "bedrijf",
+  "verantwoordelijke",
+  "wkb",
+  "sectie_plek",
+  "locatie",
+  "adres",
+  "kolom_plek",
+  "aanvrager",
+  "opdrachtgever",
+  "sectie_gezag",
+  "bevoegd_gezag_soort",
+  "bevoegd_gezag",
+  "kolom_gezag",
+  "zaaknummer_olo",
+  "zaaknummer_gezag",
+  "sectie_procedure",
+  "procedure",
+  "ingediend",
+  "ontvangen",
+  "verlengd",
+  "opgeschort_dagen",
+  "kolom_procedure",
+  "uiterste_beslisdatum",
+  "beslisdatum_handmatig",
+  "besluit",
+  "bekendgemaakt",
+  "onherroepelijk",
+  "sectie_wkb",
+  "kwaliteitsborger",
+  "borgingsplan",
+  "kolom_wkb",
+  "start_bouw",
+  "bouwmelding_uiterlijk",
+  "ingebruikname",
+  "gereedmelding_uiterlijk",
+  "sectie_voorwaarden",
+  "voorwaarden",
+  "sectie_leges",
+  "leges",
+  "kolom_leges",
+  "leges_factuur",
+  "sectie_notities",
+  "notities"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Omschrijving",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Bijvoorbeeld 'Bouw 24 woningen Kadewijk' of 'Kap twee eiken bouwterrein'."
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Link",
+   "label": "Soort",
+   "options": "Vergunningsoort",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "In voorbereiding\nIngediend\nIn behandeling\nAanvulling gevraagd\nVerleend\nVerleend onder voorwaarden\nGeweigerd\nIngetrokken\nBezwaar of beroep",
+   "default": "In voorbereiding",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_kop",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "in_standard_filter": 1,
+   "fetch_from": "project.company",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "verantwoordelijke",
+   "fieldtype": "Link",
+   "label": "Verantwoordelijke",
+   "options": "User",
+   "in_standard_filter": 1,
+   "description": "Krijgt de meldingen over termijnen."
+  },
+  {
+   "fieldname": "wkb",
+   "fieldtype": "Check",
+   "label": "Wkb",
+   "fetch_from": "soort.wkb",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "sectie_plek",
+   "fieldtype": "Section Break",
+   "label": "Waar en voor wie"
+  },
+  {
+   "fieldname": "locatie",
+   "fieldtype": "Link",
+   "label": "Plek",
+   "options": "Location",
+   "description": "De locatie, het perceel of het gebouw uit Vastgoed."
+  },
+  {
+   "fieldname": "adres",
+   "fieldtype": "Data",
+   "label": "Adres"
+  },
+  {
+   "fieldname": "kolom_plek",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "aanvrager",
+   "fieldtype": "Select",
+   "label": "Aanvrager",
+   "options": "Eigen bedrijf\nOpdrachtgever",
+   "default": "Eigen bedrijf"
+  },
+  {
+   "fieldname": "opdrachtgever",
+   "fieldtype": "Link",
+   "label": "Opdrachtgever",
+   "options": "Customer",
+   "depends_on": "eval:doc.aanvrager=='Opdrachtgever'"
+  },
+  {
+   "fieldname": "sectie_gezag",
+   "fieldtype": "Section Break",
+   "label": "Bevoegd gezag"
+  },
+  {
+   "fieldname": "bevoegd_gezag_soort",
+   "fieldtype": "Select",
+   "label": "Soort gezag",
+   "options": "\nGemeente\nProvincie\nWaterschap\nOmgevingsdienst\nRijk",
+   "fetch_from": "soort.bevoegd_gezag",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "bevoegd_gezag",
+   "fieldtype": "Data",
+   "label": "Bevoegd gezag",
+   "description": "Bijvoorbeeld 'Gemeente Zwolle'."
+  },
+  {
+   "fieldname": "kolom_gezag",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "zaaknummer_olo",
+   "fieldtype": "Data",
+   "label": "Nummer Omgevingsloket",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "zaaknummer_gezag",
+   "fieldtype": "Data",
+   "label": "Zaaknummer bevoegd gezag"
+  },
+  {
+   "fieldname": "sectie_procedure",
+   "fieldtype": "Section Break",
+   "label": "Procedure en termijnen"
+  },
+  {
+   "fieldname": "procedure",
+   "fieldtype": "Select",
+   "label": "Procedure",
+   "options": "\nRegulier\nUitgebreid\nMelding\nGeen termijn",
+   "fetch_from": "soort.procedure",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "ingediend",
+   "fieldtype": "Date",
+   "label": "Ingediend"
+  },
+  {
+   "fieldname": "ontvangen",
+   "fieldtype": "Date",
+   "label": "Ontvangen door bevoegd gezag",
+   "description": "De beslistermijn loopt vanaf deze dag. Leeg: de dag van indienen."
+  },
+  {
+   "fieldname": "verlengd",
+   "fieldtype": "Check",
+   "label": "Beslistermijn verlengd",
+   "depends_on": "eval:doc.procedure=='Regulier'",
+   "description": "Eenmaal 6 weken, bij de reguliere procedure."
+  },
+  {
+   "fieldname": "opgeschort_dagen",
+   "fieldtype": "Int",
+   "label": "Dagen opgeschort",
+   "description": "Bijvoorbeeld de tijd dat een aanvulling werd gevraagd."
+  },
+  {
+   "fieldname": "kolom_procedure",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "uiterste_beslisdatum",
+   "fieldtype": "Date",
+   "label": "Uiterste beslisdatum",
+   "read_only_depends_on": "eval:!doc.beslisdatum_handmatig",
+   "in_list_view": 1,
+   "description": "Berekend uit de procedure, de ontvangstdatum, de verlenging en de opschorting."
+  },
+  {
+   "fieldname": "beslisdatum_handmatig",
+   "fieldtype": "Check",
+   "label": "Beslisdatum zelf invullen"
+  },
+  {
+   "fieldname": "besluit",
+   "fieldtype": "Date",
+   "label": "Besluit"
+  },
+  {
+   "fieldname": "bekendgemaakt",
+   "fieldtype": "Date",
+   "label": "Bekendgemaakt"
+  },
+  {
+   "fieldname": "onherroepelijk",
+   "fieldtype": "Date",
+   "label": "Onherroepelijk",
+   "description": "Meestal 6 weken na de bekendmaking, als er geen bezwaar of beroep is."
+  },
+  {
+   "fieldname": "sectie_wkb",
+   "fieldtype": "Section Break",
+   "label": "Wet kwaliteitsborging",
+   "depends_on": "eval:doc.wkb"
+  },
+  {
+   "fieldname": "kwaliteitsborger",
+   "fieldtype": "Link",
+   "label": "Kwaliteitsborger",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "borgingsplan",
+   "fieldtype": "Attach",
+   "label": "Borgingsplan"
+  },
+  {
+   "fieldname": "kolom_wkb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "start_bouw",
+   "fieldtype": "Date",
+   "label": "Start bouw"
+  },
+  {
+   "fieldname": "bouwmelding_uiterlijk",
+   "fieldtype": "Date",
+   "label": "Bouwmelding uiterlijk",
+   "read_only": 1,
+   "description": "4 weken voor de start."
+  },
+  {
+   "fieldname": "ingebruikname",
+   "fieldtype": "Date",
+   "label": "Ingebruikname"
+  },
+  {
+   "fieldname": "gereedmelding_uiterlijk",
+   "fieldtype": "Date",
+   "label": "Gereedmelding uiterlijk",
+   "read_only": 1,
+   "description": "2 weken voor de ingebruikname."
+  },
+  {
+   "fieldname": "sectie_voorwaarden",
+   "fieldtype": "Section Break",
+   "label": "Voorwaarden uit het besluit"
+  },
+  {
+   "fieldname": "voorwaarden",
+   "fieldtype": "Table",
+   "label": "Voorwaarden",
+   "options": "Vergunningvoorwaarde",
+   "description": "Elke voorwaarde met een termijn; met 'Taken maken' wordt het een taak in het project."
+  },
+  {
+   "fieldname": "sectie_leges",
+   "fieldtype": "Section Break",
+   "label": "Leges"
+  },
+  {
+   "fieldname": "leges",
+   "fieldtype": "Currency",
+   "label": "Leges"
+  },
+  {
+   "fieldname": "kolom_leges",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "leges_factuur",
+   "fieldtype": "Link",
+   "label": "Factuur leges",
+   "options": "Purchase Invoice"
+  },
+  {
+   "fieldname": "sectie_notities",
+   "fieldtype": "Section Break",
+   "label": "Notities",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "notities",
+   "fieldtype": "Text Editor",
+   "label": "Notities"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "autoname": "format:VG-{#####}",
+ "title_field": "titel",
+ "show_title_field_in_link": 1,
+ "search_fields": "titel,project,zaaknummer_olo",
+ "track_changes": 1,
+ "make_attachments_public": 0
+}
