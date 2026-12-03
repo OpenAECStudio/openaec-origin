@@ -154,11 +154,12 @@ Vergunningen in het project.
 
 ## Volgorde
 
-Twee fasen. **Fase 1: bouwen bij de voorbeeldklant.** Alles wordt gebouwd en getest op model en klant0, met de
-demogegevens van het demonstratiebedrijf als proef; geen andere omgeving krijgt iets. **Fase 2: uitrollen**, pas als
+Twee fasen. **Fase 1: bouwen bij de voorbeeldklant.** Alles wordt gebouwd en getest op de lokale ontwikkelbench,
+op de lokale klant0 met de demogegevens van het demonstratiebedrijf als proef. Er wordt in fase 1 niets uitgerold,
+ook niet naar klant0 of model op de server; de versies worden wel uitgegeven, maar niet vastgepind in de bench. **Fase 2: uitrollen**, pas als
 fase 1 af is en goedgekeurd: per omgeving, eerst op een kopie.
 
-#### Fase 1: bouwen op klant0
+#### Fase 1: bouwen op de lokale klant0
 
 | Versie | Wat |
 |---|---|
@@ -206,4 +207,4 @@ Besloten op 3 december 2026:
 - **Vergunningen** met de soorten en velden van dit stuk; de module staat standaard aan voor aannemers en
   adviesbureaus, en is bij elk ander profiel aan te zetten.
 
-Er staat niets meer open; 0.11 kan beginnen zodra het bouwen weer mag.
+Er staat niets meer open. Fase 1 wordt alleen lokaal gebouwd, niet uitgerold (besluit 3 december 2026).
