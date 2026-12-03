@@ -123,6 +123,10 @@ Voorstel: A eerst, samen met de koppelingen in 0.10. De module van 0.2 legt de s
 
 ## Y-Next en Z-Next gaan op in XYZ
 
+Besluit 3 december 2026: de samenvoeging gaat nu door, vóór de andere sectoren. Het ontwerp met de volgorde per
+versie (0.11 tot 0.16) en de module Vergunningen staat in `docs/y-en-z-in-xyz.md`; de nummers hieronder schuiven
+daarmee op.
+
 De samenvoeging gaat in stappen, zodat geen klant iets kwijtraakt:
 
 1. **Eén ingang.** De tegel Bouwbedrijf wordt de tegel XYZ; de schermen van Y-Next en Z-Next hangen eronder.
