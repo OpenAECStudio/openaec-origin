@@ -91,7 +91,7 @@ de eigenaar modules aan en uit in Beheer → Inrichting.
 | 0.12 | **XYZ**: Y-Next en Z-Next erin. Y-Next als de werkschermen (projecten, uren, agenda); Z-Next als modules (termijnen en meerwerk, calculatie, planning, terugkerende taken) | Bestaat al; wordt samen de basis van alle sectoren |
 | 0.13 | **Installatietechniek** en **Service en onderhoud** | Eerste sector naast de aannemer |
 | 0.14 | **Onderaanneming** en **Projectbewaking** | Middelgrote en grote aannemers |
-| 0.15 | **Handel en voorraad**, **Materieel** | Handel |
+| 0.15 | **Handel en voorraad**, **Materieel** | Handel. Het magazijn op de bouw met scanner, bestellijst en telronde komt eerder, als eigen module (`docs/voorraad-en-magazijn.md`) |
 | 0.16 | **Concern**, **Kwaliteit en veiligheid** | Grote aannemers |
 | 1.0 | Alle klanten op de app, profielen per sector vast | |
 
