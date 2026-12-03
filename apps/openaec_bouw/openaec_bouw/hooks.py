@@ -68,7 +68,8 @@ override_doctype_class = {"Leave Application": "openaec_bouw.verlofaanvraag.Verl
 # meldingen over de termijnen van vergunningen.
 scheduler_events = {"daily": ["openaec_bouw.personeel.dagelijks", "openaec_bouw.vergunningen.dagelijks", "openaec_bouw.borging.dagelijks"]}
 
-# Kwaliteitsborging: /borging/<sleutel> is het plan voor de kwaliteitsborger (alleen lezen, de sleutel verloopt).
+# Kwaliteitsborging: /borging/<sleutel> is het plan voor de kwaliteitsborger (lezen en beoordelen, de sleutel verloopt);
+# /herstel/<sleutel> is één afwijking voor de onderaannemer, die het herstel meldt (eenmalig).
 # Klantenportaal: /portaal (mijn projecten), /portaal/p/<project> na inloggen, /portaal/l/<sleutel> met een verborgen link.
 # Intranet: /intranet (het bedrijf van de medewerker) en /intranet/b/<naam> voor één bericht.
 website_route_rules = [
@@ -76,4 +77,5 @@ website_route_rules = [
 	{"from_route": "/portaal/l/<sleutel>", "to_route": "portaal/project"},
 	{"from_route": "/intranet/b/<naam>", "to_route": "intranet/bericht"},
 	{"from_route": "/borging/<sleutel>", "to_route": "borging/plan"},
+	{"from_route": "/herstel/<sleutel>", "to_route": "herstel/afwijking"},
 ]

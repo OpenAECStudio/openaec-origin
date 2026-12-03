@@ -17,10 +17,14 @@ frappe.ui.form.on("Borgingsplan", {
 		const model = __("Model");
 		frm.add_custom_button(__("Bouwdelen koppelen"), () => roep(frm, "uit_model", (m) => __("{0} elementen gelezen, {1} momenten gekoppeld", [m.elementen, m.momenten_gekoppeld])), model);
 		frm.add_custom_button(__("Borgingslaag maken"), () => roep(frm, "maak_borgingslaag", (m) => __("Laag met {0} bouwdelen gemaakt", [m.elementen])), model);
+		frm.add_custom_button(__("In 3D"), () => frappe.set_route("borging-3d", frm.doc.name), model);
 		const dossier = __("Dossiers");
 		frm.add_custom_button(__("Dossiers samenstellen"), () => roep(frm, "maak_dossiers", () => __("Dossiers en zip gemaakt")), dossier);
-		frm.add_custom_button(__("Leeslink voor de borger"), () =>
-			roep(frm, "maak_borger_link", (m) => __("Geldig tot {0}", [m.tot])).then((m) => m && frappe.utils.copy_to_clipboard(m.link)), dossier);
+		frm.add_custom_button(__("Link voor de borger"), () =>
+			frappe.confirm(__("Mag de borger via de link ook uitgevoerde momenten goedkeuren of afkeuren? Kies Nee voor alleen lezen."),
+				() => roep(frm, "maak_borger_link", (m) => __("Geldig tot {0}; de link staat op het klembord", [m.tot]), { beoordelen: 1 }).then((m) => m && frappe.utils.copy_to_clipboard(m.link)),
+				() => roep(frm, "maak_borger_link", (m) => __("Leeslink geldig tot {0}; de link staat op het klembord", [m.tot]), { beoordelen: 0 }).then((m) => m && frappe.utils.copy_to_clipboard(m.link))),
+			dossier);
 
 		const d = frm.doc;
 		if (d.momenten) {

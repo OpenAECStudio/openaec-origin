@@ -53,6 +53,7 @@
   "borger_sleutel",
   "borger_link_tot",
   "borger_link",
+  "borger_mag_beoordelen",
   "notities"
  ],
  "fields": [
@@ -375,13 +376,21 @@
    "no_copy": 1
   },
   {
+   "fieldname": "borger_mag_beoordelen",
+   "fieldtype": "Check",
+   "label": "De borger mag via de link beoordelen",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Akkoord of afkeur per uitgevoerd moment; anders alleen lezen"
+  },
+  {
    "fieldname": "notities",
    "fieldtype": "Text Editor",
    "label": "Notities"
   }
  ],
  "links": [],
- "modified": "2026-12-04 11:00:00.000000",
+ "modified": "2026-12-04 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "name": "Borgingsplan",

@@ -318,11 +318,24 @@ De wet, als checklist in XYZ:
   afwijkingen, een klein IFCX-model, de laag, de dossiers en een leeslink; en een renovatie die buiten de Wkb valt en
   vrijwillig wordt geborgd.
 
+### In het veld (0.13.1)
+
+- **De borger beoordeelt via de link**: per uitgevoerd moment akkoord of afkeur met een opmerking, zonder account;
+  afkeur wordt een afwijking van de borger, elk oordeel komt in het logboek. Bij het maken van de link kies je lezen
+  of beoordelen.
+- **De onderaannemer meldt herstel** via een eenmalige herstellink bij een afwijking: wat er gedaan is en een foto of
+  pdf (hoogstens 8 MB). Sluiten blijft aan de aannemer, of aan de borger als hij de afwijking meldde.
+- **Op de telefoon** (scherm van Y, pagina Borging): de open momenten van de uitvoerder, en per moment een foto met de
+  camera, een meting of een opmerking, met tijd, plek en wie. Een foto wordt ook een bouwfoto van het project (niet
+  gedeeld met de klant). Klaar zet het moment op uitgevoerd als het bewijs compleet is.
+- **Borging in 3D** (`/desk/borging-3d/<plan>`): het model met elk bouwdeel in de kleur van zijn stand; klikken toont
+  de momenten en afwijkingen. Vormen uit IFCX (`usd::usdgeom::mesh` met `usd::xformop`) of IFC. Momenten met een
+  bouwnummer horen bij de bouwdelen van die woning als het model de woning in de naam heeft.
+
 ### Nog niet gebouwd (volgende stappen)
 
-- Akkoord of afkeur door de borger via de link (nu alleen lezen); onderaannemer die herstel meldt zonder account.
-- Vastleggen in het veld vanuit het scherm van Y (telefoon, offline), met de bouwfoto als bewijs en QR per plek.
-- De laag kleuren in de 3D-viewer; IDS-controle van het model; het as-built model in het dossier.
+- Offline vastleggen op de telefoon (nu nodig: verbinding), QR per plek.
+- IDS-controle van het model; het as-built model in het dossier.
 - Proces-verbaal van oplevering met handtekeningen; overdracht naar Vastgoed en beheer.
 - Koppelingen met de KiK-tool en WKI (KYP/CHEPP); indienen via het Omgevingsloket.
 - Open afwijkingen als vast agendapunt in de bouwvergadering.

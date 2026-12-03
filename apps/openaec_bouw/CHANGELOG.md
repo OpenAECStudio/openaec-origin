@@ -4,6 +4,19 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.13.1 (4 december 2026): borging in het veld
+
+- **De kwaliteitsborger beoordeelt via de link**: akkoord of afkeur per uitgevoerd moment, zonder account; afkeur wordt
+  een afwijking van de borger; elk oordeel in het logboek. De link is te maken voor lezen of beoordelen.
+- **Herstellink voor de onderaannemer**: eenmalig, zonder account, met foto of pdf als bewijs; de afwijking gaat naar
+  hersteld.
+- **Op de telefoon** (scherm van Y): `veld_momenten` en `leg_vast` voor foto, meting en opmerking met tijd en plek;
+  een foto wordt ook een bouwfoto van het project.
+- **Borging in 3D**: een eigen pagina die het model kleurt naar de stand per bouwdeel, met de momenten bij een klik;
+  vormen uit IFCX en IFC. Koppelen per woning als het model de woning in de naam heeft.
+- Demo: het model met blokvormen voor alle twaalf woningen, een link voor de borger die mag beoordelen, en een
+  herstellink bij de open afwijking.
+
 ## 0.13.0 (4 december 2026): kwaliteitsborging (Wkb)
 
 Ontwerp en onderzoek: `docs/y-en-z-in-xyz.md` (Kwaliteitsborging). Fase 1: alleen lokaal gebouwd en getest, niet

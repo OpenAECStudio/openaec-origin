@@ -1,0 +1,39 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<div style="max-width:640px;margin:0 auto">
+{% if geen_toegang %}
+	<h2>{{ _("Deze link is niet geldig of verlopen") }}</h2>
+	<p>{{ _("Het herstel is misschien al gemeld. Vraag de aannemer om een nieuwe link.") }}</p>
+{% else %}
+	<h2>{{ afwijking.omschrijving }}</h2>
+	<p class="text-muted">{{ project }}{% if adres %} · {{ adres }}{% endif %} · {{ _(afwijking.bouwdeel or "") }}</p>
+	<p><b>{{ _("Ernst") }}:</b> {{ _(afwijking.ernst) }} · <b>{{ _("Hersteld uiterlijk") }}:</b> {{ frappe.format(afwijking.uiterlijk, {"fieldtype": "Date"}) }}</p>
+	{% if afwijking.toelichting %}<p>{{ afwijking.toelichting }}</p>{% endif %}
+	<form id="herstel" style="margin-top:16px">
+		<label>{{ _("Wat is er hersteld?") }}</label>
+		<textarea class="form-control" name="herstel" rows="3" required></textarea>
+		<label style="margin-top:12px">{{ _("Foto of document als bewijs") }}</label>
+		<input class="form-control" type="file" name="bestand" accept="image/*,application/pdf" capture="environment" required>
+		<button class="btn btn-primary" style="margin-top:16px" type="submit">{{ _("Herstel melden") }}</button>
+	</form>
+	<p id="klaar" style="display:none;margin-top:16px" class="text-success"><b>{{ _("Dank je. Het herstel is gemeld; de aannemer controleert het.") }}</b></p>
+{% endif %}
+</div>
+<script>
+const formulier = document.getElementById("herstel");
+formulier && formulier.addEventListener("submit", (e) => {
+	e.preventDefault();
+	const bestand = formulier.bestand.files[0];
+	if (!bestand) return;
+	if (bestand.size > 8 * 1024 * 1024) { alert("{{ _('Het bestand is groter dan 8 MB') }}"); return; }
+	const lezer = new FileReader();
+	lezer.onload = () => {
+		formulier.querySelector("button").disabled = true;
+		frappe.call({ method: "openaec_bouw.borging.meld_herstel", args: { sleutel: "{{ sleutel }}", herstel: formulier.herstel.value, bestandsnaam: bestand.name, inhoud: lezer.result } })
+			.then(() => { formulier.style.display = "none"; document.getElementById("klaar").style.display = "block"; })
+			.catch(() => (formulier.querySelector("button").disabled = false));
+	};
+	lezer.readAsDataURL(bestand);
+});
+</script>
+{% endblock %}

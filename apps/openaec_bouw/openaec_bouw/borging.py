@@ -148,7 +148,9 @@ def bijgewerkt(doc) -> None:
 		werk_stand_bij(plan)
 	if doc.doctype == "Borgingsmoment" and doc.status == "Afgekeurd" and not frappe.db.exists("Borgingsafwijking", {"moment": doc.name}):
 		frappe.get_doc({"doctype": "Borgingsafwijking", "plan": doc.plan, "moment": doc.name, "omschrijving": _kort(_("Afgekeurd: {0}").format(doc.omschrijving)),
-			"bouwdeel": doc.bouwdeel, "ernst": "Hoog", "gemeld_door": doc.controle_door, "verantwoordelijke": doc.medewerker}).insert()
+			"bouwdeel": doc.bouwdeel, "ernst": "Hoog", "gemeld_door": doc.flags.gemeld_door or doc.controle_door, "verantwoordelijke": doc.medewerker,
+			"toelichting": doc.opmerking_borger if doc.flags.gemeld_door == "Kwaliteitsborger" else None,
+			"ifc_globalid": (doc.ifc_globalids or "").split("\n")[0].strip() or None}).insert(ignore_permissions=True)
 
 
 def weg(doc) -> None:
@@ -446,9 +448,10 @@ def _in_zip(z, url: str, pad: str) -> None:
 
 
 @frappe.whitelist(methods=["POST"])
-def maak_borger_link(plan: str, uren: int = 72) -> dict:
-	"""Een link waarmee de kwaliteitsborger zonder account het plan, de stand, het bewijs en de afwijkingen leest. Hij
-	verloopt na `uren`; een nieuwe link maakt de oude ongeldig."""
+def maak_borger_link(plan: str, uren: int = 72, beoordelen: int = 1) -> dict:
+	"""Een link waarmee de kwaliteitsborger zonder account het plan, de stand, het bewijs en de afwijkingen leest, en
+	(met `beoordelen`) uitgevoerde momenten goed- of afkeurt. Hij verloopt na `uren`; een nieuwe link maakt de oude
+	ongeldig."""
 	import secrets
 
 	doc = frappe.get_doc("Borgingsplan", plan)
@@ -456,7 +459,7 @@ def maak_borger_link(plan: str, uren: int = 72) -> dict:
 	sleutel = secrets.token_urlsafe(24)
 	tot = frappe.utils.add_to_date(now_datetime(), hours=cint(uren) or 72)
 	link = frappe.utils.get_url(f"/borging/{sleutel}")
-	frappe.db.set_value("Borgingsplan", plan, {"borger_sleutel": sleutel, "borger_link_tot": tot, "borger_link": link}, update_modified=False)
+	frappe.db.set_value("Borgingsplan", plan, {"borger_sleutel": sleutel, "borger_link_tot": tot, "borger_link": link, "borger_mag_beoordelen": cint(beoordelen)}, update_modified=False)
 	return {"link": link, "tot": str(tot)}
 
 
@@ -635,20 +638,29 @@ def uit_model(plan: str) -> dict:
 	if not doc.model:
 		frappe.throw(_("Hang eerst het bouwmodel (IFC of IFCX) aan het plan"))
 	elementen = lees_elementen(_bestand(doc.model)[1])
-	per_klasse: dict[str, list[str]] = {}
+	per_klasse: dict[str, list[dict]] = {}
 	for e in elementen:
 		k = {"IfcWallStandardCase": "IfcWall", "IfcSlabStandardCase": "IfcSlab", "IfcStairFlight": "IfcStair"}.get(e["klasse"], e["klasse"])
 		if e["globalid"]:
-			per_klasse.setdefault(k, []).append(e["globalid"])
+			per_klasse.setdefault(k, []).append(e)
 	risico_klassen = {r.risico: [k.strip() for k in (r.ifc_klasse or "").split(",") if k.strip()] for r in doc.risicos}
+	momenten = frappe.get_all("Borgingsmoment", filters={"plan": plan}, fields=["name", "ifc_klasse", "risico", "bouwnummer"])
+	# Herkent het model de woningen (in de naam: "woning 5" of "bouwnummer 5")? Dan alleen de bouwdelen van die woning.
+	per_woning = any(_van_woning(e, m.bouwnummer) for m in momenten if m.bouwnummer for e in elementen)
 	gekoppeld = 0
-	for m in frappe.get_all("Borgingsmoment", filters={"plan": plan}, fields=["name", "ifc_klasse", "risico"]):
+	for m in momenten:
 		klassen = risico_klassen.get(m.risico) or ([m.ifc_klasse] if m.ifc_klasse else [])
-		ids = [g for k in klassen for g in per_klasse.get(k, [])]
+		ids = [e["globalid"] for k in klassen for e in per_klasse.get(k, []) if not (per_woning and m.bouwnummer) or _van_woning(e, m.bouwnummer)]
 		if ids:
 			frappe.db.set_value("Borgingsmoment", m.name, "ifc_globalids", "\n".join(dict.fromkeys(ids)))
 			gekoppeld += 1
-	return {"elementen": len(elementen), "momenten_gekoppeld": gekoppeld, "klassen": {k: len(v) for k, v in sorted(per_klasse.items())}}
+	return {"elementen": len(elementen), "momenten_gekoppeld": gekoppeld, "per_woning": per_woning, "klassen": {k: len(v) for k, v in sorted(per_klasse.items())}}
+
+
+def _van_woning(element: dict, nummer: str | None) -> bool:
+	import re
+
+	return bool(nummer) and bool(re.search(rf"\b(woning|bouwnummer|bnr)\s*{re.escape(str(nummer))}\b", element.get("naam") or "", re.I))
 
 
 def _status_element(momenten: list, afwijkingen: int) -> str:
@@ -728,3 +740,250 @@ def _pad_bij(gid: str) -> str:
 	import uuid
 
 	return str(uuid.UUID(int=getal))
+
+
+# --- de stand in 3D ------------------------------------------------------------------------------------------------
+
+KLEUR = {"gepland": "#9aa5b1", "gedaan": "#4e79a7", "akkoord": "#2e9d5b", "afgekeurd": "#d1453b", "afwijking": "#f28e2b"}
+
+
+def _maal(m, p):
+	return [m[0][0] * p[0] + m[1][0] * p[1] + m[2][0] * p[2] + m[3][0], m[0][1] * p[0] + m[1][1] * p[1] + m[2][1] * p[2] + m[3][1],
+		m[0][2] * p[0] + m[1][2] * p[1] + m[2][2] * p[2] + m[3][2]]
+
+
+def vormen_ifcx(tekst: str) -> list[dict]:
+	"""De vormen per element uit een IFCX-bestand: de meshes (`usd::usdgeom::mesh`) van het element en zijn delen, met
+	de verschuivingen (`usd::xformop`) onderweg. Een element is een knoop met een IFC-klasse die geen plek is."""
+	from openaec_bouw.ifc import globalid
+
+	knopen: dict[str, dict] = {}
+	for laag in json.loads(tekst).get("data") or []:
+		k = knopen.setdefault(laag["path"], {"attributes": {}, "children": {}})
+		k["attributes"].update(laag.get("attributes") or {})
+		k["children"].update(laag.get("children") or {})
+	plek = {"IfcProject", "IfcSite", "IfcBuilding", "IfcBuildingStorey", "IfcSpace"}
+
+	def klasse(pad):
+		return ((knopen.get(pad) or {}).get("attributes", {}).get("bsi::ifc::class") or {}).get("code")
+
+	def verzamel(pad, matrix, p, i, diepte=0):
+		k = knopen.get(pad)
+		if not k or diepte > 32:
+			return
+		m = (k["attributes"].get("usd::xformop") or {}).get("transform")
+		if m:
+			matrix = m if matrix is None else [[sum(m[r][x] * matrix[x][c] for x in range(4)) for c in range(4)] for r in range(4)]
+		mesh = k["attributes"].get("usd::usdgeom::mesh")
+		if mesh and mesh.get("points") and mesh.get("faceVertexIndices"):
+			begin = len(p) // 3
+			for punt in mesh["points"]:
+				p.extend(_maal(matrix, punt) if matrix else punt)
+			i.extend(begin + n for n in mesh["faceVertexIndices"])
+		for kind in k["children"].values():
+			if not (klasse(kind) and klasse(kind) not in plek):  # een ander element tekent zichzelf
+				verzamel(kind, matrix, p, i, diepte + 1)
+
+	uit = []
+	for pad, k in knopen.items():
+		code = klasse(pad)
+		if not code or code in plek:
+			continue
+		p, i = [], []
+		verzamel(pad, None, p, i)
+		if p:
+			gid = (k["attributes"].get("openaec::ifc4") or {}).get("globalId") or globalid(pad)
+			uit.append({"id": gid, "klasse": code, "naam": k["attributes"].get("bsi::ifc::prop::Name") or "", "p": [round(x, 4) for x in p], "i": i})
+	return uit
+
+
+@frappe.whitelist()
+def borging_3d(plan: str) -> dict:
+	"""Het model van een plan in 3D met per bouwdeel de stand: de vormen, de kleur en de momenten."""
+	frappe.has_permission("Borgingsplan", "read", doc=plan, throw=True)
+	doc = frappe.get_doc("Borgingsplan", plan)
+	if not doc.model:
+		return {"dingen": [], "fout": _("Er hangt nog geen model aan dit plan")}
+	tekst = _bestand(doc.model)[1]
+	if tekst.lstrip().startswith("{"):
+		dingen = vormen_ifcx(tekst)
+	else:
+		from openaec_bouw import ifc_vorm
+
+		dingen = [{"id": d["id"], "klasse": _ifc_naam(d["klasse"]), "naam": "", "p": d["p"], "i": d["i"]} for d in ifc_vorm.vormen(tekst)["dingen"]]
+	momenten = frappe.get_all("Borgingsmoment", filters={"plan": plan}, fields=["name", "omschrijving", "status", "bouwnummer", "gepland", "ifc_globalids"])
+	open_af = frappe.get_all("Borgingsafwijking", filters={"plan": plan, "status": ("in", OPEN_AFWIJKING)}, fields=["name", "omschrijving", "ifc_globalid", "moment"])
+	per: dict[str, list] = {}
+	for m in momenten:
+		for gid in (m.ifc_globalids or "").split():
+			per.setdefault(gid, []).append(m)
+	stand = {}
+	for d in dingen:
+		lijst = per.get(d["id"])
+		if not lijst:
+			continue
+		namen = {m.name for m in lijst}
+		af = [a for a in open_af if a.ifc_globalid == d["id"] or a.moment in namen]
+		status = _status_element(lijst, len(af))
+		stand[d["id"]] = {"status": status, "kleur": KLEUR[status],
+			"momenten": [{"name": m.name, "omschrijving": m.omschrijving, "status": m.status, "bouwnummer": m.bouwnummer} for m in lijst],
+			"afwijkingen": [{"name": a.name, "omschrijving": a.omschrijving} for a in af]}
+	return {"plan": doc.name, "titel": doc.titel, "dingen": dingen, "stand": stand, "kleuren": KLEUR}
+
+
+# --- de kwaliteitsborger via de link: akkoord en afkeur ------------------------------------------------------------
+
+
+def _plan_of_fout(sleutel: str):
+	doc = plan_bij_sleutel(sleutel)
+	if not doc:
+		raise frappe.PermissionError(_("Deze link is niet geldig of verlopen"))
+	if not doc.borger_mag_beoordelen:
+		raise frappe.PermissionError(_("Met deze link kun je alleen lezen"))
+	return doc
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+def borger_oordeel(sleutel: str, moment: str, oordeel: str, opmerking: str | None = None) -> dict:
+	"""De kwaliteitsborger keurt een uitgevoerd moment goed of af, zonder account. Afkeur wordt een afwijking die de
+	borger meldde. Wie het deed, staat in de opmerking en in het logboek van het moment."""
+	plan = _plan_of_fout(sleutel)
+	if oordeel not in ("Akkoord", "Afgekeurd"):
+		frappe.throw(_("Kies akkoord of afgekeurd"))
+	m = frappe.get_doc("Borgingsmoment", moment)
+	if m.plan != plan.name:
+		raise frappe.PermissionError(_("Dit moment hoort niet bij dit plan"))
+	if m.status not in ("Uitgevoerd", "Akkoord", "Afgekeurd"):
+		frappe.throw(_("Dit moment is nog niet uitgevoerd"))
+	tekst = (opmerking or "").strip()[:500]
+	m.flags.ignore_permissions = True
+	m.opmerking_borger = tekst or m.opmerking_borger
+	if oordeel == "Akkoord":
+		m.update({"akkoord_borger": 1, "akkoord_op": today(), "status": "Akkoord"})
+	else:
+		m.update({"akkoord_borger": 0, "status": "Afgekeurd"})
+		m.flags.gemeld_door = "Kwaliteitsborger"
+	m.save(ignore_permissions=True)
+	m.add_comment("Comment", _("Kwaliteitsborger via de link ({0}): {1}{2}").format(plan.kwaliteitsborger or "-", _(oordeel), f" — {tekst}" if tekst else ""))
+	return {"moment": m.name, "status": m.status}
+
+
+# --- de onderaannemer via een herstellink ----------------------------------------------------------------------------
+
+TOEGESTAAN = {"image/jpeg", "image/png", "image/webp", "image/heic", "application/pdf"}
+MAX_BESTAND = 8 * 1024 * 1024
+
+
+@frappe.whitelist(methods=["POST"])
+def maak_herstellink(afwijking: str, uren: int = 168) -> dict:
+	"""Een link waarmee de onderaannemer (zonder account) deze ene afwijking ziet en het herstel meldt, met foto."""
+	import secrets
+
+	doc = frappe.get_doc("Borgingsafwijking", afwijking)
+	doc.check_permission("write")
+	sleutel = secrets.token_urlsafe(24)
+	tot = frappe.utils.add_to_date(now_datetime(), hours=cint(uren) or 168)
+	link = frappe.utils.get_url(f"/herstel/{sleutel}")
+	frappe.db.set_value("Borgingsafwijking", afwijking, {"herstel_sleutel": sleutel, "herstel_link_tot": tot, "herstel_link": link}, update_modified=False)
+	return {"link": link, "tot": str(tot)}
+
+
+def afwijking_bij_sleutel(sleutel: str):
+	if not sleutel or len(sleutel) < 20:
+		return None
+	naam = frappe.db.get_value("Borgingsafwijking", {"herstel_sleutel": sleutel}, "name")
+	if not naam:
+		return None
+	doc = frappe.get_doc("Borgingsafwijking", naam)
+	if not doc.herstel_link_tot or frappe.utils.get_datetime(doc.herstel_link_tot) < now_datetime():
+		return None
+	return doc
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+def meld_herstel(sleutel: str, herstel: str, bestandsnaam: str | None = None, inhoud: str | None = None) -> dict:
+	"""De onderaannemer meldt het herstel: wat er gedaan is en een foto of document (base64, hoogstens 8 MB). De
+	afwijking gaat naar hersteld; sluiten blijft aan de aannemer (en bij een afwijking van de borger aan de borger)."""
+	import base64
+	import mimetypes
+
+	doc = afwijking_bij_sleutel(sleutel)
+	if not doc:
+		raise frappe.PermissionError(_("Deze link is niet geldig of verlopen"))
+	if doc.status in ("Hersteld", "Gesloten"):
+		frappe.throw(_("Het herstel is al gemeld"))
+	herstel = (herstel or "").strip()[:1000]
+	if not herstel or not inhoud:
+		frappe.throw(_("Beschrijf het herstel en voeg een foto of document toe"))
+	soort = mimetypes.guess_type(bestandsnaam or "")[0]
+	if soort not in TOEGESTAAN:
+		frappe.throw(_("Alleen een foto (jpg, png, webp, heic) of een pdf"))
+	data = base64.b64decode(inhoud.split(",", 1)[-1], validate=True)
+	if len(data) > MAX_BESTAND:
+		frappe.throw(_("Het bestand is groter dan 8 MB"))
+	f = frappe.get_doc({"doctype": "File", "file_name": f"herstel-{doc.name}-{frappe.scrub(bestandsnaam)[-40:]}", "attached_to_doctype": "Borgingsafwijking",
+		"attached_to_name": doc.name, "is_private": 1, "content": data}).insert(ignore_permissions=True)
+	doc.update({"herstel": herstel, "herstel_bewijs": f.file_url, "status": "Hersteld"})
+	doc.save(ignore_permissions=True)
+	doc.add_comment("Comment", _("Herstel gemeld via de herstellink ({0})").format(doc.onderaannemer or "-"))
+	# De link is eenmalig: na de melding vervalt hij.
+	frappe.db.set_value("Borgingsafwijking", doc.name, {"herstel_sleutel": None, "herstel_link_tot": None}, update_modified=False)
+	return {"afwijking": doc.name, "status": doc.status}
+
+
+# --- in het veld (het scherm van Y) ----------------------------------------------------------------------------------
+
+
+@frappe.whitelist()
+def veld_momenten(project: str | None = None, alles: int = 0) -> list[dict]:
+	"""De momenten voor de telefoon: wat open staat, het eerst geplande bovenaan. Zonder `alles` alleen die van de
+	gebruiker (als uitvoerder) en die zonder uitvoerder."""
+	frappe.has_permission("Borgingsmoment", "read", throw=True)
+	filters = {"status": ("in", ("Gepland", "Afgekeurd"))}
+	if project:
+		filters["project"] = project
+	momenten = frappe.get_list("Borgingsmoment", filters=filters,
+		fields=["name", "omschrijving", "plan", "project", "bouwdeel", "bouwnummer", "fase", "gepland", "status", "bewijs", "aantal_bewijs", "eis", "stoppunt", "medewerker"],
+		order_by="gepland asc", limit_page_length=200)
+	if not cint(alles):
+		ik = frappe.db.get_value("Employee", {"user_id": frappe.session.user}, "name")
+		momenten = [m for m in momenten if not m.medewerker or m.medewerker == ik]
+	namen = {p.name: p.project_name for p in frappe.get_all("Project", filters={"name": ("in", list({m.project for m in momenten if m.project}) or [""])}, fields=["name", "project_name"])}
+	for m in momenten:
+		m.project_naam = namen.get(m.project) or m.project
+		m.aantal = frappe.db.count("Borgingswaarneming", {"parent": m.name, "parenttype": "Borgingsmoment", "soort": ("!=", "Opmerking")})
+	return momenten
+
+
+@frappe.whitelist(methods=["POST"])
+def leg_vast(moment: str, soort: str = "Foto", omschrijving: str | None = None, meetwaarde=None, eenheid: str | None = None,
+		voldoet: str = "Ja", breedte=None, lengte=None, bestandsnaam: str | None = None, inhoud: str | None = None, klaar: int = 0) -> dict:
+	"""Een waarneming vanuit het veld: een foto of document (base64), een meting, met de plek. Met `klaar` gaat het
+	moment naar uitgevoerd (als het bewijs compleet is; anders zegt het wat er ontbreekt). Een foto wordt ook een
+	bouwfoto van het project, niet gedeeld met de klant."""
+	import base64
+	import mimetypes
+
+	m = frappe.get_doc("Borgingsmoment", moment)
+	m.check_permission("write")
+	bestand, bouwfoto = None, None
+	if inhoud:
+		data = base64.b64decode(inhoud.split(",", 1)[-1], validate=True)
+		if len(data) > MAX_BESTAND:
+			frappe.throw(_("Het bestand is groter dan 8 MB"))
+		if mimetypes.guess_type(bestandsnaam or "")[0] not in TOEGESTAAN:
+			frappe.throw(_("Alleen een foto (jpg, png, webp, heic) of een pdf"))
+		f = frappe.get_doc({"doctype": "File", "file_name": f"{m.name}-{frappe.scrub(bestandsnaam)[-40:]}", "attached_to_doctype": "Borgingsmoment",
+			"attached_to_name": m.name, "is_private": 1, "content": data}).insert()
+		bestand = f.file_url
+		if soort == "Foto" and m.project:
+			bouwfoto = frappe.get_doc({"doctype": "Bouwfoto", "project": m.project, "datum": today(), "foto": bestand, "gedeeld": 0,
+				"bijschrift": _kort(f"{m.omschrijving}{' — ' + m.bouwnummer if m.bouwnummer else ''}: {omschrijving or ''}")}).insert().name
+	m.append("waarnemingen", {"soort": soort, "omschrijving": omschrijving, "meetwaarde": flt(meetwaarde) if meetwaarde not in (None, "") else None,
+		"eenheid": eenheid, "eis": m.eis if soort == "Meting" else None, "voldoet": voldoet if voldoet in ("Ja", "Nee", "n.v.t.") else "Ja",
+		"bestand": bestand, "bouwfoto": bouwfoto, "datum": now_datetime(), "door": frappe.session.user,
+		"breedte": flt(breedte) or None, "lengte": flt(lengte) or None})
+	if cint(klaar):
+		m.status = "Afgekeurd" if any(w.voldoet == "Nee" for w in m.waarnemingen) else "Uitgevoerd"
+	m.save()
+	return {"moment": m.name, "status": m.status, "aantal": len(m.waarnemingen)}
