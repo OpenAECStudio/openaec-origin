@@ -123,9 +123,10 @@ Voorstel: A eerst, samen met de koppelingen in 0.10. De module van 0.2 legt de s
 
 ## Y-Next en Z-Next gaan op in XYZ
 
-Besluit 3 december 2026: de samenvoeging gaat nu door, vóór de andere sectoren. Het ontwerp met de volgorde per
-versie (0.11 tot 0.16) en de module Vergunningen staat in `docs/y-en-z-in-xyz.md`; de nummers hieronder schuiven
-daarmee op.
+Besluit 3 december 2026: de samenvoeging gaat nu door, vóór de andere sectoren. De gegevens worden één model in
+XYZ; Y en Z houden elk hun eigen scherm op die gegevens. Eerst wordt alles op klant0 gebouwd, daarna pas uitgerold.
+Het ontwerp met de volgorde per versie (0.11 tot 0.16) en de module Vergunningen staat in `docs/y-en-z-in-xyz.md`;
+de nummers hieronder schuiven daarmee op, en waar de stappen hieronder ervan afwijken, geldt het ontwerp.
 
 De samenvoeging gaat in stappen, zodat geen klant iets kwijtraakt:
 
