@@ -51,13 +51,18 @@ doc_events = {
 	},
 	"Purchase Invoice": {"validate": "openaec_bouw.sepa.vul_g_bedrag"},
 	"Sales Invoice": {"validate": "openaec_bouw.sepa.controleer_g_verkoop"},
+	"Task": {"on_update": "openaec_bouw.vergunningen.taak_bijgewerkt"},
 }
+
+# Bij een project: de vergunningen onder de verbindingen.
+override_doctype_dashboards = {"Project": "openaec_bouw.vergunningen.project_dashboard"}
 
 # Verlof in uren: de verlofaanvraag slaat voor die soorten de controles in dagen over.
 override_doctype_class = {"Leave Application": "openaec_bouw.verlofaanvraag.Verlofaanvraag"}
 
-# Opbouw aan het eind van de maand, verval, contracten en cao-periodes bijwerken, kalenders een jaar vooruit.
-scheduler_events = {"daily": ["openaec_bouw.personeel.dagelijks"]}
+# Opbouw aan het eind van de maand, verval, contracten en cao-periodes bijwerken, kalenders een jaar vooruit; de
+# meldingen over de termijnen van vergunningen.
+scheduler_events = {"daily": ["openaec_bouw.personeel.dagelijks", "openaec_bouw.vergunningen.dagelijks"]}
 
 # Klantenportaal: /portaal (mijn projecten), /portaal/p/<project> na inloggen, /portaal/l/<sleutel> met een verborgen link.
 # Intranet: /intranet (het bedrijf van de medewerker) en /intranet/b/<naam> voor één bericht.

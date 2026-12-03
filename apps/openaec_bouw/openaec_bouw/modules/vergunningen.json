@@ -1,0 +1,177 @@
+{
+ "id": "vergunningen",
+ "titel": "Vergunningen",
+ "omschrijving": "Omgevingsvergunningen, meldingen en ontheffingen bij een project en een plek: zaaknummer, bevoegd gezag, procedure met de uiterste beslisdatum, status, voorwaarden die taken worden, leges, en de bouwmelding en gereedmelding van de Wkb. Termijnen in de agenda en als melding. Zet de soorten als stamgegevens. Aanvragen blijft in het Omgevingsloket.",
+ "standaard": true,
+ "versie": 1,
+ "records": [
+  {
+   "doctype": "Vergunningsoort",
+   "naam": "Omgevingsvergunning bouwactiviteit",
+   "velden": {
+    "soortnaam": "Omgevingsvergunning bouwactiviteit",
+    "categorie": "Omgevingsvergunning",
+    "procedure": "Regulier",
+    "bevoegd_gezag": "Gemeente",
+    "wkb": 0,
+    "omschrijving": "Bouwen waarvoor een vergunning nodig is: de technische toets aan het Besluit bouwwerken leefomgeving (gevolgklasse 2 en 3, of buiten de Wkb)."
+   }
+  },
+  {
+   "doctype": "Vergunningsoort",
+   "naam": "Bouwmelding Wkb",
+   "velden": {
+    "soortnaam": "Bouwmelding Wkb",
+    "categorie": "Wkb-melding",
+    "procedure": "Melding",
+    "bevoegd_gezag": "Gemeente",
+    "wkb": 1,
+    "omschrijving": "Gevolgklasse 1 onder de Wet kwaliteitsborging: de bouwmelding uiterlijk 4 weken voor de start, met de kwaliteitsborger en het borgingsplan."
+   }
+  },
+  {
+   "doctype": "Vergunningsoort",
+   "naam": "Gereedmelding Wkb",
+   "velden": {
+    "soortnaam": "Gereedmelding Wkb",
+    "categorie": "Wkb-melding",
+    "procedure": "Melding",
+    "bevoegd_gezag": "Gemeente",
+    "wkb": 1,
+    "omschrijving": "Gevolgklasse 1: de gereedmelding met het dossier bevoegd gezag, uiterlijk 2 weken voor de ingebruikname."
+   }
+  },
+  {
+   "doctype": "Vergunningsoort",
+   "naam": "Omgevingsplanactiviteit",
+   "velden": {
+    "soortnaam": "Omgevingsplanactiviteit",
+    "categorie": "Omgevingsvergunning",
+    "procedure": "Regulier",
+    "bevoegd_gezag": "Gemeente",
+    "wkb": 0,
+    "omschrijving": "Bouwen of gebruiken in strijd met het omgevingsplan. Bij een buitenplanse activiteit kan de uitgebreide procedure gelden."
+   }
+  },
+  {
+   "doctype": "Vergunningsoort",
+   "naam": "Omgevingsplanactiviteit buitenplans",
+   "velden": {
+    "soortnaam": "Omgevingsplanactiviteit buitenplans",
+    "categorie": "Omgevingsvergunning",
+    "procedure": "Uitgebreid",
+    "bevoegd_gezag": "Gemeente",
+    "wkb": 0,
+    "omschrijving": "Een buitenplanse omgevingsplanactiviteit met de uitgebreide procedure (26 weken)."
+   }
+  },
+  {
+   "doctype": "Vergunningsoort",
+   "naam": "Rijksmonumentenactiviteit",
+   "velden": {
+    "soortnaam": "Rijksmonumentenactiviteit",
+    "categorie": "Omgevingsvergunning",
+    "procedure": "Regulier",
+    "bevoegd_gezag": "Gemeente",
+    "wkb": 0,
+    "omschrijving": "Wijzigen, slopen of verstoren van een rijksmonument."
+   }
+  },
+  {
+   "doctype": "Vergunningsoort",
+   "naam": "Milieubelastende activiteit",
+   "velden": {
+    "soortnaam": "Milieubelastende activiteit",
+    "categorie": "Omgevingsvergunning",
+    "procedure": "Regulier",
+    "bevoegd_gezag": "Omgevingsdienst",
+    "wkb": 0,
+    "omschrijving": "Een vergunningplichtige milieubelastende activiteit; vaak behandeld door de omgevingsdienst."
+   }
+  },
+  {
+   "doctype": "Vergunningsoort",
+   "naam": "Sloopmelding",
+   "velden": {
+    "soortnaam": "Sloopmelding",
+    "categorie": "Melding",
+    "procedure": "Melding",
+    "bevoegd_gezag": "Gemeente",
+    "wkb": 0,
+    "omschrijving": "Slopen met meer dan 10 m³ sloopafval of met asbest: melden uiterlijk 4 weken voor de start."
+   }
+  },
+  {
+   "doctype": "Vergunningsoort",
+   "naam": "Kapvergunning",
+   "velden": {
+    "soortnaam": "Kapvergunning",
+    "categorie": "Omgevingsvergunning",
+    "procedure": "Regulier",
+    "bevoegd_gezag": "Gemeente",
+    "wkb": 0,
+    "omschrijving": "Vellen van houtopstand, volgens het omgevingsplan of de bomenverordening."
+   }
+  },
+  {
+   "doctype": "Vergunningsoort",
+   "naam": "Uitrit",
+   "velden": {
+    "soortnaam": "Uitrit",
+    "categorie": "Omgevingsvergunning",
+    "procedure": "Regulier",
+    "bevoegd_gezag": "Gemeente",
+    "wkb": 0,
+    "omschrijving": "Een uitweg maken of veranderen."
+   }
+  },
+  {
+   "doctype": "Vergunningsoort",
+   "naam": "Watervergunning",
+   "velden": {
+    "soortnaam": "Watervergunning",
+    "categorie": "Omgevingsvergunning",
+    "procedure": "Regulier",
+    "bevoegd_gezag": "Waterschap",
+    "wkb": 0,
+    "omschrijving": "Werken in of bij een waterkering of watergang, of grondwater onttrekken (bemaling)."
+   }
+  },
+  {
+   "doctype": "Vergunningsoort",
+   "naam": "Ontheffing",
+   "velden": {
+    "soortnaam": "Ontheffing",
+    "categorie": "Ontheffing",
+    "procedure": "Geen termijn",
+    "bevoegd_gezag": "Gemeente",
+    "wkb": 0,
+    "omschrijving": "Bijvoorbeeld voor werken buiten de vaste tijden, geluid, of een bouwkeet of kraan op de openbare weg."
+   }
+  },
+  {
+   "doctype": "Vergunningsoort",
+   "naam": "Melding activiteit",
+   "velden": {
+    "soortnaam": "Melding activiteit",
+    "categorie": "Melding",
+    "procedure": "Melding",
+    "bevoegd_gezag": "Gemeente",
+    "wkb": 0,
+    "omschrijving": "Een meldingsplichtige activiteit, zoals een informatieplicht of melding uit het omgevingsplan."
+   }
+  },
+  {
+   "doctype": "Vergunningsoort",
+   "naam": "Anders",
+   "velden": {
+    "soortnaam": "Anders",
+    "categorie": "Anders",
+    "procedure": "Geen termijn",
+    "bevoegd_gezag": "",
+    "wkb": 0,
+    "omschrijving": "Wat in geen van de andere soorten past."
+   }
+  }
+ ]
+}

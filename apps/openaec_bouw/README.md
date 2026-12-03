@@ -16,6 +16,8 @@ Versies: `CHANGELOG.md`.
 - Met de module **Rustig menu** aan: een navigatie zonder productie, voorraad, activa en dergelijke.
 - Met de module **Voorraad en magazijn** aan (staat standaard uit): producten met een streepjescode, de scanner op
   `/magazijn`, een magazijn bij een project en het werkscherm met wat er ligt en wat het waard is.
+- Met de module **Vergunningen** aan (staat standaard aan): vergunningen, meldingen en ontheffingen per project en
+  plek, de uiterste beslisdatum, de meldingen van de Wkb, termijnen in de agenda en voorwaarden als taken.
 
 ## Modules
 
