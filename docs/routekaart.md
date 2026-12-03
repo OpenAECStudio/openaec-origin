@@ -88,7 +88,7 @@ de eigenaar modules aan en uit in Beheer → Inrichting.
 | 0.9 | **De assistent boekt voor**: inkoopfactuur lezen en een boeking voorstellen (project, kostensoort, btw-code); één lijst "nog te doen" | Hier zit het verschil met een gewoon boekhoudpakket |
 | 0.10 | **Koppelingen**: Exact Online, AFAS en Twinfield (stamgegevens en journaalposten heen en terug), en de loonkoppeling | Een klant hoeft zijn pakket niet op dag één te vervangen |
 | 0.11 | **Beheer → Inrichting** met profielen per sector, en **Uren en verlof** (weekstaat, goedkeuren, doorbelasten; het verlof zelf zit in 0.6) | |
-| 0.12 | **XYZ**: Y-Next en Z-Next erin. Y-Next als de werkschermen (projecten, uren, agenda); Z-Next als modules (termijnen en meerwerk, calculatie, planning, terugkerende taken) | Bestaat al; wordt samen de basis van alle sectoren |
+| 0.12 | **XYZ**: de gegevens van Y-Next en Z-Next in het model van XYZ; Y en Z houden elk hun eigen scherm op die gegevens. Eerst gebouwd op klant0, daarna uitgerold (`docs/y-en-z-in-xyz.md`) | Bestaat al; wordt samen de basis van alle sectoren |
 | 0.13 | **Installatietechniek** en **Service en onderhoud** | Eerste sector naast de aannemer |
 | 0.14 | **Onderaanneming** en **Projectbewaking** | Middelgrote en grote aannemers |
 | 0.15 | **Handel en voorraad**, **Materieel** | Handel. Het magazijn op de bouw met scanner, bestellijst en telronde komt eerder, als eigen module (`docs/voorraad-en-magazijn.md`) |
@@ -122,6 +122,11 @@ Twee wegen, met een groot verschil in werk en risico.
 Voorstel: A eerst, samen met de koppelingen in 0.10. De module van 0.2 legt de structuur klaar die voor beide nodig is.
 
 ## Y-Next en Z-Next gaan op in XYZ
+
+Besluit 3 december 2026: de samenvoeging gaat nu door, vóór de andere sectoren. De gegevens worden één model in
+XYZ; Y en Z houden elk hun eigen scherm op die gegevens. Eerst wordt alles op klant0 gebouwd, daarna pas uitgerold.
+Het ontwerp met de volgorde per versie (0.11 tot 0.16) en de module Vergunningen staat in `docs/y-en-z-in-xyz.md`;
+de nummers hieronder schuiven daarmee op, en waar de stappen hieronder ervan afwijken, geldt het ontwerp.
 
 De samenvoeging gaat in stappen, zodat geen klant iets kwijtraakt:
 

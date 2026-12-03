@@ -1,0 +1,210 @@
+# Y en Z gaan op in XYZ: één app, één model
+
+Stand 3 december 2026. Ontwerp, nog niet gebouwd. Besluit van de eigenaar op 3 december 2026: de gegevens van
+Y-Next en Z-Next gaan op in XYZ, zodat er één datamodel is. Alles wat Y en Z aanvullend op ERPNext bijhouden, komt in
+XYZ; ook nieuwe onderwerpen zoals vergunningen worden een object in dat ene model.
+
+Aangevuld dezelfde dag: **de schermen blijven apart.** Y houdt zijn eigen scherm, Z krijgt een eigen scherm; beide
+werken op dezelfde gegevens van XYZ. En **eerst wordt het helemaal gebouwd bij de voorbeeldklant** (klant0, het
+demonstratiebedrijf); pas als het daar af is, gaat het naar de andere omgevingen. Dat kost ontwikkeltijd, en die
+krijgt het.
+
+Dit stuk bouwt op drie eerdere: `docs/voorstel-xyz.md` (wat XYZ is), `docs/velden-harmonisatie.md` (welk veld blijft
+en welk vervalt) en `docs/routekaart.md` (de volgorde van de sectoren). Wat daar al besloten is, staat hier niet
+opnieuw; dit stuk gaat over **hoe** de drie apps één worden, zonder dat een klant iets kwijtraakt.
+
+## Waar we nu staan
+
+| | X: `openaec_bouw` | Y: `y_next` | Z: `z_next` |
+|---|---|---|---|
+| Wat | Inrichting en Nederlandse administratie, modules, voorraad, vastgoed, portaal, intranet | De werkschermen: projecten, uren, agenda, post, berichten, offertes, facturen, rapporten | Aannemersmaatwerk: planning, calculatie, termijnstaten, bouwdagboek, projectbewaking, Bouw7 |
+| Versie | 0.10.0 | 0.41.0 | 0.1.0 |
+| Bron | openaec-xyz | Y-app-ERPNext (Foundation), tak `brainstorm`; hier alleen het gebouwde resultaat | openaec-xyz |
+| Eigen doctypes | ruim 30 | 17 | 46, waarvan 9 kindtabellen |
+| Eigen velden op ERPNext | enkele tientallen, in code | ruim 30, in code | 357, als fixture |
+| Gedrag | Python | Python (api, rechten, berichten) en een React-app van ruim 50 schermen | Server Scripts en Client Scripts |
+| Draait op | klant0, model | elke omgeving met ERPNext | twee omgevingen: die van OpenAEC Studio en die van één klant |
+
+Twee dingen maken het samenvoegen meer dan code verplaatsen:
+
+- **Z en Frappe HR passen niet samen.** De 93 velden van Z op het bedrijf vullen de tabel van `Company`; Frappe HR,
+  dat XYZ altijd meebrengt, past er dan niet meer bij. XYZ kan dus niet op een omgeving met Z voordat het bedrijf
+  is leeggemaakt.
+- **Er staan echte gegevens in.** Bij één klant staan bijna honderd projecten in Z; elke omgeving met ERPNext gebruikt Y. Een stap die
+  gegevens verplaatst, gaat per omgeving, na een back-up, en eerst op een kopie.
+
+## Het einde: wat er na de samenvoeging is
+
+Twee lagen: **één model eronder, aparte schermen erboven.**
+
+- **Eén model**: alle doctypes, eigen velden, rechten en bedrijfsregels in `openaec_bouw` (de technische naam blijft
+  tot een eigen hernoemstap; voor de klant heet het XYZ). Elk begrip één keer, met één naam, zonder voorvoegsel van
+  X, Y of Z. Waar ERPNext het begrip al heeft, is het dat van ERPNext. Wat een omgeving niet gebruikt, staat uit als
+  module.
+- **Het scherm van Y** blijft het scherm van Y: de React-app met zijn eigen adres (`/y-next`), tegel, Android- en
+  desktopvorm. Het leest en schrijft voortaan de doctypes van XYZ in plaats van eigen doctypes. `y_next` wordt een
+  app met alleen het scherm en zijn api, zonder eigen gegevens.
+- **Het scherm van Z** komt er nieuw bij: een eigen werkscherm voor het aannemersmaatwerk (planning, bouwdagboek,
+  termijnstaten, calculatie, projectbewaking), met een eigen adres en tegel. Wat Z nu in het bureaublad doet, verhuist
+  daarheen. `z_next` wordt net als Y een app met alleen het scherm.
+- **Het scherm van X** blijft wat het is: het bureaublad van ERPNext met de werkruimten van XYZ, de portalen en het
+  intranet. Voor de beheerder en de boekhouder.
+- **Wat in twee schermen voorkomt is één record.** Een project, een uur, een planitem of een vergunning die in Y wordt
+  gemaakt, staat meteen in Z en in het bureaublad, en andersom. Geen kopieën, geen koppeling tussen de schermen.
+- **De boom van mogelijkheden** (`/desk/mogelijkheden`) toont alles als onderdelen van XYZ, met per onderdeel in welk
+  scherm het te zien is.
+
+## Hoe code en gegevens verhuizen
+
+### Doctypes verhuizen zonder dat de gegevens bewegen
+
+Een doctype hoort bij een module, een module bij een app. Verhuizen is: het doctype in de code van `openaec_bouw`
+zetten, met een module van die app, en op de omgeving een patch die `DocType.module` en de Module Def omzet. De tabel
+in de database blijft dezelfde; er wordt geen rij gekopieerd. Daarna kan de oude app van de site af met "alleen uit de
+lijst van apps halen", zonder `uninstall-app`, want die zou de tabellen wissen.
+
+### Namen: de voorvoegsels gaan eraf
+
+Voorstel: in dezelfde stap krijgt elk doctype een naam zonder X, Y of Z (`frappe.rename_doc("DocType", ...)` in een
+patch; dat hernoemt de tabel en alle verwijzingen). Een paar voorbeelden:
+
+| Nu | Wordt |
+|---|---|
+| `Zapp Planitem`, `Zapp Planitem Medewerker` | `Planitem`, `Planitem Medewerker` |
+| `Zapp Dagboekdag`, `Zapp Dagboekweek` | `Bouwdagboek`, `Mandagenregister` |
+| `Zapp Termijnstaat`, `Zapp Termijn` | `Termijnstaat`, `Termijn` |
+| `Z App Bewakingscode` (met hoofdstuk en object) | `Bewakingscode` |
+| `Zapp Klacht` | `Klacht` |
+| `Y Bericht`, `Y Onkosten`, `Y Km Registratie` | `Bericht`, `Onkosten`, `Kilometerregistratie` |
+| `Y Next Setting` | onderdeel van de instellingen van XYZ |
+
+Wat in `docs/velden-harmonisatie.md` al een standaard van ERPNext krijgt (`Zapp Uurtarief` wordt `Activity Cost`,
+`Zapp Contacturenlog` wordt `Timesheet`, de offerte-sjablonen worden `Terms and Conditions`), wordt niet hernoemd maar
+overgezet: een patch maakt de standaardrecords en het oude doctype vervalt na de overgang.
+
+De schermen van Y en Z verwijzen naar doctypes op naam. Die verwijzingen gaan in dezelfde versie mee; een test in
+elk scherm bewaakt dat er geen oude naam achterblijft.
+
+### Velden: van fixture naar code, en van het bedrijf af
+
+- De 357 velden van Z volgen `docs/velden-harmonisatie.md`: naar een standaardveld, naar een eigen doctype, naar
+  Bedrijfsinstellingen (bestaat al, met `neem_z_over`), of naar een klantmodule.
+- Wat blijft, staat in code (`create_custom_fields` bij elke migratie), zoals X en Y het al doen, met één voorvoegsel
+  voor alles wat XYZ op ERPNext zet. Geen fixtures meer.
+- Server Scripts en Client Scripts van Z worden Python en gewone JavaScript van de app. Een script dat alleen voor
+  één klant werkt, gaat naar de klantmodule.
+
+### De schermen
+
+- **Y** houdt zijn React-app (`packages/frontend`, met Android en de desktopvorm). De api van Y (`y_next/api`) gaat
+  over op de doctypes van XYZ; de schermen zelf veranderen alleen waar een naam of veld verandert. `y_next` hangt
+  daarna af van `openaec_bouw` (`required_apps`) en heeft zelf geen doctypes meer.
+- **Z** krijgt een eigen werkscherm, gebouwd zoals dat van Y (dezelfde bouwstenen, een eigen adres en tegel). Per
+  module komt er een stuk bij: planning, bouwdagboek en mandagenregister, termijnen en meerwerk, calculatie,
+  projectbewaking. Tot een stuk er is, opent het onderdeel het formulier in het bureaublad; er gaat niets verloren.
+- **Gedeelde bouwstenen** (inloggen, huisstijl, lijsten, de projectkiezer) staan één keer en worden door beide
+  schermen gebruikt, zodat Y en Z er hetzelfde uitzien zonder dezelfde code twee keer.
+
+### Klantmodules
+
+Wat maar één klant gebruikt, is een klantmodule: een module zoals elke andere, die alleen op die omgeving aan staat.
+De eerste is **Bouw7** (de koppeling, de vier doctypes, de `custom_bouw7_*`-velden), daarna de map in Dropbox en de
+velden van de overgang uit een ander boekhoudpakket. Klantmodules staan niet in de boom van mogelijkheden van andere
+omgevingen.
+
+## Vergunningen: een nieuw object
+
+Vergunningen zijn het eerste onderwerp dat meteen in het ene model komt. Ze horen bij het project en bij de plek
+(Vastgoed en beheer), en een bouwbedrijf, een adviesbureau en een beheerder gebruiken ze alle drie.
+
+### Het doctype `Vergunning`
+
+| Veld | Wat |
+|---|---|
+| Soort | Omgevingsvergunning (bouwactiviteit, omgevingsplanactiviteit, milieu, monument), sloopmelding, melding Wkb (bouwmelding, gereedmelding), kapvergunning, uitrit, ontheffing, melding activiteit, anders. Lijst als stamgegeven, uit te breiden |
+| Project, locatie, gebouw | Waarvoor de vergunning is: het project, en de plek uit Vastgoed (locatie of gebouw) |
+| Aanvrager, bevoegd gezag | Wie aanvraagt (het bedrijf of de opdrachtgever) en bij wie: gemeente, provincie, waterschap, omgevingsdienst |
+| Zaaknummer | Het nummer van het Omgevingsloket en dat van het bevoegd gezag |
+| Procedure | Regulier (beslistermijn 8 weken, eenmaal 6 weken te verlengen) of uitgebreid (26 weken) |
+| Data | Ingediend, ontvangen, uiterste beslisdatum (berekend, aan te passen bij verlenging of opschorting), besluit, bekendgemaakt, onherroepelijk |
+| Status | In voorbereiding, ingediend, in behandeling, aanvulling gevraagd, verleend, verleend onder voorwaarden, geweigerd, ingetrokken, bezwaar of beroep |
+| Voorwaarden | Kindtabel: elke voorwaarde uit het besluit met een termijn en wie het doet (bijvoorbeeld "constructieve berekening twee weken voor start"); wordt een taak in het project |
+| Leges | Bedrag en de factuur (inkoop) |
+| Documenten | De aanvraag, het besluit en de bijlagen in de projectmap in Storage (`Vergunningen/<soort>`) |
+| Kwaliteitsborger | Voor de Wkb: de kwaliteitsborger en het borgingsplan; bouwmelding minstens 4 weken voor de start, gereedmelding minstens 2 weken voor ingebruikname |
+
+### Wat het doet
+
+- **Termijnen bewaken.** De uiterste beslisdatum en de termijnen van voorwaarden komen in de agenda en in Vandaag; een
+  melding vooraf, en een melding als de beslistermijn verstrijkt zonder besluit.
+- **In de planning.** Een vergunning kan een voorwaarde zijn voor de start van een planitem: zolang ze niet verleend
+  is, kleurt het planitem.
+- **Op de kaart.** Op het werkscherm Vastgoed staan de vergunningen per locatie en gebouw, met hun stand.
+- **In het portaal.** Het bedrijf kan de stand delen met de klant (zoals mijlpalen), standaard niet.
+- **De assistent** kan een besluit lezen en de voorwaarden als regels voorstellen; een mens bevestigt.
+
+Wat er niet in zit: indienen bij het Omgevingsloket. Dat loket heeft geen open koppeling voor indieners; aanvragen
+blijft daar, de vergunning in XYZ houdt bij wat er gebeurt.
+
+### Waar het staat
+
+Een module **Vergunningen** in de tak Projecten van de boom (standaard aan voor aannemers en adviesbureaus), met de
+soorten als stamgegevens. Het werkscherm: een lijst over alle projecten met wat binnenkort verloopt, en een tabblad
+Vergunningen in het project.
+
+## Volgorde
+
+Twee fasen. **Fase 1: bouwen bij de voorbeeldklant.** Alles wordt gebouwd en getest op de lokale ontwikkelbench,
+op de lokale klant0 met de demogegevens van het demonstratiebedrijf als proef. Er wordt in fase 1 niets uitgerold,
+ook niet naar klant0 of model op de server; de versies worden wel uitgegeven, maar niet vastgepind in de bench. **Fase 2: uitrollen**, pas als
+fase 1 af is en goedgekeurd: per omgeving, eerst op een kopie.
+
+#### Fase 1: bouwen op de lokale klant0
+
+| Versie | Wat |
+|---|---|
+| 0.11 | **Vergunningen** als module in het model, met de demogegevens; meteen in het bureaublad en in het scherm van Y |
+| 0.12 | **Y op het model**: de doctypes van Y in `openaec_bouw`, namen zonder voorvoegsel; de api en het scherm van Y op die doctypes; `y_next` zonder eigen doctypes |
+| 0.13 | **Het bedrijf leeg en Z naar standaard**: de velden van Z naar Bedrijfsinstellingen en standaardvelden, de Nederlandse administratie op de namen van X; Frappe HR blijft passen |
+| 0.14 | **Z op het model**, per module: planning, bouwdagboek en mandagenregister, termijnen en meerwerk, calculatie en offerte, projectbewaking met bewakingscodes. Bouw7 als klantmodule |
+| 0.15 | **Het scherm van Z**, per module, op dezelfde gegevens; Y en Z delen hun bouwstenen |
+| 0.16 | **De demo compleet**: het demonstratiebedrijf vult Y, Z en X met dezelfde projecten, zodat op klant0 te zien is dat het één model is; opruimen van Server Scripts en oude doctypes |
+
+Op klant0 staan Y en Z nu niet met eigen gegevens; daar wordt het model dus gebouwd zonder overzetting. De patches
+die gegevens van een bestaande omgeving omzetten, worden in fase 1 wel geschreven en getest: op een kopie van
+klant0 met de oude Y en Z en de demogegevens erin.
+
+#### Fase 2: uitrollen naar de andere omgevingen
+
+Pas na fase 1. Volgorde: openaec-studio, dan de omgevingen met alleen Y, en de omgeving met Z als laatste, na een
+proef op een kopie van zijn gegevens. Elke omgeving volgt de stappen hieronder.
+
+De routekaart schuift daarmee op: Installatietechniek, Onderaanneming en de andere sectoren komen na fase 1, en
+bouwen dan op het ene model. `docs/routekaart.md` wordt in de PR van 0.11 bijgewerkt.
+
+### Een omgeving overzetten
+
+1. Back-up van de site, en dezelfde stap eerst op een kopie van de site.
+2. De nieuwe versie van XYZ erop (`install-app` als hij er nog niet stond, anders migreren).
+3. De patches van de versie: doctypes omzetten, hernoemen, velden overzetten. Elke patch controleert achteraf: zoveel
+   rijen voor, zoveel na, en stopt met een melding als het niet klopt.
+4. De oude app uit de lijst van de site.
+5. Nalopen met een vaste lijst per omgeving: aantal projecten, facturen, uren, planitems; de schermen van Y, Z en X openen;
+   het foutenlogboek.
+
+Een omgeving met alleen Y (de meeste) krijgt in fase 2 XYZ voor het eerst. XYZ vult alleen aan: een bestaand
+rekeningschema, bestaande btw-sjablonen en stamgegevens blijven zoals ze zijn. Dat wordt per omgeving gecontroleerd
+op de kopie, voordat het bij de klant gebeurt.
+
+## Wat jij moet beslissen
+
+Besloten op 3 december 2026:
+
+- Schermen apart (Y, Z, X), gegevens één model; eerst alles op klant0, dan uitrollen.
+- **De bron van het scherm van Y** blijft in de repo Y-app-ERPNext van de Foundation; alleen de doctypes verhuizen
+  naar openaec-xyz. Het scherm van Z komt in openaec-xyz.
+- **De namen zonder voorvoegsel**, zoals in de tabel hierboven.
+- **Vergunningen** met de soorten en velden van dit stuk; de module staat standaard aan voor aannemers en
+  adviesbureaus, en is bij elk ander profiel aan te zetten.
+
+Er staat niets meer open. Fase 1 wordt alleen lokaal gebouwd, niet uitgerold (besluit 3 december 2026).
