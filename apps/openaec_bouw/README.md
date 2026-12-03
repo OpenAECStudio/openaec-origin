@@ -42,6 +42,23 @@ Een module is een bestand in `openaec_bouw/modules/<id>.json`:
 
 `"vereist": ["hrms"]` op de module: de module zet pas iets als die apps op de omgeving staan.
 
+## De boom van mogelijkheden (`openaec_bouw.mogelijkheden`)
+
+Modules zijn het deel dat aan en uit kan; de app is groter dan dat. `openaec_bouw/mogelijkheden.json` is de kaart van
+alles: takken met onderdelen, en onderdelen met onderdelen. Het scherm `/desk/mogelijkheden` tekent hem met de stand
+op de omgeving.
+
+```json
+{"id": "magazijn", "titel": "Voorraad en magazijn", "omschrijving": "...", "module": "voorraad",
+ "per_bedrijf": "voorraadbeheer", "open": "/desk/magazijn",
+ "onderdelen": [{"id": "telronde", "titel": "Telronde", "omschrijving": "...", "gepland": "stap 3"}]}
+```
+
+Een onderdeel heeft hoogstens één bron: `module` (een module van deze app), `altijd` (zit in de app), `app` (een
+andere app op de omgeving) of `gepland` (de versie of stap, of leeg). Zonder bron volgt het zijn ouder. `per_bedrijf`
+is een vinkje in de Bedrijfsinstellingen, `open` is waar het te vinden is. Wie iets aan de app toevoegt, zet het hier
+in de boom; elke module moet erin hangen (`tests/test_mogelijkheden.py`).
+
 ## Regels van de lader (`openaec_bouw.profiel`)
 
 - **Alleen aanvullen.** Een record dat er al staat, blijft zoals het is.

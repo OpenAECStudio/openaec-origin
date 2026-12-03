@@ -4,7 +4,20 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
-## 0.9.0 (3 december 2026): voorraad en magazijn, stap 1
+## 0.9.0 (3 december 2026): voorraad en magazijn, stap 1, en de boom van mogelijkheden
+
+**Mogelijkheden** (`/desk/mogelijkheden`, bovenaan in de zijbalk). XYZ wordt een grote app; dit scherm is de kaart
+ervan. Alles wat de app kan staat in takken (Bedrijf en inrichting, Projecten, Financiën, Personeel, Voorraad en
+inkoop, Klanten, Vastgoed en beheer, Communicatie, Documenten en modellen, AI, Codes en etiketten, Rapportage), en een
+onderdeel kan zelf weer onderdelen hebben. Per onderdeel staat of het aan staat, uit staat, niet op deze omgeving
+staat, of nog komt (met de versie of de stap). Een beheerder zet modules hier aan en uit; zoeken en kiezen op Aan,
+Uit en Komt nog. De boom staat in `openaec_bouw/mogelijkheden.json`: een onderdeel is een module van de app, zit er
+altijd in, komt uit een andere app op de omgeving (Y-Next, Storage, CRM, de assistent), of is gepland. Bij een
+onderdeel dat per bedrijf aan of uit kan, staat bij welke bedrijven het aan staat. Een nieuw onderdeel van de app
+krijgt een regel in dit bestand; de test bewaakt dat elke module in de boom hangt. `mogelijkheden.staat_aan(pad)`
+vraagt het vanuit code.
+
+**Voorraad en magazijn, stap 1.**
 
 Ontwerp: `docs/voorraad-en-magazijn.md`. Een module die een omgeving zelf aanzet (ERPNext → Voorraad → Overzicht
 magazijnen, of `profiel.zet_module`); uit verandert er niets.
