@@ -197,14 +197,13 @@ op de kopie, voordat het bij de klant gebeurt.
 
 ## Wat jij moet beslissen
 
-Besloten op 3 december 2026: schermen apart (Y, Z, X), gegevens één model; eerst alles op klant0, dan uitrollen.
+Besloten op 3 december 2026:
 
-Nog open:
+- Schermen apart (Y, Z, X), gegevens één model; eerst alles op klant0, dan uitrollen.
+- **De bron van het scherm van Y** blijft in de repo Y-app-ERPNext van de Foundation; alleen de doctypes verhuizen
+  naar openaec-xyz. Het scherm van Z komt in openaec-xyz.
+- **De namen zonder voorvoegsel**, zoals in de tabel hierboven.
+- **Vergunningen** met de soorten en velden van dit stuk; de module staat standaard aan voor aannemers en
+  adviesbureaus, en is bij elk ander profiel aan te zetten.
 
-1. **Waar de bron van het scherm van Y staat**: in de repo Y-app-ERPNext van de Foundation (zoals nu), of naast het
-   model en het scherm van Z in openaec-xyz. Voorstel: het scherm blijft in zijn eigen repo, omdat het een eigen
-   scherm blijft; alleen de doctypes verhuizen.
-2. **De namen zonder voorvoegsel** (de tabel hierboven), of de oude namen houden en alleen de module verhuizen.
-   Voorstel: hernoemen, nu het nog op een handvol omgevingen staat.
-3. **Vergunningen**: of de lijst soorten en velden klopt, en of de module standaard aan staat voor elke omgeving of
-   alleen voor aannemers en adviesbureaus.
+Er staat niets meer open; 0.11 kan beginnen zodra het bouwen weer mag.
