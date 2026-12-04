@@ -208,8 +208,8 @@ def adres(doc) -> str | None:
 	"""Het adres van het bouwwerk: dat van de bouwmelding, anders dat van het project."""
 	if doc.vergunning and (a := frappe.db.get_value("Vergunning", doc.vergunning, "adres")):
 		return a
-	if doc.project and frappe.get_meta("Project").has_field("custom_address"):
-		return frappe.db.get_value("Project", doc.project, "custom_address")
+	if doc.project:
+		return frappe.db.get_value("Project", doc.project, "xyz_adres")
 	return None
 
 

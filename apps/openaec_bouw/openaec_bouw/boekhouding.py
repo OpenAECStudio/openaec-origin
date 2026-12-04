@@ -1,8 +1,8 @@
 """De Nederlandse laag op de boekhouding van ERPNext.
 
-- Elke grootboekrekening krijgt een **RGS-code** (veld `rgs_code` op Account). Rapporten en de auditfile lezen die
+- Elke grootboekrekening krijgt een **RGS-code** (veld `xyz_rgs_code` op Account). Rapporten en de auditfile lezen die
   code, niet de naam van de rekening: een klant mag zijn schema dus aanpassen.
-- Elk btw-sjabloon krijgt een **btw-code** (veld `btw_code`), die zegt in welke rubriek van de aangifte het hoort.
+- Elk btw-sjabloon krijgt een **btw-code** (veld `xyz_btw_code`), die zegt in welke rubriek van de aangifte het hoort.
 - Een nieuw bedrijf krijgt het eigen rekeningschema `data/rekeningschema.json` (Nederlands, voor een bouwbedrijf),
   met de standaardrekeningen van het bedrijf erbij.
 
@@ -72,7 +72,7 @@ def _velden() -> dict:
 	def code(soort: str) -> dict:
 		keuzes = [c for c in BTW_CODES if c.startswith(soort)]
 		return {
-			"fieldname": "btw_code",
+			"fieldname": "xyz_btw_code",
 			"label": "Btw-code",
 			"fieldtype": "Select",
 			"options": "\n" + "\n".join(keuzes),
@@ -83,7 +83,7 @@ def _velden() -> dict:
 	return {
 		"Account": [
 			{
-				"fieldname": "rgs_code",
+				"fieldname": "xyz_rgs_code",
 				"label": "RGS-code",
 				"fieldtype": "Data",
 				"insert_after": "account_type",
@@ -94,14 +94,14 @@ def _velden() -> dict:
 		"Purchase Taxes and Charges Template": [code("I")],
 		"Company": [
 			{
-				"fieldname": "kvk_nummer",
+				"fieldname": "xyz_kvk_nummer",
 				"label": "KvK-nummer",
 				"fieldtype": "Data",
 				"insert_after": "tax_id",
 				"description": "Acht cijfers. Staat op de UBL-factuur.",
 			},
 			{
-				"fieldname": "g_rekening",
+				"fieldname": "xyz_g_rekening",
 				"label": "G-rekening",
 				"fieldtype": "Link",
 				"options": "Bank Account",
@@ -111,23 +111,23 @@ def _velden() -> dict:
 		],
 		"Supplier": [
 			{
-				"fieldname": "g_rekening_iban",
+				"fieldname": "xyz_g_rekening_iban",
 				"label": "IBAN G-rekening",
 				"fieldtype": "Data",
 				"insert_after": "tax_id",
 				"description": "De geblokkeerde rekening van de onderaannemer (Wet ketenaansprakelijkheid).",
 			},
 			{
-				"fieldname": "g_percentage",
+				"fieldname": "xyz_g_percentage",
 				"label": "Naar de G-rekening (%)",
 				"fieldtype": "Percent",
-				"insert_after": "g_rekening_iban",
+				"insert_after": "xyz_g_rekening_iban",
 				"description": "Afgesproken deel van het factuurbedrag zonder btw. Vult het G-bedrag op een nieuwe inkoopfactuur.",
 			},
 		],
 		"Purchase Invoice": [
 			{
-				"fieldname": "g_bedrag",
+				"fieldname": "xyz_g_bedrag",
 				"label": "Naar de G-rekening",
 				"fieldtype": "Currency",
 				"options": "currency",
@@ -136,10 +136,10 @@ def _velden() -> dict:
 				"description": "Dit deel gaat in het betaalbestand naar de G-rekening van de leverancier.",
 			},
 			{
-				"fieldname": "sepa_bestand",
+				"fieldname": "xyz_sepa_bestand",
 				"label": "In betaalbestand",
 				"fieldtype": "Data",
-				"insert_after": "g_bedrag",
+				"insert_after": "xyz_g_bedrag",
 				"read_only": 1,
 				"no_copy": 1,
 				"allow_on_submit": 1,
@@ -147,7 +147,7 @@ def _velden() -> dict:
 		],
 		"Project": [
 			{
-				"fieldname": "aanneemsom",
+				"fieldname": "xyz_aanneemsom",
 				"label": "Aanneemsom",
 				"fieldtype": "Currency",
 				"insert_after": "estimated_costing",
@@ -156,7 +156,7 @@ def _velden() -> dict:
 		],
 		"Item": [
 			{
-				"fieldname": "keurmerk",
+				"fieldname": "xyz_keurmerk",
 				"label": "Keurmerk hout",
 				"fieldtype": "Select",
 				"options": "\nFSC 100%\nFSC Mix\nPEFC\nGeen",
@@ -165,18 +165,18 @@ def _velden() -> dict:
 		],
 		"Batch": [
 			{
-				"fieldname": "herkomst_land",
+				"fieldname": "xyz_herkomst_land",
 				"label": "Land van herkomst",
 				"fieldtype": "Link",
 				"options": "Country",
 				"insert_after": "supplier",
 				"description": "Bij hout: waar het gekapt is. Een levering moet naar de herkomst te herleiden zijn.",
 			},
-			{"fieldname": "herkomst_gebied", "label": "Gebied of concessie", "fieldtype": "Data", "insert_after": "herkomst_land"},
+			{"fieldname": "xyz_herkomst_gebied", "label": "Gebied of concessie", "fieldtype": "Data", "insert_after": "xyz_herkomst_land"},
 		],
 		"Sales Invoice": [
 			{
-				"fieldname": "g_bedrag",
+				"fieldname": "xyz_g_bedrag",
 				"label": "Naar de G-rekening",
 				"fieldtype": "Currency",
 				"options": "currency",
@@ -218,14 +218,14 @@ def rgs_voorstel(rekeningtype: str | None, hoofdtype: str | None) -> str | None:
 
 def vul_rgs_aan(bedrijf: str | None = None) -> int:
 	"""Geeft elke rekening zonder RGS-code een voorstel. Wat er al staat (ook van de klant) blijft staan."""
-	filters = {"rgs_code": ("is", "not set")}
+	filters = {"xyz_rgs_code": ("is", "not set")}
 	if bedrijf:
 		filters["company"] = bedrijf
 	gezet = 0
 	for r in frappe.get_all("Account", filters=filters, fields=["name", "account_type", "root_type"]):
 		code = rgs_voorstel(r.account_type, r.root_type)
 		if code:
-			frappe.db.set_value("Account", r.name, "rgs_code", code, update_modified=False)
+			frappe.db.set_value("Account", r.name, "xyz_rgs_code", code, update_modified=False)
 			gezet += 1
 	return gezet
 
@@ -324,13 +324,13 @@ def vul_schema_aan(bedrijf: str) -> list[str]:
 		bovenliggend = frappe.db.get_value("Account", {"company": wortel, "account_number": ouder}, "name")
 		if not bovenliggend:
 			continue
-		frappe.get_doc({"doctype": "Account", "company": wortel, "account_name": naam, "account_number": nummer, "parent_account": bovenliggend, "account_type": soort or None, "rgs_code": rgs}).insert(ignore_permissions=True)
+		frappe.get_doc({"doctype": "Account", "company": wortel, "account_name": naam, "account_number": nummer, "parent_account": bovenliggend, "account_type": soort or None, "xyz_rgs_code": rgs}).insert(ignore_permissions=True)
 		nieuw.append(nummer)
 	if nieuw:
 		for nummer, _naam, _ouder, _soort, rgs in gegevens["rekeningen"]:
 			if nummer in nieuw:
-				for rekening in frappe.get_all("Account", filters={"account_number": nummer, "rgs_code": ("is", "not set")}, pluck="name"):
-					frappe.db.set_value("Account", rekening, "rgs_code", rgs, update_modified=False)
+				for rekening in frappe.get_all("Account", filters={"account_number": nummer, "xyz_rgs_code": ("is", "not set")}, pluck="name"):
+					frappe.db.set_value("Account", rekening, "xyz_rgs_code", rgs, update_modified=False)
 	return nieuw
 
 
@@ -347,7 +347,7 @@ def _werk_schema_af(bedrijf: str, gegevens: dict) -> dict:
 	for nummer, naam, ouder, _soort, rgs in gegevens["rekeningen"]:
 		rekening = per_naam.get(naam) if ouder is None else per_nummer.get(nummer)
 		if rekening and rgs:
-			frappe.db.set_value("Account", rekening, "rgs_code", rgs, update_modified=False)
+			frappe.db.set_value("Account", rekening, "xyz_rgs_code", rgs, update_modified=False)
 
 	meta = frappe.get_meta("Company")
 	standaard = {veld: per_nummer[nr] for veld, nr in gegevens["standaard"].items() if meta.has_field(veld) and nr in per_nummer}
@@ -388,8 +388,8 @@ def zet_btw_codes() -> int:
 		if not codes:
 			continue
 		for doctype, sleutel in (("Sales Taxes and Charges Template", "verkoop"), ("Purchase Taxes and Charges Template", "inkoop")):
-			for naam in frappe.get_all(doctype, filters={"title": record["naam"], "btw_code": ("is", "not set")}, pluck="name"):
-				frappe.db.set_value(doctype, naam, "btw_code", codes[sleutel], update_modified=False)
+			for naam in frappe.get_all(doctype, filters={"title": record["naam"], "xyz_btw_code": ("is", "not set")}, pluck="name"):
+				frappe.db.set_value(doctype, naam, "xyz_btw_code", codes[sleutel], update_modified=False)
 				gezet += 1
 	return gezet
 
@@ -403,7 +403,7 @@ def na_migratie() -> None:
 	"""Vóór het profiel: de velden, daarna een RGS-voorstel waar het leeg is en de btw-codes van onze sjablonen."""
 	try:
 		zorg_voor_velden()
-		if frappe.db.has_column("Account", "rgs_code"):
+		if frappe.db.has_column("Account", "xyz_rgs_code"):
 			vul_rgs_aan()
 	except Exception:
 		frappe.db.rollback()
@@ -413,7 +413,7 @@ def na_migratie() -> None:
 def na_profiel() -> None:
 	"""Na het profiel: de btw-codes op de sjablonen die de module Basis zette."""
 	try:
-		if frappe.db.has_column("Sales Taxes and Charges Template", "btw_code"):
+		if frappe.db.has_column("Sales Taxes and Charges Template", "xyz_btw_code"):
 			zet_btw_codes()
 			frappe.db.commit()
 	except Exception:

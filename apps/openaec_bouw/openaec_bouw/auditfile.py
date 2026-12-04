@@ -47,8 +47,8 @@ def maak(bedrijf: str, boekjaar: str) -> bytes:
 	van, tot = getdate(jaar.year_start_date), getdate(jaar.year_end_date)
 
 	velden = ["name", "account_name", "account_number", "root_type", "is_group"]
-	if frappe.db.has_column("Account", "rgs_code"):
-		velden.append("rgs_code")
+	if frappe.db.has_column("Account", "xyz_rgs_code"):
+		velden.append("xyz_rgs_code")
 	rekeningen = {r.name: r for r in frappe.get_all("Account", filters={"company": bedrijf, "is_group": 0}, fields=velden)}
 
 	boekingen = frappe.get_all(
@@ -104,8 +104,8 @@ def maak(bedrijf: str, boekjaar: str) -> bytes:
 		_el(rekening, "accID", _acc_id(r))
 		_el(rekening, "accDesc", r.account_name)
 		_el(rekening, "accTp", "B" if r.root_type in BALANS else "P")
-		if r.get("rgs_code"):
-			_el(rekening, "leadCode", r.rgs_code)
+		if r.get("xyz_rgs_code"):
+			_el(rekening, "leadCode", r.xyz_rgs_code)
 			_el(rekening, "leadReference", "RGS")
 
 	btw = _el(co, "vatCodes")

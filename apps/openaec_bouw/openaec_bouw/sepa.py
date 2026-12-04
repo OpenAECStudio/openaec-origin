@@ -5,7 +5,7 @@ als een deel naar de G-rekening van de leverancier gaat. Het kenmerk (EndToEndId
 lettert het bankafschrift de betaling later vanzelf af (`bank.letter_af`).
 
 De factuur wordt hier niet als betaald geboekt; dat gebeurt als de afschrijving op het afschrift staat. Wel onthoudt
-de factuur in welk bestand hij zat (`sepa_bestand`), zodat hij niet twee keer in een bestand komt.
+de factuur in welk bestand hij zat (`xyz_sepa_bestand`), zodat hij niet twee keer in een bestand komt.
 """
 
 import json
@@ -61,7 +61,7 @@ def opdrachten(facturen: list[str], opnieuw: bool = False) -> list[dict]:
 		f = frappe.db.get_value(
 			"Purchase Invoice",
 			naam,
-			["name", "docstatus", "company", "supplier", "supplier_name", "outstanding_amount", "currency", "bill_no", "on_hold", "g_bedrag", "sepa_bestand"],
+			["name", "docstatus", "company", "supplier", "supplier_name", "outstanding_amount", "currency", "bill_no", "on_hold", "xyz_g_bedrag", "xyz_sepa_bestand"],
 			as_dict=True,
 		)
 		if not f or f.docstatus != 1:
@@ -74,13 +74,13 @@ def opdrachten(facturen: list[str], opnieuw: bool = False) -> list[dict]:
 			fouten.append(_("{0}: alleen facturen in euro").format(naam))
 		elif f.on_hold:
 			fouten.append(_("{0}: de factuur is geblokkeerd").format(naam))
-		elif f.sepa_bestand and not opnieuw:
-			fouten.append(_("{0}: zit al in betaalbestand {1}").format(naam, f.sepa_bestand))
+		elif f.xyz_sepa_bestand and not opnieuw:
+			fouten.append(_("{0}: zit al in betaalbestand {1}").format(naam, f.xyz_sepa_bestand))
 		else:
 			bedrijven.add(f.company)
 			iban = iban_van_leverancier(f.supplier)
-			g = min(flt(f.g_bedrag, 2), open_)
-			g_iban = schoon_iban(frappe.db.get_value("Supplier", f.supplier, "g_rekening_iban")) if g else ""
+			g = min(flt(f.xyz_g_bedrag, 2), open_)
+			g_iban = schoon_iban(frappe.db.get_value("Supplier", f.supplier, "xyz_g_rekening_iban")) if g else ""
 			if not iban_klopt(iban) and open_ - g > 0:
 				fouten.append(_("{0}: leverancier {1} heeft geen geldig IBAN").format(naam, f.supplier_name))
 			elif g and not iban_klopt(g_iban):
@@ -169,28 +169,28 @@ def betaalbestand(facturen: str | list, bankrekening: str, datum: str | None = N
 		frappe.throw(_("De bankrekening is van een ander bedrijf dan de facturen."))
 	kenmerk, xml = maak(bankrekening, regels, datum)
 	for naam in {r["factuur"] for r in regels}:
-		frappe.db.set_value("Purchase Invoice", naam, "sepa_bestand", kenmerk, update_modified=False)
+		frappe.db.set_value("Purchase Invoice", naam, "xyz_sepa_bestand", kenmerk, update_modified=False)
 	return {"naam": f"{kenmerk}.xml", "inhoud": xml.decode("utf-8"), "aantal": len(regels), "totaal": flt(sum(r["bedrag"] for r in regels), 2)}
 
 
 def vul_g_bedrag(doc, method=None) -> None:
 	"""Inkoopfactuur (validate): het afgesproken deel naar de G-rekening op een nieuwe factuur, als de leverancier een
 	percentage heeft. Wie zelf een bedrag invult of het daarna leegmaakt, houdt dat."""
-	if not doc.meta.has_field("g_bedrag"):
+	if not doc.meta.has_field("xyz_g_bedrag"):
 		return
-	if doc.is_new() and not flt(doc.g_bedrag) and doc.supplier and not doc.is_return:
-		pct = flt(frappe.db.get_value("Supplier", doc.supplier, "g_percentage"))
+	if doc.is_new() and not flt(doc.xyz_g_bedrag) and doc.supplier and not doc.is_return:
+		pct = flt(frappe.db.get_value("Supplier", doc.supplier, "xyz_g_percentage"))
 		if pct:
-			doc.g_bedrag = flt(flt(doc.net_total) * pct / 100, 2)
-	if flt(doc.g_bedrag) < 0 or flt(doc.g_bedrag) > flt(doc.grand_total) + 0.005:
+			doc.xyz_g_bedrag = flt(flt(doc.net_total) * pct / 100, 2)
+	if flt(doc.xyz_g_bedrag) < 0 or flt(doc.xyz_g_bedrag) > flt(doc.grand_total) + 0.005:
 		frappe.throw(_("Het bedrag naar de G-rekening is hoger dan de factuur."))
 
 
 def controleer_g_verkoop(doc, method=None) -> None:
 	"""Verkoopfactuur (validate): een G-bedrag kan alleen als het bedrijf een G-rekening heeft, en niet hoger dan de factuur."""
-	if not doc.meta.has_field("g_bedrag") or not flt(doc.g_bedrag):
+	if not doc.meta.has_field("xyz_g_bedrag") or not flt(doc.xyz_g_bedrag):
 		return
-	if flt(doc.g_bedrag) < 0 or flt(doc.g_bedrag) > flt(doc.grand_total) + 0.005:
+	if flt(doc.xyz_g_bedrag) < 0 or flt(doc.xyz_g_bedrag) > flt(doc.grand_total) + 0.005:
 		frappe.throw(_("Het bedrag naar de G-rekening is hoger dan de factuur."))
-	if not frappe.db.get_value("Company", doc.company, "g_rekening"):
+	if not frappe.db.get_value("Company", doc.company, "xyz_g_rekening"):
 		frappe.throw(_("Vul eerst de G-rekening in bij het bedrijf {0}.").format(doc.company))
