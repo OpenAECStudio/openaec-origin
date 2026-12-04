@@ -109,12 +109,23 @@ def _velden() -> dict:
 				"description": "De eigen geblokkeerde rekening; staat op verkoopfacturen met een G-bedrag.",
 			},
 		],
+		"Customer": [
+			{"fieldname": "xyz_kvk_nummer", "label": "KvK-nummer", "fieldtype": "Data", "insert_after": "tax_id"},
+			{
+				"fieldname": "xyz_g_percentage",
+				"label": "Naar de G-rekening (%)",
+				"fieldtype": "Percent",
+				"insert_after": "xyz_kvk_nummer",
+				"description": "Afgesproken deel van het factuurbedrag zonder btw dat de klant op de G-rekening betaalt.",
+			},
+		],
 		"Supplier": [
+			{"fieldname": "xyz_kvk_nummer", "label": "KvK-nummer", "fieldtype": "Data", "insert_after": "tax_id"},
 			{
 				"fieldname": "xyz_g_rekening_iban",
 				"label": "IBAN G-rekening",
 				"fieldtype": "Data",
-				"insert_after": "tax_id",
+				"insert_after": "xyz_kvk_nummer",
 				"description": "De geblokkeerde rekening van de onderaannemer (Wet ketenaansprakelijkheid).",
 			},
 			{

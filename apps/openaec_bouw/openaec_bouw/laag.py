@@ -96,7 +96,7 @@ VERVALT = [("Company", "custom_signature_section"), ("Company", "custom_signatur
 
 def per_onderdeel() -> dict:
 	"""De velden die XYZ op standaard-doctypes zet, per onderdeel en doctype."""
-	from openaec_bouw import boekhouding, personeel, portaal, scherm_y, vastgoed, voorraad
+	from openaec_bouw import boekhouding, personeel, portaal, scherm_y, vastgoed, voorraad, z_naar_model
 
 	return {
 		"boekhouding": boekhouding._velden(),
@@ -105,6 +105,7 @@ def per_onderdeel() -> dict:
 		"scherm_y": scherm_y.VELDEN,
 		"vastgoed": vastgoed.VELDEN,
 		"voorraad": voorraad.VELDEN,
+		"z": z_naar_model.velden(),
 	}
 
 
@@ -161,6 +162,28 @@ def _location_hernoemen() -> None:
 		hernoem("Location", kort, lang)
 
 
+def zorg_voor(doctype: str, veld: str) -> bool:
+	"""Zet één veld van de laag neer als het er nog niet is (een onderdeel maakt het anders pas later in de migratie)."""
+	if kolom(doctype, veld):
+		return True
+	definitie = next((v for v in velden().get(doctype, []) if v["fieldname"] == veld), None)
+	if not definitie or not frappe.db.exists("DocType", doctype):
+		return False
+	from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+
+	create_custom_fields({doctype: [definitie]}, update=True)
+	return kolom(doctype, veld)
+
+
+def kolom(doctype: str, veld: str) -> bool:
+	"""Of de kolom er nu staat, vers uit de database: een eerdere poging kan haar al hernoemd hebben (DDL is meteen
+	vast) zonder dat het veld meeging, en de kolommen in de cache van Frappe lopen dan achter."""
+	return bool(frappe.db.sql(
+		"select 1 from information_schema.columns where table_schema = database() and table_name = %s and column_name = %s",
+		(f"tab{doctype}", veld),
+	))
+
+
 def _eigen_veld(doctype: str, veld: str):
 	return frappe.db.get_value("Custom Field", {"dt": doctype, "fieldname": veld}, ["name", "fieldtype", "options"], as_dict=True)
 
@@ -174,11 +197,15 @@ def hernoem(doctype: str, oud: str, nieuw: str) -> bool:
 	if _eigen_veld(doctype, nieuw):
 		naar_standaard(doctype, oud, nieuw)
 		return True
-	if frappe.db.has_column(doctype, oud) and not frappe.db.has_column(doctype, nieuw):
+	if kolom(doctype, oud) and not kolom(doctype, nieuw):
 		frappe.db.rename_column(doctype, oud, nieuw)
-	frappe.db.set_value("Custom Field", veld.name, "fieldname", nieuw, update_modified=False)
+	# Van XYZ voortaan: de fixture van de oude app neemt het niet meer mee.
+	frappe.db.set_value("Custom Field", veld.name, {"fieldname": nieuw, "module": "OpenAEC Bouw"}, update_modified=False)
+	# De naam volgt het veld (`<doctype>-<veld>`). Niets verwijst naar de naam van een Custom Field, dus een gewone
+	# update; rename_doc zou alle dynamische links nalopen met de meta van vóór het hernoemen.
 	if frappe.db.exists("Custom Field", f"{doctype}-{oud}") and not frappe.db.exists("Custom Field", f"{doctype}-{nieuw}"):
-		frappe.rename_doc("Custom Field", f"{doctype}-{oud}", f"{doctype}-{nieuw}", force=True)
+		frappe.db.sql("update `tabCustom Field` set name = %s where name = %s", (f"{doctype}-{nieuw}", f"{doctype}-{oud}"))
+	frappe.db.commit()  # samen met de kolom vast, zodat veld en kolom niet uit elkaar lopen
 	_verwijzingen(doctype, oud, nieuw, veld)
 	frappe.clear_cache(doctype=doctype)
 	return True
@@ -199,7 +226,7 @@ def naar_standaard(doctype: str, oud: str, standaard: str) -> bool:
 	"""Zet de waarde van een oud veld in een ander veld, waar dat nog leeg is, en haalt het oude veld weg."""
 	if not _eigen_veld(doctype, oud):
 		return False
-	if frappe.db.has_column(doctype, oud) and frappe.db.has_column(doctype, standaard):
+	if kolom(doctype, oud) and kolom(doctype, standaard):
 		# Als tekst vergelijken: dan is leeg voor elk soort veld hetzelfde (niets, "" of 0).
 		frappe.db.sql(
 			f"""update `tab{doctype}` set `{standaard}` = `{oud}`
@@ -234,7 +261,7 @@ def weg(doctype: str, veld: str) -> None:
 	naam = frappe.db.get_value("Custom Field", {"dt": doctype, "fieldname": veld}, "name")
 	if naam:
 		frappe.delete_doc("Custom Field", naam, ignore_permissions=True, force=True)
-	if frappe.db.has_column(doctype, veld):
+	if kolom(doctype, veld):
 		frappe.db.commit()
 		frappe.db.sql_ddl(f"alter table `tab{doctype}` drop column `{veld}`")
 	frappe.clear_cache(doctype=doctype)
