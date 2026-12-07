@@ -4,6 +4,83 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.0 (4 december 2026): de laag van XYZ, Y en Z op één model
+
+Ontwerp: `docs/y-en-z-in-xyz.md` (De laag van XYZ). Fase 1: alleen lokaal gebouwd en getest, niet uitgerold.
+
+- **Eén laag op ERPNext.** ERPNext en Frappe HR eronder zoals ze zijn; wat XYZ toevoegt, is een eigen doctype of een
+  veld met het voorvoegsel `xyz_`. Ook de velden van X zonder voorvoegsel (`kvk_nummer`, `rgs_code`, `btw_code`,
+  `g_bedrag`, `bsn`, de vastgoedvelden op Location) en die van Y (`custom_…`) heten nu `xyz_…`. `laag.py` zet een
+  bestaande omgeving om bij de migratie: hernoemen met de kolom, zonder te kopiëren.
+- **Native waar het kan.** De referentie van de klant op de factuur is `po_no`, het bedrijf van een postvak
+  `company`; de huisstijl van de e-mailhandtekening staat in Bedrijfsinstellingen.
+- **Z op het model** (`z_naar_model.py`): van de 370 velden van Z gaan er 109 naar het standaardveld of een record van
+  ERPNext (projecttype, voortgang, vestiging, adres, contactpersoon, bankrekening, betaalvoorwaarde, tarieven per
+  uursoort, werkpatroon), naar een veld van X of Y, of naar Bedrijfsinstellingen; 168 komen in de laag
+  (`data/velden_z.json`). Wat nog blijft: de klantmodules (Bouw7, Exact, Basecone, Power BI, de map in Dropbox) en de
+  velden op de eigen doctypes van Z, die in 0.15 meeverhuizen.
+- **De velden van het scherm van Y** staan in `scherm_y.VELDEN`; `y_next` zet geen velden meer. `data/laag.json` geeft
+  alle velden per onderdeel, voor de publicatieroute van Y.
+- Een verkoopfactuur bij een project krijgt de referentie van de klant in `po_no`.
+
+## 0.13.1 (4 december 2026): borging in het veld
+
+- **De kwaliteitsborger beoordeelt via de link**: akkoord of afkeur per uitgevoerd moment, zonder account; afkeur wordt
+  een afwijking van de borger; elk oordeel in het logboek. De link is te maken voor lezen of beoordelen.
+- **Herstellink voor de onderaannemer**: eenmalig, zonder account, met foto of pdf als bewijs; de afwijking gaat naar
+  hersteld.
+- **Op de telefoon** (scherm van Y): `veld_momenten` en `leg_vast` voor foto, meting en opmerking met tijd en plek;
+  een foto wordt ook een bouwfoto van het project.
+- **Borging in 3D**: een eigen pagina die het model kleurt naar de stand per bouwdeel, met de momenten bij een klik;
+  vormen uit IFCX en IFC. Koppelen per woning als het model de woning in de naam heeft.
+- Demo: het model met blokvormen voor alle twaalf woningen, een link voor de borger die mag beoordelen, en een
+  herstellink bij de open afwijking.
+
+## 0.13.0 (4 december 2026): kwaliteitsborging (Wkb)
+
+Ontwerp en onderzoek: `docs/y-en-z-in-xyz.md` (Kwaliteitsborging). Fase 1: alleen lokaal gebouwd en getest, niet
+uitgerold.
+
+- **Borgingsplan** per project met de Wkb-check (gevolgklasse 1, nieuwbouw), de controle op een volledige bouwmelding,
+  het toegelaten instrument, risicobeoordeling (kans, gevolg, klasse, aspect van het Bbl), steekproef van
+  referentiewoningen en de stand tot en met "klaar voor de gereedmelding".
+- **Bibliotheek** voor woningbouw: veertien risico's met hun borgingsmomenten, per referentiewoning, met stoppunten.
+- **Borgingsmoment** met verplicht bewijs: waarnemingen (foto, meting, document, verklaring) met tijd, plek en wie;
+  het akkoord van de kwaliteitsborger.
+- **Afwijking** met herstel en bewijs, heropenen, akkoord van de borger en zijn meldplicht aan het bevoegd gezag.
+- **Taken en meldingen** voor momenten en afwijkingen.
+- **Dossiers**: dossier bevoegd gezag (art. 2.21 Bbl, d tot en met i) en consumentendossier (art. 7:757a BW) als
+  checklist, samengesteld als HTML en als zip met genummerde mappen.
+- **Leeslink** voor de kwaliteitsborger (`/borging/<sleutel>`), zonder account, met een vervaldatum.
+- **Het model**: bouwdelen uit IFC of IFCX aan de momenten (GlobalId), en de stand als IFCX-laag `oxyz::borging`.
+- **Module Kwaliteitsborging (Wkb)** (standaard aan), in de boom en de zijbalk; demo `demo_borging.maak`.
+
+## 0.12.0 (4 december 2026): Y op het model, vergaderverslagen
+
+Ontwerp: `docs/y-en-z-in-xyz.md` (Y op het model; Vergaderverslagen). Fase 1: alleen gebouwd en getest op de lokale
+ontwikkelbench, niet uitgerold. Hoort bij de versie van Y-Next zonder eigen doctypes (Y-app-ERPNext, branch
+`feat/model-in-xyz`).
+
+- **De doctypes van Y in het model**, zonder het voorvoegsel Y: Instelling, Onkosten, Onkostensoort,
+  Kilometerregistratie, Vergaderverslag, Chatbericht, Agenda Koppeling, Agenda Deellink, Office Opslag, Flexplek,
+  Flexplekboeking, Flexplek Persoon, Brainstorm Idee, Brainstorm Label, Brainstorm Punt, Ecosysteemapp en
+  Ecosysteemapp Lid. De oude en nieuwe namen staan in `scherm_y.NAMEN`.
+- **Overzetten zonder kopiëren**: de patch `y_naar_het_model` hernoemt op een site met Y elk doctype (tabel en
+  verwijzingen) en telt de rijen voor en na. Ook na `install-app` op een site waar Y al stond.
+- **Rechten van het berichtenarchief** (Chatbericht: alleen afzender en ontvanger) in het model; de stamgegevens van
+  het scherm (onkostensoorten, kilometertarief) zet XYZ na elke migratie, zonder wat de beheerder veranderde te raken.
+- **Vergaderverslag** (in de zijbalk, bij de verbindingen van een project): soort, status (concept of vastgesteld),
+  volgnummer en vorig verslag, datum en tijd, locatie en vergaderlink, voorzitter en notulist, agenda en verslag.
+  **Deelnemers** intern en extern, **actiepunten** intern (een medewerker) of extern (een partij) met een termijn.
+- **Actiepunten worden taken** in het project (intern toegewezen aan de actiehouder, extern bewaakt door de notulist);
+  een afgeronde taak zet het punt op gereed. **Open punten overnemen** zet de open punten van het vorige verslag in
+  het nieuwe, met dezelfde taak. De vergadering staat in de agenda met de vergaderlink.
+- **Het scherm van Y** toont dezelfde verslagen: wat Y schrijft, komt in de tabellen, en andersom.
+- **Opname en transcriptie** bij het verslag, als voorbereiding op de transcriptie met Open Speech Studio.
+- **Demonstratiebedrijf** (`demo_vergaderingen.maak`): bouwvergaderingen per lopend werk met doorschuivende punten,
+  een ontwerpoverleg bij het adviesbureau en een werkoverleg per bedrijf; één verslag uit een transcriptie.
+- **Boom van mogelijkheden**: Vergaderverslagen in de tak Projecten.
+
 ## 0.11.0 (3 december 2026): vergunningen
 
 Ontwerp: `docs/y-en-z-in-xyz.md` (Vergunningen: een nieuw object). De eerste versie van fase 1 van de samenvoeging van

@@ -71,7 +71,7 @@ class TestScherm(IntegrationTestCase):
 	def setUp(self):
 		frappe.set_user("Administrator")
 		vastgoed.na_migratie()
-		self.locatie = frappe.get_doc({"doctype": "Location", "location_name": f"Proeflocatie {frappe.generate_hash(length=6)}", "is_group": 1, "soort_locatie": "Locatie", "latitude": 52.5126, "longitude": 6.0936}).insert().name
+		self.locatie = frappe.get_doc({"doctype": "Location", "location_name": f"Proeflocatie {frappe.generate_hash(length=6)}", "is_group": 1, "xyz_soort_locatie": "Locatie", "latitude": 52.5126, "longitude": 6.0936}).insert().name
 		tekst = demo_vastgoed.schrijf_model(LOCATIE, dict(GEBOUW, rd=(203000.0, 503000.0), hoek=30.0))
 		bestand = frappe.get_doc({"doctype": "File", "file_name": "proefpand-scherm.ifc", "is_private": 1, "content": tekst.encode()}).insert()
 		self.gebouw = vastgoed.lees_model(tekst, onder=self.locatie, bestand=bestand.file_url)["gebouwen"][0]

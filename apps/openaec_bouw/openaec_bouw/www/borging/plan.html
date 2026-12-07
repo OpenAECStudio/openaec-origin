@@ -1,0 +1,45 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<div class="borging" style="max-width:960px;margin:0 auto">
+{% if geen_toegang %}
+	<h2>{{ _("Deze link is niet geldig of verlopen") }}</h2>
+	<p>{{ _("Vraag de aannemer om een nieuwe link.") }}</p>
+{% else %}
+	<h2>{{ plan.titel }}</h2>
+	<p class="text-muted">{{ adres or "" }} · {{ _("Bouwer") }}: {{ plan.bedrijf }} · {{ _("Instrument") }}: {{ plan.instrument or "-" }} · {{ _("Versie") }} {{ plan.versie or 1 }}</p>
+	<p><b>{{ _("Stand") }}:</b> {{ plan.gedaan or 0 }} {{ _("van") }} {{ plan.momenten or 0 }} {{ _("momenten gedaan") }} ({{ plan.voortgang or 0 }}%), {{ plan.te_laat or 0 }} {{ _("te laat") }}, {{ plan.afwijkingen_open or 0 }} {{ _("open afwijkingen") }}.
+	{% if plan.klaar_voor_gereedmelding %}<span class="indicator-pill green">{{ _("Klaar voor de gereedmelding") }}</span>{% endif %}</p>
+	<h3>{{ _("Risicobeoordeling") }}</h3>
+	<table class="table table-sm"><tr><th>{{ _("Bouwdeel") }}</th><th>{{ _("Risico") }}</th><th>{{ _("Maatregel") }}</th><th>{{ _("Stand") }}</th></tr>
+	{% for r in plan.risicos %}<tr><td>{{ r.bouwdeel or "" }}</td><td>{{ r.risico }}</td><td>{{ r.maatregel or "" }}</td><td>{{ _(r.status or "Open") }}</td></tr>{% endfor %}
+	</table>
+	<h3>{{ _("Borgingsmomenten en bewijs") }}</h3>
+	<table class="table table-sm"><tr><th>{{ _("Gepland") }}</th><th>{{ _("Moment") }}</th><th>{{ _("Woning") }}</th><th>{{ _("Stand") }}</th><th>{{ _("Bewijs") }}</th></tr>
+	{% for m in momenten %}<tr><td>{{ frappe.format(m.gepland, {"fieldtype": "Date"}) }}</td>
+		<td>{{ m.omschrijving }}{% if m.stoppunt %} <span class="indicator-pill orange">{{ _("stoppunt") }}</span>{% endif %}<br><small class="text-muted">{{ m.eis or "" }}</small></td>
+		<td>{{ m.bouwnummer or "" }}</td><td>{{ _(m.status) }}{% if m.akkoord_borger %} ✓{% endif %}
+		{% if plan.borger_mag_beoordelen and m.status in ("Uitgevoerd", "Afgekeurd") %}
+		<div class="borger-oordeel" data-moment="{{ m.name }}" style="margin-top:4px">
+			<input class="form-control input-xs borger-opmerking" placeholder="{{ _('Opmerking') }}" style="margin-bottom:4px">
+			<button class="btn btn-xs btn-success" data-oordeel="Akkoord">{{ _("Akkoord") }}</button>
+			<button class="btn btn-xs btn-danger" data-oordeel="Afgekeurd">{{ _("Afkeuren") }}</button>
+		</div>{% endif %}</td>
+		<td>{% for w in m.bewijs %}<div><small>{{ _(w.soort) }}: {{ w.omschrijving or "" }}{% if w.meetwaarde %} {{ w.meetwaarde }} {{ w.eenheid or "" }}{% endif %} ({{ _(w.voldoet) }})</small></div>{% endfor %}</td></tr>{% endfor %}
+	</table>
+	<h3>{{ _("Afwijkingen") }}</h3>
+	<ul>{% for a in afwijkingen %}<li>{{ a.omschrijving }}: {{ _(a.status) }} ({{ _(a.ernst) }}){% if a.herstel %}: {{ a.herstel }}{% endif %}</li>{% else %}<li>{{ _("Geen") }}</li>{% endfor %}</ul>
+	<p class="text-muted"><small>{% if plan.borger_mag_beoordelen %}{{ _("Beoordelen per uitgevoerd moment; elk oordeel komt in het logboek.") }}{% else %}{{ _("Alleen lezen.") }}{% endif %} {{ _("Geldig tot") }} {{ frappe.format(plan.borger_link_tot, {"fieldtype": "Datetime"}) }}.</small></p>
+{% endif %}
+</div>
+<script>
+document.querySelectorAll(".borger-oordeel button").forEach((knop) => knop.addEventListener("click", () => {
+	const blok = knop.closest(".borger-oordeel");
+	const opmerking = blok.querySelector(".borger-opmerking").value;
+	if (knop.dataset.oordeel === "Afgekeurd" && !opmerking) { alert("{{ _('Schrijf bij een afkeur waarom') }}"); return; }
+	blok.querySelectorAll("button").forEach((b) => (b.disabled = true));
+	frappe.call({ method: "openaec_bouw.borging.borger_oordeel", args: { sleutel: "{{ sleutel }}", moment: blok.dataset.moment, oordeel: knop.dataset.oordeel, opmerking } })
+		.then(() => window.location.reload())
+		.catch(() => blok.querySelectorAll("button").forEach((b) => (b.disabled = false)));
+}));
+</script>
+{% endblock %}

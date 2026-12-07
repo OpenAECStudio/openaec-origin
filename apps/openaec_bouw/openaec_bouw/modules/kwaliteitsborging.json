@@ -1,0 +1,14 @@
+{
+ "id": "kwaliteitsborging",
+ "titel": "Kwaliteitsborging (Wkb)",
+ "omschrijving": "Borgen, vastleggen en bewaken onder de Wet kwaliteitsborging: borgingsplan met risicobeoordeling, borgingsmomenten met stoppunten en een steekproef, bewijs met plek en tijd, afwijkingen met herstel en de meldplicht, de dossiers voor het bevoegd gezag en de consument, een leeslink voor de kwaliteitsborger, en de stand per bouwdeel in het IFCX-model.",
+ "standaard": true,
+ "versie": 1,
+ "records": [
+  {
+   "doctype": "Activity Type",
+   "naam": "Kwaliteitsborging",
+   "velden": {"activity_type": "Kwaliteitsborging"}
+  }
+ ]
+}

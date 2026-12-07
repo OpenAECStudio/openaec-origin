@@ -15,6 +15,7 @@ from frappe import _
 from frappe.utils import cint, flt, getdate, now_datetime, today
 
 from openaec_bouw import ifc
+from openaec_bouw.laag import VOORVOEGSEL
 
 SOORTEN = ["Portefeuille", "Locatie", "Perceel", "Gebouw", "Bouwlaag", "Ruimte"]
 # Gebruiksfuncties van het Besluit bouwwerken leefomgeving.
@@ -24,13 +25,13 @@ ENERGIELABELS = ["A+++++", "A++++", "A+++", "A++", "A+", "A", "B", "C", "D", "E"
 NORM_OPPERVLAKTE = "NEN 2580:2007+C1:2008"
 GROOT = 5 * 1024 * 1024  # tekens; een groter model wordt op de achtergrond gelezen
 
-_gebouw = "eval:doc.soort_locatie=='Gebouw'"
-_plek = "eval:['Locatie','Perceel','Gebouw'].includes(doc.soort_locatie)"
-_binnen = "eval:['Gebouw','Bouwlaag','Ruimte'].includes(doc.soort_locatie)"
+_gebouw = "eval:doc.xyz_soort_locatie=='Gebouw'"
+_plek = "eval:['Locatie','Perceel','Gebouw'].includes(doc.xyz_soort_locatie)"
+_binnen = "eval:['Gebouw','Bouwlaag','Ruimte'].includes(doc.xyz_soort_locatie)"
 
 
 def _v(naam, soort, label=None, **rest):
-	return {"fieldname": naam, "fieldtype": soort, **({"label": label} if label else {}), **rest}
+	return {"fieldname": VOORVOEGSEL + naam, "fieldtype": soort, **({"label": label} if label else {}), **rest}
 
 
 def _keten(velden: list[dict], na: str) -> list[dict]:
@@ -61,7 +62,7 @@ VELDEN = {
 			_v("eigenaar", "Data", "Eigenaar of verhuurder"),
 			_v("contract_tot", "Date", "Contract loopt tot"),
 			_v("bestemming", "Data", "Bestemming", description="Volgens het omgevingsplan."),
-			_v("sectie_kadaster", "Section Break", "Kadaster", depends_on="eval:doc.soort_locatie=='Perceel'"),
+			_v("sectie_kadaster", "Section Break", "Kadaster", depends_on="eval:doc.xyz_soort_locatie=='Perceel'"),
 			_v("kadastrale_gemeente", "Data", "Kadastrale gemeente"),
 			_v("kadastrale_sectie", "Data", "Sectie"),
 			_v("kolom_kadaster", "Column Break"),
@@ -90,7 +91,7 @@ VELDEN = {
 			_v("bruto_inhoud", "Float", "Bruto inhoud (m³)", precision="1"),
 			_v("oppervlakte_gemeten_op", "Date", "Gemeten op", description="Leeg: uit het model overgenomen, niet gemeten."),
 			_v("oppervlakte_norm", "Data", "Volgens", description=f"De versie van de norm, bijvoorbeeld {NORM_OPPERVLAKTE}."),
-			_v("sectie_ruimte", "Section Break", "Bouwlaag en ruimte", depends_on="eval:['Bouwlaag','Ruimte'].includes(doc.soort_locatie)"),
+			_v("sectie_ruimte", "Section Break", "Bouwlaag en ruimte", depends_on="eval:['Bouwlaag','Ruimte'].includes(doc.xyz_soort_locatie)"),
 			_v("peil", "Float", "Peil (m)", precision="3", description="Hoogte van de vloer ten opzichte van het peil van het gebouw."),
 			_v("ruimtefunctie", "Data", "Functie van de ruimte", in_standard_filter=1),
 			_v("zone", "Data", "Zone"),
@@ -102,21 +103,35 @@ VELDEN = {
 			_v("conditie", "Select", "Conditie", options="\n" + "\n".join(CONDITIES), description="Conditiescore volgens NEN 2767: 1 is nieuwbouw, 6 is zeer slecht."),
 			_v("kolom_staat", "Column Break"),
 			_v("conditie_datum", "Date", "Conditie gemeten op"),
-			_v("sectie_model", "Section Break", "Model (IFC)", depends_on="eval:doc.soort_locatie", collapsible=1),
+			_v("sectie_model", "Section Break", "Model (IFC)", depends_on="eval:doc.xyz_soort_locatie", collapsible=1),
 			_v("model", "Attach", "Model", description="Het IFC-bestand van dit gebouw. Lees het in met de knop IFC inlezen."),
 			_v("model_ingelezen", "Datetime", "Model ingelezen op", read_only=1),
 			_v("niet_in_model", "Check", "Niet meer in het model", read_only=1),
-			_v("niet_in_model_sinds", "Date", "Niet meer in het model sinds", read_only=1, depends_on="niet_in_model"),
+			_v("niet_in_model_sinds", "Date", "Niet meer in het model sinds", read_only=1, depends_on="xyz_niet_in_model"),
 			_v("kolom_model", "Column Break"),
 			_v("ifc_klasse", "Data", "IFC-klasse", read_only=1),
 			_v("ifc_globalid", "Data", "GlobalId", read_only=1, search_index=1),
 			_v("ifc_project", "Data", "Model (GlobalId van het project)", read_only=1, search_index=1),
-			_v("sectie_eigenschappen", "Section Break", "Eigenschappen uit het model", depends_on="ifc_globalid", collapsible=1),
+			_v("sectie_eigenschappen", "Section Break", "Eigenschappen uit het model", depends_on="xyz_ifc_globalid", collapsible=1),
 			_v("ifc_eigenschappen", "Table", "Eigenschappen", options="IFC Eigenschap", read_only=1),
 		],
 		"is_group",
 	),
 }
+
+# De code werkt met de korte naam (`soort_locatie`), de database met het veld van de laag (`xyz_soort_locatie`).
+PLEK = {v["fieldname"][len(VOORVOEGSEL):]: v["fieldname"] for v in VELDEN["Location"]}
+
+
+def _p(waarden: dict) -> dict:
+	"""Korte namen naar de velden van de laag op Location; standaardvelden blijven zoals ze zijn."""
+	return {PLEK.get(k, k): v for k, v in waarden.items()}
+
+
+def plekvelden(*namen: str) -> list[str]:
+	"""Velden om van Location te lezen, met de korte naam als naam in de uitkomst."""
+	return [f"{PLEK[n]} as {n}" if n in PLEK else n for n in namen]
+
 
 # De Nederlandse naam bij een IFC-klasse; wat hier niet staat, heet zoals de klasse zonder "Ifc".
 KLASSEN = {
@@ -152,7 +167,7 @@ def _omhoog(locatie: str | None):
 	gezien = set()
 	while locatie and locatie not in gezien:
 		gezien.add(locatie)
-		rij = frappe.db.get_value("Location", locatie, ["name", "soort_locatie", "bedrijf", "parent_location"], as_dict=True)
+		rij = frappe.db.get_value("Location", locatie, plekvelden("name", "soort_locatie", "bedrijf", "parent_location"), as_dict=True)
 		if not rij:
 			return
 		yield rij
@@ -326,7 +341,7 @@ def lees_model(tekst: str, onder: str | None = None, bedrijf: str | None = None,
 		if klasse == "IFCSITE" and onder:
 			# De locatie bestaat al in ERPNext; het model vult alleen de ligging aan.
 			plek[gid] = onder
-			_vul_leeg("Location", onder, _ligging(ding, model))
+			_vul_leeg("Location", onder, _p(_ligging(ding, model)))
 			continue
 		# BIM basis ILS: bij een ruimte is Name het nummer en LongName de naam.
 		if klasse == "IFCSPACE":
@@ -367,21 +382,21 @@ def lees_model(tekst: str, onder: str | None = None, bedrijf: str | None = None,
 		if bedrijf:
 			leeg["bedrijf"] = bedrijf
 
-		naam = frappe.db.get_value("Location", {"ifc_globalid": gid}, "name") if gid else None
+		naam = frappe.db.get_value("Location", {PLEK["ifc_globalid"]: gid}, "name") if gid else None
 		if naam:
 			doc = frappe.get_doc("Location", naam)
-			if doc.niet_in_model:
+			if doc.get(PLEK["niet_in_model"]):
 				tel.terug_in_model += 1
 			tel.locaties_bijgewerkt += 1
 		else:
 			doc = frappe.new_doc("Location")
 			doc.location_name = _vrije_naam(volle_naam)
 			tel.locaties_nieuw += 1
-		doc.update(vast)
-		for veld, waarde in leeg.items():
+		doc.update(_p(vast))
+		for veld, waarde in _p(leeg).items():
 			if waarde not in (None, "") and not doc.get(veld):
 				doc.set(veld, waarde)
-		doc.set("ifc_eigenschappen", _regels(ding))
+		doc.set(PLEK["ifc_eigenschappen"], _regels(ding))
 		doc.flags.ignore_permissions = True
 		doc.save()
 		plek[gid] = doc.name
@@ -429,8 +444,8 @@ def lees_model(tekst: str, onder: str | None = None, bedrijf: str | None = None,
 		for naam in frappe.get_all("Gebouwelement", filters={"ifc_project": project, "ifc_globalid": ("not in", list(gezien) or [""]), "status": ("!=", "Niet meer in het model")}, pluck="name"):
 			frappe.db.set_value("Gebouwelement", naam, {"status": "Niet meer in het model", "niet_in_model_sinds": vandaag})
 			tel.niet_meer_in_model += 1
-		for naam in frappe.get_all("Location", filters={"ifc_project": project, "ifc_globalid": ("not in", list(plek) or [""]), "niet_in_model": 0}, pluck="name"):
-			frappe.db.set_value("Location", naam, {"niet_in_model": 1, "niet_in_model_sinds": vandaag})
+		for naam in frappe.get_all("Location", filters=_p({"ifc_project": project, "ifc_globalid": ("not in", list(plek) or [""]), "niet_in_model": 0}), pluck="name"):
+			frappe.db.set_value("Location", naam, _p({"niet_in_model": 1, "niet_in_model_sinds": vandaag}))
 			tel.niet_meer_in_model += 1
 	tel.update(schema=model["schema"], model=model["project"]["naam"], gebouwen=[plek[d["globalid"]] for d in model["ruimtelijk"] if d["klasse"] == "IFCBUILDING"])
 	return tel
@@ -489,7 +504,7 @@ def overzicht(locatie: str) -> dict:
 	"""Wat er onder een plek hangt: aantallen per soort plek en per soort element, voor de kaart op het formulier."""
 	frappe.has_permission("Location", "read", locatie, throw=True)
 	lft, rgt = frappe.db.get_value("Location", locatie, ["lft", "rgt"])
-	plekken = frappe.get_all("Location", filters={"lft": (">=", lft), "rgt": ("<=", rgt)}, fields=["name", "soort_locatie"])
+	plekken = frappe.get_all("Location", filters={"lft": (">=", lft), "rgt": ("<=", rgt)}, fields=plekvelden("name", "soort_locatie"))
 	namen = [p.name for p in plekken]
 	per_soort: dict[str, int] = {}
 	for p in plekken:

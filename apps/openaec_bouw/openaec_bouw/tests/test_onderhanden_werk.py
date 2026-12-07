@@ -26,7 +26,7 @@ class TestOnderhandenWerk(IntegrationTestCase):
 	def _project(self, bedrijf, aanneemsom, begroot) -> str:
 		return (
 			frappe.get_doc(
-				{"doctype": "Project", "project_name": "Ohw " + frappe.generate_hash(length=6), "company": bedrijf.name, "expected_start_date": add_days(today(), -60), "expected_end_date": add_days(today(), 60), "estimated_costing": begroot, "aanneemsom": aanneemsom}
+				{"doctype": "Project", "project_name": "Ohw " + frappe.generate_hash(length=6), "company": bedrijf.name, "expected_start_date": add_days(today(), -60), "expected_end_date": add_days(today(), 60), "estimated_costing": begroot, "xyz_aanneemsom": aanneemsom}
 			)
 			.insert()
 			.name

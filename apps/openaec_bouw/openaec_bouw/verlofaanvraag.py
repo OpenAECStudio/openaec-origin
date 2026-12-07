@@ -1,6 +1,6 @@
 """De verlofaanvraag van Frappe HR, met verlof in uren.
 
-Voor een verlofsoort in uren (`in_uren`) slaat deze klasse de controles en het grootboek in dagen van Frappe over: het
+Voor een verlofsoort in uren (`xyz_in_uren`) slaat deze klasse de controles en het grootboek in dagen van Frappe over: het
 saldo staat in de verlofboekingen en wordt getoetst in `personeel.aanvraag_controleren`. Andere verlofsoorten (ziekte,
 onbetaald verlof) werken zoals Frappe ze heeft.
 """

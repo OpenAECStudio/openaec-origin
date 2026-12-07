@@ -198,8 +198,8 @@ def _zet_over(rij):
 		doc.set("toeslagen", [{"kostensoort": soort, "percentage": rij[k]} for k, soort in OUDE_TOESLAGEN.items() if rij.get(k)])
 	doc.save(ignore_permissions=True)
 
-	if _gevuld(rij.get("zapp_kvk")) and frappe.db.has_column("Company", "kvk_nummer") and not frappe.db.get_value("Company", rij.name, "kvk_nummer"):
-		frappe.db.set_value("Company", rij.name, "kvk_nummer", rij.zapp_kvk, update_modified=False)
+	if _gevuld(rij.get("zapp_kvk")) and frappe.db.has_column("Company", "xyz_kvk_nummer") and not frappe.db.get_value("Company", rij.name, "xyz_kvk_nummer"):
+		frappe.db.set_value("Company", rij.name, "xyz_kvk_nummer", rij.zapp_kvk, update_modified=False)
 	if rij.get("zapp_factuur_vervaltijd"):
 		_veilig(rij.name, f"vervaltijd {rij.zapp_factuur_vervaltijd} dagen", _betaalvoorwaarde, rij.name, int(rij.zapp_factuur_vervaltijd))
 	if _gevuld(rij.get("zapp_iban")):

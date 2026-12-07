@@ -23,11 +23,11 @@ WEEK = 7 * 24 * 3600
 @frappe.whitelist()
 def kaart() -> dict:
 	"""De locaties met hun gebouwen. Een gebouw dat niet onder een locatie hangt, is zijn eigen punt op de kaart."""
-	velden = [
+	velden = vastgoed.plekvelden(
 		"name", "korte_naam", "soort_locatie", "parent_location", "bedrijf", "vestiging", "latitude", "longitude", "rd_x", "rd_y",
 		"straat_huisnummer", "postcode", "plaats", "eigendom", "bouwjaar", "gebruiksfunctie", "energielabel", "bvo", "conditie", "model", "aantal_bouwlagen",
-	]
-	plekken = frappe.get_list("Location", filters={"soort_locatie": ("in", ["Locatie", "Gebouw"])}, fields=velden, order_by="name", limit_page_length=0)
+	)
+	plekken = frappe.get_list("Location", filters=vastgoed._p({"soort_locatie": ("in", ["Locatie", "Gebouw"])}), fields=velden, order_by="name", limit_page_length=0)
 	aantal: dict[str, int] = {}
 	if frappe.has_permission("Gebouwelement", "read"):
 		for g in frappe.get_all("Gebouwelement", filters={"status": ("!=", "Niet meer in het model")}, pluck="gebouw"):
@@ -58,13 +58,13 @@ def kaart() -> dict:
 def gebouw(gebouw: str) -> dict:
 	"""Een gebouw voor de 3D-weergave: de vormen uit het model, en de bouwlagen, ruimten en elementen uit ERPNext."""
 	frappe.has_permission("Location", "read", gebouw, throw=True)
-	doc = frappe.db.get_value("Location", gebouw, ["name", "korte_naam", "soort_locatie", "model", "rd_x", "rd_y", "latitude", "longitude", "lft", "rgt"], as_dict=True)
+	doc = frappe.db.get_value("Location", gebouw, vastgoed.plekvelden("name", "korte_naam", "soort_locatie", "model", "rd_x", "rd_y", "latitude", "longitude", "lft", "rgt"), as_dict=True)
 	if not doc or doc.soort_locatie != "Gebouw":
 		frappe.throw(_("{0} is geen gebouw.").format(gebouw))
 	plekken = frappe.get_all(
 		"Location",
 		filters={"lft": (">", doc.lft), "rgt": ("<", doc.rgt)},
-		fields=["name", "korte_naam", "soort_locatie", "parent_location", "ifc_globalid", "locatiecode", "ruimtefunctie", "zone", "nvo", "hoogte", "bezetting", "gewenste_temperatuur", "peil", "conditie", "niet_in_model"],
+		fields=vastgoed.plekvelden("name", "korte_naam", "soort_locatie", "parent_location", "ifc_globalid", "locatiecode", "ruimtefunctie", "zone", "nvo", "hoogte", "bezetting", "gewenste_temperatuur", "peil", "conditie", "niet_in_model"),
 		order_by="lft",
 	)
 	elementen = []
@@ -107,7 +107,7 @@ def omgeving(locatie: str, straal: int = STRAAL) -> dict:
 	"""De panden rond een locatie uit 3D BAG (blokken, LoD 1.2), in meters ten opzichte van de locatie. Lukt het
 	ophalen niet, dan een lege lijst met de reden: het scherm werkt ook zonder omgeving."""
 	frappe.has_permission("Location", "read", locatie, throw=True)
-	doc = frappe.db.get_value("Location", locatie, ["rd_x", "rd_y", "latitude", "longitude"], as_dict=True)
+	doc = frappe.db.get_value("Location", locatie, vastgoed.plekvelden("rd_x", "rd_y", "latitude", "longitude"), as_dict=True)
 	x, y = (doc.rd_x, doc.rd_y) if doc and doc.rd_x and doc.rd_y else (ifc.wgs_naar_rd(flt(doc.latitude), flt(doc.longitude)) if doc and doc.latitude and doc.longitude else (None, None))
 	if not x:
 		return {"panden": [], "fout": _("Deze locatie heeft geen coördinaten.")}

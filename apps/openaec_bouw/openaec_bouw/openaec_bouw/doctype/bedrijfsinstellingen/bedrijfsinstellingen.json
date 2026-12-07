@@ -3,7 +3,7 @@
  "creation": "2026-11-27 12:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-12-03 14:00:00.000000",
+ "modified": "2026-12-04 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -105,6 +105,11 @@
   "tab_website",
   "huisstijl_logo",
   "huisstijl_kleur",
+  "huisstijl_tekstkleur",
+  "sectie_handtekening",
+  "handelsnaam",
+  "groet",
+  "linkedin",
   "sectie_intranet",
   "intranet_welkom",
   "intranet_koppelingen",
@@ -627,6 +632,35 @@
    "fieldtype": "Color",
    "label": "Kleur",
    "description": "De kleur van knoppen, balken en koppen op het klantenportaal en het intranet."
+  },
+  {
+   "fieldname": "huisstijl_tekstkleur",
+   "fieldtype": "Color",
+   "label": "Tekstkleur",
+   "description": "De kleur van de tekst in de e-mailhandtekening. De huisstijlkleur kleurt de voornaam en de links."
+  },
+  {
+   "fieldname": "sectie_handtekening",
+   "fieldtype": "Section Break",
+   "label": "E-mailhandtekening"
+  },
+  {
+   "fieldname": "handelsnaam",
+   "fieldtype": "Data",
+   "label": "Handelsnaam",
+   "description": "Hoe het bedrijf zijn naam schrijft in de handtekening. Leeg: de naam van het bedrijf."
+  },
+  {
+   "fieldname": "groet",
+   "fieldtype": "Data",
+   "label": "Groet",
+   "description": "De slotregel boven de naam. Leeg: de standaardgroet."
+  },
+  {
+   "fieldname": "linkedin",
+   "fieldtype": "Data",
+   "options": "URL",
+   "label": "LinkedIn"
   },
   {
    "fieldname": "sectie_intranet",

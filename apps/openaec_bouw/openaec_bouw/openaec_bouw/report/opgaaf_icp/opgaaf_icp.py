@@ -32,9 +32,9 @@ def kolommen() -> list[dict]:
 
 def bereken(bedrijf: str, van, tot) -> list[dict]:
 	sjabloon = "Sales Taxes and Charges Template"
-	if not frappe.db.has_column(sjabloon, "btw_code"):
+	if not frappe.db.has_column(sjabloon, "xyz_btw_code"):
 		return []
-	sjablonen = frappe.get_all(sjabloon, filters={"company": bedrijf, "btw_code": "VEU"}, pluck="name")
+	sjablonen = frappe.get_all(sjabloon, filters={"company": bedrijf, "xyz_btw_code": "VEU"}, pluck="name")
 	if not sjablonen:
 		return []
 	facturen = frappe.get_all(

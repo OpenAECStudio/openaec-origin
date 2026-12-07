@@ -97,8 +97,8 @@ def _categorie(factuur) -> tuple[str, float]:
 	"""De btw-categorie en het tarief van de factuur: uit de btw-code van het sjabloon, anders uit de btw-regels."""
 	tarief = flt(sum(flt(t.rate) for t in factuur.taxes if t.charge_type == "On Net Total"))
 	code = None
-	if factuur.taxes_and_charges and frappe.db.has_column("Sales Taxes and Charges Template", "btw_code"):
-		code = frappe.db.get_value("Sales Taxes and Charges Template", factuur.taxes_and_charges, "btw_code")
+	if factuur.taxes_and_charges and frappe.db.has_column("Sales Taxes and Charges Template", "xyz_btw_code"):
+		code = frappe.db.get_value("Sales Taxes and Charges Template", factuur.taxes_and_charges, "xyz_btw_code")
 	categorie = CATEGORIE.get(code or "") or ("S" if tarief else "Z")
 	if categorie == "S" and not tarief:
 		categorie = "Z"
@@ -114,7 +114,7 @@ def maak(naam: str) -> bytes:
 	teken = -1 if credit else 1
 	soort = "CreditNote" if credit else "Invoice"
 	firma = frappe.db.get_value("Company", f.company, ["company_name", "tax_id", "default_bank_account"], as_dict=True)
-	kvk = "".join(c for c in str(frappe.db.get_value("Company", f.company, "kvk_nummer") or "") if c.isdigit()) if frappe.db.has_column("Company", "kvk_nummer") else ""
+	kvk = "".join(c for c in str(frappe.db.get_value("Company", f.company, "xyz_kvk_nummer") or "") if c.isdigit()) if frappe.db.has_column("Company", "xyz_kvk_nummer") else ""
 	categorie, tarief = _categorie(f)
 
 	ruimte = f"urn:oasis:names:specification:ubl:schema:xsd:{soort}-2"
@@ -127,9 +127,9 @@ def maak(naam: str) -> bytes:
 	if not credit and f.due_date:
 		_b(wortel, "DueDate", getdate(f.due_date).isoformat())
 	_b(wortel, f"{soort}TypeCode", "381" if credit else "380")
-	if f.get("g_bedrag") and not credit:
+	if f.get("xyz_g_bedrag") and not credit:
 		g_iban = _g_iban(f.company)
-		_b(wortel, "Note", f"Van het factuurbedrag gaat {_bedrag(f.g_bedrag)} {f.currency} naar G-rekening {g_iban}.")
+		_b(wortel, "Note", f"Van het factuurbedrag gaat {_bedrag(f.xyz_g_bedrag)} {f.currency} naar G-rekening {g_iban}.")
 	_b(wortel, "DocumentCurrencyCode", f.currency)
 	# NLCIUS wil een kenmerk van de koper; zonder inkoopnummer het factuurnummer zelf.
 	_b(wortel, "BuyerReference", f.po_no or f.name)
@@ -145,7 +145,7 @@ def maak(naam: str) -> bytes:
 	if not rekeningen or not rekeningen[0]:
 		eigen = frappe.get_all("Bank Account", filters={"is_company_account": 1, "company": f.company, "disabled": 0, "iban": ("is", "set")}, fields=["iban"], order_by="is_default desc, creation asc", limit=1)
 		rekeningen = [eigen[0].iban] if eigen else []
-	if f.get("g_bedrag") and not credit:
+	if f.get("xyz_g_bedrag") and not credit:
 		rekeningen.append(_g_iban(f.company))
 	for iban in rekeningen:
 		if iban_klopt(iban):
@@ -195,7 +195,7 @@ def maak(naam: str) -> bytes:
 
 
 def _g_iban(bedrijf: str) -> str:
-	rekening = frappe.db.get_value("Company", bedrijf, "g_rekening") if frappe.db.has_column("Company", "g_rekening") else None
+	rekening = frappe.db.get_value("Company", bedrijf, "xyz_g_rekening") if frappe.db.has_column("Company", "xyz_g_rekening") else None
 	return schoon_iban(frappe.db.get_value("Bank Account", rekening, "iban")) if rekening else ""
 
 
@@ -271,9 +271,9 @@ def _leverancier(gegevens: dict) -> str:
 
 def _inkoopsjabloon(bedrijf: str, categorie: str, tarief: float) -> str | None:
 	code = INKOOPCODE.get(categorie) or {21: "I21", 9: "I9", 0: "I0"}.get(round(tarief))
-	if not code or not frappe.db.has_column("Purchase Taxes and Charges Template", "btw_code"):
+	if not code or not frappe.db.has_column("Purchase Taxes and Charges Template", "xyz_btw_code"):
 		return None
-	return frappe.db.get_value("Purchase Taxes and Charges Template", {"company": bedrijf, "btw_code": code, "disabled": 0}, "name")
+	return frappe.db.get_value("Purchase Taxes and Charges Template", {"company": bedrijf, "xyz_btw_code": code, "disabled": 0}, "name")
 
 
 def inlezen(inhoud: bytes | str, bedrijf: str | None = None, bestandsnaam: str | None = None) -> dict:

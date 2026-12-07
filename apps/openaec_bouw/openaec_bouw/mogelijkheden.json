@@ -33,6 +33,8 @@
      ]
     },
     {"id": "vergunningen", "titel": "Vergunningen", "omschrijving": "Omgevingsvergunningen, meldingen en ontheffingen per project en plek, met de beslistermijn, voorwaarden als taken en de meldingen van de Wkb.", "module": "vergunningen", "open": "/desk/vergunning"},
+    {"id": "vergaderingen", "titel": "Vergaderverslagen", "omschrijving": "Bouwvergadering, ontwerp- en werkoverleg met deelnemers en actiepunten; intern en extern, als taken in het project. Ook in het scherm van Y.", "altijd": true, "open": "/desk/vergaderverslag"},
+    {"id": "kwaliteitsborging", "titel": "Kwaliteitsborging (Wkb)", "omschrijving": "Borgingsplan, borgingsmomenten met bewijs, afwijkingen, de dossiers voor het bevoegd gezag en de consument, een leeslink voor de borger en de stand in het IFCX-model.", "module": "kwaliteitsborging", "open": "/desk/borgingsplan"},
     {"id": "onderhanden-werk", "titel": "Onderhanden werk", "omschrijving": "De stand van het onderhanden werk per periode als document.", "altijd": true, "open": "/desk/onderhanden-werk"},
     {"id": "onderaanneming", "titel": "Onderaanneming", "omschrijving": "Wet ketenaansprakelijkheid: verklaring betalingsgedrag, mandagenregister, inkoopcontracten.", "gepland": "0.14"},
     {"id": "projectbewaking", "titel": "Projectbewaking", "omschrijving": "Budget tegen werkelijk en de prognose einde werk.", "gepland": "0.14"}

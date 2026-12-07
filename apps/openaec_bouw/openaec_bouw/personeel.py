@@ -1,7 +1,7 @@
 """Personeel: contract, cao, verlof in uren en feestdagen per bedrijf. Ontwerp: `docs/personeel-cao-verlof.md`.
 
 Frappe HR doet het aanvragen en goedkeuren van verlof; het saldo staat hier, in uren, als verlofboekingen. Voor een
-verlofsoort in uren (vinkje `in_uren` op de verlofsoort) slaat de verlofaanvraag de controles in dagen van Frappe over
+verlofsoort in uren (vinkje `xyz_in_uren` op de verlofsoort) slaat de verlofaanvraag de controles in dagen van Frappe over
 (`verlofaanvraag.py`); de controle in uren gebeurt hier.
 
 - Welk contract en welke cao-periode gelden, volgt altijd uit de datum. Wisselt er iets midden in een maand, dan
@@ -144,7 +144,7 @@ def vrij_op(medewerker: str, datum) -> bool:
 
 
 def in_uren(verlofsoort: str) -> bool:
-	return bool(frappe.get_cached_value("Leave Type", verlofsoort, "in_uren"))
+	return bool(frappe.get_cached_value("Leave Type", verlofsoort, "xyz_in_uren"))
 
 
 def saldo(medewerker: str, verlofsoort: str | None = None, datum=None) -> dict:
@@ -307,20 +307,20 @@ def aanvraag_controleren(doc, method=None):
 	if not doc.leave_type or not in_uren(doc.leave_type) or not doc.from_date or not doc.to_date:
 		return
 	voorstel = uren_voor_aanvraag(doc.employee, doc.from_date, doc.to_date)
-	if not flt(doc.uren) or doc.has_value_changed("from_date") or doc.has_value_changed("to_date"):
-		doc.uren = voorstel / 2 if doc.half_day and doc.from_date == doc.to_date else voorstel
-	if flt(doc.uren) <= 0:
+	if not flt(doc.xyz_uren) or doc.has_value_changed("from_date") or doc.has_value_changed("to_date"):
+		doc.xyz_uren = voorstel / 2 if doc.half_day and doc.from_date == doc.to_date else voorstel
+	if flt(doc.xyz_uren) <= 0:
 		frappe.throw(_("Op deze dagen staan geen werkuren in het rooster: hier is geen verlof voor nodig."))
-	if frappe.get_cached_value("Leave Type", doc.leave_type, "negatief_in_uren"):
+	if frappe.get_cached_value("Leave Type", doc.leave_type, "xyz_negatief_in_uren"):
 		return
 	beschikbaar = saldo(doc.employee, doc.leave_type, doc.to_date).get(doc.leave_type, 0)
-	if doc.docstatus == 0 and doc.status != "Rejected" and flt(doc.uren) > beschikbaar + 0.005:
-		frappe.throw(_("Te weinig saldo voor {0}: {1} uur nodig, {2} uur beschikbaar.").format(doc.leave_type, flt(doc.uren, 2), flt(beschikbaar, 2)))
+	if doc.docstatus == 0 and doc.status != "Rejected" and flt(doc.xyz_uren) > beschikbaar + 0.005:
+		frappe.throw(_("Te weinig saldo voor {0}: {1} uur nodig, {2} uur beschikbaar.").format(doc.leave_type, flt(doc.xyz_uren, 2), flt(beschikbaar, 2)))
 
 
 def aanvraag_goedgekeurd(doc, method=None):
 	if doc.status == "Approved" and in_uren(doc.leave_type):
-		boek(doc.employee, doc.leave_type, "Opname", doc.from_date, -flt(doc.uren), bron_soort="Leave Application", bron=doc.name)
+		boek(doc.employee, doc.leave_type, "Opname", doc.from_date, -flt(doc.xyz_uren), bron_soort="Leave Application", bron=doc.name)
 
 
 def aanvraag_geannuleerd(doc, method=None):
@@ -429,7 +429,7 @@ def contracten_bijwerken(vandaag=None):
 def medewerker_bijwerken(medewerker: str, vandaag=None):
 	"""Zet het huidige contract en de cao op de medewerker, en de contractsoort van Frappe."""
 	contract = contract_op(medewerker, vandaag or today())
-	waarden = {"huidig_contract": contract.name if contract else None, "cao": contract.cao if contract else None}
+	waarden = {"xyz_huidig_contract": contract.name if contract else None, "xyz_cao": contract.cao if contract else None}
 	if contract:
 		soort = {"Onbepaalde tijd": "Vast", "Bepaalde tijd": "Tijdelijk", "Inhuur": "Inhuur (zzp of uitzend)"}.get(contract.soort)
 		if contract.soort in ("Nulurencontract", "Oproepcontract", "Min-maxcontract"):
@@ -490,18 +490,18 @@ def kalenders_vooruit(jaar: int):
 
 VELDEN = {
 	"Leave Type": [
-		{"fieldname": "in_uren", "fieldtype": "Check", "label": "Saldo in uren (OpenAEC)", "insert_after": "leave_type_name",
+		{"fieldname": "xyz_in_uren", "fieldtype": "Check", "label": "Saldo in uren (OpenAEC)", "insert_after": "leave_type_name",
 			"description": "Het saldo staat in de verlofboekingen van OpenAEC, in uren; Frappe telt hier niet in dagen."},
-		{"fieldname": "negatief_in_uren", "fieldtype": "Check", "label": "Negatief saldo in uren toegestaan", "insert_after": "in_uren", "depends_on": "in_uren"},
+		{"fieldname": "xyz_negatief_in_uren", "fieldtype": "Check", "label": "Negatief saldo in uren toegestaan", "insert_after": "xyz_in_uren", "depends_on": "xyz_in_uren"},
 	],
 	"Leave Application": [
-		{"fieldname": "uren", "fieldtype": "Float", "label": "Uren", "insert_after": "total_leave_days", "precision": "2",
+		{"fieldname": "xyz_uren", "fieldtype": "Float", "label": "Uren", "insert_after": "total_leave_days", "precision": "2",
 			"description": "Voorgesteld uit het werkpatroon, zonder vrije dagen. Aan te passen voor een deel van een dag."},
 	],
 	"Employee": [
-		{"fieldname": "huidig_contract", "fieldtype": "Link", "options": "Arbeidscontract", "label": "Huidig contract", "insert_after": "employment_type", "read_only": 1},
-		{"fieldname": "cao", "fieldtype": "Link", "options": "Cao", "label": "Cao", "insert_after": "huidig_contract", "read_only": 1},
-		{"fieldname": "bsn", "fieldtype": "Data", "label": "BSN", "insert_after": "date_of_birth", "permlevel": 1},
+		{"fieldname": "xyz_huidig_contract", "fieldtype": "Link", "options": "Arbeidscontract", "label": "Huidig contract", "insert_after": "employment_type", "read_only": 1},
+		{"fieldname": "xyz_cao", "fieldtype": "Link", "options": "Cao", "label": "Cao", "insert_after": "xyz_huidig_contract", "read_only": 1},
+		{"fieldname": "xyz_bsn", "fieldtype": "Data", "label": "BSN", "insert_after": "date_of_birth", "permlevel": 1},
 	],
 }
 
@@ -518,10 +518,10 @@ def na_migratie():
 	create_custom_fields(VELDEN, update=True)
 	for soort in SOORTEN_IN_UREN:
 		if frappe.db.exists("Leave Type", soort):
-			frappe.db.set_value("Leave Type", soort, "in_uren", 1, update_modified=False)
+			frappe.db.set_value("Leave Type", soort, "xyz_in_uren", 1, update_modified=False)
 	# Bijzonder verlof bouwt niet op: het wordt per gebeurtenis toegekend en mag dus onder nul.
 	if frappe.db.exists("Leave Type", "Bijzonder verlof"):
-		frappe.db.set_value("Leave Type", "Bijzonder verlof", "negatief_in_uren", 1, update_modified=False)
+		frappe.db.set_value("Leave Type", "Bijzonder verlof", "xyz_negatief_in_uren", 1, update_modified=False)
 	_bsn_alleen_voor_hr()
 	from openaec_bouw import cao_gegevens
 
