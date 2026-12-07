@@ -151,8 +151,8 @@ def _magazijn(bedrijf: str, naam: str, project: str | None = None, sjabloon: str
 			"warehouse_name": naam,
 			"company": bedrijf,
 			"parent_warehouse": voorraad._wortelmagazijn(bedrijf),
-			"bouw_project": project,
-			"bouw_standaardvoorraad": sjabloon,
+			"xyz_project": project,
+			"xyz_standaardvoorraad": sjabloon,
 		}
 	).insert().name
 
@@ -168,7 +168,7 @@ def _mutatie(bedrijf: str, soort: str, datum: datetime.date, tijd: str, regels: 
 			"posting_date": datum.isoformat(),
 			"posting_time": tijd,
 			"set_posting_time": 1,
-			"bouw_uit_scanner": 1 if scanner else 0,
+			"xyz_uit_scanner": 1 if scanner else 0,
 			"remarks": f"{tekst}. {demo.MERK}",
 			"items": regels,
 		}

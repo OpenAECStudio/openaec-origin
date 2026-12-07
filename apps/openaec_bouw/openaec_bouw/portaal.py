@@ -25,7 +25,7 @@ MAX_BERICHTEN = 200
 VELDEN = {
 	"Task": [
 		{
-			"fieldname": "zichtbaar_voor_klant",
+			"fieldname": "xyz_zichtbaar_voor_klant",
 			"fieldtype": "Check",
 			"label": "Zichtbaar voor de klant",
 			"insert_after": "is_milestone",
@@ -155,7 +155,7 @@ def gegevens(t: frappe._dict) -> frappe._dict:
 	bedrijf = frappe._dict(company_name=stijl.naam, company_logo=stijl.logo, kleur=stijl.kleur) if p.company else None
 	mijlpalen = frappe.get_all(
 		"Task",
-		filters={"project": t.project, "zichtbaar_voor_klant": 1},
+		filters={"project": t.project, "xyz_zichtbaar_voor_klant": 1},
 		fields=["subject", "status", "exp_start_date", "exp_end_date", "progress"],
 		order_by="exp_start_date asc, creation asc",
 	)

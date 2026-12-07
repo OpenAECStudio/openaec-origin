@@ -436,7 +436,7 @@ def _plek(naam: str, **velden) -> str:
 	else:
 		doc = frappe.new_doc("Location")
 		doc.location_name = naam
-	doc.update({k: v for k, v in velden.items() if v is not None})
+	doc.update(vastgoed._p({k: v for k, v in velden.items() if v is not None}))
 	doc.save()
 	return doc.name
 
@@ -489,15 +489,15 @@ def maak(zaad: int = 2026) -> dict:
 				mx = gebouw["rd"][0] + gebouw["b"] / 2 * math.cos(hoek) - gebouw["d"] / 2 * math.sin(hoek)
 				my = gebouw["rd"][1] + gebouw["b"] / 2 * math.sin(hoek) + gebouw["d"] / 2 * math.cos(hoek)
 				# Breedte en lengte neemt ERPNext over van de plek erboven; RD is van het gebouw zelf.
-				frappe.db.set_value("Location", naam, {"rd_x": round(mx, 2), "rd_y": round(my, 2)})
+				frappe.db.set_value("Location", naam, vastgoed._p({"rd_x": round(mx, 2), "rd_y": round(my, 2)}))
 			frappe.db.set_value("File", {"file_url": url}, {"attached_to_doctype": "Location", "attached_to_name": naam})
 			tel["gebouwen"] += 1
 			tel["plekken"] += uit["locaties_nieuw"] + uit["locaties_bijgewerkt"]
 			tel["elementen"] += uit["elementen_nieuw"] + uit["elementen_bijgewerkt"]
 			# Wat alleen het beheer weet.
 			leeftijd = getdate(today()).year - gebouw["bouwjaar"]
-			lagen = frappe.get_all("Location", filters={"parent_location": naam}, fields=["name", "korte_naam"])
-			ruimten = frappe.get_all("Location", filters={"parent_location": ("in", [l.name for l in lagen]), "soort_locatie": "Ruimte"}, fields=["name", "nvo"])
+			lagen = frappe.get_all("Location", filters={"parent_location": naam}, fields=vastgoed.plekvelden("name", "korte_naam"))
+			ruimten = frappe.get_all("Location", filters=vastgoed._p({"parent_location": ("in", [l.name for l in lagen]), "soort_locatie": "Ruimte"}), fields=vastgoed.plekvelden("name", "nvo"))
 			go = round(sum(r.nvo or 0 for r in ruimten), 1)
 			_plek(naam, gebruiksfunctie=gebouw["functie"] if gebouw["functie"] in vastgoed.GEBRUIKSFUNCTIES else "Overige gebruiksfunctie", energielabel=gebouw["label"], energielabel_geldig_tot=f"{getdate(today()).year + 6}-03-31",
 				monument="Geen", asbest="Niet van toepassing (gebouwd na 1993)" if gebouw["bouwjaar"] > 1993 else "Onbekend", eigendom="Huur", eigenaar=VERHUURDER,
@@ -506,7 +506,7 @@ def maak(zaad: int = 2026) -> dict:
 			for laag, spec in zip(sorted(lagen, key=lambda l: l.korte_naam), gebouw["lagen"]):
 				if spec.get("bedrijf") in bedrijven:
 					onder = [laag.name, *frappe.get_all("Location", filters={"parent_location": laag.name}, pluck="name")]
-					frappe.db.set_value("Location", {"name": ("in", onder)}, "bedrijf", bedrijven[spec["bedrijf"]])
+					frappe.db.set_value("Location", {"name": ("in", onder)}, vastgoed.PLEK["bedrijf"], bedrijven[spec["bedrijf"]])
 					frappe.db.set_value("Gebouwelement", {"locatie": ("in", onder)}, "bedrijf", bedrijven[spec["bedrijf"]])
 			for e in frappe.get_all("Gebouwelement", filters={"gebouw": naam, "conditie": ("is", "not set")}, fields=["name", "installatiedatum", "levensduur", "ifc_type"]):
 				product = next((p for p in PRODUCTEN.values() if p[2] == e.ifc_type), None)

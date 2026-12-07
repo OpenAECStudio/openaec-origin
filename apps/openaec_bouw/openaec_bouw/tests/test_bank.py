@@ -72,7 +72,7 @@ class TestBank(IntegrationTestCase):
 				.insert()
 				.name
 			)
-		frappe.db.set_value("Company", naam, {"g_rekening": rekeningen["g"], "kvk_nummer": "12345678", "default_bank_account": rekeningen["bank"]})
+		frappe.db.set_value("Company", naam, {"xyz_g_rekening": rekeningen["g"], "xyz_kvk_nummer": "12345678", "default_bank_account": rekeningen["bank"]})
 		return frappe._dict(name=naam, abbr=afkorting, bank=rekeningen["bank"], g=rekeningen["g"])
 
 	def _artikel(self) -> str:
@@ -175,7 +175,7 @@ class TestBank(IntegrationTestCase):
 
 	def test_g_rekening_verkoop(self):
 		bedrijf = self._bedrijf()
-		factuur = self._verkoop(bedrijf, g_bedrag=400)
+		factuur = self._verkoop(bedrijf, xyz_g_bedrag=400)
 		# De opdrachtgever betaalt in twee delen: 810 op de bank en 400 op de G-rekening.
 		self.assertEqual(bank.inlezen(camt(EIGEN_IBAN, [{"bedrag": 810, "bij": True, "omschrijving": factuur.name}]))["afgeletterd"], 1)
 		self.assertEqual(frappe.db.get_value("Sales Invoice", factuur.name, "outstanding_amount"), 400)
@@ -184,15 +184,15 @@ class TestBank(IntegrationTestCase):
 		g_grootboek = frappe.db.get_value("Bank Account", bedrijf.g, "account")
 		self.assertEqual(sum(frappe.get_all("GL Entry", filters={"account": g_grootboek, "is_cancelled": 0}, pluck="debit")), 400)
 		# Zonder G-rekening bij het bedrijf kan een G-bedrag niet.
-		frappe.db.set_value("Company", bedrijf.name, "g_rekening", None)
+		frappe.db.set_value("Company", bedrijf.name, "xyz_g_rekening", None)
 		with self.assertRaises(frappe.ValidationError):
-			self._verkoop(bedrijf, g_bedrag=100)
+			self._verkoop(bedrijf, xyz_g_bedrag=100)
 
 	def test_sepa_met_g_rekening_en_afletteren(self):
 		bedrijf = self._bedrijf()
-		leverancier = self._leverancier(g_rekening_iban=LEVERANCIER_G_IBAN, g_percentage=40)
+		leverancier = self._leverancier(xyz_g_rekening_iban=LEVERANCIER_G_IBAN, xyz_g_percentage=40)
 		factuur = self._inkoop(bedrijf, leverancier)
-		self.assertEqual(factuur.g_bedrag, 400)
+		self.assertEqual(factuur.xyz_g_bedrag, 400)
 		gewoon = self._inkoop(bedrijf, self._leverancier(), bedrag=250, nummer="2026-7")
 
 		uit = sepa.betaalbestand([factuur.name, gewoon.name], bedrijf.bank, add_days(today(), 1))
@@ -209,7 +209,7 @@ class TestBank(IntegrationTestCase):
 			posten,
 			{factuur.name: ("600.00", LEVERANCIER_IBAN), f"{factuur.name}-G": ("400.00", LEVERANCIER_G_IBAN), gewoon.name: ("250.00", LEVERANCIER_IBAN)},
 		)
-		self.assertEqual(frappe.db.get_value("Purchase Invoice", factuur.name, "sepa_bestand"), uit["naam"][:-4])
+		self.assertEqual(frappe.db.get_value("Purchase Invoice", factuur.name, "xyz_sepa_bestand"), uit["naam"][:-4])
 		# Een factuur komt niet ongemerkt twee keer in een bestand.
 		with self.assertRaises(frappe.ValidationError):
 			sepa.betaalbestand([factuur.name], bedrijf.bank)
@@ -237,11 +237,11 @@ class TestBank(IntegrationTestCase):
 		factuur = self._inkoop(bedrijf, leverancier)
 		with self.assertRaises(frappe.ValidationError):
 			sepa.betaalbestand([factuur.name], bedrijf.bank)
-		self.assertFalse(frappe.db.get_value("Purchase Invoice", factuur.name, "sepa_bestand"))
+		self.assertFalse(frappe.db.get_value("Purchase Invoice", factuur.name, "xyz_sepa_bestand"))
 
 	def test_ubl_uit_en_in(self):
 		bedrijf = self._bedrijf()
-		factuur = self._verkoop(bedrijf, g_bedrag=400, po_no="INK-77")
+		factuur = self._verkoop(bedrijf, xyz_g_bedrag=400, po_no="INK-77")
 		xml = ubl.maak(factuur.name)
 		self.assertIn(b'<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"', xml)
 		gegevens = ubl.lees(xml)

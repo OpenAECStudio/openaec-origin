@@ -107,7 +107,7 @@ class TestVoorraad(IntegrationTestCase):
 		uit = voorraad.pak(EAN, 3, self.werf, project)
 		self.assertEqual((uit["geboekt"], uit["aantal"], uit["ligt"], uit["terug"]), (True, 600.0, 400.0, False))
 		se = frappe.get_doc("Stock Entry", uit["boeking"])
-		self.assertEqual((se.docstatus, se.purpose, se.project, se.bouw_uit_scanner, se.owner), (1, "Material Issue", project, 1, TIMMERMAN))
+		self.assertEqual((se.docstatus, se.purpose, se.project, se.xyz_uit_scanner, se.owner), (1, "Material Issue", project, 1, TIMMERMAN))
 		self.assertEqual((se.items[0].s_warehouse, se.items[0].project, flt(se.items[0].qty)), (self.werf, project, 600.0))
 
 	def test_los_pakken_telt_in_de_eenheid_van_het_artikel(self):
@@ -128,7 +128,7 @@ class TestVoorraad(IntegrationTestCase):
 		uit = voorraad.pak(EAN, 6, self.werf)  # 1200 van de 1000
 		self.assertEqual((uit["geboekt"], uit["ligt"]), (False, 1000.0))
 		self.assertTrue(uit["melding"])
-		self.assertEqual(frappe.db.get_value("Stock Entry", uit["boeking"], ["docstatus", "bouw_scanner_melding"]), (0, uit["melding"]))
+		self.assertEqual(frappe.db.get_value("Stock Entry", uit["boeking"], ["docstatus", "xyz_scanner_melding"]), (0, uit["melding"]))
 		frappe.set_user("Administrator")
 		self.assertIn(uit["boeking"], [w.name for w in voorraad.overzicht()["wacht"]])
 
@@ -203,7 +203,7 @@ class TestVoorraad(IntegrationTestCase):
 		).insert()
 		uit = voorraad.projectmagazijn(project, standaardvoorraad=sjabloon.name, uit_magazijn=self.werf, boek=1)
 		self.assertEqual((uit["geboekt"], uit["tekort"]), (True, []))
-		self.assertEqual(frappe.db.get_value("Warehouse", uit["magazijn"], ["bouw_project", "bouw_standaardvoorraad", "company"]), (project, sjabloon.name, self.bedrijf))
+		self.assertEqual(frappe.db.get_value("Warehouse", uit["magazijn"], ["xyz_project", "xyz_standaardvoorraad", "company"]), (project, sjabloon.name, self.bedrijf))
 		self.assertEqual((voorraad._ligt(self.artikel, uit["magazijn"]), voorraad._ligt(kit, uit["magazijn"]), voorraad._ligt(self.artikel, self.werf)), (400.0, 6.0, 600.0))
 		# Nog een keer: hetzelfde magazijn, geen tweede.
 		self.assertEqual(voorraad.projectmagazijn(project)["magazijn"], uit["magazijn"])
@@ -311,7 +311,7 @@ class TestDemoMagazijn(IntegrationTestCase):
 		container = next(m for m in eigen if m["project"])
 		gevonden = voorraad.zoek(demo_magazijn._ean(1), container["name"])
 		self.assertEqual((gevonden["artikel"]["code"], gevonden["per_verpakking"]), ("BM-SP440", 200.0))
-		self.assertTrue(frappe.db.exists("Stock Entry", {"project": container["project"], "purpose": "Material Issue", "bouw_uit_scanner": 1, "docstatus": 1}))
+		self.assertTrue(frappe.db.exists("Stock Entry", {"project": container["project"], "purpose": "Material Issue", "xyz_uit_scanner": 1, "docstatus": 1}))
 		# Nog een keer draaien maakt niets dubbel.
 		self.assertEqual(demo_magazijn.maak(boek=1)["mutaties"], "bestond al")
 

@@ -18,6 +18,9 @@
   "uiterlijk",
   "verantwoordelijke",
   "onderaannemer",
+  "herstel_link",
+  "herstel_link_tot",
+  "herstel_sleutel",
   "sectie_herstel",
   "toelichting",
   "herstel",
@@ -120,6 +123,29 @@
    "options": "Supplier"
   },
   {
+   "fieldname": "herstel_link",
+   "fieldtype": "Data",
+   "options": "URL",
+   "label": "Herstellink voor de onderaannemer",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "herstel_link_tot",
+   "fieldtype": "Datetime",
+   "label": "Herstellink geldig tot",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "herstel_sleutel",
+   "fieldtype": "Data",
+   "label": "Sleutel",
+   "read_only": 1,
+   "no_copy": 1,
+   "hidden": 1
+  },
+  {
    "fieldname": "sectie_herstel",
    "fieldtype": "Section Break",
    "label": "Herstel"
@@ -171,7 +197,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-04 10:00:00.000000",
+ "modified": "2026-12-04 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "name": "Borgingsafwijking",

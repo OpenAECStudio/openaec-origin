@@ -26,27 +26,48 @@ METINGEN = {"Dekking": ("mm", 30, 35), "Dikte isolatie": ("mm", 160, 200), "Hoog
 	"Optrede": ("mm", 185, 188), "qv10": ("dm³/s·m²", 0.25, 0.4), "Doorgang": ("mm", 850, 930)}
 
 
+def _blok(x0, y0, z0, x1, y1, z1) -> dict:
+	"""Een blok als IFCX-mesh: acht hoeken, twaalf driehoeken."""
+	p = [[x, y, z] for z in (z0, z1) for y in (y0, y1) for x in (x0, x1)]
+	vlakken = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+	return {"points": p, "faceVertexIndices": [n for a, b, c, d in vlakken for n in (a, b, c, a, c, d)]}
+
+
 def _model(naam: str, aantal: int) -> str:
-	"""Een klein IFCX-model van het werk: palen, poeren, vloeren, wanden, kozijnen, een dak en een trap per woning."""
+	"""Een klein IFCX-model van het werk: per woning (6 bij 9 meter, twee lagen) palen, poeren, vloeren, wanden,
+	kozijnen, een voordeur, een dak, een trap en een hekwerk, als eenvoudige blokken."""
 	ns = uuid.uuid5(uuid.NAMESPACE_URL, f"openaec-demo-{naam}")
 	data, kinderen = [], {}
 
-	def knoop(sleutel, klasse, label):
+	def knoop(sleutel, klasse, label, vorm):
 		pad = str(uuid.uuid5(ns, sleutel))
 		data.append({"path": pad, "attributes": {"bsi::ifc::class": {"code": klasse, "uri": f"https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/{klasse}"},
-			"bsi::ifc::prop::Name": label}})
-		return pad
+			"bsi::ifc::prop::Name": label, "usd::usdgeom::mesh": vorm}})
+		kinderen[sleutel] = pad
 
-	gebouw = knoop("gebouw", "IfcBuilding", naam)
-	for i in range(1, aantal + 1):
-		for klasse, label, n in (("IfcPile", "Paal", 4), ("IfcFooting", "Poer", 2), ("IfcSlab", "Vloer", 2), ("IfcWall", "Wand", 4),
-			("IfcWindow", "Kozijn", 3), ("IfcDoor", "Voordeur", 1), ("IfcRoof", "Dak", 1), ("IfcStair", "Trap", 1), ("IfcRailing", "Hekwerk", 1)):
-			for j in range(1, n + 1):
-				kinderen[f"w{i}-{label}-{j}"] = knoop(f"{i}-{klasse}-{j}", klasse, f"{label} {j} woning {i}")
-	data.append({"path": gebouw, "children": kinderen})
+	for i in range(aantal):
+		x = i * 6.4  # de woningen naast elkaar, met de dikte van een wand ertussen
+		w = f"woning {i + 1}"
+		for j, (px, py) in enumerate(((0.3, 0.3), (5.7, 0.3), (0.3, 8.7), (5.7, 8.7)), start=1):
+			knoop(f"{i}-paal-{j}", "IfcPile", f"Paal {j} {w}", _blok(x + px - 0.15, py - 0.15, -12, x + px + 0.15, py + 0.15, -0.6))
+		knoop(f"{i}-poer-1", "IfcFooting", f"Funderingsbalk voor {w}", _blok(x, 0, -0.6, x + 6, 0.6, 0))
+		knoop(f"{i}-poer-2", "IfcFooting", f"Funderingsbalk achter {w}", _blok(x, 8.4, -0.6, x + 6, 9, 0))
+		knoop(f"{i}-vloer-1", "IfcSlab", f"Begane-grondvloer {w}", _blok(x, 0, 0, x + 6, 9, 0.3))
+		knoop(f"{i}-vloer-2", "IfcSlab", f"Verdiepingsvloer {w}", _blok(x + 0.3, 0.3, 2.8, x + 5.7, 8.7, 3.1))
+		for j, b in enumerate(((x, 0, 0.3, x + 6, 0.3, 5.6), (x, 8.7, 0.3, x + 6, 9, 5.6), (x, 0.3, 0.3, x + 0.3, 8.7, 5.6), (x + 5.7, 0.3, 0.3, x + 6, 8.7, 5.6)), start=1):
+			knoop(f"{i}-wand-{j}", "IfcWall", f"Wand {j} {w}", _blok(*b))
+		for j, (wx, wz) in enumerate(((1.0, 0.9), (3.6, 0.9), (1.5, 3.6)), start=1):
+			knoop(f"{i}-kozijn-{j}", "IfcWindow", f"Kozijn {j} {w}", _blok(x + wx, -0.05, wz, x + wx + 1.4, 0.35, wz + 1.4))
+		knoop(f"{i}-deur", "IfcDoor", f"Voordeur {w}", _blok(x + 4.6, -0.05, 0.3, x + 5.5, 0.35, 2.6))
+		knoop(f"{i}-dak", "IfcRoof", f"Dak {w}", _blok(x - 0.1, -0.1, 5.6, x + 6.1, 9.1, 5.9))
+		knoop(f"{i}-trap", "IfcStair", f"Trap {w}", _blok(x + 4.2, 5.0, 0.3, x + 5.2, 8.0, 2.8))
+		knoop(f"{i}-hekwerk", "IfcRailing", f"Hekwerk trapgat {w}", _blok(x + 4.1, 4.9, 3.1, x + 5.3, 5.0, 4.1))
+	gebouw = str(uuid.uuid5(ns, "gebouw"))
+	data.append({"path": gebouw, "attributes": {"bsi::ifc::class": {"code": "IfcBuilding", "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuilding"},
+		"bsi::ifc::prop::Name": naam}, "children": kinderen})
 	return json.dumps({"header": {"id": f"urn:uuid:{ns}", "ifcxVersion": "ifcx_alpha", "dataVersion": "1.0.0", "author": "OpenAEC demo", "timestamp": f"{today()}T08:00:00Z"},
-		"imports": [{"uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"}, {"uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"}],
-		"schemas": {}, "data": data}, indent=1)
+		"imports": [{"uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"}, {"uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"},
+			{"uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"}], "schemas": {}, "data": data})
 
 
 def _bewijs(rng, m) -> list[dict]:
@@ -150,12 +171,17 @@ def maak(zaad: int = 2026) -> dict:
 			_voortgang(rng, plan, medewerkers)
 			borging.maak_taken(plan.name)
 			model = frappe.get_doc({"doctype": "File", "file_name": f"model-{project.name}.ifcx", "attached_to_doctype": "Borgingsplan",
-				"attached_to_name": plan.name, "is_private": 1, "content": _model(project.project_name, 4)}).insert()
+				"attached_to_name": plan.name, "is_private": 1, "content": _model(project.project_name, aantal)}).insert()
 			frappe.db.set_value("Borgingsplan", plan.name, "model", model.file_url)
 			borging.uit_model(plan.name)
 			borging.maak_borgingslaag(plan.name)
 			borging.maak_dossiers(plan.name)
 			borging.maak_borger_link(plan.name)
+			# De open afwijking gaat naar een onderaannemer, met een herstellink.
+			onder = frappe.db.get_value("Supplier", {"supplier_name": ("like", "%Install%")}, "name") or frappe.db.get_value("Supplier", {}, "name")
+			for a in frappe.get_all("Borgingsafwijking", filters={"plan": plan.name, "status": ("in", borging.OPEN_AFWIJKING)}, pluck="name"):
+				frappe.db.set_value("Borgingsafwijking", a, "onderaannemer", onder)
+				borging.maak_herstellink(a)
 		borging.werk_stand_bij(plan.name)
 		plannen.append(plan.name)
 	frappe.db.commit()

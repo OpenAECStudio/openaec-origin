@@ -140,8 +140,93 @@ class TestBorgingsplan(IntegrationTestCase):
 		frappe.db.set_value("Borgingsplan", plan.name, "borger_link_tot", "2020-01-01 00:00:00")
 		self.assertIsNone(borging.plan_bij_sleutel(sleutel))
 
+	def test_per_woning_alleen_de_bouwdelen_van_die_woning(self):
+		plan = self._plan(bouwnummers="1 A\n2 A", steekproef=100)
+		borging.vul_uit_bibliotheek(plan.name)
+		model = {"data": [{"path": str(uuid.uuid4()), "attributes": {"bsi::ifc::class": {"code": "IfcRailing"}, "bsi::ifc::prop::Name": f"Hekwerk woning {n}",
+			"openaec::ifc4": {"globalId": f"0abcdefghijklmnopqrs{n:02d}"}}} for n in (1, 2)]}
+		f = frappe.get_doc({"doctype": "File", "file_name": "woningen.ifcx", "is_private": 1, "content": json.dumps(model)}).insert()
+		frappe.db.set_value("Borgingsplan", plan.name, "model", f.file_url)
+		self.assertTrue(borging.uit_model(plan.name)["per_woning"])
+		gid = frappe.db.get_value("Borgingsmoment", {"plan": plan.name, "omschrijving": "Hoogte hekwerken en openingen", "bouwnummer": "2"}, "ifc_globalids")
+		self.assertEqual(gid, "0abcdefghijklmnopqrs02")
+
 	def test_globalid_en_pad_horen_bij_elkaar(self):
 		from openaec_bouw.ifc import globalid
 
 		u = uuid.uuid4()
 		self.assertEqual(borging._pad_bij(globalid(u)), str(u))
+
+
+PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+
+
+class TestInHetVeld(IntegrationTestCase):
+	"""De borger via de link, de onderaannemer via de herstellink, de uitvoerder met de telefoon, en het model in 3D."""
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		frappe.set_user("Administrator")
+		profiel.zet_module(borging.MODULE, 1)
+		cls.project = frappe.db.get_value("Project", {"project_name": "Borgingtest"}, "name") or frappe.get_doc(
+			{"doctype": "Project", "project_name": "Borgingtest", "company": frappe.db.get_value("Company", {}, "name"), "expected_start_date": "2026-06-01"}).insert().name
+
+	def setUp(self):
+		frappe.set_user("Administrator")
+		for naam in frappe.get_all("Borgingsplan", filters={"titel": ("like", f"{TITEL} veld%")}, pluck="name"):
+			frappe.delete_doc("Borgingsplan", naam, force=True)
+		self.plan = frappe.get_doc({"doctype": "Borgingsplan", "titel": f"{TITEL} veld", "project": self.project}).insert()
+		self.moment = frappe.get_doc({"doctype": "Borgingsmoment", "plan": self.plan.name, "omschrijving": "Isolatie gevel", "bouwdeel": "Gevel en kozijnen",
+			"bewijs": "Foto", "aantal_bewijs": 1, "ifc_globalids": "0abcdefghijklmnopqrstu"}).insert()
+
+	def tearDown(self):
+		frappe.set_user("Administrator")
+
+	def test_leg_vast_met_foto_en_klaar(self):
+		uit = borging.leg_vast(self.moment.name, soort="Opmerking", omschrijving="nog niet klaar", klaar=0)
+		self.assertEqual(uit["aantal"], 1)
+		# Een opmerking is geen bewijs: klaar melden kan nog niet.
+		self.assertRaises(frappe.ValidationError, borging.leg_vast, self.moment.name, "Opmerking", "klaar?", None, None, "Ja", None, None, None, None, 1)
+		uit = borging.leg_vast(self.moment.name, soort="Foto", omschrijving="isolatie", bestandsnaam="isolatie.png", inhoud=PNG, breedte=52.5, lengte=6.1, klaar=1)
+		self.assertEqual(uit["status"], "Uitgevoerd")
+		w = frappe.get_doc("Borgingsmoment", self.moment.name).waarnemingen[-1]
+		self.assertTrue(w.bestand and w.bouwfoto)
+		self.assertEqual((round(w.breedte, 1), w.door), (52.5, "Administrator"))
+		self.assertEqual(frappe.db.get_value("Bouwfoto", w.bouwfoto, "gedeeld"), 0)  # niet zomaar naar de klant
+		self.assertRaises(frappe.ValidationError, borging.leg_vast, self.moment.name, "Foto", "x", None, None, "Ja", None, None, "virus.exe", "data:;base64,AAAA")
+
+	def test_borger_keurt_via_de_link(self):
+		borging.leg_vast(self.moment.name, soort="Foto", omschrijving="isolatie", bestandsnaam="a.png", inhoud=PNG, klaar=1)
+		lees = borging.maak_borger_link(self.plan.name, beoordelen=0)["link"].rsplit("/", 1)[1]
+		frappe.set_user("Guest")
+		self.assertRaises(frappe.PermissionError, borging.borger_oordeel, lees, self.moment.name, "Akkoord")
+		frappe.set_user("Administrator")
+		sleutel = borging.maak_borger_link(self.plan.name, beoordelen=1)["link"].rsplit("/", 1)[1]
+		frappe.set_user("Guest")
+		self.assertRaises(frappe.PermissionError, borging.borger_oordeel, lees, self.moment.name, "Akkoord")  # de oude link is vervallen
+		self.assertEqual(borging.borger_oordeel(sleutel, self.moment.name, "Afgekeurd", "Isolatie sluit niet aan")["status"], "Afgekeurd")
+		frappe.set_user("Administrator")
+		afwijking = frappe.get_doc("Borgingsafwijking", {"moment": self.moment.name})
+		self.assertEqual((afwijking.gemeld_door, afwijking.toelichting, afwijking.ifc_globalid), ("Kwaliteitsborger", "Isolatie sluit niet aan", "0abcdefghijklmnopqrstu"))
+
+	def test_onderaannemer_meldt_herstel_eenmalig(self):
+		a = frappe.get_doc({"doctype": "Borgingsafwijking", "plan": self.plan.name, "omschrijving": "Doorvoering open"}).insert()
+		sleutel = borging.maak_herstellink(a.name)["link"].rsplit("/", 1)[1]
+		frappe.set_user("Guest")
+		self.assertRaises(frappe.ValidationError, borging.meld_herstel, sleutel, "dicht", "x.exe", "data:;base64,AAAA")
+		self.assertEqual(borging.meld_herstel(sleutel, "Doorvoering dichtgezet met brandwerende kit", "herstel.png", PNG)["status"], "Hersteld")
+		self.assertRaises(frappe.PermissionError, borging.meld_herstel, sleutel, "nog eens", "herstel.png", PNG)
+		frappe.set_user("Administrator")
+		a.reload()
+		self.assertTrue(a.herstel_bewijs and a.herstel.startswith("Doorvoering"))
+
+	def test_vormen_uit_ifcx_met_verschuiving(self):
+		ouder, kind = str(uuid.uuid4()), str(uuid.uuid4())
+		blok = {"points": [[0, 0, 0], [1, 0, 0], [0, 1, 0]], "faceVertexIndices": [0, 1, 2]}
+		model = {"data": [
+			{"path": ouder, "attributes": {"bsi::ifc::class": {"code": "IfcWall"}, "usd::xformop": {"transform": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [10, 0, 0, 1]]}}, "children": {"Body": kind}},
+			{"path": kind, "attributes": {"usd::usdgeom::mesh": blok}},
+		]}
+		(ding,) = borging.vormen_ifcx(json.dumps(model))
+		self.assertEqual((ding["klasse"], ding["p"][:3], ding["i"]), ("IfcWall", [10, 0, 0], [0, 1, 2]))

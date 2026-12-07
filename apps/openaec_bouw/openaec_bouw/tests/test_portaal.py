@@ -66,7 +66,7 @@ class TestPortaal(IntegrationTestCase):
 		self.assertEqual(portaal.toegang(self.project).soort, "bedrijf")
 
 	def test_alleen_gedeelde_fotos_en_mijlpalen_en_geen_berichten_via_link(self):
-		taak = frappe.get_doc({"doctype": "Task", "subject": "Fundering", "project": self.project, "zichtbaar_voor_klant": 1}).insert()
+		taak = frappe.get_doc({"doctype": "Task", "subject": "Fundering", "project": self.project, "xyz_zichtbaar_voor_klant": 1}).insert()
 		frappe.get_doc({"doctype": "Task", "subject": "Intern overleg", "project": self.project}).insert()
 		bestand = frappe.get_doc(
 			{"doctype": "File", "file_name": "bouw.png", "content": b"\x89PNG\r\n\x1a\n", "is_private": 1}

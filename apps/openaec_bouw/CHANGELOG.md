@@ -4,6 +4,38 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.0 (4 december 2026): de laag van XYZ, Y en Z op één model
+
+Ontwerp: `docs/y-en-z-in-xyz.md` (De laag van XYZ). Fase 1: alleen lokaal gebouwd en getest, niet uitgerold.
+
+- **Eén laag op ERPNext.** ERPNext en Frappe HR eronder zoals ze zijn; wat XYZ toevoegt, is een eigen doctype of een
+  veld met het voorvoegsel `xyz_`. Ook de velden van X zonder voorvoegsel (`kvk_nummer`, `rgs_code`, `btw_code`,
+  `g_bedrag`, `bsn`, de vastgoedvelden op Location) en die van Y (`custom_…`) heten nu `xyz_…`. `laag.py` zet een
+  bestaande omgeving om bij de migratie: hernoemen met de kolom, zonder te kopiëren.
+- **Native waar het kan.** De referentie van de klant op de factuur is `po_no`, het bedrijf van een postvak
+  `company`; de huisstijl van de e-mailhandtekening staat in Bedrijfsinstellingen.
+- **Z op het model** (`z_naar_model.py`): van de 370 velden van Z gaan er 109 naar het standaardveld of een record van
+  ERPNext (projecttype, voortgang, vestiging, adres, contactpersoon, bankrekening, betaalvoorwaarde, tarieven per
+  uursoort, werkpatroon), naar een veld van X of Y, of naar Bedrijfsinstellingen; 168 komen in de laag
+  (`data/velden_z.json`). Wat nog blijft: de klantmodules (Bouw7, Exact, Basecone, Power BI, de map in Dropbox) en de
+  velden op de eigen doctypes van Z, die in 0.15 meeverhuizen.
+- **De velden van het scherm van Y** staan in `scherm_y.VELDEN`; `y_next` zet geen velden meer. `data/laag.json` geeft
+  alle velden per onderdeel, voor de publicatieroute van Y.
+- Een verkoopfactuur bij een project krijgt de referentie van de klant in `po_no`.
+
+## 0.13.1 (4 december 2026): borging in het veld
+
+- **De kwaliteitsborger beoordeelt via de link**: akkoord of afkeur per uitgevoerd moment, zonder account; afkeur wordt
+  een afwijking van de borger; elk oordeel in het logboek. De link is te maken voor lezen of beoordelen.
+- **Herstellink voor de onderaannemer**: eenmalig, zonder account, met foto of pdf als bewijs; de afwijking gaat naar
+  hersteld.
+- **Op de telefoon** (scherm van Y): `veld_momenten` en `leg_vast` voor foto, meting en opmerking met tijd en plek;
+  een foto wordt ook een bouwfoto van het project.
+- **Borging in 3D**: een eigen pagina die het model kleurt naar de stand per bouwdeel, met de momenten bij een klik;
+  vormen uit IFCX en IFC. Koppelen per woning als het model de woning in de naam heeft.
+- Demo: het model met blokvormen voor alle twaalf woningen, een link voor de borger die mag beoordelen, en een
+  herstellink bij de open afwijking.
+
 ## 0.13.0 (4 december 2026): kwaliteitsborging (Wkb)
 
 Ontwerp en onderzoek: `docs/y-en-z-in-xyz.md` (Kwaliteitsborging). Fase 1: alleen lokaal gebouwd en getest, niet

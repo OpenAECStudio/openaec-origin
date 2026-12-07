@@ -84,7 +84,7 @@ def _artikelen() -> None:
 					"valuation_rate": kost,
 					"valuation_method": "Moving Average",
 					"country_of_origin": land,
-					"keurmerk": keurmerk,
+					"xyz_keurmerk": keurmerk,
 					# Tropisch hardhout per partij, met de herkomst op de partij.
 					"has_batch_no": 1 if soort == "tropisch" else 0,
 				}
@@ -98,7 +98,7 @@ def _partij(code: str, datum: datetime.date, land: str, leverancier: str | None,
 	landcode = {"Gabon": "GA", "Brazil": "BR"}.get(land, "XX")
 	naam = f"{code}-{datum:%y%m}-{landcode}"
 	if not frappe.db.exists("Batch", naam):
-		frappe.get_doc({"doctype": "Batch", "batch_id": naam, "item": code, "supplier": leverancier, "manufacturing_date": datum.isoformat(), "herkomst_land": land, "herkomst_gebied": rng.choice(GEBIEDEN.get(land, ["-"]))}).insert()
+		frappe.get_doc({"doctype": "Batch", "batch_id": naam, "item": code, "supplier": leverancier, "manufacturing_date": datum.isoformat(), "xyz_herkomst_land": land, "xyz_herkomst_gebied": rng.choice(GEBIEDEN.get(land, ["-"]))}).insert()
 	return naam
 
 

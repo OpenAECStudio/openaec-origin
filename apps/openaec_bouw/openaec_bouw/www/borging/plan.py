@@ -9,7 +9,8 @@ no_cache = 1
 
 
 def get_context(context):
-	doc = borging.plan_bij_sleutel(frappe.form_dict.get("sleutel"))
+	context.sleutel = frappe.form_dict.get("sleutel")
+	doc = borging.plan_bij_sleutel(context.sleutel)
 	context.no_breadcrumbs = True
 	if not doc:
 		frappe.local.response["http_status_code"] = 404
