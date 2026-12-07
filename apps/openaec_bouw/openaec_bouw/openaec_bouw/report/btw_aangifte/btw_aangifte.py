@@ -62,8 +62,8 @@ def _facturen(doctype: str, bedrijf: str, van, tot, concepten: bool = False) -> 
 	sjablonen = {f.taxes_and_charges for f in facturen if f.taxes_and_charges}
 	sjabloon = f"{doctype.split()[0]} Taxes and Charges Template"
 	codes = {}
-	if sjablonen and frappe.db.has_column(sjabloon, "btw_code"):
-		codes = dict(frappe.get_all(sjabloon, filters={"name": ("in", list(sjablonen))}, fields=["name", "btw_code"], as_list=True))
+	if sjablonen and frappe.db.has_column(sjabloon, "xyz_btw_code"):
+		codes = dict(frappe.get_all(sjabloon, filters={"name": ("in", list(sjablonen))}, fields=["name", "xyz_btw_code"], as_list=True))
 	for factuur in facturen:
 		factuur.regels = per_factuur.get(factuur.name, [])
 		factuur.code = codes.get(factuur.taxes_and_charges) or None

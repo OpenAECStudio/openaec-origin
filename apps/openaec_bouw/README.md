@@ -18,6 +18,9 @@ Versies: `CHANGELOG.md`.
   `/magazijn`, een magazijn bij een project en het werkscherm met wat er ligt en wat het waard is.
 - Met de module **Vergunningen** aan (staat standaard aan): vergunningen, meldingen en ontheffingen per project en
   plek, de uiterste beslisdatum, de meldingen van de Wkb, termijnen in de agenda en voorwaarden als taken.
+- Met de module **Kwaliteitsborging (Wkb)** aan (staat standaard aan): borgingsplan met risicobeoordeling,
+  borgingsmomenten met verplicht bewijs, afwijkingen, de dossiers voor het bevoegd gezag en de consument, een leeslink
+  voor de kwaliteitsborger en de stand per bouwdeel als IFCX-laag.
 - **Vergaderverslagen**: bouwvergadering, ontwerp- en werkoverleg met deelnemers en actiepunten, intern en extern;
   actiepunten worden taken en open punten schuiven door naar het volgende verslag.
 - **De gegevens van het scherm van Y** (onkosten, kilometers, berichten, flexplekken, instellingen) staan in deze app;

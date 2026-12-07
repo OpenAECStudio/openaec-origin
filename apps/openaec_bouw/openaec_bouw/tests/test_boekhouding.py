@@ -41,10 +41,10 @@ class TestBoekhouding(IntegrationTestCase):
 	def test_rgs_voorstel_vult_alleen_leeg(self):
 		bedrijf = frappe.get_all("Company", pluck="name", order_by="creation asc")[0]
 		rekening = frappe.get_all("Account", filters={"company": bedrijf, "account_type": "Receivable", "is_group": 0}, pluck="name")[0]
-		frappe.db.set_value("Account", rekening, "rgs_code", "EIGEN")
+		frappe.db.set_value("Account", rekening, "xyz_rgs_code", "EIGEN")
 		boekhouding.vul_rgs_aan(bedrijf)
-		self.assertEqual(frappe.db.get_value("Account", rekening, "rgs_code"), "EIGEN")
-		self.assertFalse(frappe.get_all("Account", filters={"company": bedrijf, "rgs_code": ("is", "not set")}))
+		self.assertEqual(frappe.db.get_value("Account", rekening, "xyz_rgs_code"), "EIGEN")
+		self.assertFalse(frappe.get_all("Account", filters={"company": bedrijf, "xyz_rgs_code": ("is", "not set")}))
 
 	def test_rekeningschema_factuur_en_auditfile(self):
 		bedrijf = self._bedrijf()
@@ -53,10 +53,10 @@ class TestBoekhouding(IntegrationTestCase):
 		firma = frappe.get_doc("Company", bedrijf.name)
 		for veld in ("default_receivable_account", "default_payable_account", "default_income_account", "default_expense_account", "round_off_account", "write_off_account"):
 			self.assertTrue(firma.get(veld), veld)
-		self.assertEqual(frappe.db.get_value("Account", firma.default_receivable_account, ["account_number", "rgs_code"]), ("1310", "BVorDeb"))
+		self.assertEqual(frappe.db.get_value("Account", firma.default_receivable_account, ["account_number", "xyz_rgs_code"]), ("1310", "BVorDeb"))
 		# De btw-sjablonen hangen aan het nieuwe schema en hebben hun code.
 		sjabloon = f"BTW 21% - {bedrijf.abbr}"
-		self.assertEqual(frappe.db.get_value("Sales Taxes and Charges Template", sjabloon, "btw_code"), "V21")
+		self.assertEqual(frappe.db.get_value("Sales Taxes and Charges Template", sjabloon, "xyz_btw_code"), "V21")
 		hoofd = frappe.get_doc("Sales Taxes and Charges Template", sjabloon).taxes[0].account_head
 		self.assertEqual(frappe.db.get_value("Account", hoofd, "account_number"), "1510")
 

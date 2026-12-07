@@ -1,0 +1,441 @@
+{
+ "actions": [],
+ "creation": "2026-12-04 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "titel",
+  "project",
+  "bedrijf",
+  "vergunning",
+  "status",
+  "versie",
+  "kolom_1",
+  "gevolgklasse",
+  "bouwwerk",
+  "soort_bouw",
+  "wkb",
+  "wkb_reden",
+  "gebruiksfunctie",
+  "omschrijving",
+  "kwaliteitsborger",
+  "instrument",
+  "instrumentaanbieder",
+  "eindverantwoordelijke",
+  "bouwmelding_compleet",
+  "bouwmelding_ontbreekt",
+  "sectie_stand",
+  "momenten",
+  "gedaan",
+  "te_laat",
+  "kolom_2",
+  "voortgang",
+  "afwijkingen_open",
+  "klaar_voor_gereedmelding",
+  "sectie_risico",
+  "risicos",
+  "kwaliteitsverklaringen",
+  "gelijkwaardigheid",
+  "sectie_steekproef",
+  "bouwnummers",
+  "steekproef",
+  "referentiewoningen",
+  "sectie_model",
+  "model",
+  "borgingslaag",
+  "sectie_dossier",
+  "dossieronderdelen",
+  "dossier_bevoegd_gezag",
+  "consumentendossier",
+  "dossier_zip",
+  "sectie_link",
+  "borger_sleutel",
+  "borger_link_tot",
+  "borger_link",
+  "borger_mag_beoordelen",
+  "notities"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "fetch_from": "project.company",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "vergunning",
+   "fieldtype": "Link",
+   "label": "Bouwmelding",
+   "options": "Vergunning",
+   "description": "De bouwmelding (Wkb) of vergunning van dit bouwwerk"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Concept\nIngediend\nIn uitvoering\nGereed gemeld\nAfgesloten",
+   "default": "Concept",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "versie",
+   "fieldtype": "Int",
+   "label": "Versie",
+   "default": "1",
+   "description": "Een nieuwe versie na een wijziging die de kwaliteitsborger moet zien"
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gevolgklasse",
+   "fieldtype": "Select",
+   "label": "Gevolgklasse",
+   "options": "1\n2\n3",
+   "default": "1"
+  },
+  {
+   "fieldname": "bouwwerk",
+   "fieldtype": "Select",
+   "label": "Soort bouwwerk",
+   "options": "Woning\nBedrijfsgebouw\nBijbehorend bouwwerk\nBouwwerk geen gebouw\nAnders",
+   "default": "Woning"
+  },
+  {
+   "fieldname": "soort_bouw",
+   "fieldtype": "Select",
+   "label": "Nieuwbouw of verbouw",
+   "options": "Nieuwbouw\nVerbouw",
+   "default": "Nieuwbouw"
+  },
+  {
+   "fieldname": "wkb",
+   "fieldtype": "Check",
+   "label": "Wkb van toepassing",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "wkb_reden",
+   "fieldtype": "Small Text",
+   "label": "Waarom",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "gebruiksfunctie",
+   "fieldtype": "Data",
+   "label": "Gebruiksfunctie",
+   "description": "Voor de bouwmelding en het dossier"
+  },
+  {
+   "fieldname": "omschrijving",
+   "fieldtype": "Small Text",
+   "label": "Omschrijving van het bouwen"
+  },
+  {
+   "fieldname": "kwaliteitsborger",
+   "fieldtype": "Link",
+   "label": "Kwaliteitsborger",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "instrument",
+   "fieldtype": "Select",
+   "label": "Instrument",
+   "description": "Toegelaten instrumenten voor gevolgklasse 1 (register TloKB)",
+   "options": "\nBKapp 3.5\nKGW 3.3\nSWK VKB 2022-1.3\nKiK 2.3.1\nTIS 1.3\nWKI 4.4\nAnders"
+  },
+  {
+   "fieldname": "instrumentaanbieder",
+   "fieldtype": "Data",
+   "label": "Instrumentaanbieder"
+  },
+  {
+   "fieldname": "eindverantwoordelijke",
+   "fieldtype": "Link",
+   "label": "Eindverantwoordelijke aannemer",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "bouwmelding_compleet",
+   "fieldtype": "Check",
+   "label": "Bouwmelding compleet",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "bouwmelding_ontbreekt",
+   "fieldtype": "Small Text",
+   "label": "Ontbreekt voor de bouwmelding",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sectie_stand",
+   "fieldtype": "Section Break",
+   "label": "Stand"
+  },
+  {
+   "fieldname": "momenten",
+   "fieldtype": "Int",
+   "label": "Borgingsmomenten",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "gedaan",
+   "fieldtype": "Int",
+   "label": "Gedaan of akkoord",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "te_laat",
+   "fieldtype": "Int",
+   "label": "Te laat",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "kolom_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "voortgang",
+   "fieldtype": "Percent",
+   "label": "Voortgang",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "afwijkingen_open",
+   "fieldtype": "Int",
+   "label": "Open afwijkingen",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "klaar_voor_gereedmelding",
+   "fieldtype": "Check",
+   "label": "Klaar voor de gereedmelding",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Alle momenten gedaan, geen open afwijkingen"
+  },
+  {
+   "fieldname": "sectie_risico",
+   "fieldtype": "Section Break",
+   "label": "Risicobeoordeling"
+  },
+  {
+   "fieldname": "risicos",
+   "fieldtype": "Table",
+   "label": "Risico's",
+   "options": "Borgingsrisico"
+  },
+  {
+   "fieldname": "kwaliteitsverklaringen",
+   "fieldtype": "Small Text",
+   "label": "Normen en kwaliteitsverklaringen",
+   "description": "Bijvoorbeeld KOMO-certificaten van toegepaste producten"
+  },
+  {
+   "fieldname": "gelijkwaardigheid",
+   "fieldtype": "Small Text",
+   "label": "Gelijkwaardige maatregelen"
+  },
+  {
+   "fieldname": "sectie_steekproef",
+   "fieldtype": "Section Break",
+   "label": "Steekproef",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "bouwnummers",
+   "fieldtype": "Small Text",
+   "label": "Bouwnummers",
+   "description": "Eén per regel: nummer en type, bijvoorbeeld 12 A"
+  },
+  {
+   "fieldname": "steekproef",
+   "fieldtype": "Percent",
+   "label": "Steekproef",
+   "default": "10",
+   "description": "Minimaal deel van de woningen; de eerste, de laatste en de eerste van elk type komen er altijd bij"
+  },
+  {
+   "fieldname": "referentiewoningen",
+   "fieldtype": "Small Text",
+   "label": "Referentiewoningen",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sectie_model",
+   "fieldtype": "Section Break",
+   "label": "Model",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Attach",
+   "label": "Bouwmodel (IFC of IFCX)",
+   "description": "Bouwdelen uit het model geven borgingsmomenten met hun GlobalId"
+  },
+  {
+   "fieldname": "borgingslaag",
+   "fieldtype": "Attach",
+   "label": "Borgingslaag (IFCX)",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "De stand per bouwdeel als laag op het model"
+  },
+  {
+   "fieldname": "sectie_dossier",
+   "fieldtype": "Section Break",
+   "label": "Dossiers",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "dossieronderdelen",
+   "fieldtype": "Table",
+   "label": "Onderdelen",
+   "options": "Dossieronderdeel"
+  },
+  {
+   "fieldname": "dossier_bevoegd_gezag",
+   "fieldtype": "Attach",
+   "label": "Dossier bevoegd gezag",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "consumentendossier",
+   "fieldtype": "Attach",
+   "label": "Consumentendossier",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "dossier_zip",
+   "fieldtype": "Attach",
+   "label": "Dossiers als zip",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sectie_link",
+   "fieldtype": "Section Break",
+   "label": "Kwaliteitsborger",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "borger_sleutel",
+   "fieldtype": "Data",
+   "label": "Sleutel van de leeslink",
+   "read_only": 1,
+   "no_copy": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "borger_link_tot",
+   "fieldtype": "Datetime",
+   "label": "Leeslink geldig tot",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "borger_link",
+   "fieldtype": "Data",
+   "label": "Leeslink voor de kwaliteitsborger",
+   "options": "URL",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "borger_mag_beoordelen",
+   "fieldtype": "Check",
+   "label": "De borger mag via de link beoordelen",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Akkoord of afkeur per uitgevoerd moment; anders alleen lezen"
+  },
+  {
+   "fieldname": "notities",
+   "fieldtype": "Text Editor",
+   "label": "Notities"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-04 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "name": "Borgingsplan",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:BP-{YYYY}-{#####}",
+ "title_field": "titel",
+ "show_title_field_in_link": 1,
+ "track_changes": 1
+}

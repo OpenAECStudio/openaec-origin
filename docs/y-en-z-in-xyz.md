@@ -1,6 +1,6 @@
 # Y en Z gaan op in XYZ: één app, één model
 
-Stand 4 december 2026. Ontwerp; 0.11 en 0.12 zijn lokaal gebouwd. Besluit van de eigenaar op 3 december 2026: de gegevens van
+Stand 4 december 2026. Ontwerp; 0.11 tot en met 0.13 zijn lokaal gebouwd. Besluit van de eigenaar op 3 december 2026: de gegevens van
 Y-Next en Z-Next gaan op in XYZ, zodat er één datamodel is. Alles wat Y en Z aanvullend op ERPNext bijhouden, komt in
 XYZ; ook nieuwe onderwerpen zoals vergunningen worden een object in dat ene model.
 
@@ -117,6 +117,31 @@ Wat maar één klant gebruikt, is een klantmodule: een module zoals elke andere,
 De eerste is **Bouw7** (de koppeling, de vier doctypes, de `custom_bouw7_*`-velden), daarna de map in Dropbox en de
 velden van de overgang uit een ander boekhoudpakket. Klantmodules staan niet in de boom van mogelijkheden van andere
 omgevingen.
+
+## De laag van XYZ (0.14)
+
+Besluit 4 december 2026: **zoveel mogelijk native, met onze eigen laag erbovenop.**
+
+- **Eronder** ERPNext en Frappe HR zoals ze zijn. Wat ERPNext al kent, gebruikt XYZ zoals ERPNext het heeft: de
+  referentie van de klant op de factuur (`po_no`), het bedrijf van een postvak (`company`), het projecttype, de
+  voortgang (`percent_complete`), de vestiging (`Branch`), het adres en de contactpersoon als record, de bankrekening
+  van een relatie, de betaalvoorwaarde, een tarief per medewerker en uursoort (`Activity Cost`).
+- **Erbovenop** de laag van XYZ, herkenbaar aan één voorvoegsel:
+  - eigen doctypes in de module van XYZ, zonder voorvoegsel (Vergaderverslag, Borgingsplan, Bedrijfsinstellingen);
+  - eigen velden op standaard-doctypes, allemaal `xyz_…`. Zo is te zien wat van XYZ is, en botst een nieuw veld
+    van ERPNext nooit;
+  - instellingen (parameters) per bedrijf in Bedrijfsinstellingen, niet als velden op het bedrijf.
+- De velden staan per onderdeel in code; `laag.velden()` verzamelt ze, `data/laag.json` geeft ze per onderdeel aan
+  wie ze zonder Python zet (de publicatieroute van Y). Geen fixtures.
+- `laag.py` en `z_naar_model.py` zetten een bestaande omgeving om bij de migratie: eerst de waarden, dan pas weg met
+  het oude veld; hernoemen houdt de kolom, er wordt niets gekopieerd.
+
+Afwijking van `docs/velden-harmonisatie.md`: "gefactureerd" op de urenregel heeft in ERPNext 16 geen standaardveld
+(`sales_invoice` wordt pas bij het indienen gezet); het blijft `xyz_gefactureerd`.
+
+Nog open na 0.14: de velden op de eigen doctypes van Z verhuizen in 0.15 met hun doctype; de klantmodules (Bouw7 met
+zijn synchronisatie, Exact en Basecone, Power BI, de map in Dropbox) worden een module; de schermen van Z gebruiken de
+nieuwe namen pas in 0.16. Een gehoste Y-app buiten de SuperCloud heeft in fase 2 dezelfde omzetting nodig.
 
 ## Vergunningen: een nieuw object
 
@@ -266,6 +291,80 @@ verbonden op de GlobalId:
 Het schrijven in het model komt na de objecten: eerst borgen en vastleggen in XYZ (met de GlobalId erbij), dan het
 model als weergave en als dossier.
 
+### Wat andere tools doen (onderzoek 4 december 2026)
+
+Bekeken: Vastlegg, STA Software, Ed Controls, Dalux Field en Handover, Snagstream (Pro4all), Exact Online Bouw (was
+Bouw7), PlanRadar, de toegelaten instrumenten (register TloKB: BKapp 3.5, KGW 3.3, SWK VKB 2022-1.3, KiK 2.3.1,
+TIS 1.3, WKI 4.4) en kopersbegeleiding (Volgjewoning, AFAS OutSite). Het meest volledig voor de aannemer is Vastlegg
+(Wkb-check, termijnen, risicoregister, foto als verplicht bewijs met GPS, dossier bevoegd gezag met een
+compleetheidsmatrix, consumentendossier, leeslink voor de borger); STA Software is het sterkst in het veld
+(steekproef van bouwnummers, onderaannemer zonder account, ondertekende rapporten, koppeling met de KiK-tool). Dalux
+pint bevindingen op het BIM-object en kent stoppunten. Uit de praktijk: van 1.446 Wkb-projecten in 2024 haalden er 33
+de gereedmelding; gemeenten vinden het dossier bevoegd gezag vaak onvolledig. Een controle op volledigheid is dus de
+kern.
+
+De wet, als checklist in XYZ:
+
+- **Bouwmelding** (art. 2.19 Bbl), minstens 4 weken voor de start: bouwer, locatie, omschrijving en gebruiksfunctie,
+  kwaliteitsborger en instrument, risicobeoordeling, borgingsplan.
+- **Dossier bevoegd gezag** bij de gereedmelding (art. 2.21 Bbl, minstens 2 weken voor de ingebruikname), onderdelen
+  d tot en met i: de verklaring van de kwaliteitsborger, de maatregelen uit het borgingsplan, de gebruiksfuncties met
+  oppervlakten, het bewijs voor constructie, luchtverversing, energie en milieu, de brandveiligheid, en gelijkwaardige
+  maatregelen. Een onvolledige gereedmelding geldt als niet gedaan.
+- **Consumentendossier** (art. 7:757a BW), bij de oplevering: tekeningen en berekeningen, materialen en installaties,
+  gebruiksfuncties, gebruik en onderhoud.
+- **Aansprakelijkheid** (art. 7:758 lid 4 BW): de aannemer is ook na de oplevering aansprakelijk voor gebreken die toen
+  niet ontdekt zijn, tenzij hij aantoont dat ze hem niet toe te rekenen zijn. Bewijs met tijd, plek en wie het
+  vastlegde, is daarom de kern van het systeem.
+
+### Gebouwd in 0.13
+
+- **Borgingsplan** per project: de Wkb-check (gevolgklasse 1, nieuwbouw; verbouw nog niet), de controle op een
+  volledige bouwmelding, het instrument uit het register, eindverantwoordelijke, kwaliteitsverklaringen en
+  gelijkwaardigheid, versies, en de stand (gedaan, te laat, open afwijkingen, klaar voor de gereedmelding). Gereed
+  melden kan pas als alles gedaan is.
+- **Risicobeoordeling** met kans, gevolg en klasse, het aspect en hoofdstuk van het Bbl, het bewijs dat nodig is, en
+  de stand (open, in uitvoering, geborgd).
+- **Bibliotheek** voor woningbouw in gevolgklasse 1: veertien risico's met hun momenten, van heiwerk tot
+  luchtdichtheidsmeting. Per referentiewoning uit de **steekproef** (de eerste, de laatste, de eerste van elk type,
+  minstens 10%), en **stoppunten** voor het dichtmaken (wapening, isolatie).
+- **Borgingsmoment** met de eis, het aantal stukken bewijs dat verplicht is, het akkoord van de borger, en
+  **waarnemingen** (foto, meting met eis en waarde, document, verklaring) met tijd, plek (GPS) en wie. Een waarneming
+  die niet voldoet, maakt van uitvoeren een afkeur; afgekeurd wordt vanzelf een afwijking.
+- **Afwijking** met ernst en termijn, verantwoordelijke of onderaannemer, herstel met bewijs, heropenen, het akkoord
+  van de borger, en de meldplicht van de borger aan het bevoegd gezag.
+- **Taken** voor open momenten en afwijkingen; **meldingen** vooraf, bij te laat en bij herstel over de termijn.
+- **Dossiers**: de onderdelen van beide dossiers als checklist (aanwezig, ontbreekt, n.v.t.), voor een deel
+  bijgehouden uit de momenten; samenstellen als HTML (af te drukken als PDF) en een zip met genummerde mappen.
+- **Leeslink voor de kwaliteitsborger** (`/borging/<sleutel>`), zonder account, verloopt (standaard 72 uur).
+- **Het model**: bouwdelen uit IFC of IFCX lezen en de GlobalId's aan de momenten koppelen; de stand als IFCX-laag
+  `oxyz::borging` over het model (pad gelijk aan het element), zonder het model te veranderen.
+- **Demo**: een nieuwbouwwerk van twaalf woningen in Hattem met bouwmelding, steekproef, voortgang tot vandaag,
+  afwijkingen, een klein IFCX-model, de laag, de dossiers en een leeslink; en een renovatie die buiten de Wkb valt en
+  vrijwillig wordt geborgd.
+
+### In het veld (0.13.1)
+
+- **De borger beoordeelt via de link**: per uitgevoerd moment akkoord of afkeur met een opmerking, zonder account;
+  afkeur wordt een afwijking van de borger, elk oordeel komt in het logboek. Bij het maken van de link kies je lezen
+  of beoordelen.
+- **De onderaannemer meldt herstel** via een eenmalige herstellink bij een afwijking: wat er gedaan is en een foto of
+  pdf (hoogstens 8 MB). Sluiten blijft aan de aannemer, of aan de borger als hij de afwijking meldde.
+- **Op de telefoon** (scherm van Y, pagina Borging): de open momenten van de uitvoerder, en per moment een foto met de
+  camera, een meting of een opmerking, met tijd, plek en wie. Een foto wordt ook een bouwfoto van het project (niet
+  gedeeld met de klant). Klaar zet het moment op uitgevoerd als het bewijs compleet is.
+- **Borging in 3D** (`/desk/borging-3d/<plan>`): het model met elk bouwdeel in de kleur van zijn stand; klikken toont
+  de momenten en afwijkingen. Vormen uit IFCX (`usd::usdgeom::mesh` met `usd::xformop`) of IFC. Momenten met een
+  bouwnummer horen bij de bouwdelen van die woning als het model de woning in de naam heeft.
+
+### Nog niet gebouwd (volgende stappen)
+
+- Offline vastleggen op de telefoon (nu nodig: verbinding), QR per plek.
+- IDS-controle van het model; het as-built model in het dossier.
+- Proces-verbaal van oplevering met handtekeningen; overdracht naar Vastgoed en beheer.
+- Koppelingen met de KiK-tool en WKI (KYP/CHEPP); indienen via het Omgevingsloket.
+- Open afwijkingen als vast agendapunt in de bouwvergadering.
+
 ## Volgorde
 
 Twee fasen. **Fase 1: bouwen bij de voorbeeldklant.** Alles wordt gebouwd en getest op de lokale ontwikkelbench,
@@ -280,7 +379,7 @@ fase 1 af is en goedgekeurd: per omgeving, eerst op een kopie.
 | 0.11 | **Vergunningen** als module in het model, met de demogegevens; meteen in het bureaublad en in het scherm van Y |
 | 0.12 | **Y op het model**: de doctypes van Y in `openaec_bouw`, namen zonder voorvoegsel; de api en het scherm van Y op die doctypes; `y_next` zonder eigen doctypes. **Vergaderverslagen** met deelnemers en actiepunten (intern en extern) als taken, met de demo |
 | 0.13 | **Kwaliteitsborging (Wkb)**: borgingsplan, risico's, borgingsmomenten, waarnemingen en afwijkingen, de dossiers; de GlobalId bij het bewijs. Daarna in stappen het IFCX-model (lezen, schrijven, kleuren in de viewer) |
-| 0.14 | **Het bedrijf leeg en Z naar standaard**: de velden van Z (en de 32 van Y) naar Bedrijfsinstellingen en standaardvelden, de Nederlandse administratie op de namen van X; Frappe HR blijft passen |
+| 0.14 | **De laag van XYZ**: alles wat XYZ op ERPNext zet heet `xyz_…`; de velden van Z en Y naar het standaardveld, Bedrijfsinstellingen of de laag; gebouwd (zie hierboven) |
 | 0.15 | **Z op het model**, per module: planning, bouwdagboek en mandagenregister, termijnen en meerwerk, calculatie en offerte, projectbewaking met bewakingscodes. Bouw7 als klantmodule |
 | 0.16 | **Het scherm van Z**, per module, op dezelfde gegevens; Y en Z delen hun bouwstenen |
 | 0.17 | **De demo compleet**: het demonstratiebedrijf vult Y, Z en X met dezelfde projecten, zodat op klant0 te zien is dat het één model is; opruimen van Server Scripts en oude doctypes |

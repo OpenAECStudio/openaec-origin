@@ -3,7 +3,7 @@ frappe.ui.form.on("Location", {
 	refresh(frm) {
 		if (frm.is_new()) return;
 		// Naar het werkscherm Vastgoed: de locatie op de kaart, het gebouw in 3D, de ruimte in het gebouw.
-		if (["Locatie", "Gebouw", "Bouwlaag", "Ruimte"].includes(frm.doc.soort_locatie)) {
+		if (["Locatie", "Gebouw", "Bouwlaag", "Ruimte"].includes(frm.doc.xyz_soort_locatie)) {
 			frm.add_custom_button(__("Toon in 3D"), () => {
 				frappe.call({ method: "openaec_bouw.vastgoed_scherm.waar", args: { doctype: "Location", naam: frm.doc.name } }).then((r) => {
 					const w = r.message;
@@ -11,7 +11,7 @@ frappe.ui.form.on("Location", {
 				});
 			});
 		}
-		if (!["Portefeuille", "Locatie", "Gebouw"].includes(frm.doc.soort_locatie)) return;
+		if (!["Portefeuille", "Locatie", "Gebouw"].includes(frm.doc.xyz_soort_locatie)) return;
 
 		frm.add_custom_button(__("IFC inlezen"), () => {
 			const d = new frappe.ui.Dialog({
@@ -42,7 +42,7 @@ frappe.ui.form.on("Location", {
 				primary_action(waarden) {
 					d.hide();
 					// Bij een gebouw hangt het model onder de plek erboven: het gebouw zelf wordt herkend aan zijn GlobalId.
-					const onder = frm.doc.soort_locatie === "Gebouw" ? frm.doc.parent_location : frm.doc.name;
+					const onder = frm.doc.xyz_soort_locatie === "Gebouw" ? frm.doc.parent_location : frm.doc.name;
 					frappe
 						.call({
 							method: "openaec_bouw.vastgoed.ifc_inlezen",
@@ -75,7 +75,7 @@ frappe.ui.form.on("Location", {
 		});
 
 		frm.add_custom_button(__("Elementen"), () => {
-			const veld = frm.doc.soort_locatie === "Gebouw" ? "gebouw" : "locatie";
+			const veld = frm.doc.xyz_soort_locatie === "Gebouw" ? "gebouw" : "locatie";
 			frappe.set_route("List", "Gebouwelement", { [veld]: frm.doc.name });
 		});
 

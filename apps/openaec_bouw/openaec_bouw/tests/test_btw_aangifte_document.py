@@ -96,8 +96,8 @@ class TestBtwAangifteDocument(IntegrationTestCase):
 		uit = boekhouding.neem_schema_over(naam)
 		self.assertEqual(uit["schema"], boekhouding.schema()["naam"])
 		dochter = frappe.get_doc("Company", naam)
-		self.assertEqual(frappe.db.get_value("Account", dochter.default_receivable_account, ["account_number", "rgs_code"]), ("1310", "BVorDeb"))
-		self.assertEqual(frappe.db.get_value("Sales Taxes and Charges Template", f"BTW 21% - {afkorting}", "btw_code"), "V21")
+		self.assertEqual(frappe.db.get_value("Account", dochter.default_receivable_account, ["account_number", "xyz_rgs_code"]), ("1310", "BVorDeb"))
+		self.assertEqual(frappe.db.get_value("Sales Taxes and Charges Template", f"BTW 21% - {afkorting}", "xyz_btw_code"), "V21")
 		# Dezelfde rekeningnummers als de moeder: de geconsolideerde rapporten leunen daarop.
 		nummers = lambda bedrijf: set(frappe.get_all("Account", filters={"company": bedrijf, "account_number": ("is", "set")}, pluck="account_number"))
 		self.assertTrue(nummers(moeder.name) <= nummers(naam))

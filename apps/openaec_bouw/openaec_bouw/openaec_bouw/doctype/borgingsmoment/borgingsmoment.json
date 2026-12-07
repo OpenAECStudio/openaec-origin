@@ -1,0 +1,274 @@
+{
+ "actions": [],
+ "creation": "2026-12-04 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "omschrijving",
+  "plan",
+  "project",
+  "bouwdeel",
+  "aspect",
+  "fase",
+  "bouwnummer",
+  "stoppunt",
+  "kolom_1",
+  "status",
+  "gepland",
+  "uitgevoerd",
+  "controle_door",
+  "medewerker",
+  "onderaannemer",
+  "sectie_bewijs",
+  "bewijs",
+  "aantal_bewijs",
+  "eis",
+  "waarnemingen",
+  "sectie_borger",
+  "akkoord_borger",
+  "akkoord_op",
+  "opmerking_borger",
+  "sectie_model",
+  "ifc_klasse",
+  "ifc_globalids",
+  "taak",
+  "risico"
+ ],
+ "fields": [
+  {
+   "fieldname": "omschrijving",
+   "fieldtype": "Data",
+   "label": "Wat wordt gecontroleerd",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "plan",
+   "fieldtype": "Link",
+   "label": "Borgingsplan",
+   "options": "Borgingsplan",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "fetch_from": "plan.project",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bouwdeel",
+   "fieldtype": "Select",
+   "label": "Bouwdeel",
+   "options": "Fundering\nVloeren\nDraagconstructie\nWanden en scheidingen\nGevel en kozijnen\nDak\nTrappen en hekwerken\nInstallaties\nAfbouw\nTerrein\nAlgemeen",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "aspect",
+   "fieldtype": "Select",
+   "label": "Aspect (Bbl)",
+   "options": "Constructieve veiligheid\nBrandveiligheid\nGebruiksveiligheid\nGezondheid\nBruikbaarheid\nEnergiezuinigheid en milieu\nSociale veiligheid\nAnders"
+  },
+  {
+   "fieldname": "fase",
+   "fieldtype": "Select",
+   "label": "Fase",
+   "options": "Voorbereiding\nFundering\nRuwbouw\nGevel en dak\nInstallaties\nAfbouw\nOplevering",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bouwnummer",
+   "fieldtype": "Data",
+   "label": "Bouwnummer",
+   "in_standard_filter": 1,
+   "description": "Bij een steekproef: de referentiewoning"
+  },
+  {
+   "fieldname": "stoppunt",
+   "fieldtype": "Check",
+   "label": "Stoppunt",
+   "description": "Het werk wacht op het akkoord van de kwaliteitsborger (bijvoorbeeld voor het dichtmaken)"
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Gepland\nUitgevoerd\nAkkoord\nAfgekeurd\nVervallen",
+   "default": "Gepland",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "gepland",
+   "fieldtype": "Date",
+   "label": "Gepland",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "uitgevoerd",
+   "fieldtype": "Date",
+   "label": "Uitgevoerd"
+  },
+  {
+   "fieldname": "controle_door",
+   "fieldtype": "Select",
+   "label": "Controle door",
+   "options": "Aannemer\nOnderaannemer\nKwaliteitsborger",
+   "default": "Aannemer"
+  },
+  {
+   "fieldname": "medewerker",
+   "fieldtype": "Link",
+   "label": "Uitvoerder",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "onderaannemer",
+   "fieldtype": "Link",
+   "label": "Onderaannemer",
+   "options": "Supplier",
+   "depends_on": "eval:doc.controle_door==\"Onderaannemer\""
+  },
+  {
+   "fieldname": "sectie_bewijs",
+   "fieldtype": "Section Break",
+   "label": "Bewijs"
+  },
+  {
+   "fieldname": "bewijs",
+   "fieldtype": "Select",
+   "label": "Bewijs nodig",
+   "options": "Foto\nMeting\nDocument\nVerklaring\nFoto en meting",
+   "default": "Foto"
+  },
+  {
+   "fieldname": "aantal_bewijs",
+   "fieldtype": "Int",
+   "label": "Minimaal aantal stukken",
+   "default": "1"
+  },
+  {
+   "fieldname": "eis",
+   "fieldtype": "Small Text",
+   "label": "Eis",
+   "description": "Waaraan het moet voldoen, bijvoorbeeld uit het Bbl, het bestek of de berekening"
+  },
+  {
+   "fieldname": "waarnemingen",
+   "fieldtype": "Table",
+   "label": "Waarnemingen",
+   "options": "Borgingswaarneming"
+  },
+  {
+   "fieldname": "sectie_borger",
+   "fieldtype": "Section Break",
+   "label": "Kwaliteitsborger",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "akkoord_borger",
+   "fieldtype": "Check",
+   "label": "Akkoord kwaliteitsborger"
+  },
+  {
+   "fieldname": "akkoord_op",
+   "fieldtype": "Date",
+   "label": "Akkoord op",
+   "depends_on": "akkoord_borger"
+  },
+  {
+   "fieldname": "opmerking_borger",
+   "fieldtype": "Small Text",
+   "label": "Opmerking kwaliteitsborger"
+  },
+  {
+   "fieldname": "sectie_model",
+   "fieldtype": "Section Break",
+   "label": "Model en planning",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "ifc_klasse",
+   "fieldtype": "Data",
+   "label": "IFC-klasse"
+  },
+  {
+   "fieldname": "ifc_globalids",
+   "fieldtype": "Small Text",
+   "label": "IFC GlobalId's",
+   "description": "De bouwdelen in het model, één per regel"
+  },
+  {
+   "fieldname": "taak",
+   "fieldtype": "Link",
+   "label": "Taak",
+   "options": "Task",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "risico",
+   "fieldtype": "Data",
+   "label": "Risico",
+   "description": "Het risico uit het plan waar dit moment bij hoort"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-04 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "name": "Borgingsmoment",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "gepland",
+ "sort_order": "ASC",
+ "states": [],
+ "autoname": "format:BM-{YYYY}-{######}",
+ "title_field": "omschrijving",
+ "show_title_field_in_link": 1,
+ "track_changes": 1
+}

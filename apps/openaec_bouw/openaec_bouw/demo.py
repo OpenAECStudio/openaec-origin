@@ -400,7 +400,7 @@ def _bedrijven(rng: random.Random) -> dict:
 		naam, is_holding = b["naam"], b["sleutel"] == "holding"
 		if is_holding and frappe.db.exists("Company", naam) and frappe.db.get_value("Company", naam, "chart_of_accounts") != boekhouding.schema()["naam"]:
 			boekhouding.zet_rekeningschema(naam)
-			frappe.db.set_value("Company", naam, {"is_group": 1, "allow_account_creation_against_child_company": 1, "kvk_nummer": str(rng.randint(10000000, 99999999))})
+			frappe.db.set_value("Company", naam, {"is_group": 1, "allow_account_creation_against_child_company": 1, "xyz_kvk_nummer": str(rng.randint(10000000, 99999999))})
 		if not frappe.db.exists("Company", naam):
 			frappe.get_doc(
 				{
@@ -420,7 +420,7 @@ def _bedrijven(rng: random.Random) -> dict:
 				boekhouding.zet_rekeningschema(naam)
 			else:
 				boekhouding.neem_schema_over(naam)
-			frappe.db.set_value("Company", naam, "kvk_nummer", str(rng.randint(10000000, 99999999)))
+			frappe.db.set_value("Company", naam, "xyz_kvk_nummer", str(rng.randint(10000000, 99999999)))
 		rekeningen = {}
 		for soort, nummer in (("bank", "1100"), ("g", "1150")):
 			if soort == "g" and not b.get("g_rekening"):
@@ -432,7 +432,7 @@ def _bedrijven(rng: random.Random) -> dict:
 			).insert().name
 		waarden = {"default_bank_account": rekeningen["bank"]}
 		if "g" in rekeningen:
-			waarden["g_rekening"] = rekeningen["g"]
+			waarden["xyz_g_rekening"] = rekeningen["g"]
 		frappe.db.set_value("Company", naam, waarden)
 		uit[b["sleutel"]] = frappe._dict(b, name=naam, bank=rekeningen["bank"], g=rekeningen.get("g"))
 	return uit
@@ -680,7 +680,7 @@ def _relaties(rng: random.Random) -> tuple[list, list]:
 			if land == "Netherlands":
 				doc["tax_id"] = f"NL{rng.randint(800000000, 899999999)}B01"
 			if g:
-				doc.update({"g_rekening_iban": _iban(rng, "GDEM"), "g_percentage": rng.choice([25, 30, 35, 40])})
+				doc.update({"xyz_g_rekening_iban": _iban(rng, "GDEM"), "xyz_g_percentage": rng.choice([25, 30, 35, 40])})
 			bestaand = frappe.get_doc(doc).insert().name
 			if land == "Netherlands":
 				frappe.get_doc({"doctype": "Bank Account", "account_name": naam[:120], "bank": BANK, "party_type": "Supplier", "party": bestaand, "iban": _iban(rng), "is_default": 1}).insert()
@@ -725,7 +725,7 @@ def _verkoop(bedrijf, klant, datum, project, regels, rekening, btw="BTW 21%", g_
 			"taxes_and_charges": sjabloon,
 			"taxes": belasting,
 			"remarks": MERK,
-			"g_bedrag": g_bedrag,
+			"xyz_g_bedrag": g_bedrag,
 			"items": [{"item_code": _artikel(artikel), "description": tekst, "qty": 1, "rate": bedrag, "income_account": _rek(bedrijf.name, rekening), "project": project} for artikel, tekst, bedrag in regels],
 		}
 	)
@@ -862,12 +862,12 @@ def _projecten(rng, bedrijf, klanten, leveranciers, medewerkers, jaren, vandaag)
 				"expected_start_date": _datum(start),
 				"expected_end_date": _datum(eind),
 				"estimated_costing": round(som * direct, 2),
-				"aanneemsom": som,
+				"xyz_aanneemsom": som,
 				"status": "Completed" if eind < vandaag else "Open",
 				"notes": MERK,
 			}
-			if medewerkers and frappe.get_meta("Project").has_field("custom_project_manager"):
-				project["custom_project_manager"] = rng.choice(medewerkers[: max(3, len(medewerkers) // 4)])
+			if medewerkers:
+				project["xyz_projectleider"] = rng.choice(medewerkers[: max(3, len(medewerkers) // 4)])
 			project = frappe.get_doc(project).insert().name
 			tel["projecten"] += 1
 
@@ -899,7 +899,7 @@ def _projecten(rng, bedrijf, klanten, leveranciers, medewerkers, jaren, vandaag)
 					tel["inkoop"] += 1
 					voldaan = kostdatum + datetime.timedelta(days=rng.choice([14, 28, 30, 30, 37]))
 					if voldaan <= vandaag:
-						g = flt(inkoop.get("g_bedrag"), 2)
+						g = flt(inkoop.get("xyz_g_bedrag"), 2)
 						if g:
 							_bank(bedrijf, bedrijf.bank, _datum(voldaan), False, g, f"Factuur {inkoop.bill_no} G-rekening", leverancier.naam, f"{inkoop.name}-G")
 							tel["bank"] += 1

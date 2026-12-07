@@ -197,8 +197,8 @@ def voorstel(transactie: str) -> list[dict]:
 	velden = ["name", "outstanding_amount", "grand_total"]
 	if not bij:
 		velden.append("bill_no")
-	if frappe.db.has_column(doctype, "g_bedrag"):
-		velden.append("g_bedrag")
+	if frappe.db.has_column(doctype, "xyz_g_bedrag"):
+		velden.append("xyz_g_bedrag")
 	tekst = _kaal(f"{t.description} {t.reference_number}")
 	gevonden = []
 	for f in frappe.get_all(doctype, filters={"company": t.company, "docstatus": 1, "outstanding_amount": (">", 0)}, fields=velden):
@@ -213,7 +213,7 @@ def voorstel(transactie: str) -> list[dict]:
 		return [{"doctype": doctype, "naam": f.name, "bedrag": flt(f.outstanding_amount, 2)} for f in gevonden]
 	if len(gevonden) == 1:
 		f = gevonden[0]
-		g = flt(f.get("g_bedrag"), 2)
+		g = flt(f.get("xyz_g_bedrag"), 2)
 		if g and (abs(bedrag - g) < 0.005 or abs(bedrag - (flt(f.grand_total) - g)) < 0.005) and bedrag <= flt(f.outstanding_amount) + 0.005:
 			return [{"doctype": doctype, "naam": f.name, "bedrag": bedrag}]
 	return []
