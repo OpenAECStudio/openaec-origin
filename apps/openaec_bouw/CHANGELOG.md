@@ -4,6 +4,23 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.2 (8 december 2026): installeren op een omgeving met Y en Z
+
+Een proefinstallatie op een schone site met de oude Y-Next en Z-Next (zoals een bestaande omgeving) bracht vier
+fouten aan het licht. Na deze versie lopen `install-app openaec_bouw` en `migrate` daar zonder fouten door.
+
+- **Hernoemen buiten de ontwikkelmodus.** De doctypes van Y kregen hun nieuwe naam alleen op een site in de
+  ontwikkelmodus; na een installatie loopt de omzetting niet als patch. Ze zet de vlag nu zelf.
+- **Eerst ruimte op het bedrijf.** Een site met de velden van Z heeft op Company geen plaats voor een kolom erbij
+  ("Row size too large"). De velden van Z gaan nu als eerste naar Bedrijfsinstellingen, vóór er iets bij komt, ook na
+  een installatie. (Frappe HR liep er al eerder op vast; Z-Next maakt daarvoor zelf ruimte, zie de README van Z-Next.)
+- **Velden weghalen zonder de wachtrij te vullen.** Het weghalen van honderden oude velden zette per veld een
+  achtergrondtaak in de rij; dat gaat nu rechtstreeks.
+- **Een dynamische koppeling hernoemt mee.** Het veld dat de soort noemt, kreeg een nieuwe naam terwijl de koppeling
+  nog naar de oude wees.
+- De omzetting van de velden van Z loopt nu ook na een installatie, niet alleen na een migratie.
+- `README.md` herschreven naar de huidige stand en een `CLAUDE.md` voor wie op een nieuwe plek begint.
+
 ## 0.14.1 (7 december 2026): koppelingen op het model
 
 - **`koppeling.py`**: wat een koppeling met een ander pakket aanlevert, komt op de standaardplek van ERPNext. E-mail en

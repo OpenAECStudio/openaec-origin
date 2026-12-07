@@ -173,8 +173,10 @@ def neem_z_over():
 		return
 	for rij in frappe.db.sql(f"select name, country, {', '.join(f'`{k}`' for k in oud)} from tabCompany", as_dict=True):
 		_zet_over(rij)
-	for veld in frappe.get_all("Custom Field", filters={"dt": "Company", "fieldname": ("in", oud)}, pluck="name"):
-		frappe.delete_doc("Custom Field", veld, ignore_permissions=True, force=True)
+	from openaec_bouw import laag
+
+	for veld in oud:
+		laag.verwijder_veld("Company", veld)
 	frappe.db.commit()
 	frappe.db.sql_ddl(f"alter table tabCompany {', '.join(f'drop column `{k}`' for k in oud)}")
 	frappe.clear_cache(doctype="Company")

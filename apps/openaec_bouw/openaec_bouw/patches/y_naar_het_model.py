@@ -22,6 +22,17 @@ def _rijen(doctype: str) -> int:
 	return frappe.db.count(doctype)
 
 
+def _hernoem(oud: str, nieuw: str) -> None:
+	"""Een standaard-doctype hernoemen mag in Frappe alleen in een patch of in de ontwikkelmodus. Na een installatie
+	(`install-app` op een site met Y) loopt dit niet als patch, dus de vlag staat hier zelf."""
+	was = frappe.flags.in_patch
+	frappe.flags.in_patch = True
+	try:
+		frappe.rename_doc("DocType", oud, nieuw, force=True)
+	finally:
+		frappe.flags.in_patch = was
+
+
 def execute(namen: dict | None = None):
 	for oud, nieuw in (namen or NAMEN).items():
 		if not frappe.db.exists("DocType", oud):
@@ -34,7 +45,7 @@ def execute(namen: dict | None = None):
 				frappe.delete_doc("DocType", nieuw, force=True, ignore_permissions=True)
 				frappe.db.sql_ddl(f"drop table if exists `tab{nieuw}`")
 			voor = _rijen(oud)
-			frappe.rename_doc("DocType", oud, nieuw, force=True)
+			_hernoem(oud, nieuw)
 			na = _rijen(nieuw)
 			if voor != na:
 				frappe.throw(f"{oud} → {nieuw}: {voor} rijen voor, {na} na")
