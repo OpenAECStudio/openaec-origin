@@ -31,7 +31,7 @@ BEHEREN = {"Stock Manager", "Accounts Manager", "System Manager"}
 VELDEN = {
 	"Warehouse": [
 		{
-			"fieldname": "bouw_project",
+			"fieldname": "xyz_project",
 			"fieldtype": "Link",
 			"label": "Project",
 			"options": "Project",
@@ -39,17 +39,17 @@ VELDEN = {
 			"description": "Het project waar dit magazijn bij hoort, bijvoorbeeld een container op de bouwplaats.",
 		},
 		{
-			"fieldname": "bouw_standaardvoorraad",
+			"fieldname": "xyz_standaardvoorraad",
 			"fieldtype": "Link",
 			"label": "Gevuld uit standaardvoorraad",
 			"options": "Standaardvoorraad",
-			"insert_after": "bouw_project",
+			"insert_after": "xyz_project",
 			"read_only": 1,
 		},
 	],
 	"Stock Entry": [
 		{
-			"fieldname": "bouw_uit_scanner",
+			"fieldname": "xyz_uit_scanner",
 			"fieldtype": "Check",
 			"label": "Uit de scanner",
 			"insert_after": "remarks",
@@ -57,13 +57,13 @@ VELDEN = {
 			"no_copy": 1,
 		},
 		{
-			"fieldname": "bouw_scanner_melding",
+			"fieldname": "xyz_scanner_melding",
 			"fieldtype": "Small Text",
 			"label": "Melding van de scanner",
-			"insert_after": "bouw_uit_scanner",
+			"insert_after": "xyz_uit_scanner",
 			"read_only": 1,
 			"no_copy": 1,
-			"depends_on": "bouw_scanner_melding",
+			"depends_on": "xyz_scanner_melding",
 		},
 	],
 }
@@ -229,7 +229,7 @@ def _magazijnen() -> list[dict]:
 	rijen = frappe.get_all(
 		"Warehouse",
 		filters={"is_group": 0, "disabled": 0, "company": ("in", bedrijven() or [""])},
-		fields=["name", "warehouse_name as naam", "company as bedrijf", "bouw_project as project"],
+		fields=["name", "warehouse_name as naam", "company as bedrijf", "xyz_project as project"],
 		order_by="warehouse_name",
 		limit_page_length=0,
 	)
@@ -276,7 +276,7 @@ def _boek(se) -> str | None:
 		frappe.db.rollback(save_point="magazijn_boeken")
 		frappe.clear_messages()
 		melding = _("Niet geboekt: volgens de voorraad ligt er te weinig. Kantoor kijkt ernaar.")
-		frappe.db.set_value("Stock Entry", se.name, {"docstatus": 0, "bouw_scanner_melding": melding}, update_modified=False)
+		frappe.db.set_value("Stock Entry", se.name, {"docstatus": 0, "xyz_scanner_melding": melding}, update_modified=False)
 		return melding
 
 
@@ -313,7 +313,7 @@ def pak(code: str, aantal: float | str = 1, magazijn: str | None = None, project
 			"purpose": soort,
 			"company": bedrijf,
 			"project": project,
-			"bouw_uit_scanner": 1,
+			"xyz_uit_scanner": 1,
 			"remarks": (_("Teruggelegd met de scanner: {0}") if terug else _("Gepakt met de scanner: {0}")).format(naam),
 			"items": [regel],
 		}
@@ -416,17 +416,17 @@ def projectmagazijn(project: str, naam: str | None = None, standaardvoorraad: st
 	_vereis_bedrijf(bedrijf)
 	naam = (naam or "").strip() or _("Bouwplaats {0}").format(p.project_name or p.name)
 	magazijn = frappe.db.get_value("Warehouse", {"warehouse_name": naam, "company": bedrijf}, "name")
-	if magazijn and frappe.db.get_value("Warehouse", magazijn, "bouw_project") not in (project, None, ""):
+	if magazijn and frappe.db.get_value("Warehouse", magazijn, "xyz_project") not in (project, None, ""):
 		frappe.throw(_("Magazijn {0} hoort al bij een ander project").format(naam))
 	if not magazijn:
 		doc = frappe.get_doc(
-			{"doctype": "Warehouse", "warehouse_name": naam, "company": bedrijf, "parent_warehouse": _wortelmagazijn(bedrijf), "bouw_project": project}
+			{"doctype": "Warehouse", "warehouse_name": naam, "company": bedrijf, "parent_warehouse": _wortelmagazijn(bedrijf), "xyz_project": project}
 		)
 		doc.flags.ignore_permissions = True
 		doc.insert()
 		magazijn = doc.name
 	else:
-		frappe.db.set_value("Warehouse", magazijn, "bouw_project", project)
+		frappe.db.set_value("Warehouse", magazijn, "xyz_project", project)
 	uit = {"magazijn": magazijn, "boeking": None, "geboekt": False, "tekort": []}
 	if not standaardvoorraad:
 		return uit
@@ -453,7 +453,7 @@ def projectmagazijn(project: str, naam: str | None = None, standaardvoorraad: st
 	)
 	se.flags.ignore_permissions = True
 	se.insert()
-	frappe.db.set_value("Warehouse", magazijn, "bouw_standaardvoorraad", standaardvoorraad)
+	frappe.db.set_value("Warehouse", magazijn, "xyz_standaardvoorraad", standaardvoorraad)
 	uit["boeking"] = se.name
 	if cint(boek) == 1 and not uit["tekort"]:
 		se.submit()
@@ -506,8 +506,8 @@ def overzicht(magazijn: str | None = None) -> dict:
 		"magazijnen": _overzicht(),
 		"wacht": frappe.get_all(
 			"Stock Entry",
-			filters={"bouw_uit_scanner": 1, "docstatus": 0},
-			fields=["name", "posting_date as datum", "owner as door", "project", "remarks as wat", "bouw_scanner_melding as melding"],
+			filters={"xyz_uit_scanner": 1, "docstatus": 0},
+			fields=["name", "posting_date as datum", "owner as door", "project", "remarks as wat", "xyz_scanner_melding as melding"],
 			order_by="creation desc",
 			limit_page_length=50,
 		),

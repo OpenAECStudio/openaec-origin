@@ -21,7 +21,7 @@ class TestPersoneel(IntegrationTestCase):
 		personeel.na_migratie()
 		self.bedrijf = self._bedrijf()
 		if not frappe.db.exists("Leave Type", SOORT):
-			frappe.get_doc({"doctype": "Leave Type", "leave_type_name": SOORT, "in_uren": 1}).insert()
+			frappe.get_doc({"doctype": "Leave Type", "leave_type_name": SOORT, "xyz_in_uren": 1}).insert()
 		self.cao = self._cao()
 
 	def tearDown(self):
@@ -157,7 +157,7 @@ class TestPersoneel(IntegrationTestCase):
 			"doctype": "Leave Application", "employee": mw, "leave_type": SOORT, "from_date": "2026-06-08", "to_date": "2026-06-09",
 			"status": "Approved", "posting_date": "2026-06-01", "company": self.bedrijf,
 		}).insert()
-		self.assertEqual(aanvraag.uren, 16)
+		self.assertEqual(aanvraag.xyz_uren, 16)
 		aanvraag.submit()
 		self.assertEqual(personeel.saldo(mw, SOORT, "2026-06-30")[SOORT], 4)
 		aanvraag.cancel()
@@ -202,5 +202,5 @@ class TestPersoneel(IntegrationTestCase):
 	def test_medewerker_krijgt_contract_en_cao(self):
 		mw = self._medewerker()
 		c = self._contract(mw, "2026-01-01", tot="2030-12-31", soort="Bepaalde tijd")
-		self.assertEqual(frappe.db.get_value("Employee", mw, "huidig_contract"), c.name)
-		self.assertEqual(frappe.db.get_value("Employee", mw, "cao"), self.cao)
+		self.assertEqual(frappe.db.get_value("Employee", mw, "xyz_huidig_contract"), c.name)
+		self.assertEqual(frappe.db.get_value("Employee", mw, "xyz_cao"), self.cao)

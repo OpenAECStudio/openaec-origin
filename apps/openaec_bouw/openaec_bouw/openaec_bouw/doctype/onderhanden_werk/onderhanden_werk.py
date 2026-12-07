@@ -52,8 +52,8 @@ class OnderhandenWerk(Document):
 
 	def vul_regels(self) -> None:
 		velden = ["name", "project_name", "estimated_costing"]
-		if frappe.db.has_column("Project", "aanneemsom"):
-			velden.append("aanneemsom")
+		if frappe.db.has_column("Project", "xyz_aanneemsom"):
+			velden.append("xyz_aanneemsom")
 		# Lopend op de peildatum: begonnen, niet geannuleerd, en niet vóór de peildatum opgeleverd.
 		projecten = [
 			p
@@ -67,7 +67,7 @@ class OnderhandenWerk(Document):
 			gemaakt, termijnen = kosten.get(p.name, 0), gefactureerd.get(p.name, 0)
 			if not gemaakt and not termijnen:
 				continue
-			aanneemsom, begroot = flt(p.get("aanneemsom")), flt(p.estimated_costing)
+			aanneemsom, begroot = flt(p.get("xyz_aanneemsom")), flt(p.estimated_costing)
 			voortgang = min(100.0, gemaakt / begroot * 100) if begroot else 0.0
 			verwacht = aanneemsom - max(begroot, gemaakt) if aanneemsom else 0.0
 			if verwacht < 0:

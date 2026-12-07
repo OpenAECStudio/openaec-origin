@@ -1,0 +1,2076 @@
+{
+ "boekhouding": {
+  "Account": [
+   {
+    "description": "Code uit het Referentie GrootboekSchema. Rapporten en de auditfile lezen deze code.",
+    "fieldname": "xyz_rgs_code",
+    "fieldtype": "Data",
+    "insert_after": "account_type",
+    "label": "RGS-code"
+   }
+  ],
+  "Batch": [
+   {
+    "description": "Bij hout: waar het gekapt is. Een levering moet naar de herkomst te herleiden zijn.",
+    "fieldname": "xyz_herkomst_land",
+    "fieldtype": "Link",
+    "insert_after": "supplier",
+    "label": "Land van herkomst",
+    "options": "Country"
+   },
+   {
+    "fieldname": "xyz_herkomst_gebied",
+    "fieldtype": "Data",
+    "insert_after": "xyz_herkomst_land",
+    "label": "Gebied of concessie"
+   }
+  ],
+  "Company": [
+   {
+    "description": "Acht cijfers. Staat op de UBL-factuur.",
+    "fieldname": "xyz_kvk_nummer",
+    "fieldtype": "Data",
+    "insert_after": "tax_id",
+    "label": "KvK-nummer"
+   },
+   {
+    "description": "De eigen geblokkeerde rekening; staat op verkoopfacturen met een G-bedrag.",
+    "fieldname": "xyz_g_rekening",
+    "fieldtype": "Link",
+    "insert_after": "default_bank_account",
+    "label": "G-rekening",
+    "options": "Bank Account"
+   }
+  ],
+  "Customer": [
+   {
+    "fieldname": "xyz_kvk_nummer",
+    "fieldtype": "Data",
+    "insert_after": "tax_id",
+    "label": "KvK-nummer"
+   },
+   {
+    "description": "Afgesproken deel van het factuurbedrag zonder btw dat de klant op de G-rekening betaalt.",
+    "fieldname": "xyz_g_percentage",
+    "fieldtype": "Percent",
+    "insert_after": "xyz_kvk_nummer",
+    "label": "Naar de G-rekening (%)"
+   }
+  ],
+  "Item": [
+   {
+    "fieldname": "xyz_keurmerk",
+    "fieldtype": "Select",
+    "insert_after": "country_of_origin",
+    "label": "Keurmerk hout",
+    "options": "\nFSC 100%\nFSC Mix\nPEFC\nGeen"
+   }
+  ],
+  "Project": [
+   {
+    "description": "De opdrachtsom zonder btw, met het opgedragen meerwerk erbij. Basis voor het onderhanden werk.",
+    "fieldname": "xyz_aanneemsom",
+    "fieldtype": "Currency",
+    "insert_after": "estimated_costing",
+    "label": "Aanneemsom"
+   }
+  ],
+  "Purchase Invoice": [
+   {
+    "allow_on_submit": 1,
+    "description": "Dit deel gaat in het betaalbestand naar de G-rekening van de leverancier.",
+    "fieldname": "xyz_g_bedrag",
+    "fieldtype": "Currency",
+    "insert_after": "bill_date",
+    "label": "Naar de G-rekening",
+    "options": "currency"
+   },
+   {
+    "allow_on_submit": 1,
+    "fieldname": "xyz_sepa_bestand",
+    "fieldtype": "Data",
+    "insert_after": "xyz_g_bedrag",
+    "label": "In betaalbestand",
+    "no_copy": 1,
+    "read_only": 1
+   }
+  ],
+  "Purchase Taxes and Charges Template": [
+   {
+    "description": "Bepaalt de rubriek van de btw-aangifte: I21 = Inkoop 21%; I9 = Inkoop 9%; I0 = Inkoop 0% of vrijgesteld; IVERL = Inkoop, btw naar ons verlegd; IBUI = Inkoop buiten de EU; IEU = Inkoop binnen de EU",
+    "fieldname": "xyz_btw_code",
+    "fieldtype": "Select",
+    "insert_after": "company",
+    "label": "Btw-code",
+    "options": "\nI21\nI9\nI0\nIVERL\nIBUI\nIEU"
+   }
+  ],
+  "Sales Invoice": [
+   {
+    "allow_on_submit": 1,
+    "description": "Dit deel betaalt de opdrachtgever op de G-rekening van het bedrijf.",
+    "fieldname": "xyz_g_bedrag",
+    "fieldtype": "Currency",
+    "insert_after": "due_date",
+    "label": "Naar de G-rekening",
+    "options": "currency"
+   }
+  ],
+  "Sales Taxes and Charges Template": [
+   {
+    "description": "Bepaalt de rubriek van de btw-aangifte: V21 = Verkoop 21%; V9 = Verkoop 9%; VOV = Verkoop overig tarief; V0 = Verkoop 0% of vrijgesteld; VVERL = Verkoop, btw verlegd naar de afnemer; VEXP = Verkoop buiten de EU; VEU = Verkoop binnen de EU",
+    "fieldname": "xyz_btw_code",
+    "fieldtype": "Select",
+    "insert_after": "company",
+    "label": "Btw-code",
+    "options": "\nV21\nV9\nVOV\nV0\nVVERL\nVEXP\nVEU"
+   }
+  ],
+  "Supplier": [
+   {
+    "fieldname": "xyz_kvk_nummer",
+    "fieldtype": "Data",
+    "insert_after": "tax_id",
+    "label": "KvK-nummer"
+   },
+   {
+    "description": "De geblokkeerde rekening van de onderaannemer (Wet ketenaansprakelijkheid).",
+    "fieldname": "xyz_g_rekening_iban",
+    "fieldtype": "Data",
+    "insert_after": "xyz_kvk_nummer",
+    "label": "IBAN G-rekening"
+   },
+   {
+    "description": "Afgesproken deel van het factuurbedrag zonder btw. Vult het G-bedrag op een nieuwe inkoopfactuur.",
+    "fieldname": "xyz_g_percentage",
+    "fieldtype": "Percent",
+    "insert_after": "xyz_g_rekening_iban",
+    "label": "Naar de G-rekening (%)"
+   }
+  ]
+ },
+ "personeel": {
+  "Employee": [
+   {
+    "fieldname": "xyz_huidig_contract",
+    "fieldtype": "Link",
+    "insert_after": "employment_type",
+    "label": "Huidig contract",
+    "options": "Arbeidscontract",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_cao",
+    "fieldtype": "Link",
+    "insert_after": "xyz_huidig_contract",
+    "label": "Cao",
+    "options": "Cao",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_bsn",
+    "fieldtype": "Data",
+    "insert_after": "date_of_birth",
+    "label": "BSN",
+    "permlevel": 1
+   }
+  ],
+  "Leave Application": [
+   {
+    "description": "Voorgesteld uit het werkpatroon, zonder vrije dagen. Aan te passen voor een deel van een dag.",
+    "fieldname": "xyz_uren",
+    "fieldtype": "Float",
+    "insert_after": "total_leave_days",
+    "label": "Uren",
+    "precision": "2"
+   }
+  ],
+  "Leave Type": [
+   {
+    "description": "Het saldo staat in de verlofboekingen van OpenAEC, in uren; Frappe telt hier niet in dagen.",
+    "fieldname": "xyz_in_uren",
+    "fieldtype": "Check",
+    "insert_after": "leave_type_name",
+    "label": "Saldo in uren (OpenAEC)"
+   },
+   {
+    "depends_on": "xyz_in_uren",
+    "fieldname": "xyz_negatief_in_uren",
+    "fieldtype": "Check",
+    "insert_after": "xyz_in_uren",
+    "label": "Negatief saldo in uren toegestaan"
+   }
+  ]
+ },
+ "portaal": {
+  "Task": [
+   {
+    "description": "Deze taak staat als mijlpaal in het klantenportaal.",
+    "fieldname": "xyz_zichtbaar_voor_klant",
+    "fieldtype": "Check",
+    "insert_after": "is_milestone",
+    "label": "Zichtbaar voor de klant"
+   }
+  ]
+ },
+ "scherm_y": {
+  "Communication": [
+   {
+    "description": "Een concept of geplande mail van Y bewaart zijn koppeling hier, zodat hij niet in een tijdlijn staat. Bij versturen gaat de koppeling naar Reference.",
+    "fieldname": "xyz_koppeling_doctype",
+    "fieldtype": "Link",
+    "insert_after": "reference_owner",
+    "label": "Koppeling van het concept (soort)",
+    "options": "DocType",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_koppeling_naam",
+    "fieldtype": "Dynamic Link",
+    "insert_after": "xyz_koppeling_doctype",
+    "label": "Koppeling van het concept",
+    "options": "xyz_koppeling_doctype",
+    "read_only": 1
+   }
+  ],
+  "Company": [
+   {
+    "default": "0",
+    "description": "Niet meer te kiezen in de lijsten van Y. Wat er al geboekt is, blijft.",
+    "fieldname": "xyz_inactief",
+    "fieldtype": "Check",
+    "in_standard_filter": 1,
+    "insert_after": "abbr",
+    "label": "Inactief"
+   }
+  ],
+  "Project": [
+   {
+    "fieldname": "xyz_klantreferentie",
+    "fieldtype": "Data",
+    "insert_after": "customer",
+    "label": "Referentie van de klant"
+   },
+   {
+    "fieldname": "xyz_projectleider",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "in_list_view": 1,
+    "insert_after": "company",
+    "label": "Projectleider",
+    "options": "Employee"
+   },
+   {
+    "fieldname": "xyz_projectleider_bedrijf",
+    "fieldtype": "Link",
+    "insert_after": "xyz_projectleider",
+    "label": "Bedrijf van de projectleider",
+    "options": "Company"
+   },
+   {
+    "fieldname": "xyz_adres",
+    "fieldtype": "Link",
+    "insert_after": "column_break_14",
+    "label": "Adres",
+    "options": "Address"
+   }
+  ],
+  "Quotation": [
+   {
+    "allow_on_submit": 1,
+    "fieldname": "xyz_omschrijving",
+    "fieldtype": "Data",
+    "insert_after": "customer_section",
+    "label": "Omschrijving"
+   }
+  ],
+  "Sales Invoice": [
+   {
+    "allow_on_submit": 1,
+    "fieldname": "xyz_betaaldatum",
+    "fieldtype": "Date",
+    "hidden": 1,
+    "insert_after": "due_date",
+    "label": "Betaald op"
+   }
+  ],
+  "Sales Order": [
+   {
+    "allow_on_submit": 1,
+    "fieldname": "xyz_omschrijving",
+    "fieldtype": "Data",
+    "insert_after": "column_break0",
+    "label": "Omschrijving"
+   }
+  ],
+  "Task": [
+   {
+    "fieldname": "xyz_facturering",
+    "fieldtype": "Select",
+    "insert_after": "is_template",
+    "label": "Facturering",
+    "options": "Fixed Price\nTimesheet based\nMilestone based\nProgress based"
+   },
+   {
+    "fetch_from": "project.xyz_projectleider",
+    "fieldname": "xyz_projectleider",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "closing_date",
+    "label": "Projectleider",
+    "options": "Employee"
+   }
+  ],
+  "Timesheet Detail": [
+   {
+    "fetch_from": "task.subject",
+    "fetch_if_empty": 1,
+    "fieldname": "xyz_onderwerp",
+    "fieldtype": "Data",
+    "insert_after": "task",
+    "label": "Onderwerp",
+    "read_only": 1
+   },
+   {
+    "fetch_from": "project.xyz_projectleider",
+    "fieldname": "xyz_projectleider",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_onderwerp",
+    "label": "Projectleider",
+    "options": "Employee"
+   },
+   {
+    "fetch_from": "project.xyz_projectleider_bedrijf",
+    "fieldname": "xyz_projectleider_bedrijf",
+    "fieldtype": "Link",
+    "insert_after": "xyz_projectleider",
+    "label": "Bedrijf van de projectleider",
+    "options": "Company"
+   },
+   {
+    "allow_on_submit": 1,
+    "default": "0",
+    "fieldname": "xyz_gefactureerd",
+    "fieldtype": "Check",
+    "insert_after": "is_billable",
+    "label": "Gefactureerd",
+    "read_only": 1
+   }
+  ],
+  "Travel Itinerary": [
+   {
+    "fieldname": "xyz_afstand",
+    "fieldtype": "Float",
+    "in_list_view": 1,
+    "insert_after": "advance_amount",
+    "label": "Afstand"
+   },
+   {
+    "default": "Business",
+    "fieldname": "xyz_soort_reis",
+    "fieldtype": "Select",
+    "in_list_view": 1,
+    "insert_after": "xyz_afstand",
+    "label": "Soort reis",
+    "options": "Private\nBusiness"
+   },
+   {
+    "fieldname": "xyz_reiskosten",
+    "fieldtype": "Currency",
+    "in_list_view": 1,
+    "insert_after": "xyz_soort_reis",
+    "label": "Reiskosten"
+   },
+   {
+    "default": "Return",
+    "fieldname": "xyz_soort_rit",
+    "fieldtype": "Select",
+    "insert_after": "xyz_reiskosten",
+    "label": "Enkel of retour",
+    "options": "One way\nReturn"
+   }
+  ],
+  "Travel Request": [
+   {
+    "fieldname": "xyz_van",
+    "fieldtype": "Date",
+    "insert_after": "details_of_sponsor",
+    "label": "Van",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_tot",
+    "fieldtype": "Date",
+    "insert_after": "xyz_van",
+    "label": "Tot",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_afstand_totaal",
+    "fieldtype": "Float",
+    "insert_after": "itinerary",
+    "label": "Afstand in totaal",
+    "read_only": 1
+   }
+  ]
+ },
+ "vastgoed": {
+  "Location": [
+   {
+    "fieldname": "xyz_soort_locatie",
+    "fieldtype": "Select",
+    "in_list_view": 1,
+    "in_standard_filter": 1,
+    "insert_after": "is_group",
+    "label": "Soort",
+    "options": "\nPortefeuille\nLocatie\nPerceel\nGebouw\nBouwlaag\nRuimte"
+   },
+   {
+    "description": "De naam zonder het gebouw ervoor, zoals op de deur of de tekening.",
+    "fieldname": "xyz_korte_naam",
+    "fieldtype": "Data",
+    "insert_after": "xyz_soort_locatie",
+    "label": "Korte naam"
+   },
+   {
+    "description": "Ruimtenummer, bouwlaagcode of gebouwcode.",
+    "fieldname": "xyz_locatiecode",
+    "fieldtype": "Data",
+    "in_standard_filter": 1,
+    "insert_after": "xyz_korte_naam",
+    "label": "Nummer of code"
+   },
+   {
+    "fieldname": "xyz_bedrijf",
+    "fieldtype": "Link",
+    "in_standard_filter": 1,
+    "insert_after": "xyz_locatiecode",
+    "label": "Bedrijf",
+    "options": "Company"
+   },
+   {
+    "fieldname": "xyz_vestiging",
+    "fieldtype": "Link",
+    "insert_after": "xyz_bedrijf",
+    "label": "Vestiging",
+    "options": "Branch"
+   },
+   {
+    "fieldname": "xyz_kostenplaats",
+    "fieldtype": "Link",
+    "insert_after": "xyz_vestiging",
+    "label": "Kostenplaats",
+    "options": "Cost Center"
+   },
+   {
+    "collapsible": 1,
+    "depends_on": "eval:['Locatie','Perceel','Gebouw'].includes(doc.xyz_soort_locatie)",
+    "fieldname": "xyz_sectie_adres",
+    "fieldtype": "Section Break",
+    "insert_after": "xyz_kostenplaats",
+    "label": "Adres en eigendom"
+   },
+   {
+    "fieldname": "xyz_straat_huisnummer",
+    "fieldtype": "Data",
+    "insert_after": "xyz_sectie_adres",
+    "label": "Straat en huisnummer"
+   },
+   {
+    "fieldname": "xyz_postcode",
+    "fieldtype": "Data",
+    "insert_after": "xyz_straat_huisnummer",
+    "label": "Postcode"
+   },
+   {
+    "fieldname": "xyz_plaats",
+    "fieldtype": "Data",
+    "insert_after": "xyz_postcode",
+    "label": "Plaats"
+   },
+   {
+    "description": "Rijksdriehoeksstelsel (EPSG:28992).",
+    "fieldname": "xyz_rd_x",
+    "fieldtype": "Float",
+    "insert_after": "xyz_plaats",
+    "label": "RD x (m)",
+    "precision": "2"
+   },
+   {
+    "fieldname": "xyz_rd_y",
+    "fieldtype": "Float",
+    "insert_after": "xyz_rd_x",
+    "label": "RD y (m)",
+    "precision": "2"
+   },
+   {
+    "fieldname": "xyz_kolom_eigendom",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_rd_y"
+   },
+   {
+    "fieldname": "xyz_eigendom",
+    "fieldtype": "Select",
+    "insert_after": "xyz_kolom_eigendom",
+    "label": "Eigendom",
+    "options": "\nEigendom\nHuur\nErfpacht\nOpstalrecht\nBeheer voor derden"
+   },
+   {
+    "fieldname": "xyz_eigenaar",
+    "fieldtype": "Data",
+    "insert_after": "xyz_eigendom",
+    "label": "Eigenaar of verhuurder"
+   },
+   {
+    "fieldname": "xyz_contract_tot",
+    "fieldtype": "Date",
+    "insert_after": "xyz_eigenaar",
+    "label": "Contract loopt tot"
+   },
+   {
+    "description": "Volgens het omgevingsplan.",
+    "fieldname": "xyz_bestemming",
+    "fieldtype": "Data",
+    "insert_after": "xyz_contract_tot",
+    "label": "Bestemming"
+   },
+   {
+    "depends_on": "eval:doc.xyz_soort_locatie=='Perceel'",
+    "fieldname": "xyz_sectie_kadaster",
+    "fieldtype": "Section Break",
+    "insert_after": "xyz_bestemming",
+    "label": "Kadaster"
+   },
+   {
+    "fieldname": "xyz_kadastrale_gemeente",
+    "fieldtype": "Data",
+    "insert_after": "xyz_sectie_kadaster",
+    "label": "Kadastrale gemeente"
+   },
+   {
+    "fieldname": "xyz_kadastrale_sectie",
+    "fieldtype": "Data",
+    "insert_after": "xyz_kadastrale_gemeente",
+    "label": "Sectie"
+   },
+   {
+    "fieldname": "xyz_kolom_kadaster",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_kadastrale_sectie"
+   },
+   {
+    "fieldname": "xyz_perceelnummer",
+    "fieldtype": "Data",
+    "insert_after": "xyz_kolom_kadaster",
+    "label": "Perceelnummer"
+   },
+   {
+    "fieldname": "xyz_kadastrale_grootte",
+    "fieldtype": "Float",
+    "insert_after": "xyz_perceelnummer",
+    "label": "Kadastrale grootte (m²)",
+    "precision": "0"
+   },
+   {
+    "depends_on": "eval:doc.xyz_soort_locatie=='Gebouw'",
+    "fieldname": "xyz_sectie_gebouw",
+    "fieldtype": "Section Break",
+    "insert_after": "xyz_kadastrale_grootte",
+    "label": "Gebouw"
+   },
+   {
+    "description": "De identificatie van het pand in de BAG (16 cijfers).",
+    "fieldname": "xyz_bag_pand",
+    "fieldtype": "Data",
+    "insert_after": "xyz_sectie_gebouw",
+    "label": "BAG-pand"
+   },
+   {
+    "description": "Eén identificatie per regel.",
+    "fieldname": "xyz_bag_verblijfsobjecten",
+    "fieldtype": "Small Text",
+    "insert_after": "xyz_bag_pand",
+    "label": "BAG-verblijfsobjecten"
+   },
+   {
+    "fieldname": "xyz_woz_objectnummer",
+    "fieldtype": "Data",
+    "insert_after": "xyz_bag_verblijfsobjecten",
+    "label": "WOZ-objectnummer"
+   },
+   {
+    "fieldname": "xyz_woz_waarde",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_woz_objectnummer",
+    "label": "WOZ-waarde"
+   },
+   {
+    "fieldname": "xyz_woz_peildatum",
+    "fieldtype": "Date",
+    "insert_after": "xyz_woz_waarde",
+    "label": "WOZ-peildatum"
+   },
+   {
+    "fieldname": "xyz_kolom_gebouw",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_woz_peildatum"
+   },
+   {
+    "fieldname": "xyz_bouwjaar",
+    "fieldtype": "Int",
+    "insert_after": "xyz_kolom_gebouw",
+    "label": "Bouwjaar"
+   },
+   {
+    "description": "Volgens het Besluit bouwwerken leefomgeving.",
+    "fieldname": "xyz_gebruiksfunctie",
+    "fieldtype": "Select",
+    "insert_after": "xyz_bouwjaar",
+    "label": "Gebruiksfunctie",
+    "options": "\nWonen\nBijeenkomst\nCel\nGezondheidszorg\nIndustrie\nKantoor\nLogies\nOnderwijs\nSport\nWinkel\nOverige gebruiksfunctie"
+   },
+   {
+    "fieldname": "xyz_aantal_bouwlagen",
+    "fieldtype": "Int",
+    "insert_after": "xyz_gebruiksfunctie",
+    "label": "Aantal bouwlagen"
+   },
+   {
+    "fieldname": "xyz_monument",
+    "fieldtype": "Select",
+    "insert_after": "xyz_aantal_bouwlagen",
+    "label": "Monument",
+    "options": "\nGeen\nRijksmonument\nProvinciaal monument\nGemeentelijk monument\nBeschermd stads- of dorpsgezicht"
+   },
+   {
+    "fieldname": "xyz_energielabel",
+    "fieldtype": "Select",
+    "insert_after": "xyz_monument",
+    "label": "Energielabel",
+    "options": "\nA+++++\nA++++\nA+++\nA++\nA+\nA\nB\nC\nD\nE\nF\nG"
+   },
+   {
+    "fieldname": "xyz_energielabel_geldig_tot",
+    "fieldtype": "Date",
+    "insert_after": "xyz_energielabel",
+    "label": "Energielabel geldig tot"
+   },
+   {
+    "fieldname": "xyz_asbest",
+    "fieldtype": "Select",
+    "insert_after": "xyz_energielabel_geldig_tot",
+    "label": "Asbest",
+    "options": "\nOnbekend\nGeïnventariseerd: geen asbest\nGeïnventariseerd: asbest aanwezig\nNiet van toepassing (gebouwd na 1993)"
+   },
+   {
+    "depends_on": "eval:['Gebouw','Bouwlaag','Ruimte'].includes(doc.xyz_soort_locatie)",
+    "fieldname": "xyz_sectie_oppervlakte",
+    "fieldtype": "Section Break",
+    "insert_after": "xyz_asbest",
+    "label": "Oppervlakten en inhoud (NEN 2580)"
+   },
+   {
+    "fieldname": "xyz_bvo",
+    "fieldtype": "Float",
+    "insert_after": "xyz_sectie_oppervlakte",
+    "label": "Bruto vloeroppervlak, BVO (m²)",
+    "precision": "2"
+   },
+   {
+    "fieldname": "xyz_nvo",
+    "fieldtype": "Float",
+    "insert_after": "xyz_bvo",
+    "label": "Netto vloeroppervlak, NVO (m²)",
+    "precision": "2"
+   },
+   {
+    "fieldname": "xyz_vvo",
+    "fieldtype": "Float",
+    "insert_after": "xyz_nvo",
+    "label": "Verhuurbaar vloeroppervlak, VVO (m²)",
+    "precision": "2"
+   },
+   {
+    "fieldname": "xyz_go",
+    "fieldtype": "Float",
+    "insert_after": "xyz_vvo",
+    "label": "Gebruiksoppervlakte, GO (m²)",
+    "precision": "2"
+   },
+   {
+    "fieldname": "xyz_kolom_oppervlakte",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_go"
+   },
+   {
+    "fieldname": "xyz_bruto_inhoud",
+    "fieldtype": "Float",
+    "insert_after": "xyz_kolom_oppervlakte",
+    "label": "Bruto inhoud (m³)",
+    "precision": "1"
+   },
+   {
+    "description": "Leeg: uit het model overgenomen, niet gemeten.",
+    "fieldname": "xyz_oppervlakte_gemeten_op",
+    "fieldtype": "Date",
+    "insert_after": "xyz_bruto_inhoud",
+    "label": "Gemeten op"
+   },
+   {
+    "description": "De versie van de norm, bijvoorbeeld NEN 2580:2007+C1:2008.",
+    "fieldname": "xyz_oppervlakte_norm",
+    "fieldtype": "Data",
+    "insert_after": "xyz_oppervlakte_gemeten_op",
+    "label": "Volgens"
+   },
+   {
+    "depends_on": "eval:['Bouwlaag','Ruimte'].includes(doc.xyz_soort_locatie)",
+    "fieldname": "xyz_sectie_ruimte",
+    "fieldtype": "Section Break",
+    "insert_after": "xyz_oppervlakte_norm",
+    "label": "Bouwlaag en ruimte"
+   },
+   {
+    "description": "Hoogte van de vloer ten opzichte van het peil van het gebouw.",
+    "fieldname": "xyz_peil",
+    "fieldtype": "Float",
+    "insert_after": "xyz_sectie_ruimte",
+    "label": "Peil (m)",
+    "precision": "3"
+   },
+   {
+    "fieldname": "xyz_ruimtefunctie",
+    "fieldtype": "Data",
+    "in_standard_filter": 1,
+    "insert_after": "xyz_peil",
+    "label": "Functie van de ruimte"
+   },
+   {
+    "fieldname": "xyz_zone",
+    "fieldtype": "Data",
+    "insert_after": "xyz_ruimtefunctie",
+    "label": "Zone"
+   },
+   {
+    "fieldname": "xyz_kolom_ruimte",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_zone"
+   },
+   {
+    "fieldname": "xyz_hoogte",
+    "fieldtype": "Float",
+    "insert_after": "xyz_kolom_ruimte",
+    "label": "Hoogte (m)",
+    "precision": "2"
+   },
+   {
+    "fieldname": "xyz_bezetting",
+    "fieldtype": "Int",
+    "insert_after": "xyz_hoogte",
+    "label": "Bezetting (personen)"
+   },
+   {
+    "fieldname": "xyz_gewenste_temperatuur",
+    "fieldtype": "Float",
+    "insert_after": "xyz_bezetting",
+    "label": "Gewenste temperatuur (°C)",
+    "precision": "1"
+   },
+   {
+    "depends_on": "eval:['Gebouw','Bouwlaag','Ruimte'].includes(doc.xyz_soort_locatie)",
+    "fieldname": "xyz_sectie_staat",
+    "fieldtype": "Section Break",
+    "insert_after": "xyz_gewenste_temperatuur",
+    "label": "Staat"
+   },
+   {
+    "description": "Conditiescore volgens NEN 2767: 1 is nieuwbouw, 6 is zeer slecht.",
+    "fieldname": "xyz_conditie",
+    "fieldtype": "Select",
+    "insert_after": "xyz_sectie_staat",
+    "label": "Conditie",
+    "options": "\n1 - Uitstekend\n2 - Goed\n3 - Redelijk\n4 - Matig\n5 - Slecht\n6 - Zeer slecht"
+   },
+   {
+    "fieldname": "xyz_kolom_staat",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_conditie"
+   },
+   {
+    "fieldname": "xyz_conditie_datum",
+    "fieldtype": "Date",
+    "insert_after": "xyz_kolom_staat",
+    "label": "Conditie gemeten op"
+   },
+   {
+    "collapsible": 1,
+    "depends_on": "eval:doc.xyz_soort_locatie",
+    "fieldname": "xyz_sectie_model",
+    "fieldtype": "Section Break",
+    "insert_after": "xyz_conditie_datum",
+    "label": "Model (IFC)"
+   },
+   {
+    "description": "Het IFC-bestand van dit gebouw. Lees het in met de knop IFC inlezen.",
+    "fieldname": "xyz_model",
+    "fieldtype": "Attach",
+    "insert_after": "xyz_sectie_model",
+    "label": "Model"
+   },
+   {
+    "fieldname": "xyz_model_ingelezen",
+    "fieldtype": "Datetime",
+    "insert_after": "xyz_model",
+    "label": "Model ingelezen op",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_niet_in_model",
+    "fieldtype": "Check",
+    "insert_after": "xyz_model_ingelezen",
+    "label": "Niet meer in het model",
+    "read_only": 1
+   },
+   {
+    "depends_on": "xyz_niet_in_model",
+    "fieldname": "xyz_niet_in_model_sinds",
+    "fieldtype": "Date",
+    "insert_after": "xyz_niet_in_model",
+    "label": "Niet meer in het model sinds",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_kolom_model",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_niet_in_model_sinds"
+   },
+   {
+    "fieldname": "xyz_ifc_klasse",
+    "fieldtype": "Data",
+    "insert_after": "xyz_kolom_model",
+    "label": "IFC-klasse",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_ifc_globalid",
+    "fieldtype": "Data",
+    "insert_after": "xyz_ifc_klasse",
+    "label": "GlobalId",
+    "read_only": 1,
+    "search_index": 1
+   },
+   {
+    "fieldname": "xyz_ifc_project",
+    "fieldtype": "Data",
+    "insert_after": "xyz_ifc_globalid",
+    "label": "Model (GlobalId van het project)",
+    "read_only": 1,
+    "search_index": 1
+   },
+   {
+    "collapsible": 1,
+    "depends_on": "xyz_ifc_globalid",
+    "fieldname": "xyz_sectie_eigenschappen",
+    "fieldtype": "Section Break",
+    "insert_after": "xyz_ifc_project",
+    "label": "Eigenschappen uit het model"
+   },
+   {
+    "fieldname": "xyz_ifc_eigenschappen",
+    "fieldtype": "Table",
+    "insert_after": "xyz_sectie_eigenschappen",
+    "label": "Eigenschappen",
+    "options": "IFC Eigenschap",
+    "read_only": 1
+   }
+  ]
+ },
+ "voorraad": {
+  "Stock Entry": [
+   {
+    "fieldname": "xyz_uit_scanner",
+    "fieldtype": "Check",
+    "insert_after": "remarks",
+    "label": "Uit de scanner",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "depends_on": "xyz_scanner_melding",
+    "fieldname": "xyz_scanner_melding",
+    "fieldtype": "Small Text",
+    "insert_after": "xyz_uit_scanner",
+    "label": "Melding van de scanner",
+    "no_copy": 1,
+    "read_only": 1
+   }
+  ],
+  "Warehouse": [
+   {
+    "description": "Het project waar dit magazijn bij hoort, bijvoorbeeld een container op de bouwplaats.",
+    "fieldname": "xyz_project",
+    "fieldtype": "Link",
+    "insert_after": "company",
+    "label": "Project",
+    "options": "Project"
+   },
+   {
+    "fieldname": "xyz_standaardvoorraad",
+    "fieldtype": "Link",
+    "insert_after": "xyz_project",
+    "label": "Gevuld uit standaardvoorraad",
+    "options": "Standaardvoorraad",
+    "read_only": 1
+   }
+  ]
+ },
+ "z": {
+  "Customer": [
+   {
+    "fieldname": "xyz_afgesproken_uurtarief",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_verkoopprijs",
+    "label": "Afgesproken uurtarief"
+   },
+   {
+    "fieldname": "xyz_bsn",
+    "fieldtype": "Data",
+    "insert_after": "xyz_code",
+    "label": "BSN"
+   },
+   {
+    "default": "0",
+    "fieldname": "xyz_btw_verlegd",
+    "fieldtype": "Check",
+    "insert_after": "xyz_afgesproken_uurtarief",
+    "label": "BTW verlegd"
+   },
+   {
+    "fieldname": "xyz_code",
+    "fieldtype": "Data",
+    "insert_after": "tax_id",
+    "label": "Code"
+   },
+   {
+    "fieldname": "xyz_debiteurnummer",
+    "fieldtype": "Data",
+    "insert_after": "xyz_gln",
+    "label": "Debiteurnummer"
+   },
+   {
+    "fieldname": "xyz_factuur_contactpersoon",
+    "fieldtype": "Data",
+    "insert_after": "xyz_factuur_email",
+    "label": "Standaard contactpersoon factuur"
+   },
+   {
+    "fieldname": "xyz_factuur_email",
+    "fieldtype": "Data",
+    "insert_after": "xyz_btw_verlegd",
+    "label": "Factuur e-mail"
+   },
+   {
+    "fieldname": "xyz_factuur_onderwerp",
+    "fieldtype": "Data",
+    "insert_after": "xyz_factuur_contactpersoon",
+    "label": "Toevoeging onderwerp factuurmail"
+   },
+   {
+    "fieldname": "xyz_factuursend_methode",
+    "fieldtype": "Select",
+    "insert_after": "xyz_herinneringsmail",
+    "label": "Methode voor versturen facturen",
+    "options": "\nE-mail\nPost\nGeen"
+   },
+   {
+    "fieldname": "xyz_g_rekening_tekst",
+    "fieldtype": "Data",
+    "insert_after": "xyz_planning",
+    "label": "G-rekening tekst"
+   },
+   {
+    "fieldname": "xyz_gln",
+    "fieldtype": "Data",
+    "insert_after": "xyz_oin",
+    "label": "GLN"
+   },
+   {
+    "fieldname": "xyz_herinnering_1",
+    "fieldtype": "Int",
+    "insert_after": "xyz_factuursend_methode",
+    "label": "1e herinnering"
+   },
+   {
+    "fieldname": "xyz_herinnering_2",
+    "fieldtype": "Int",
+    "insert_after": "xyz_herinnering_1",
+    "label": "2e herinnering"
+   },
+   {
+    "fieldname": "xyz_herinneringsmail",
+    "fieldtype": "Data",
+    "insert_after": "xyz_factuur_onderwerp",
+    "label": "Herinneringsmail"
+   },
+   {
+    "fieldname": "xyz_loonkosten_pct",
+    "fieldtype": "Float",
+    "insert_after": "xyz_g_rekening_tekst",
+    "label": "Loonkostenbestanddeel percentage"
+   },
+   {
+    "fieldname": "xyz_n_rekening_tekst",
+    "fieldtype": "Data",
+    "insert_after": "xyz_loonkosten_pct",
+    "label": "N-rekening tekst"
+   },
+   {
+    "fieldname": "xyz_oin",
+    "fieldtype": "Data",
+    "insert_after": "xyz_code",
+    "label": "OIN"
+   },
+   {
+    "fieldname": "xyz_planning",
+    "fieldtype": "Long Text",
+    "insert_after": "xyz_debiteurnummer",
+    "label": "Planning"
+   },
+   {
+    "fieldname": "xyz_toeslag_inkooporder",
+    "fieldtype": "Float",
+    "insert_after": "xyz_toeslag_werk_uitbesteed",
+    "label": "Toeslag Inkooporder"
+   },
+   {
+    "fieldname": "xyz_toeslag_leverbon",
+    "fieldtype": "Float",
+    "insert_after": "xyz_herinnering_2",
+    "label": "Toeslag Leverbon"
+   },
+   {
+    "fieldname": "xyz_toeslag_materiaal",
+    "fieldtype": "Float",
+    "insert_after": "xyz_toeslag_inkooporder",
+    "label": "Toeslag Materiaal"
+   },
+   {
+    "fieldname": "xyz_toeslag_materieel",
+    "fieldtype": "Float",
+    "insert_after": "xyz_toeslag_materiaal",
+    "label": "Toeslag Materieel"
+   },
+   {
+    "fieldname": "xyz_toeslag_onderaanneming",
+    "fieldtype": "Float",
+    "insert_after": "xyz_toeslag_materieel",
+    "label": "Toeslag Onderaanneming"
+   },
+   {
+    "fieldname": "xyz_toeslag_overig",
+    "fieldtype": "Float",
+    "insert_after": "xyz_toeslag_onderaanneming",
+    "label": "Toeslag Overig"
+   },
+   {
+    "fieldname": "xyz_toeslag_werk_uitbesteed",
+    "fieldtype": "Float",
+    "insert_after": "xyz_toeslag_leverbon",
+    "label": "Toeslag Werk uitbesteed"
+   },
+   {
+    "fieldname": "xyz_uurtarief",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_n_rekening_tekst",
+    "label": "Uurtarief"
+   },
+   {
+    "fieldname": "xyz_uurtype_gewerkt_kp",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_toeslag_overig",
+    "label": "Uurtype gewerkt kostprijs"
+   },
+   {
+    "fieldname": "xyz_uurtype_gewerkt_vp",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_uurtype_gewerkt_kp",
+    "label": "Uurtype gewerkt verkoopprijs"
+   },
+   {
+    "fieldname": "xyz_uurtype_meerwerk_kp",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_uurtype_gewerkt_vp",
+    "label": "Uurtype meerwerk kostprijs"
+   },
+   {
+    "fieldname": "xyz_uurtype_meerwerk_vp",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_uurtype_meerwerk_kp",
+    "label": "Uurtype meerwerk verkoopprijs"
+   },
+   {
+    "fieldname": "xyz_verkoopprijs",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_uurtarief",
+    "label": "Verkoopprijs"
+   }
+  ],
+  "Department": [
+   {
+    "default": "Gebruik organisatie instellingen",
+    "fieldname": "xyz_aantal_weken_vooruit",
+    "fieldtype": "Select",
+    "insert_after": "xyz_toegang_geselecteerde_filialen",
+    "label": "Aantal weken vooruit kijken (mobiel)",
+    "options": "Gebruik organisatie instellingen\n1 week\n2 weken\n3 weken\n4 weken\n6 weken\n8 weken"
+   },
+   {
+    "fieldname": "xyz_vestiging",
+    "fieldtype": "Link",
+    "insert_after": "xyz_kleur",
+    "label": "Vestiging",
+    "options": "Branch"
+   },
+   {
+    "fieldname": "xyz_kleur",
+    "fieldtype": "Data",
+    "insert_after": "disabled",
+    "label": "Kleur"
+   },
+   {
+    "fieldname": "xyz_toegang_geselecteerde_filialen",
+    "fieldtype": "Check",
+    "insert_after": "xyz_vestiging",
+    "label": "Toegang tot geselecteerde filialen"
+   }
+  ],
+  "Employee": [
+   {
+    "description": "Overgenomen uit hourlyRate van de bron. Geen verkooptarief; werkgeverslasten zijn niet toegevoegd.",
+    "fieldname": "xyz_bruto_uurloon",
+    "fieldtype": "Currency",
+    "insert_after": "salary_currency",
+    "label": "Bruto uurtarief (bron)",
+    "options": "EUR",
+    "read_only": 1
+   },
+   {
+    "default": "Geen",
+    "fieldname": "xyz_type_gebruiker",
+    "fieldtype": "Select",
+    "insert_after": "user_id",
+    "label": "Type gebruiker",
+    "options": "Geen\nPlatform\nBasis"
+   }
+  ],
+  "Item": [
+   {
+    "fieldname": "xyz_artikelnummer",
+    "fieldtype": "Data",
+    "insert_after": "xyz_is_afval",
+    "label": "Artikelnummer"
+   },
+   {
+    "default": "0",
+    "fieldname": "xyz_is_afval",
+    "fieldtype": "Check",
+    "insert_after": "xyz_is_materieel",
+    "label": "Is afval"
+   },
+   {
+    "default": "0",
+    "fieldname": "xyz_is_materieel",
+    "fieldtype": "Check",
+    "insert_after": "xyz_materiaal_type",
+    "label": "Is materieel"
+   },
+   {
+    "fieldname": "xyz_keuringsdatum",
+    "fieldtype": "Date",
+    "insert_after": "xyz_nummer",
+    "label": "Keuringsdatum"
+   },
+   {
+    "default": "Beide",
+    "fieldname": "xyz_materiaal_type",
+    "fieldtype": "Select",
+    "in_list_view": 1,
+    "in_standard_filter": 1,
+    "insert_after": "is_stock_item",
+    "label": "Type",
+    "options": "Voorraad\nPrijzenboek\nBeide"
+   },
+   {
+    "fieldname": "xyz_nummer",
+    "fieldtype": "Data",
+    "insert_after": "xyz_is_materieel",
+    "label": "Nummer"
+   },
+   {
+    "fieldname": "xyz_opmerking",
+    "fieldtype": "Small Text",
+    "insert_after": "xyz_keuringsdatum",
+    "label": "Opmerking"
+   },
+   {
+    "fieldname": "xyz_standaard_medewerkers",
+    "fieldtype": "Table MultiSelect",
+    "insert_after": "xyz_opmerking",
+    "label": "Standaard medewerkers",
+    "options": "Zapp Materieel Medewerker"
+   }
+  ],
+  "Item Group": [
+   {
+    "default": "0",
+    "fieldname": "xyz_voor_materieel",
+    "fieldtype": "Check",
+    "insert_after": "item_group_name",
+    "label": "Voor materieel"
+   }
+  ],
+  "Project": [
+   {
+    "description": "Handmatig bijgehouden; geen automatische factuur- of kostenberekening.",
+    "fieldname": "xyz_financiele_voortgang",
+    "fieldtype": "Percent",
+    "insert_after": "percent_complete",
+    "label": "Financiële voortgang (%)"
+   },
+   {
+    "fieldname": "xyz_voortgang_door",
+    "fieldtype": "Link",
+    "insert_after": "xyz_voortgang_op",
+    "label": "Voortgang bijgewerkt door",
+    "options": "User",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_voortgang_op",
+    "fieldtype": "Datetime",
+    "insert_after": "xyz_financiele_voortgang",
+    "label": "Voortgang bijgewerkt op",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_algemene_kosten_bedrag",
+    "fieldtype": "Currency",
+    "insert_after": "",
+    "label": "Algemene kosten bedrag"
+   },
+   {
+    "fieldname": "xyz_begintijd",
+    "fieldtype": "Time",
+    "insert_after": null,
+    "label": "Begintijd"
+   },
+   {
+    "fieldname": "xyz_bouwnummers",
+    "fieldtype": "Data",
+    "insert_after": "",
+    "label": "Bouwnummer(s)"
+   },
+   {
+    "fieldname": "xyz_eindtijd",
+    "fieldtype": "Time",
+    "insert_after": null,
+    "label": "Eindtijd"
+   },
+   {
+    "fieldname": "xyz_vestiging",
+    "fieldtype": "Link",
+    "in_list_view": 1,
+    "insert_after": "project_name",
+    "label": "Vestiging",
+    "options": "Branch"
+   },
+   {
+    "fieldname": "xyz_hoofdproject",
+    "fieldtype": "Link",
+    "insert_after": "",
+    "label": "Hoofdproject",
+    "options": "Project"
+   },
+   {
+    "fieldname": "xyz_kb_sjabloon",
+    "fieldtype": "Data",
+    "hidden": 1,
+    "insert_after": "xyz_meerwerk",
+    "label": "KB Sjabloon",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_meerwerk",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_uitvoerder",
+    "label": "Meerwerk"
+   },
+   {
+    "default": "Geen",
+    "fieldname": "xyz_meerwerk_keuze",
+    "fieldtype": "Select",
+    "insert_after": "",
+    "label": "Meerwerk keuze",
+    "options": "\nMeerwerk\nVTW\nGeen"
+   },
+   {
+    "fieldname": "xyz_meerwerk_uren",
+    "fieldtype": "Float",
+    "insert_after": "",
+    "label": "Meerwerk (uren)"
+   },
+   {
+    "fieldname": "xyz_objectnaam",
+    "fieldtype": "Data",
+    "insert_after": "",
+    "label": "Objectnaam"
+   },
+   {
+    "fieldname": "xyz_omschrijving_meerwerk",
+    "fieldtype": "Long Text",
+    "insert_after": "",
+    "label": "Omschrijving meerwerk"
+   },
+   {
+    "fieldname": "xyz_onderhoudsstatus",
+    "fieldtype": "Link",
+    "insert_after": "xyz_winst_risico",
+    "label": "Onderhoudsstatus",
+    "options": "Zapp Onderhoudsstatus"
+   },
+   {
+    "fieldname": "xyz_opleverdatum",
+    "fieldtype": "Date",
+    "insert_after": "xyz_vestiging",
+    "label": "Opleverdatum"
+   },
+   {
+    "fieldname": "xyz_plan_voeg_toe_aan_planning",
+    "fieldtype": "Check",
+    "insert_after": "",
+    "label": "Voeg planitem toe aan medewerker planning"
+   },
+   {
+    "fieldname": "xyz_planitem_kleur",
+    "fieldtype": "Data",
+    "insert_after": "",
+    "label": "Planitem kleur"
+   },
+   {
+    "fieldname": "xyz_planning",
+    "fieldtype": "Data",
+    "insert_after": "",
+    "label": "Planning"
+   },
+   {
+    "fieldname": "xyz_projectstatus",
+    "fieldtype": "Link",
+    "insert_after": "xyz_onderhoudsstatus",
+    "label": "Projectstatus",
+    "options": "Zapp Projectstatus"
+   },
+   {
+    "fieldname": "xyz_reisuren",
+    "fieldtype": "Float",
+    "insert_after": "",
+    "label": "Reisuren"
+   },
+   {
+    "fieldname": "xyz_stelpost",
+    "fieldtype": "Currency",
+    "insert_after": "",
+    "label": "Stelpost"
+   },
+   {
+    "fieldname": "xyz_uitvoerder",
+    "fieldtype": "Link",
+    "insert_after": "xyz_werkvoorbereider",
+    "label": "Uitvoerder",
+    "options": "Employee"
+   },
+   {
+    "fieldname": "xyz_urenbegroting",
+    "fieldtype": "Float",
+    "insert_after": "",
+    "label": "Urenbegroting"
+   },
+   {
+    "fieldname": "xyz_werkvoorbereider",
+    "fieldtype": "Link",
+    "insert_after": "xyz_opleverdatum",
+    "label": "Werkvoorbereider",
+    "options": "Employee"
+   },
+   {
+    "fieldname": "xyz_winst_risico",
+    "fieldtype": "Currency",
+    "insert_after": "",
+    "label": "Winst & Risico"
+   },
+   {
+    "fieldname": "xyz_contactpersoon",
+    "fieldtype": "Link",
+    "insert_after": "xyz_klantreferentie",
+    "label": "Contactpersoon",
+    "options": "Contact"
+   }
+  ],
+  "Project Type": [
+   {
+    "fieldname": "xyz_algemene_kosten_en_winst",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_algemene_kosten_percentage",
+    "label": "Algemene kosten en winst"
+   },
+   {
+    "fieldname": "xyz_algemene_kosten_percentage",
+    "fieldtype": "Percent",
+    "insert_after": "xyz_code",
+    "label": "Algemene kosten percentage"
+   },
+   {
+    "fieldname": "xyz_code",
+    "fieldtype": "Int",
+    "insert_after": "description",
+    "label": "Code"
+   },
+   {
+    "fieldname": "xyz_minimale_brutowinstmarge",
+    "fieldtype": "Percent",
+    "insert_after": "xyz_algemene_kosten_en_winst",
+    "label": "Minimale brutowinstmarge"
+   }
+  ],
+  "Purchase Invoice": [
+   {
+    "fieldname": "xyz_huidige_flatteur",
+    "fieldtype": "Link",
+    "insert_after": "",
+    "label": "Huidige flatteur",
+    "options": "User"
+   },
+   {
+    "default": "Accorderen",
+    "fieldname": "xyz_inkoop_status",
+    "fieldtype": "Select",
+    "insert_after": "",
+    "label": "Inkoop status",
+    "options": "\nNieuw\nAccorderen\nOpen\nVervallen\nBetaald\nAfgewezen\nGepauzeerd"
+   },
+   {
+    "fieldname": "xyz_leverbon",
+    "fieldtype": "Data",
+    "insert_after": "",
+    "label": "Leverbon"
+   }
+  ],
+  "Purchase Invoice Item": [
+   {
+    "fieldname": "xyz_bedrag_leverbon",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_bewakingscode",
+    "label": "Bedrag leverbon"
+   },
+   {
+    "fieldname": "xyz_bewakingscode",
+    "fieldtype": "Link",
+    "insert_after": "xyz_leverbon",
+    "label": "Bewakingscode",
+    "options": "Z-App Bewakingscode"
+   },
+   {
+    "fieldname": "xyz_gekoppeld_contract",
+    "fieldtype": "Data",
+    "insert_after": "xyz_mail_verzonden_door",
+    "label": "Gekoppeld contract"
+   },
+   {
+    "fieldname": "xyz_leverbon",
+    "fieldtype": "Data",
+    "insert_after": "xyz_gekoppeld_contract",
+    "label": "Leverbon"
+   },
+   {
+    "fieldname": "xyz_mail_verzonden_door",
+    "fieldtype": "Data",
+    "insert_after": "expense_account",
+    "label": "Mail verzonden door"
+   },
+   {
+    "fieldname": "xyz_type_kosten",
+    "fieldtype": "Select",
+    "insert_after": "xyz_bedrag_leverbon",
+    "label": "Type kosten",
+    "options": "\nMateriaal\nOnderaanneming\nWerk uitbesteed\nOverig"
+   }
+  ],
+  "Purchase Order": [
+   {
+    "default": "0",
+    "fieldname": "xyz_betaald",
+    "fieldtype": "Check",
+    "insert_after": "xyz_geaccordeerd",
+    "label": "Betaald"
+   },
+   {
+    "fieldname": "xyz_contractnaam",
+    "fieldtype": "Data",
+    "insert_after": "",
+    "label": "Contractnaam"
+   },
+   {
+    "fieldname": "xyz_contractnummer",
+    "fieldtype": "Data",
+    "insert_after": "xyz_contractnaam",
+    "label": "Contractnummer"
+   },
+   {
+    "fieldname": "xyz_geaccordeerd",
+    "fieldtype": "Check",
+    "insert_after": "",
+    "label": "Geaccordeerd"
+   },
+   {
+    "fieldname": "xyz_huidige_flatteur",
+    "fieldtype": "Link",
+    "insert_after": "",
+    "label": "Huidige flatteur",
+    "options": "User"
+   },
+   {
+    "fieldname": "xyz_mail_verzonden_op",
+    "fieldtype": "Date",
+    "insert_after": "",
+    "label": "Mail verzonden op"
+   },
+   {
+    "default": "Te bestellen",
+    "fieldname": "xyz_order_status",
+    "fieldtype": "Select",
+    "insert_after": "",
+    "label": "Order status",
+    "options": "\nTe bestellen\nBesteld\nBevestigd\nGeleverd\nWachten op reactie\nGeweigerd\nGeannuleerd"
+   }
+  ],
+  "Purchase Order Item": [
+   {
+    "fieldname": "xyz_bewakingscode",
+    "fieldtype": "Link",
+    "insert_after": "project",
+    "label": "Bewakingscode",
+    "options": "Z-App Bewakingscode"
+   }
+  ],
+  "Quotation": [
+   {
+    "allow_on_submit": 1,
+    "default": "Lead",
+    "fieldname": "xyz_acquisitie_status",
+    "fieldtype": "Select",
+    "in_list_view": 1,
+    "in_standard_filter": 1,
+    "insert_after": "status",
+    "label": "Acquisitie Status",
+    "options": "Lead\nOfferte\nVerstuurd\nBijna opdracht\nGrote kans bijna binnen\nOpdracht\nUitgevoerd\nVerloren"
+   },
+   {
+    "allow_on_submit": 1,
+    "fieldname": "xyz_actie_status",
+    "fieldtype": "Data",
+    "in_list_view": 1,
+    "in_standard_filter": 1,
+    "insert_after": "xyz_acquisitie_status",
+    "label": "Actie Status"
+   },
+   {
+    "default": "1",
+    "description": "Aan: het offertebedrag wordt automatisch gelijk aan het Totaal excl. btw van de laatst opgeslagen Open Calc-calculatie. Uit: je vult het bedrag zelf in.",
+    "fieldname": "xyz_bedrag_uit_calculatie",
+    "fieldtype": "Check",
+    "insert_after": "xyz_acquisitie_status",
+    "label": "Bedrag uit calculatie"
+   },
+   {
+    "bold": 1,
+    "fieldname": "xyz_projecttitel",
+    "fieldtype": "Data",
+    "in_list_view": 1,
+    "in_standard_filter": 1,
+    "insert_after": "naming_series",
+    "label": "Project Titel"
+   },
+   {
+    "allow_on_submit": 1,
+    "default": "0",
+    "fieldname": "xyz_scoringskans",
+    "fieldtype": "Percent",
+    "in_list_view": 1,
+    "insert_after": "xyz_acquisitie_status",
+    "label": "Scoringskans (%)"
+   },
+   {
+    "allow_on_submit": 1,
+    "fieldname": "xyz_vervolgactie_op",
+    "fieldtype": "Date",
+    "in_list_view": 1,
+    "in_standard_filter": 1,
+    "insert_after": "xyz_actie_status",
+    "label": "Vervolgactie op"
+   },
+   {
+    "fieldname": "xyz_aanhef",
+    "fieldtype": "Select",
+    "insert_after": "customer_name",
+    "label": "Aanhef",
+    "options": "Geachte heer\nGeachte mevrouw\nGeachte heer/mevrouw\nGeachte relatie"
+   },
+   {
+    "fieldname": "xyz_aanhef_vrij",
+    "fieldtype": "Data",
+    "insert_after": "xyz_aanhef",
+    "label": "Aanhef (vrij)"
+   },
+   {
+    "fieldname": "xyz_adviseur",
+    "fieldtype": "Link",
+    "insert_after": "xyz_aanhef",
+    "label": "Adviseur",
+    "options": "Employee"
+   },
+   {
+    "fieldname": "xyz_ak_percentage",
+    "fieldtype": "Percent",
+    "insert_after": "additional_discount_percentage",
+    "label": "AK %"
+   },
+   {
+    "fieldname": "xyz_btw_tarief_ak",
+    "fieldtype": "Percent",
+    "insert_after": "xyz_ak_percentage",
+    "label": "BTW-tarief AK"
+   },
+   {
+    "fieldname": "xyz_btw_tarief_wr",
+    "fieldtype": "Percent",
+    "insert_after": "xyz_wr_percentage",
+    "label": "BTW-tarief W&R"
+   },
+   {
+    "fieldname": "xyz_commissie",
+    "fieldtype": "Percent",
+    "insert_after": "xyz_btw_tarief_wr",
+    "label": "Commissie %"
+   },
+   {
+    "fieldname": "xyz_contactpersoon_vrij",
+    "fieldtype": "Data",
+    "insert_after": "contact_person",
+    "label": "Contactpersoon (vrij)"
+   },
+   {
+    "fieldname": "xyz_vestiging",
+    "fieldtype": "Link",
+    "insert_after": "xyz_adviseur",
+    "label": "Vestiging",
+    "options": "Branch"
+   },
+   {
+    "fieldname": "xyz_interne_notitie",
+    "fieldtype": "Text Editor",
+    "insert_after": "xyz_kenmerk",
+    "label": "Interne notitie",
+    "print_hide": 1
+   },
+   {
+    "fieldname": "xyz_kenmerk",
+    "fieldtype": "Data",
+    "insert_after": "xyz_vestiging",
+    "label": "Kenmerk"
+   },
+   {
+    "default": "0",
+    "fieldname": "xyz_pdf_ak_wr_tonen",
+    "fieldtype": "Check",
+    "insert_after": "xyz_pdf_regels_verbergen",
+    "label": "PDF: AK/W&R tonen",
+    "print_hide": 1
+   },
+   {
+    "default": "1",
+    "fieldname": "xyz_pdf_prijs_per_regel",
+    "fieldtype": "Check",
+    "insert_after": "xyz_pdf_ak_wr_tonen",
+    "label": "PDF: prijs per regel",
+    "print_hide": 1
+   },
+   {
+    "fieldname": "xyz_pdf_regels_titel",
+    "fieldtype": "Data",
+    "insert_after": "xyz_pdf_standaard_bijlagen",
+    "label": "PDF: regelstitel",
+    "print_hide": 1
+   },
+   {
+    "default": "0",
+    "fieldname": "xyz_pdf_regels_verbergen",
+    "fieldtype": "Check",
+    "insert_after": "language",
+    "label": "PDF: regels verbergen",
+    "print_hide": 1
+   },
+   {
+    "default": "0",
+    "fieldname": "xyz_pdf_standaard_bijlagen",
+    "fieldtype": "Check",
+    "insert_after": "xyz_pdf_totaal_tonen",
+    "label": "PDF: standaard bijlagen",
+    "print_hide": 1
+   },
+   {
+    "default": "1",
+    "fieldname": "xyz_pdf_subtotaal_hoofdstuk",
+    "fieldtype": "Check",
+    "insert_after": "xyz_pdf_prijs_per_regel",
+    "label": "PDF: subtotaal per hoofdstuk",
+    "print_hide": 1
+   },
+   {
+    "default": "1",
+    "fieldname": "xyz_pdf_totaal_tonen",
+    "fieldtype": "Check",
+    "insert_after": "xyz_pdf_subtotaal_hoofdstuk",
+    "label": "PDF: totaal tonen",
+    "print_hide": 1
+   },
+   {
+    "fieldname": "xyz_prijs_per_manuur",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_commissie",
+    "label": "Prijs per manuur"
+   },
+   {
+    "fieldname": "xyz_project",
+    "fieldtype": "Link",
+    "insert_after": null,
+    "label": "Project",
+    "options": "Project"
+   },
+   {
+    "fieldname": "xyz_voettekst",
+    "fieldtype": "Text Editor",
+    "insert_after": "terms",
+    "label": "Voettekst"
+   },
+   {
+    "fieldname": "xyz_wr_percentage",
+    "fieldtype": "Percent",
+    "insert_after": "xyz_btw_tarief_ak",
+    "label": "W&R %"
+   }
+  ],
+  "Quotation Item": [
+   {
+    "default": "0",
+    "fieldname": "xyz_is_hoofdstuk",
+    "fieldtype": "Check",
+    "insert_after": "is_alternative",
+    "label": "Hoofdstuk"
+   },
+   {
+    "default": "0",
+    "fieldname": "xyz_is_meerwerk",
+    "fieldtype": "Check",
+    "insert_after": "xyz_is_hoofdstuk",
+    "label": "Meerwerk"
+   }
+  ],
+  "Sales Invoice": [
+   {
+    "default": "0",
+    "fieldname": "xyz_btw_verlegd",
+    "fieldtype": "Check",
+    "insert_after": "xyz_toon_code",
+    "label": "BTW verlegd"
+   },
+   {
+    "fieldname": "xyz_debiteurnummer",
+    "fieldtype": "Data",
+    "insert_after": "xyz_periode",
+    "label": "Debiteurnummer"
+   },
+   {
+    "fieldname": "xyz_interne_notitie",
+    "fieldtype": "Small Text",
+    "insert_after": "project",
+    "label": "Interne notitie"
+   },
+   {
+    "fieldname": "xyz_periode",
+    "fieldtype": "Data",
+    "insert_after": "xyz_werkadres",
+    "label": "Periode"
+   },
+   {
+    "default": "0",
+    "fieldname": "xyz_toon_code",
+    "fieldtype": "Check",
+    "insert_after": "xyz_toon_werkadres",
+    "label": "Toon code"
+   },
+   {
+    "default": "0",
+    "fieldname": "xyz_toon_werkadres",
+    "fieldtype": "Check",
+    "insert_after": "xyz_werkadres",
+    "label": "Toon werkadres"
+   },
+   {
+    "fieldname": "xyz_werkadres",
+    "fieldtype": "Small Text",
+    "insert_after": "xyz_interne_notitie",
+    "label": "Werkadres"
+   }
+  ],
+  "Supplier": [
+   {
+    "fieldname": "xyz_afgesproken_uurtarief",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_verkoopprijs",
+    "label": "Afgesproken uurtarief"
+   },
+   {
+    "default": "0",
+    "fieldname": "xyz_btw_verlegd",
+    "fieldtype": "Check",
+    "insert_after": "xyz_afgesproken_uurtarief",
+    "label": "BTW verlegd"
+   },
+   {
+    "fieldname": "xyz_code",
+    "fieldtype": "Data",
+    "insert_after": "tax_id",
+    "label": "Code"
+   },
+   {
+    "fieldname": "xyz_debiteurnummer",
+    "fieldtype": "Data",
+    "insert_after": "xyz_gln",
+    "label": "Debiteurnummer"
+   },
+   {
+    "fieldname": "xyz_factuur_contactpersoon",
+    "fieldtype": "Data",
+    "insert_after": "xyz_factuur_email",
+    "label": "Standaard contactpersoon factuur"
+   },
+   {
+    "fieldname": "xyz_factuur_email",
+    "fieldtype": "Data",
+    "insert_after": "xyz_btw_verlegd",
+    "label": "Factuur e-mail"
+   },
+   {
+    "fieldname": "xyz_factuur_onderwerp",
+    "fieldtype": "Data",
+    "insert_after": "xyz_factuur_contactpersoon",
+    "label": "Toevoeging onderwerp factuurmail"
+   },
+   {
+    "fieldname": "xyz_factuursend_methode",
+    "fieldtype": "Select",
+    "insert_after": "xyz_herinneringsmail",
+    "label": "Methode voor versturen facturen",
+    "options": "\nE-mail\nPost\nGeen"
+   },
+   {
+    "fieldname": "xyz_g_rekening_tekst",
+    "fieldtype": "Data",
+    "insert_after": "xyz_planning",
+    "label": "G-rekening tekst"
+   },
+   {
+    "fieldname": "xyz_gln",
+    "fieldtype": "Data",
+    "insert_after": "xyz_oin",
+    "label": "GLN"
+   },
+   {
+    "fieldname": "xyz_herinnering_1",
+    "fieldtype": "Int",
+    "insert_after": "xyz_factuursend_methode",
+    "label": "1e herinnering"
+   },
+   {
+    "fieldname": "xyz_herinnering_2",
+    "fieldtype": "Int",
+    "insert_after": "xyz_herinnering_1",
+    "label": "2e herinnering"
+   },
+   {
+    "fieldname": "xyz_herinneringsmail",
+    "fieldtype": "Data",
+    "insert_after": "xyz_factuur_onderwerp",
+    "label": "Herinneringsmail"
+   },
+   {
+    "fieldname": "xyz_lead",
+    "fieldtype": "Link",
+    "insert_after": "xyz_uurtype_meerwerk_vp",
+    "label": "Lead",
+    "options": "Lead"
+   },
+   {
+    "fieldname": "xyz_loonkosten_pct",
+    "fieldtype": "Float",
+    "insert_after": "xyz_g_rekening_tekst",
+    "label": "Loonkostenbestanddeel percentage"
+   },
+   {
+    "fieldname": "xyz_n_rekening_tekst",
+    "fieldtype": "Data",
+    "insert_after": "xyz_loonkosten_pct",
+    "label": "N-rekening tekst"
+   },
+   {
+    "fieldname": "xyz_oin",
+    "fieldtype": "Data",
+    "insert_after": "xyz_code",
+    "label": "OIN"
+   },
+   {
+    "fieldname": "xyz_planning",
+    "fieldtype": "Long Text",
+    "insert_after": "xyz_debiteurnummer",
+    "label": "Planning"
+   },
+   {
+    "fieldname": "xyz_toeslag_inkooporder",
+    "fieldtype": "Float",
+    "insert_after": "xyz_toeslag_werk_uitbesteed",
+    "label": "Toeslag Inkooporder"
+   },
+   {
+    "fieldname": "xyz_toeslag_leverbon",
+    "fieldtype": "Float",
+    "insert_after": "xyz_herinnering_2",
+    "label": "Toeslag Leverbon"
+   },
+   {
+    "fieldname": "xyz_toeslag_materiaal",
+    "fieldtype": "Float",
+    "insert_after": "xyz_toeslag_inkooporder",
+    "label": "Toeslag Materiaal"
+   },
+   {
+    "fieldname": "xyz_toeslag_materieel",
+    "fieldtype": "Float",
+    "insert_after": "xyz_toeslag_materiaal",
+    "label": "Toeslag Materieel"
+   },
+   {
+    "fieldname": "xyz_toeslag_onderaanneming",
+    "fieldtype": "Float",
+    "insert_after": "xyz_toeslag_materieel",
+    "label": "Toeslag Onderaanneming"
+   },
+   {
+    "fieldname": "xyz_toeslag_overig",
+    "fieldtype": "Float",
+    "insert_after": "xyz_toeslag_onderaanneming",
+    "label": "Toeslag Overig"
+   },
+   {
+    "fieldname": "xyz_toeslag_werk_uitbesteed",
+    "fieldtype": "Float",
+    "insert_after": "xyz_toeslag_leverbon",
+    "label": "Toeslag Werk uitbesteed"
+   },
+   {
+    "fieldname": "xyz_uurtarief",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_n_rekening_tekst",
+    "label": "Uurtarief"
+   },
+   {
+    "fieldname": "xyz_uurtype_gewerkt_kp",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_toeslag_overig",
+    "label": "Uurtype gewerkt kostprijs"
+   },
+   {
+    "fieldname": "xyz_uurtype_gewerkt_vp",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_uurtype_gewerkt_kp",
+    "label": "Uurtype gewerkt verkoopprijs"
+   },
+   {
+    "fieldname": "xyz_uurtype_meerwerk_kp",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_uurtype_gewerkt_vp",
+    "label": "Uurtype meerwerk kostprijs"
+   },
+   {
+    "fieldname": "xyz_uurtype_meerwerk_vp",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_uurtype_meerwerk_kp",
+    "label": "Uurtype meerwerk verkoopprijs"
+   },
+   {
+    "fieldname": "xyz_verkoopprijs",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_uurtarief",
+    "label": "Verkoopprijs"
+   }
+  ],
+  "Timesheet Detail": [
+   {
+    "fieldname": "xyz_bewakingscode",
+    "fieldtype": "Link",
+    "insert_after": "activity_type",
+    "label": "Bewakingscode",
+    "options": "Z-App Bewakingscode"
+   },
+   {
+    "allow_on_submit": 1,
+    "fieldname": "xyz_geaccordeerd",
+    "fieldtype": "Check",
+    "insert_after": "is_billed",
+    "label": "Geaccordeerd"
+   }
+  ],
+  "UOM": [
+   {
+    "default": "0",
+    "fieldname": "xyz_voor_afval",
+    "fieldtype": "Check",
+    "insert_after": "xyz_voor_materieel",
+    "label": "Voor afval"
+   },
+   {
+    "default": "0",
+    "fieldname": "xyz_voor_materiaal",
+    "fieldtype": "Check",
+    "insert_after": "xyz_voor_materieel",
+    "label": "Voor materiaal"
+   },
+   {
+    "default": "0",
+    "fieldname": "xyz_voor_materieel",
+    "fieldtype": "Check",
+    "insert_after": "uom_name",
+    "label": "Voor materieel"
+   }
+  ],
+  "User": [
+   {
+    "default": "klassiek",
+    "fieldname": "xyz_thema_z",
+    "fieldtype": "Select",
+    "insert_after": "language",
+    "label": "Z-App UI thema",
+    "options": "klassiek\nmodern"
+   }
+  ]
+ }
+}
