@@ -1,58 +1,129 @@
 # OpenAEC XYZ
 
-Eén laag op ERPNext voor de hele bouwsector: van eenmanszaak en installatiebedrijf tot grote aannemer.
+Eén laag op ERPNext voor de hele bouwsector: van eenmanszaak en installatiebedrijf tot grote aannemer en
+ingenieursbureau. Deze repo is openbaar.
 
-Hier komen drie apps samen die tot nu toe los stonden:
+XYZ bestaat uit drie delen:
 
-| Map | Wat | Kwam uit |
-|---|---|---|
-| `apps/openaec_bouw` | **X**: de inrichting en de Nederlandse administratie. Rekeningschema met RGS, btw-aangifte, ICP, auditfile, bank en SEPA, G-rekening, UBL, onderhanden werk; modules die per omgeving aan en uit kunnen | **hier** (tot versie 0.5.0 in `OpenAECStudio/openaec-bench`) |
-| `apps/y_next` | **Y**: waar medewerkers werken (projecten, uren, agenda) | `OpenAEC-Foundation/y_next`, branch `version-16` |
-| `apps/z_next` | **Z**: aannemersmaatwerk (projectadministratie, planning, offertes, termijnstaten, koppeling met Bouw7) | `OpenAEC-Foundation/Z-Next`, branch `main` |
+- **X** is het model en de inrichting: de app `openaec_bouw` in `apps/openaec_bouw`. Hier staan alle gegevens.
+- **Y** is het scherm voor medewerkers (projecten, uren, agenda, mail): Y-Next.
+- **Z** is het scherm en het maatwerk voor aannemers (planning, offertes, termijnstaten): Z-Next.
 
-De geschiedenis van X en Y is meegekomen (`git log -- apps/<map>`). Z is als één stand overgenomen en daarbij
-algemeen gemaakt: de doctypes heten `Zapp …`, en de koppeling met Bouw7 leest organisatie, filialen en afdelingen uit
-de instellingen. Een omgeving die Z-Next al draaide met de oude namen, heeft een eenmalige hernoeming nodig voordat
-ze op deze versie kan.
+De gegevens zijn **één model in X**; Y en Z zijn schermen op dat model en hebben geen eigen doctypes of velden meer.
+Het ontwerp daarvan staat in `docs/y-en-z-in-xyz.md`.
+
+## Waar staat wat
+
+| Wat | Repo | Zichtbaar | Opmerking |
+|---|---|---|---|
+| X: `openaec_bouw` | deze repo, `apps/openaec_bouw` | openbaar | de bron; versies in `CHANGELOG.md`, tags `openaec-bouw-v*` |
+| Y: bron | `OpenAEC-Foundation/Y-app-ERPNext`, branch `brainstorm` | openbaar | React-scherm, desktop-app en de Frappe-app in `frappe-app/` |
+| Y: uitgave | `OpenAEC-Foundation/y_next`, branch `version-16` | openbaar | de Frappe-app met het gebouwde scherm; wordt uit de bron samengesteld |
+| Z | `OpenAEC-Foundation/Z-Next`, branch `main` | privé | bevat klantmaatwerk; wat algemeen is, verhuist naar X |
+| De omgeving (Beheer, Werkplek, Storage, huisstijl) | `OpenAECStudio/openaec-bench` | privé | zet per versie vast welke tag van X meegaat (`externe-apps.txt`) |
+| Uitrol en images | `OpenAECStudio/openaec-supercloud` | privé | zet Y en Z vast (`images/bench/externe-apps.txt`) |
+| Y-Next lokaal | deze repo, `installer/y-next` | openbaar | Y-Next met ERPNext op de eigen pc, tags `y-next-installer-v*` |
+
+`apps/y_next` en `apps/z_next` in deze repo zijn een **oude kopie** (24 november 2026) van Y en Z. Ze worden niet
+gebouwd en niet bijgewerkt; werk aan Y en Z in hun eigen repo. De kopie van Z is algemeen gemaakt (doctypes heten
+`Zapp …`).
 
 ## Stand
 
-**X wordt hier ontwikkeld.** Sinds versie 0.5.0 is deze repo de bron van `apps/openaec_bouw`; de SuperCloud bouwt de
-app hieruit. Y en Z staan hier **naast** X en zijn nog niet samengevoegd; de SuperCloud bouwt die twee nog uit hun
-oude repo's. De stappen naar één app staan in `docs/routekaart.md` en `docs/voorstel-xyz.md`:
+Versie **0.14.2** (8 december 2026) staat op `main`:
 
-1. Eén ingang: de tegel Bouwbedrijf wordt de tegel XYZ.
-2. Eén set stamgegevens.
-3. De code samen in één app; doctypes houden hun naam, dus klantdata hoeft niet om.
-4. De eigen velden van Z-Next op standaard-doctypes opruimen (`docs/velden-harmonisatie.md`).
+- X, Y en Z delen één model. De doctypes van Y staan in X (`scherm_y.py`); de velden van Z zijn omgezet
+  (`z_naar_model.py`).
+- **De laag van XYZ** (`laag.py`): ERPNext en Frappe HR eronder zoals ze zijn. Wat XYZ toevoegt, is een eigen doctype
+  of een veld met het voorvoegsel `xyz_` op een standaard-doctype. Wat ERPNext al kent, wordt gebruikt zoals het is.
+- Instellingen per bedrijf staan in het doctype Bedrijfsinstellingen, nooit als veld op Company.
+- Y en Z vragen sinds deze versies `openaec_bouw` op de site (`required_apps`).
 
-## Van een wijziging naar de SuperCloud (X)
+Uitgegeven en uitgerold lopen achter op `main`; kijk in de releases van deze repo en in `externe-apps.txt` van de
+bench welke versie waar staat.
 
-1. Wijzig `apps/openaec_bouw` hier, met een nieuwe versie in `apps/openaec_bouw/CHANGELOG.md` en
+## Hoe de app in elkaar zit
+
+`apps/openaec_bouw/openaec_bouw/`:
+
+| Bestand of map | Wat |
+|---|---|
+| `hooks.py` | wat er na installatie en na elke migratie loopt, in volgorde |
+| `laag.py` | het register van alle eigen velden en de omzetting van oude namen naar `xyz_…` |
+| `data/laag.json` | dezelfde velden als JSON, voor wie zonder Python inricht; gemaakt met `laag.schrijf_json()` |
+| `<onderdeel>.py` met `VELDEN` | één onderdeel: `boekhouding`, `personeel`, `portaal`, `vastgoed`, `voorraad`, `scherm_y`, `borging`, `vergaderingen`, `intranet` |
+| `z_naar_model.py`, `data/velden_z.json` | de velden van Z: naar standaard, naar X of Y, naar Bedrijfsinstellingen of in de laag |
+| `koppeling.py` | wat een koppeling met een ander pakket aanlevert, op de standaardplek van ERPNext zetten |
+| `profiel.py`, `modules/*.json` | modules met stamgegevens die per omgeving aan of uit kunnen |
+| `mogelijkheden.json` | de boom van alles wat XYZ kan; nieuw werk krijgt daar een regel |
+| `openaec_bouw/doctype/` | de eigen doctypes (zonder voorvoegsel, in de module OpenAEC Bouw) |
+| `patches/` | eenmalige omzettingen |
+| `tests/` | de tests, één bestand per onderdeel |
+
+Regels bij een nieuw veld of doctype:
+
+1. Kijk eerst of ERPNext of Frappe HR het al heeft, en gebruik dat.
+2. Een eigen veld op een standaard-doctype heet `xyz_…` en staat in de `VELDEN` van een onderdeel. Geen fixtures.
+3. Draai daarna `laag.schrijf_json()`; een test bewaakt dat `data/laag.json` klopt.
+4. Een instelling per bedrijf is een veld in Bedrijfsinstellingen.
+5. Een nieuwe mogelijkheid krijgt een regel in `mogelijkheden.json`.
+
+## Beginnen op een nieuwe plek
+
+Je hebt een Frappe-bench nodig met **Frappe 16**, **ERPNext 16** en **Frappe HR 16** (`hrms`).
+
+```bash
+git clone https://github.com/OpenAECStudio/openaec-xyz.git
+cd <je-bench>
+ln -s <pad-naar>/openaec-xyz/apps/openaec_bouw apps/openaec_bouw
+./env/bin/pip install -e apps/openaec_bouw
+echo openaec_bouw >> sites/apps.txt
+bench --site <site> install-app openaec_bouw
+bench --site <site> migrate
+```
+
+De app staat in een submap van de repo, daarom een symlink en geen `bench get-app`.
+
+Voor Y en Z erbij: kloon hun repo's op dezelfde manier. Y vraagt eerst een gebouwd scherm (zie de README van
+Y-app-ERPNext); Z-Next is privé.
+
+**Tests:**
+
+```bash
+bench --site <site> run-tests --app openaec_bouw
+bench --site <site> run-tests --app openaec_bouw --module openaec_bouw.tests.test_laag
+```
+
+Draai ze op een schone site met ERPNext en Frappe HR. Op een site waar het demonstratiebedrijf staat, falen drie
+tests (`test_intranet` twee, `test_profiel` één): die rekenen met een lege site.
+
+**Wie op de ontwikkelbench van OpenAEC werkt** (`openaec-bench`, in Docker): kloon deze repo onder `extern/` van de
+bench; die map is in de container `/workspace/extern`. De bench staat in de container op
+`/home/frappe/benches/frappe-bench`. Wil je twee branches naast elkaar, gebruik dan een git-worktree per branch en
+laat de symlink `apps/openaec_bouw` naar de worktree wijzen.
+
+## Van een wijziging naar een omgeving
+
+1. Werk op een branch en open een PR naar `main`. Zet de versie in `apps/openaec_bouw/CHANGELOG.md` en in
    `apps/openaec_bouw/openaec_bouw/__init__.py`.
-2. Merge naar `main` en zet de tag **`openaec-bouw-v<versie>`** op die commit.
-3. In `OpenAECStudio/openaec-bench`: zet die tag in `externe-apps.txt` (de regel `openaec_bouw`), merge, en rol uit met
-   een tag `v…` zoals altijd. Het image van de bench neemt de app van precies die tag mee.
+2. Na de merge: zet de tag **`openaec-bouw-v<versie>`** op die commit en maak er een release van.
+3. In `OpenAECStudio/openaec-bench` (branch `bouw/beheer-mvp`): zet die tag in `externe-apps.txt` op de regel
+   `openaec_bouw`. Een merge daar bouwt een nieuw image en rolt uit.
 
-De versie ligt dus in de bench vast en niet in deze repo: een nieuwe versie is een commit in de bench, en dat geeft
-een nieuw image. Een wijziging hier komt pas bij klanten als de bench naar de nieuwe tag wijst.
+De versie ligt dus in de bench vast en niet hier: een wijziging komt pas bij klanten als de bench naar de nieuwe tag
+wijst. Y en Z gaan op dezelfde manier via `images/bench/externe-apps.txt` in openaec-supercloud.
 
-**Lokaal ontwikkelen** op de bench: kloon deze repo als `extern/openaec-xyz` in openaec-bench en koppel de app met een
-symlink `extern/openaec_bouw -> openaec-xyz/apps/openaec_bouw`; `scripts/init-bench.sh` doet de rest. De tests draaien
-met `bench --site <site> run-tests --app openaec_bouw`, op een schone site met ERPNext (en Frappe HR voor de module
-loon): op een site waar het demonstratiebedrijf staat, falen twee tests van het profiel.
+Let op bij een versie die Y of Z raakt: alle omgevingen draaien op hetzelfde image. Een nieuwe Y die XYZ vraagt, kan
+pas uit als XYZ op elke omgeving met Y staat.
 
-## Releases
+## Afspraken
 
-Deze repo geeft veel releases uit, elk met een eigen tag:
-
-- **Y-Next lokaal** (`installer/y-next`, tags `y-next-installer-v*`): Y-Next met ERPNext op de eigen pc, in Docker,
-  met één opdracht of één dubbelklik. Zie `installer/y-next/README.md`;
-- de Frappe-apps zelf (`y_next`, `z_next`, en straks de ene app XYZ);
-- **implementaties**: een inrichting van een ERPNext-omgeving voor een sector (aannemer, installatie, hout en handel,
-  bureau). Een implementatie is een lijst modules die aan staan, zie `docs/routekaart.md`.
-
-Versies van de inrichting: `apps/openaec_bouw/CHANGELOG.md`, met tags `openaec-bouw-v*`.
+- **Openbaar.** In deze repo staan geen namen van klanten, geen namen van personen en geen e-mailadressen, ook niet in
+  tests, voorbeelden of commitberichten. Gebruik `voorbeeld.test` en verzonnen namen.
+- **Nederlands** in documentatie, commitberichten, labels en foutmeldingen.
+- **Tabs** in Python, zoals Frappe.
+- **Elke stap is een versie**, met een regel in de changelog.
+- Geen geheimen in de repo; sleutels van koppelingen staan in een wachtwoordveld op de site.
 
 ## Documenten
 
@@ -66,3 +137,9 @@ Versies van de inrichting: `apps/openaec_bouw/CHANGELOG.md`, met tags `openaec-b
 | `docs/houtherkomst-en-werkstromen.md` | De Europese houtregels en de werkstromen in alle bedrijven |
 | `docs/velden-harmonisatie.md` | De eigen velden van X, Y en Z naast elkaar |
 | `docs/y-boekhouding-bevindingen.md` | Wat er in de boekhouding van Y niet klopt |
+| `docs/y-en-z-in-xyz.md` | Y en Z op één model: het ontwerp, de laag van XYZ en de versies 0.11 tot 0.14 |
+| `docs/klantenportaal.md` | Het klantenportaal: volg je project |
+| `docs/personeel-cao-verlof.md` | Personeel, cao's en verlof in uren |
+| `docs/voorraad-en-magazijn.md` | Voorraad, magazijn en de scanner |
+| `docs/vastgoed-en-beheer.md`, `docs/vastgoed-normen.md` | Vastgoed en beheer: van kaart tot installatie, en de normen |
+| `docs/website-portaal-intranet.md` | Website, portaal en intranet per bedrijf |

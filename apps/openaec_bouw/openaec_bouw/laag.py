@@ -212,11 +212,14 @@ def hernoem(doctype: str, oud: str, nieuw: str) -> bool:
 
 
 def _verwijzingen(doctype: str, oud: str, nieuw: str, veld) -> None:
-	"""Wat naar het oude veld wijst: de volgorde van andere velden, eigenschappen en de rijen van een tabel."""
+	"""Wat naar het oude veld wijst: de volgorde van andere velden, eigenschappen, een dynamische koppeling en de rijen van een tabel."""
 	for naam in frappe.get_all("Custom Field", filters={"dt": doctype, "insert_after": oud}, pluck="name"):
 		frappe.db.set_value("Custom Field", naam, "insert_after", nieuw, update_modified=False)
 	for naam in frappe.get_all("Property Setter", filters={"doc_type": doctype, "field_name": oud}, pluck="name"):
 		frappe.db.set_value("Property Setter", naam, "field_name", nieuw, update_modified=False)
+	# Een dynamische koppeling noemt in `options` het veld met de soort; die naam verandert mee.
+	for naam in frappe.get_all("Custom Field", filters={"dt": doctype, "fieldtype": "Dynamic Link", "options": oud}, pluck="name"):
+		frappe.db.set_value("Custom Field", naam, "options", nieuw, update_modified=False)
 	if veld.fieldtype in ("Table", "Table MultiSelect") and veld.options:
 		kind = frappe.qb.DocType(veld.options)
 		frappe.qb.update(kind).set(kind.parentfield, nieuw).where((kind.parenttype == doctype) & (kind.parentfield == oud)).run()
@@ -256,11 +259,17 @@ def naar_bedrijfsinstellingen() -> None:
 		weg("Company", veld)
 
 
+def verwijder_veld(doctype: str, veld: str) -> None:
+	"""Het Custom Field-record weg, met wat er aan instellingen op het veld stond. Rechtstreeks en niet met
+	`delete_doc`: dat zet per veld een achtergrondtaak in de rij, en een omgeving met honderden oude velden loopt dan
+	tegen de grens van de wachtrij aan ("Too many queued background jobs")."""
+	frappe.db.delete("Property Setter", {"doc_type": doctype, "field_name": veld})
+	frappe.db.delete("Custom Field", {"dt": doctype, "fieldname": veld})
+
+
 def weg(doctype: str, veld: str) -> None:
 	"""Haalt een eigen veld weg, met zijn kolom."""
-	naam = frappe.db.get_value("Custom Field", {"dt": doctype, "fieldname": veld}, "name")
-	if naam:
-		frappe.delete_doc("Custom Field", naam, ignore_permissions=True, force=True)
+	verwijder_veld(doctype, veld)
 	if kolom(doctype, veld):
 		frappe.db.commit()
 		frappe.db.sql_ddl(f"alter table `tab{doctype}` drop column `{veld}`")
