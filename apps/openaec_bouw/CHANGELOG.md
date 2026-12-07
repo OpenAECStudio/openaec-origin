@@ -4,6 +4,16 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.1 (7 december 2026): koppelingen op het model
+
+- **`koppeling.py`**: wat een koppeling met een ander pakket aanlevert, komt op de standaardplek van ERPNext. E-mail en
+  telefoon van een relatie worden een contact, het IBAN een bankrekening, het werkadres een adres bij het project
+  (`xyz_adres`), de categorie een projecttype en de vestiging een `Branch`. Aan te roepen uit een Server Script
+  (`frappe.call`), zodat een klantmodule het model niet hoeft te kennen. Een tweede keer maakt niets dubbel; wat iemand
+  zelf in ERPNext koos, blijft staan.
+- De synchronisatie met de bouwadministratie in Z gebruikt deze functies in plaats van de velden die in 0.14.0 zijn
+  omgezet.
+
 ## 0.14.0 (4 december 2026): de laag van XYZ, Y en Z op één model
 
 Ontwerp: `docs/y-en-z-in-xyz.md` (De laag van XYZ). Fase 1: alleen lokaal gebouwd en getest, niet uitgerold.

@@ -308,13 +308,19 @@ def _adres_project(aanwezig) -> None:
 		if frappe.db.get_value("Project", r.name, "xyz_adres"):
 			continue
 		straat = " ".join(filter(None, [r.get("zapp_straatnaam"), r.get("zapp_huisnummer")])) or r.get("zapp_werkadres")
-		adres = frappe.get_doc({
-			"doctype": "Address", "address_title": r.name, "address_type": "Other", "address_line1": (straat or r.name)[:240],
-			"pincode": r.get("zapp_postcode"), "city": r.get("zapp_plaats") or "-", "country": _land(r.get("zapp_land")),
-			"links": [{"link_doctype": "Project", "link_name": r.name}],
-		}).insert(ignore_permissions=True)
-		frappe.db.set_value("Project", r.name, "xyz_adres", adres.name, update_modified=False)
+		_adres(r.name, straat, r.get("zapp_postcode"), r.get("zapp_plaats"), r.get("zapp_land"))
 	_klaar("Project", *ADRES_PROJECT)
+
+
+def _adres(project: str, straat, postcode, plaats, land=None) -> str:
+	"""Een adres van ERPNext bij het project, vastgelegd in `xyz_adres`."""
+	adres = frappe.get_doc({
+		"doctype": "Address", "address_title": project, "address_type": "Other", "address_line1": (straat or project)[:240],
+		"pincode": postcode, "city": plaats or "-", "country": _land(land),
+		"links": [{"link_doctype": "Project", "link_name": project}],
+	}).insert(ignore_permissions=True)
+	frappe.db.set_value("Project", project, "xyz_adres", adres.name, update_modified=False)
+	return adres.name
 
 
 def _land(waarde) -> str:
@@ -353,25 +359,31 @@ def _contact(voornaam, achternaam, email, telefoon, mobiel, links) -> str:
 def _relaties(aanwezig) -> None:
 	"""Klant en leverancier: e-mail en telefoon als contact, het IBAN als bankrekening, de vervaltijd als
 	betaalvoorwaarde."""
-	from openaec_bouw import bedrijfsinstellingen
-
 	for doctype, veld_contact in (("Customer", "customer_primary_contact"), ("Supplier", "supplier_primary_contact")):
 		for r in _waarden(doctype, CONTACT_RELATIE, aanwezig):
 			contact = _contact(None, None, r.get("zapp_email"), r.get("zapp_telefoon"), r.get("zapp_mobiel"), [(doctype, r.name)])
 			if not frappe.db.get_value(doctype, r.name, veld_contact):
 				frappe.db.set_value(doctype, r.name, veld_contact, contact, update_modified=False)
 		for r in _waarden(doctype, ["zapp_iban"], aanwezig):
-			iban = r.zapp_iban.replace(" ", "").upper()
-			if not frappe.db.exists("Bank Account", {"iban": iban, "party_type": doctype, "party": r.name}):
-				bank = bedrijfsinstellingen.BANKEN.get(iban[4:8], iban[4:8] or "Bank")
-				if not frappe.db.exists("Bank", bank):
-					frappe.get_doc({"doctype": "Bank", "bank_name": bank}).insert(ignore_permissions=True)
-				frappe.get_doc({"doctype": "Bank Account", "account_name": r.name[:100], "bank": bank, "iban": iban,
-					"party_type": doctype, "party": r.name, "is_default": 1}).insert(ignore_permissions=True)
+			_bankrekening(doctype, r.name, r.zapp_iban)
 		for r in _waarden(doctype, ["zapp_vervaltijd"], aanwezig):
 			if not frappe.db.get_value(doctype, r.name, "payment_terms"):
 				frappe.db.set_value(doctype, r.name, "payment_terms", _betaalvoorwaarde(cint(r.zapp_vervaltijd)), update_modified=False)
 		_klaar(doctype, *CONTACT_RELATIE, "zapp_iban", "zapp_vervaltijd")
+
+
+def _bankrekening(doctype: str, naam: str, iban: str) -> None:
+	"""Het IBAN van een relatie als bankrekening van ERPNext; een rekening die er al is, blijft."""
+	from openaec_bouw import bedrijfsinstellingen
+
+	iban = iban.replace(" ", "").upper()
+	if frappe.db.exists("Bank Account", {"iban": iban, "party_type": doctype, "party": naam}):
+		return
+	bank = bedrijfsinstellingen.BANKEN.get(iban[4:8], iban[4:8] or "Bank")
+	if not frappe.db.exists("Bank", bank):
+		frappe.get_doc({"doctype": "Bank", "bank_name": bank}).insert(ignore_permissions=True)
+	frappe.get_doc({"doctype": "Bank Account", "account_name": naam[:100], "bank": bank, "iban": iban,
+		"party_type": doctype, "party": naam, "is_default": 1}).insert(ignore_permissions=True)
 
 
 def _betaalvoorwaarde(dagen: int) -> str:
