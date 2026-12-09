@@ -1,6 +1,7 @@
 # CLAUDE.md
 
-Lees eerst `README.md`: daar staat waar alles staat, hoe de app in elkaar zit en hoe je begint.
+Lees eerst `README.md`: daar staat waar alles staat, hoe de app in elkaar zit en hoe je begint. Lees daarna
+`docs/hoe-het-werkt.md`: hoe X, Y en Z in elkaar grijpen en hoe een versie bij een omgeving komt.
 
 Wat je daarnaast moet weten als je hier met een assistent aan werkt:
 

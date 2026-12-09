@@ -10,7 +10,8 @@ XYZ bestaat uit drie delen:
 - **Z** is het scherm en het maatwerk voor aannemers (planning, offertes, termijnstaten): Z-Next.
 
 De gegevens zijn **één model in X**; Y en Z zijn schermen op dat model en hebben geen eigen doctypes of velden meer.
-Het ontwerp daarvan staat in `docs/y-en-z-in-xyz.md`.
+Het ontwerp daarvan staat in `docs/y-en-z-in-xyz.md`; hoe alles in elkaar grijpt, van installeren tot uitrollen, in
+`docs/hoe-het-werkt.md`.
 
 ## Waar staat wat
 
@@ -129,6 +130,7 @@ pas uit als XYZ op elke omgeving met Y staat.
 
 | Stuk | Waarover |
 |---|---|
+| `docs/hoe-het-werkt.md` | Hoe de delen in elkaar grijpen, wat er bij installeren en uitrollen gebeurt, nagaan wat waar staat |
 | `docs/voorstel-xyz.md` | XYZ als één app: assistent, post, bellen, intranet, installatietechniek, de lokale vorm |
 | `docs/routekaart.md` | De versies van OpenAEC Bouw en de sectoren |
 | `docs/standaard-bouwinrichting.md` | Het ontwerp van de inrichting met modules |
