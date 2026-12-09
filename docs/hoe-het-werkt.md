@@ -93,8 +93,15 @@ De gang van zaken:
 1. PR naar `main` in deze repo, versie in `CHANGELOG.md` en `__init__.py`, na de merge de tag en een release.
 2. Voor Y: een uitgave maken uit de bron (zie `ONTWIKKELEN.md` in Y-app-ERPNext); dat geeft een commit in `y_next`.
 3. De pins bijwerken: eerst openaec-supercloud (Y en Z), dan openaec-bench (X).
-4. De merge in `bouw/beheer-mvp` start de workflow **Uitrol staging**: image bouwen, uitrollen, en elke site
-   migreren. Een site waar het migreren faalt, houdt de andere niet tegen; kijk daarom altijd in het log.
+4. De merge in `bouw/beheer-mvp` start de workflow **Uitrol staging**, maar die **bouwt alleen het image**. Uitrollen
+   gebeurt pas bij een tag `v<jaar>.<maand>.<dag>.<nummer>` op die commit (of handmatig via Run workflow):
+
+   ```bash
+   git tag v2026.12.09.1 <commit> && git push origin v2026.12.09.1
+   ```
+
+   De uitrol zet het image neer en migreert elke site. Een site waar het migreren faalt, houdt de andere niet tegen;
+   kijk daarom altijd in het log. Alles wat sinds de vorige tag op de branch is gekomen, gaat mee: bekijk dat eerst.
 
 Het image zet een app alleen **klaar**. Op een site staat hij pas na `bench --site <site> install-app <app>`. Dat gaat
 op de server via de workflow **Bench-opdracht** in openaec-bench:
