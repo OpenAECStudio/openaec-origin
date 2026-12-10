@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{{ title }}</title>
+		<style>
+			:root { color-scheme: light; }
+			* { box-sizing: border-box; }
+			body { margin: 0; font-family: system-ui, sans-serif; color: #111; background: #f4f4f5; }
+			.et-balk { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 16px; background: #fff; border-bottom: 1px solid #d4d4d8; }
+			.et-balk a { padding: 4px 10px; border: 1px solid #d4d4d8; border-radius: 999px; color: inherit; text-decoration: none; font-size: 14px; }
+			.et-balk a.et-gekozen { border-color: #111; font-weight: 600; }
+			.et-balk button { margin-left: auto; padding: 6px 14px; border: 0; border-radius: 6px; background: #111; color: #fff; font-size: 14px; cursor: pointer; }
+			.et-uitleg { margin: 12px 16px; font-size: 14px; color: #52525b; }
+			.et-vel { display: grid; grid-template-columns: repeat(auto-fill, 63.5mm); gap: 0; padding: 8mm; justify-content: start; }
+			.et-etiket { display: flex; gap: 3mm; align-items: center; width: 63.5mm; height: 38.1mm; padding: 3mm; background: #fff; outline: 1px dashed #d4d4d8; overflow: hidden; break-inside: avoid; }
+			.et-etiket svg { flex: none; width: 30mm; height: 30mm; }
+			.et-tekst { min-width: 0; font-size: 9pt; line-height: 1.25; overflow-wrap: anywhere; }
+			.et-tekst strong { display: block; font-size: 10pt; }
+			.et-tekst small { display: block; margin-top: 1mm; color: #52525b; }
+			@media print {
+				body { background: #fff; }
+				.et-balk, .et-uitleg { display: none; }
+				.et-vel { padding: 0; }
+				.et-etiket { outline: 0; }
+				@page { size: A4; margin: 15mm 7mm; }
+			}
+		</style>
+	</head>
+	<body>
+		<div class="et-balk">
+			{% for s in soorten %}
+			<a href="/etiketten?soort={{ s.id }}" class="{{ 'et-gekozen' if s.id == soort else '' }}">{{ _(s.titel) }}</a>
+			{% endfor %}
+			<button type="button" onclick="window.print()">{{ _("Afdrukken") }}</button>
+		</div>
+		{% if fout %}
+		<p class="et-uitleg">{{ fout }}</p>
+		{% elif not etiketten %}
+		<p class="et-uitleg">{{ _("Hier is niets om een sticker voor te maken.") }}</p>
+		{% else %}
+		<p class="et-uitleg">
+			{{ _("{0} stickers van 63,5 bij 38,1 mm (21 op een vel A4). Druk af op ware grootte, zonder marges van de printer.").format(etiketten | length) }}
+			{% if etiketten | length >= meeste %}{{ _("Er zijn er meer; dit zijn de eerste {0}.").format(meeste) }}{% endif %}
+		</p>
+		<div class="et-vel">
+			{% for e in etiketten %}
+			<div class="et-etiket">
+				{{ e.qr }}
+				<div class="et-tekst"><strong>{{ e.titel }}</strong>{% if e.onder %}<small>{{ e.onder }}</small>{% endif %}<small>{{ e.naam }}</small></div>
+			</div>
+			{% endfor %}
+		</div>
+		{% endif %}
+	</body>
+</html>

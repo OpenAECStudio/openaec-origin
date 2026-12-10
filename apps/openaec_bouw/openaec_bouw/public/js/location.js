@@ -2,6 +2,10 @@
 frappe.ui.form.on("Location", {
 	refresh(frm) {
 		if (frm.is_new()) return;
+		// QR-stickers: voor deze plek, of voor alles wat er direct onder hangt (de ruimten van een bouwlaag).
+		frm.add_custom_button(__("Deze plek"), () => window.open(`/etiketten?soort=r&namen=${encodeURIComponent(frm.doc.name)}`, "_blank"), __("QR-stickers"));
+		frm.add_custom_button(__("De plekken hieronder"), () => window.open(`/etiketten?soort=r&plek=${encodeURIComponent(frm.doc.name)}`, "_blank"), __("QR-stickers"));
+		frm.add_custom_button(__("De installaties hier"), () => window.open(`/etiketten?soort=e&plek=${encodeURIComponent(frm.doc.name)}`, "_blank"), __("QR-stickers"));
 		// Naar het werkscherm Vastgoed: de locatie op de kaart, het gebouw in 3D, de ruimte in het gebouw.
 		if (["Locatie", "Gebouw", "Bouwlaag", "Ruimte"].includes(frm.doc.xyz_soort_locatie)) {
 			frm.add_custom_button(__("Toon in 3D"), () => {

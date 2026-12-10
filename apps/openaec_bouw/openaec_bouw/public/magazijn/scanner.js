@@ -100,6 +100,30 @@
 		});
 	}
 
+	// Een QR-sticker van deze omgeving is een adres: /c/m/<magazijn> of /c/p/<artikel>. Geeft de soort en de naam.
+	function sticker(code) {
+		const m = /\/c\/([a-z])\/([^?#]+)/.exec(String(code));
+		if (!m) return null;
+		try {
+			return { soort: m[1], naam: decodeURIComponent(m[2]) };
+		} catch {
+			return null;
+		}
+	}
+
+	// De sticker op een magazijn of vak: daar sta je nu.
+	function sta_in(naam) {
+		if (!stand.begin || !stand.begin.magazijnen.some((x) => x.name === naam)) {
+			stand.melding = { soort: "let-op", tekst: "Dit magazijn staat niet in jouw lijst." };
+		} else {
+			stand.magazijn = naam;
+			onthoud.zet("magazijn", naam);
+			stand.melding = null;
+		}
+		stand.gevonden = null;
+		teken();
+	}
+
 	function gelezen(code) {
 		// Dezelfde code blijft in beeld: niet twee keer achter elkaar verwerken.
 		const nu = Date.now();
@@ -108,8 +132,10 @@
 		camera.laatst_op = nu;
 		if (navigator.vibrate) navigator.vibrate(60);
 		// Uit zolang de kaart in beeld is: anders leest hij dezelfde doos nog een keer.
+		const s = sticker(code);
+		if (s && s.soort === "m") return sta_in(s.naam);
 		stop_camera();
-		zoek(code);
+		zoek(s && s.soort === "p" ? s.naam : code);
 	}
 
 	async function start_camera() {
@@ -474,6 +500,10 @@
 				stand.project = kent(begin.projecten, onthoud.lees("project"));
 				// Eén magazijn bij jouw project: dan sta je daar.
 				if (!stand.magazijn && begin.magazijnen.length === 1) stand.magazijn = begin.magazijnen[0].name;
+				// Met de camera van de telefoon een sticker gescand: /magazijn?m=<magazijn> of ?code=<artikel>.
+				const vraag = new URLSearchParams(location.search);
+				if (vraag.get("m")) sta_in(vraag.get("m"));
+				if (vraag.get("code")) return zoek(vraag.get("code"));
 			}
 			teken();
 		})

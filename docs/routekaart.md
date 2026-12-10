@@ -95,6 +95,28 @@ de eigenaar modules aan en uit in Beheer → Inrichting.
 | 0.16 | **Concern**, **Kwaliteit en veiligheid** | Grote aannemers. De kwaliteitsborging van de Wkb komt eerder, in fase 1 van de samenvoeging (`docs/y-en-z-in-xyz.md`) |
 | 1.0 | Alle klanten op de app, profielen per sector vast | |
 
+## Wat nog komt, in volgorde
+
+Alles wat in de boom van mogelijkheden op "komt" staat, wordt gebouwd. Eerst wat op zichzelf staat en meteen te
+gebruiken is; daarna wat een partij van buiten vraagt (een account, een certificaat, een toets). Dat laatste wordt
+gebouwd tot waar het zonder die partij kan, en zegt in het scherm wat er nog ontbreekt.
+
+| Stap | Onderdelen | Stand |
+|---|---|---|
+| 1 | **Codes en etiketten**: QR op magazijn, installatie en ruimte, stickers afdrukken | klaar (0.14.5) |
+| 2 | **Kwaliteit en veiligheid**: werkplekinspecties, incidenten, certificaten van mensen | |
+| 3 | **Keuringen en inspecties** op installaties, met vervaldatum | |
+| 4 | **Handboek** op het intranet | |
+| 5 | **Projectbewaking** en **Onderaanneming** (Wka, mandagenregister) | |
+| 6 | **Uren en weekstaat** | |
+| 7 | **Magazijn**: bestellijst en levering, telronde, verbruik tegen budget, prijslijsten van leveranciers | |
+| 8 | **Materieel** (met QR) en **Handel** | |
+| 9 | **Service en onderhoud** en **Installatietechniek** | |
+| 10 | **Eén lijst nog te doen** en **de assistent boekt voor** | |
+| 11 | **Incasso** (SEPA) en **Concern** (onderlinge facturen, consolidatie) | |
+| 12 | Met een partij van buiten: **Peppol** (toegangspunt), **Digipoort** (PKIoverheid-certificaat), **boekhoudpakketten** (Exact, AFAS, Twinfield: ontwikkelaarsaccount per pakket), **loonkoppeling**, **meetpunten** (een bron van meetwaarden) | |
+| 13 | **Website per bedrijf**, **eigen variant** en **eigen app**: hangt aan de Git-server en de code-omgeving van de SuperCloud | |
+
 ## Koppelingen met boekhoudpakketten (0.10)
 
 Niet elke klant wil zijn boekhouding meteen in ERPNext voeren. Daarom één koppellaag met een stekker per pakket:

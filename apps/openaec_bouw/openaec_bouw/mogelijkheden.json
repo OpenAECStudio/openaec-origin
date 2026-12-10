@@ -215,10 +215,10 @@
    "omschrijving": "Scannen in plaats van zoeken.",
    "onderdelen": [
     {"id": "streepjescodes", "titel": "Streepjescodes scannen", "omschrijving": "EAN-codes op verpakkingen, in de scanner van het magazijn.", "module": "voorraad"},
-    {"id": "qr-magazijn", "titel": "QR-code op een magazijn of vak", "omschrijving": "Scan de container en de scanner weet waar je staat.", "gepland": ""},
-    {"id": "qr-object", "titel": "QR-code op een installatie of ruimte", "omschrijving": "Scan de sticker en open de installatie met haar keuringen.", "gepland": ""},
+    {"id": "qr-magazijn", "titel": "QR-code op een magazijn of vak", "omschrijving": "Scan de container en de scanner weet waar je staat. De stickers druk je hier af, of vanaf het magazijn.", "module": "voorraad", "open": "/etiketten?soort=m"},
+    {"id": "qr-object", "titel": "QR-code op een installatie of ruimte", "omschrijving": "Scan de sticker en open de installatie of de ruimte. De stickers druk je af vanaf de plek of de installatie.", "altijd": true, "open": "/etiketten?soort=e"},
     {"id": "qr-materieel", "titel": "QR-code op materieel", "omschrijving": "Wie heeft het, waar staat het, wanneer is de keuring.", "gepland": "0.15"},
-    {"id": "etiketten", "titel": "Etiketten afdrukken", "omschrijving": "Stickers met een code voor producten zonder streepjescode.", "gepland": ""}
+    {"id": "etiketten", "titel": "Etiketten afdrukken", "omschrijving": "Stickers met een code voor artikelen zonder streepjescode, 21 op een vel A4.", "module": "voorraad", "open": "/etiketten?soort=p"}
    ]
   },
   {
