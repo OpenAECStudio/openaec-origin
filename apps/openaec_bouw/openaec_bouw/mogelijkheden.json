@@ -106,15 +106,15 @@
    "onderdelen": [
     {"id": "inkoop", "titel": "Inkoop", "menu": ["Supplier", "Purchase Order", "Purchase Invoice"], "omschrijving": "Leveranciers, inkooporders en inkoopfacturen.", "altijd": true},
     {
-     "id": "magazijn", "titel": "Voorraad en magazijn", "menu": ["magazijn", "Voorraadproduct", "Warehouse", "Standaardvoorraad", "Stock Entry"], "omschrijving": "Het magazijn bedienen met de telefoon. Per bedrijf aan of uit.", "module": "voorraad", "per_bedrijf": "voorraadbeheer", "open": "/desk/magazijn",
+     "id": "magazijn", "titel": "Voorraad en magazijn", "menu": ["magazijn", "Voorraadproduct", "Warehouse", "Standaardvoorraad", "Stock Entry", "Bestelregel", "Telronde"], "omschrijving": "Het magazijn bedienen met de telefoon. Per bedrijf aan of uit.", "module": "voorraad", "per_bedrijf": "voorraadbeheer", "open": "/desk/magazijn",
      "onderdelen": [
       {"id": "producten", "titel": "Producten met een streepjescode", "omschrijving": "Wat je koopt en scant: merk, verpakking, aantal en EAN-code."},
       {"id": "scanner", "titel": "Scanner op de telefoon", "omschrijving": "Pakken en terugleggen door te scannen; laat zich als app op de telefoon zetten.", "open": "/magazijn"},
       {"id": "bouwplaats", "titel": "Magazijn op de bouwplaats", "omschrijving": "Een container bij een project, gevuld uit een standaardvoorraad."},
-      {"id": "bestellijst", "titel": "Aanvragen, bestellijst en levering", "omschrijving": "Besteladvies, opsparen en per week versturen, een levering herkennen door te scannen.", "gepland": "stap 2"},
-      {"id": "telronde", "titel": "Telronde", "omschrijving": "Tellen met meerdere mensen, teladvies, en een partij zonder prijs.", "gepland": "stap 3"},
-      {"id": "verbruik", "titel": "Verbruik tegen budget", "omschrijving": "Wat een project verbruikt naast wat begroot is; scannen zonder bereik.", "gepland": "stap 4"},
-      {"id": "prijslijsten", "titel": "Prijslijsten van leveranciers", "omschrijving": "Artikelen en prijzen van de groothandel inlezen.", "gepland": "stap 5"}
+      {"id": "bestellijst", "titel": "Aanvragen, bestellijst en levering", "omschrijving": "Aanvragen vanuit de scanner, een besteladvies uit het verbruik, opsparen op de bestellijst en per leverancier één inkooporder; een levering herkennen door één product te scannen.", "open": "/desk/bestelregel"},
+      {"id": "telronde", "titel": "Telronde", "omschrijving": "Tellen met meerdere mensen tegelijk in de scanner, goedkeuren boekt de verschillen; teladvies, en een partij zonder prijs een prijs geven.", "open": "/desk/telronde"},
+      {"id": "verbruik", "titel": "Verbruik tegen budget", "omschrijving": "Wat een project uit het magazijn verbruikt naast het materiaalbudget van de projectbewaking; verplaatsen tussen magazijnen; scannen zonder bereik."},
+      {"id": "prijslijsten", "titel": "Prijslijsten van leveranciers", "omschrijving": "De prijslijst van een leverancier inlezen als csv of Excel: prijzen van bekende producten bijwerken, eerst op proef."}
      ]
     },
     {"id": "handel", "titel": "Handel", "omschrijving": "Prijslijsten per klantgroep, afhalen en bezorgen, zaagwerk op maat.", "gepland": "0.15"},

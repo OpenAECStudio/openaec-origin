@@ -109,7 +109,7 @@ gebouwd tot waar het zonder die partij kan, en zegt in het scherm wat er nog ont
 | 4 | **Handboek** op het intranet | klaar (0.14.9) |
 | 5 | **Projectbewaking** en **Onderaanneming** (Wka, mandagenregister) | klaar (0.14.10) |
 | 6 | **Uren en weekstaat**, met kilometers en onkosten en het automatisch klaarzetten | klaar (0.14.11) |
-| 7 | **Magazijn**: bestellijst en levering, telronde, verbruik tegen budget, prijslijsten van leveranciers | |
+| 7 | **Magazijn**: bestellijst en levering, telronde, verbruik tegen budget, prijslijsten van leveranciers | klaar (0.14.12) |
 | 8 | **Materieel** (met QR) en **Handel** | |
 | 9 | **Service en onderhoud** en **Installatietechniek** | |
 | 10 | **Eén lijst nog te doen** en **de assistent boekt voor** | |

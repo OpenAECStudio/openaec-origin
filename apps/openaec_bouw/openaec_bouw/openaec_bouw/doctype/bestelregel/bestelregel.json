@@ -1,0 +1,233 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Bestelregel",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:BR-{#####}",
+ "title_field": "artikelnaam",
+ "search_fields": "artikelnaam,leverancier",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Stock Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Purchase Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Stock User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Purchase User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "artikel",
+  "artikelnaam",
+  "product",
+  "leverancier",
+  "kolom_1",
+  "magazijn",
+  "bedrijf",
+  "project",
+  "status",
+  "sectie_aantal",
+  "aantal",
+  "eenheid",
+  "verpakkingen",
+  "kolom_2",
+  "prijs",
+  "bedrag",
+  "inkooporder",
+  "sectie_opmerking",
+  "opmerking"
+ ],
+ "fields": [
+  {
+   "fieldname": "artikel",
+   "fieldtype": "Link",
+   "label": "Artikel",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "artikelnaam",
+   "fieldtype": "Data",
+   "label": "Naam",
+   "fetch_from": "artikel.item_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "product",
+   "fieldtype": "Link",
+   "label": "Product",
+   "options": "Voorraadproduct",
+   "description": "Wat je bestelt: de verpakking van een merk bij een leverancier."
+  },
+  {
+   "fieldname": "leverancier",
+   "fieldtype": "Link",
+   "label": "Leverancier",
+   "options": "Supplier",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "magazijn",
+   "fieldtype": "Link",
+   "label": "Voor magazijn",
+   "options": "Warehouse",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "fetch_from": "magazijn.company",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nBesteld\nVervallen",
+   "default": "Open",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sectie_aantal",
+   "fieldtype": "Section Break",
+   "label": "Hoeveel"
+  },
+  {
+   "fieldname": "aantal",
+   "fieldtype": "Float",
+   "label": "Aantal",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "In de eenheid van het artikel."
+  },
+  {
+   "fieldname": "eenheid",
+   "fieldtype": "Link",
+   "label": "Eenheid",
+   "options": "UOM",
+   "fetch_from": "artikel.stock_uom",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verpakkingen",
+   "fieldtype": "Float",
+   "label": "Verpakkingen",
+   "description": "Het aantal gedeeld door wat er in een verpakking van het product zit.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "prijs",
+   "fieldtype": "Currency",
+   "label": "Prijs per eenheid"
+  },
+  {
+   "fieldname": "bedrag",
+   "fieldtype": "Currency",
+   "label": "Bedrag",
+   "read_only": 1
+  },
+  {
+   "fieldname": "inkooporder",
+   "fieldtype": "Link",
+   "label": "Inkooporder",
+   "options": "Purchase Order",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_opmerking",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "opmerking",
+   "fieldtype": "Small Text",
+   "label": "Opmerking"
+  }
+ ]
+}

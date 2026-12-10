@@ -1,0 +1,189 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Telronde",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:TEL-{#####}",
+ "title_field": "magazijn",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Stock Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Stock User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "magazijn",
+  "bedrijf",
+  "omschrijving",
+  "kolom_1",
+  "status",
+  "te_tellen",
+  "aantal_geteld",
+  "verschillen",
+  "verschil_waarde",
+  "sectie_regels",
+  "regels",
+  "sectie_afloop",
+  "goedgekeurd_door",
+  "goedgekeurd_op",
+  "kolom_2",
+  "voorraadtelling"
+ ],
+ "fields": [
+  {
+   "fieldname": "magazijn",
+   "fieldtype": "Link",
+   "label": "Magazijn",
+   "options": "Warehouse",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "set_only_once": 1,
+   "description": "Een magazijn, of een groep: dan tellen alle magazijnen eronder mee."
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "fetch_from": "magazijn.company",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "omschrijving",
+   "fieldtype": "Data",
+   "label": "Omschrijving"
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nGoedgekeurd\nVervallen",
+   "default": "Open",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "te_tellen",
+   "fieldtype": "Int",
+   "label": "Te tellen",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "aantal_geteld",
+   "fieldtype": "Int",
+   "label": "Geteld",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "verschillen",
+   "fieldtype": "Int",
+   "label": "Met een verschil",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verschil_waarde",
+   "fieldtype": "Currency",
+   "label": "Verschil in geld",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_regels",
+   "fieldtype": "Section Break",
+   "label": "Wat er geteld wordt"
+  },
+  {
+   "fieldname": "regels",
+   "fieldtype": "Table",
+   "label": "Regels",
+   "options": "Telregel"
+  },
+  {
+   "fieldname": "sectie_afloop",
+   "fieldtype": "Section Break",
+   "label": "Goedkeuring"
+  },
+  {
+   "fieldname": "goedgekeurd_door",
+   "fieldtype": "Link",
+   "label": "Goedgekeurd door",
+   "options": "User",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "goedgekeurd_op",
+   "fieldtype": "Datetime",
+   "label": "Goedgekeurd op",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "voorraadtelling",
+   "fieldtype": "Link",
+   "label": "Voorraadtelling",
+   "options": "Stock Reconciliation",
+   "no_copy": 1,
+   "description": "De boeking van de verschillen in ERPNext.",
+   "read_only": 1
+  }
+ ]
+}

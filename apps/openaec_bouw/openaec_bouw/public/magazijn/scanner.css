@@ -71,3 +71,8 @@ button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid #2b7fff; outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) { .mz-melding { animation: mz-in 0.18s ease-out; } }
 @keyframes mz-in { from { transform: translateY(-4px); opacity: 0; } }
+/* De tweede rij: aanvragen, levering, tellen en verplaatsen. */
+.mz-meer { grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); padding-top: 0.4rem; }
+.mz-meer button { min-height: 2.5rem; font-size: 0.85rem; font-weight: 500; }
+.mz-meer button[aria-pressed="true"] { background: var(--tekst, #222); border-color: var(--tekst, #222); color: var(--vlak, #fff); }
+.mz-melding .mz-knop { margin-left: 0.5rem; }

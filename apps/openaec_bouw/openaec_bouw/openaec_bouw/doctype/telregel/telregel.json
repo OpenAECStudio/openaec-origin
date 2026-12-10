@@ -1,0 +1,124 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Telregel",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": [],
+ "field_order": [
+  "artikel",
+  "artikelnaam",
+  "magazijn",
+  "verwacht",
+  "geteld",
+  "is_geteld",
+  "verschil",
+  "sectie_meer",
+  "prijs",
+  "verschil_waarde",
+  "kolom_meer",
+  "geteld_door",
+  "geteld_op"
+ ],
+ "fields": [
+  {
+   "fieldname": "artikel",
+   "fieldtype": "Link",
+   "label": "Artikel",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "artikelnaam",
+   "fieldtype": "Data",
+   "label": "Naam",
+   "fetch_from": "artikel.item_name",
+   "in_list_view": 1,
+   "columns": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "magazijn",
+   "fieldtype": "Link",
+   "label": "Magazijn",
+   "options": "Warehouse",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "verwacht",
+   "fieldtype": "Float",
+   "label": "Volgens de voorraad",
+   "in_list_view": 1,
+   "columns": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "geteld",
+   "fieldtype": "Float",
+   "label": "Geteld",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "is_geteld",
+   "fieldtype": "Check",
+   "label": "Is geteld",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "verschil",
+   "fieldtype": "Float",
+   "label": "Verschil",
+   "in_list_view": 1,
+   "columns": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_meer",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "prijs",
+   "fieldtype": "Currency",
+   "label": "Prijs",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verschil_waarde",
+   "fieldtype": "Currency",
+   "label": "Verschil in geld",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_meer",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "geteld_door",
+   "fieldtype": "Link",
+   "label": "Geteld door",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "geteld_op",
+   "fieldtype": "Datetime",
+   "label": "Geteld op",
+   "read_only": 1
+  }
+ ]
+}
