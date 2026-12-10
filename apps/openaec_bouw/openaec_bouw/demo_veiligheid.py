@@ -78,9 +78,8 @@ def _certificaten(rng: random.Random, sleutel: str, bedrijf: str) -> int:
 
 def _inspecties(rng: random.Random, sleutel: str, bedrijf: str) -> int:
 	# De lopende projecten eerst; zijn dat er te weinig, dan ook de laatste die klaar zijn.
-	projecten = frappe.get_all(
-		"Project", filters={"company": bedrijf, "status": ("!=", "Cancelled")}, fields=["name", "project_name"], order_by="(status = 'Open') desc, name desc", limit=INSPECTIES[sleutel]
-	)
+	alle = frappe.get_all("Project", filters={"company": bedrijf, "status": ("!=", "Cancelled")}, fields=["name", "project_name", "status"], order_by="name desc")
+	projecten = sorted(alle, key=lambda p: p.status != "Open")[: INSPECTIES[sleutel]]
 	inspecteur = frappe.db.get_value("Employee", {"company": bedrijf, "status": "Active", "user_id": ("is", "set")}, "user_id") or "Administrator"
 	gemaakt = 0
 	for nummer, project in enumerate(projecten):
