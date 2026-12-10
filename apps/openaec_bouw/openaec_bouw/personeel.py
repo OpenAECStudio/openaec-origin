@@ -509,6 +509,48 @@ VELDEN = {
 SOORTEN_IN_UREN = ("Vakantie (wettelijk)", "Vakantie (bovenwettelijk)", "Roostervrij (ATV)", "Bijzonder verlof")
 
 
+def _hr_mist() -> list[str]:
+	"""De doctypes waarop een eigen veld van Frappe HR geen kolom heeft."""
+	from frappe.model import no_value_fields
+	from hrms.setup import get_custom_fields
+
+	mist = set()
+	for sleutel, velden in get_custom_fields().items():
+		for doctype in sleutel if isinstance(sleutel, tuple) else (sleutel,):
+			if not frappe.db.exists("DocType", doctype) or frappe.get_meta(doctype).issingle:
+				continue
+			if any(v["fieldtype"] not in no_value_fields and not frappe.db.has_column(doctype, v["fieldname"]) for v in velden):
+				mist.add(doctype)
+	return sorted(mist)
+
+
+def maak_hr_af():
+	"""Maak een installatie van Frappe HR af die halverwege gestrand is.
+
+	Op een omgeving met Z paste er op het bedrijf geen kolom meer bij: `install-app hrms` schreef de app in en stopte
+	daarna bij zijn eigen velden ("Row size too large"). De app staat er dan, maar velden en kolommen ontbreken, en wat
+	een record van Frappe HR aanmaakt, faalt op een onbekende kolom. Ontbreekt er een kolom, dan loopt de stap na de
+	installatie van Frappe HR alsnog (hij mag vaker) en krijgt elke tabel zijn kolommen. Een fout hier houdt de
+	migratie niet tegen: hij komt in het foutenlog en de volgende migratie probeert het opnieuw.
+	"""
+	if "hrms" not in frappe.get_installed_apps():
+		return
+	mist = _hr_mist()
+	if not mist:
+		return
+	try:
+		from hrms.setup import after_install
+
+		after_install()
+		for doctype in mist:
+			frappe.db.updatedb(doctype)
+		frappe.db.commit()
+	except Exception:
+		frappe.db.rollback()
+		frappe.log_error(title="OpenAEC Bouw: Frappe HR afmaken mislukt", message=frappe.get_traceback())
+	frappe.clear_cache()
+
+
 def na_migratie():
 	"""Velden op verlofsoort, verlofaanvraag en medewerker; de verlofsoorten van de module loon in uren; de cao's."""
 	if "hrms" not in frappe.get_installed_apps():
