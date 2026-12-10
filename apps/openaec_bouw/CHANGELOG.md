@@ -20,6 +20,8 @@ uit; alleen het magazijn had een vinkje per bedrijf.
   aan heeft (zijn standaardbedrijf in de Sessie-standaarden). De boom zegt per onderdeel welke menuregels erbij horen
   (`menu`). Alleen het menu: de rechten blijven zoals ze zijn, en de menu's van ERPNext zelf veranderen niet.
 - **Verkoop en Inkoop** staan als onderdeel in de boom, zodat een holding ze uit kan zetten.
+- **Het demonstratiebedrijf** laat het zien: elk van de zeven bedrijven gebruikt zijn eigen deel
+  (`demo_mogelijkheden.maak`).
 
 ## 0.14.3 (10 december 2026): migreren op een omgeving met Y en Z
 

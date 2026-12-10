@@ -233,3 +233,11 @@ class TestMogelijkhedenPerBedrijf(IntegrationTestCase):
 					self.assertIn(regel, bekend, "/".join(pad))
 					self.assertNotIn(regel, gezien, f"{regel} staat bij meer dan één onderdeel")
 					gezien.add(regel)
+
+	def test_demo_noemt_alleen_bestaande_onderdelen(self):
+		from openaec_bouw import demo, demo_mogelijkheden
+
+		self.assertEqual(set(demo_mogelijkheden.UIT), {b["sleutel"] for b in demo.BEDRIJVEN})
+		paden = {"/".join(pad) for tak in mogelijkheden.boom() for pad, _ in mogelijkheden.loop(tak["onderdelen"], (tak["id"],))}
+		for sleutel, lijst in demo_mogelijkheden.UIT.items():
+			self.assertLessEqual(set(lijst), paden, sleutel)
