@@ -1,0 +1,157 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Handboekpagina",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:HB-{#####}",
+ "title_field": "titel",
+ "show_title_field_in_link": 1,
+ "search_fields": "titel,hoofdstuk",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1
+  }
+ ],
+ "field_order": [
+  "titel",
+  "hoofdstuk",
+  "bedrijf",
+  "voor_groep",
+  "kolom_stand",
+  "gepubliceerd",
+  "volgorde",
+  "verplicht",
+  "versie",
+  "sectie_tekst",
+  "samenvatting",
+  "tekst",
+  "bijlage"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "hoofdstuk",
+   "fieldtype": "Data",
+   "label": "Hoofdstuk",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Pagina's met hetzelfde hoofdstuk staan bij elkaar: Veiligheid, Personeel, Werkinstructies."
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "voor_groep",
+   "fieldtype": "Check",
+   "label": "Voor de hele groep",
+   "description": "Aan: de pagina staat in het handboek van elk bedrijf."
+  },
+  {
+   "fieldname": "kolom_stand",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gepubliceerd",
+   "fieldtype": "Check",
+   "label": "Gepubliceerd",
+   "default": "0",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "volgorde",
+   "fieldtype": "Int",
+   "label": "Volgorde",
+   "description": "Binnen het hoofdstuk: laag eerst."
+  },
+  {
+   "fieldname": "verplicht",
+   "fieldtype": "Check",
+   "label": "Lezen is verplicht",
+   "description": "Aan: elke medewerker bevestigt dat hij de pagina gelezen heeft. Na een nieuwe versie opnieuw."
+  },
+  {
+   "fieldname": "versie",
+   "fieldtype": "Int",
+   "label": "Versie",
+   "default": "1",
+   "read_only": 1,
+   "description": "Gaat omhoog met Nieuwe versie; wie een eerdere versie las, bevestigt opnieuw."
+  },
+  {
+   "fieldname": "sectie_tekst",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "samenvatting",
+   "fieldtype": "Small Text",
+   "label": "Samenvatting"
+  },
+  {
+   "fieldname": "tekst",
+   "fieldtype": "Text Editor",
+   "label": "Tekst"
+  },
+  {
+   "fieldname": "bijlage",
+   "fieldtype": "Attach",
+   "label": "Bijlage",
+   "description": "Een pdf of ander bestand bij de pagina. Zet het bestand op openbaar, anders kan een medewerker het niet openen."
+  }
+ ]
+}

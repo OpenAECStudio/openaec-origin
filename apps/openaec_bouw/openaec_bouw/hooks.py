@@ -84,6 +84,7 @@ website_route_rules = [
 	{"from_route": "/portaal/p/<project>", "to_route": "portaal/project"},
 	{"from_route": "/portaal/l/<sleutel>", "to_route": "portaal/project"},
 	{"from_route": "/intranet/b/<naam>", "to_route": "intranet/bericht"},
+	{"from_route": "/intranet/h/<naam>", "to_route": "intranet/handboek"},
 	{"from_route": "/borging/<sleutel>", "to_route": "borging/plan"},
 	{"from_route": "/herstel/<sleutel>", "to_route": "herstel/afwijking"},
 	# Het adres op een QR-sticker: magazijn, installatie, ruimte of artikel.

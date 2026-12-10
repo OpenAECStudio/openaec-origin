@@ -50,6 +50,27 @@
 				{% endif %}
 			</section>
 
+			{% if handboek or mag_handboek_schrijven %}
+			<section class="intranet-vak">
+				<h2>{{ _("Handboek") }}{% if mag_handboek_schrijven %} <small><a href="/desk/handboekpagina/new">{{ _("Pagina schrijven") }}</a></small>{% endif %}</h2>
+				{% if handboek %}
+				{% for h in handboek %}
+				<h3 style="font-size: 1rem; margin: 12px 0 4px">{{ h.titel | e }}</h3>
+				<ul class="intranet-lijst">
+					{% for p in h.paginas %}
+					<li>
+						<span><a href="/intranet/h/{{ p.name | urlencode }}{% if not eigen_bedrijf %}?bedrijf={{ bedrijf | urlencode }}{% endif %}">{{ p.titel | e }}</a>{% if p.samenvatting %} <small>{{ p.samenvatting | e }}</small>{% endif %}</span>
+						<span>{% if p.te_lezen %}<span class="intranet-merk">{{ _("Nog lezen") }}</span>{% elif p.verplicht %}{{ _("Gelezen") }}{% endif %}</span>
+					</li>
+					{% endfor %}
+				</ul>
+				{% endfor %}
+				{% else %}
+				<p class="intranet-leeg">{{ _("Het handboek is nog leeg.") }}</p>
+				{% endif %}
+			</section>
+			{% endif %}
+
 			<section class="intranet-vak">
 				<h2>{{ _("Collega's") }} <small>{{ collegas | length }}</small></h2>
 				{% if collegas %}

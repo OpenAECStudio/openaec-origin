@@ -4,6 +4,17 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.9 (10 december 2026): handboek op het intranet
+
+Stap 4 van wat nog kwam.
+
+- **Handboekpagina**: titel, hoofdstuk, tekst en eventueel een bijlage; van één bedrijf of voor de hele groep. Alleen
+  wat gepubliceerd is, staat op het intranet, per hoofdstuk en in de gekozen volgorde.
+- **Lezen verplicht**: de medewerker bevestigt op de pagina dat hij haar gelezen heeft; op de voorpagina staat wat hij
+  nog moet lezen. Met **Nieuwe versie** bevestigt iedereen opnieuw; **Wie las nog niet** geeft HR de namen.
+- `/intranet/h/<pagina>`; in het menu Bouwbedrijf bij Handboek.
+- Het demonstratiebedrijf: `demo_handboek.maak` (twaalf pagina's, van de groep en van de bedrijven).
+
 ## 0.14.8 (10 december 2026): keuringen en inspecties
 
 Stap 3 van wat nog kwam. Hoort bij Vastgoed en beheer en volgt dat onderdeel, ook per bedrijf.
