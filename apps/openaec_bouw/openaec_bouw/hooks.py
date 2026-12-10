@@ -26,8 +26,8 @@ add_to_apps_screen = [
 # kolom erbij ("Row size too large"), en de stappen daarna zetten er velden op.
 # Daarna Frappe HR afmaken als de installatie daarop gestrand was (`maak_hr_af`): het profiel zet records die de velden
 # van Frappe HR nodig hebben. Bij een migratie loopt `neem_z_over` al eerder, als patch, vóór de fixtures.
-after_install = ["openaec_bouw.patches.y_naar_het_model.execute", "openaec_bouw.bedrijfsinstellingen.neem_z_over", "openaec_bouw.personeel.maak_hr_af", "openaec_bouw.laag.na_migratie", "openaec_bouw.z_naar_model.na_migratie", "openaec_bouw.boekhouding.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_installatie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.keuringen.na_migratie", "openaec_bouw.voorraad.na_migratie", "openaec_bouw.intranet.na_migratie", "openaec_bouw.scherm_y.na_migratie"]
-after_migrate = ["openaec_bouw.bedrijfsinstellingen.neem_z_over", "openaec_bouw.personeel.maak_hr_af", "openaec_bouw.laag.na_migratie", "openaec_bouw.z_naar_model.na_migratie", "openaec_bouw.boekhouding.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_migratie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.keuringen.na_migratie", "openaec_bouw.voorraad.na_migratie", "openaec_bouw.intranet.na_migratie", "openaec_bouw.scherm_y.na_migratie"]
+after_install = ["openaec_bouw.patches.y_naar_het_model.execute", "openaec_bouw.bedrijfsinstellingen.neem_z_over", "openaec_bouw.personeel.maak_hr_af", "openaec_bouw.laag.na_migratie", "openaec_bouw.z_naar_model.na_migratie", "openaec_bouw.boekhouding.na_migratie", "openaec_bouw.onderaanneming.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_installatie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.keuringen.na_migratie", "openaec_bouw.voorraad.na_migratie", "openaec_bouw.intranet.na_migratie", "openaec_bouw.scherm_y.na_migratie"]
+after_migrate = ["openaec_bouw.bedrijfsinstellingen.neem_z_over", "openaec_bouw.personeel.maak_hr_af", "openaec_bouw.laag.na_migratie", "openaec_bouw.z_naar_model.na_migratie", "openaec_bouw.boekhouding.na_migratie", "openaec_bouw.onderaanneming.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_migratie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.keuringen.na_migratie", "openaec_bouw.voorraad.na_migratie", "openaec_bouw.intranet.na_migratie", "openaec_bouw.scherm_y.na_migratie"]
 
 # Op het bedrijf: de auditfile downloaden en het Nederlandse rekeningschema zetten.
 doctype_js = {
@@ -37,6 +37,7 @@ doctype_js = {
 	"Portaaltoegang": "public/js/portaaltoegang.js",
 	"Location": "public/js/location.js",
 	"Warehouse": "public/js/warehouse.js",
+	"Supplier": "public/js/supplier.js",
 }
 # Op de lijsten: een bankafschrift (CAMT.053) inlezen, een UBL-factuur inlezen en een SEPA-betaalbestand maken.
 doctype_list_js = {
@@ -45,10 +46,11 @@ doctype_list_js = {
 }
 
 # Een nieuwe gebruiker krijgt het rustige menu (module `rust`), als dat aan staat.
-# Het deel van een factuur dat naar de G-rekening gaat, wordt bij het opslaan gevuld en bewaakt.
 # Het menu en het overzicht Bouwbedrijf volgen wat het bedrijf van de gebruiker aan heeft (mogelijkheden per bedrijf).
 extend_bootinfo = "openaec_bouw.mogelijkheden.boot"
 override_whitelisted_methods = {"frappe.desk.desktop.get_desktop_page": "openaec_bouw.mogelijkheden.werkruimte"}
+# Het deel van een factuur dat naar de G-rekening gaat, wordt bij het opslaan gevuld en bewaakt; een factuur van een
+# onderaannemer met een gat in zijn dossier krijgt een waarschuwing.
 doc_events = {
 	"User": {"before_insert": "openaec_bouw.profiel.nieuwe_gebruiker"},
 	"Company": {"after_insert": "openaec_bouw.bedrijfsinstellingen.nieuw_bedrijf"},
@@ -57,7 +59,7 @@ doc_events = {
 		"on_submit": "openaec_bouw.personeel.aanvraag_goedgekeurd",
 		"on_cancel": "openaec_bouw.personeel.aanvraag_geannuleerd",
 	},
-	"Purchase Invoice": {"validate": "openaec_bouw.sepa.vul_g_bedrag"},
+	"Purchase Invoice": {"validate": ["openaec_bouw.sepa.vul_g_bedrag", "openaec_bouw.onderaanneming.inkoopfactuur"]},
 	"Sales Invoice": {"validate": ["openaec_bouw.sepa.controleer_g_verkoop", "openaec_bouw.scherm_y.referentie_van_het_project"]},
 	"Task": {"on_update": ["openaec_bouw.vergunningen.taak_bijgewerkt", "openaec_bouw.vergaderingen.taak_bijgewerkt", "openaec_bouw.borging.taak_bijgewerkt", "openaec_bouw.veiligheid.taak_bijgewerkt"]},
 }
@@ -67,14 +69,14 @@ permission_query_conditions = {"Chatbericht": "openaec_bouw.chatberichten.query"
 has_permission = {"Chatbericht": "openaec_bouw.chatberichten.has_permission"}
 
 # Bij een project: de vergunningen en de vergaderverslagen onder de verbindingen.
-override_doctype_dashboards = {"Project": ["openaec_bouw.vergunningen.project_dashboard", "openaec_bouw.vergaderingen.project_dashboard", "openaec_bouw.borging.project_dashboard", "openaec_bouw.veiligheid.project_dashboard"]}
+override_doctype_dashboards = {"Project": ["openaec_bouw.vergunningen.project_dashboard", "openaec_bouw.vergaderingen.project_dashboard", "openaec_bouw.borging.project_dashboard", "openaec_bouw.veiligheid.project_dashboard", "openaec_bouw.projectbewaking.project_dashboard"]}
 
 # Verlof in uren: de verlofaanvraag slaat voor die soorten de controles in dagen over.
 override_doctype_class = {"Leave Application": "openaec_bouw.verlofaanvraag.Verlofaanvraag"}
 
 # Opbouw aan het eind van de maand, verval, contracten en cao-periodes bijwerken, kalenders een jaar vooruit; de
 # meldingen over de termijnen van vergunningen.
-scheduler_events = {"daily": ["openaec_bouw.personeel.dagelijks", "openaec_bouw.vergunningen.dagelijks", "openaec_bouw.borging.dagelijks", "openaec_bouw.veiligheid.dagelijks", "openaec_bouw.keuringen.dagelijks"]}
+scheduler_events = {"daily": ["openaec_bouw.personeel.dagelijks", "openaec_bouw.vergunningen.dagelijks", "openaec_bouw.borging.dagelijks", "openaec_bouw.veiligheid.dagelijks", "openaec_bouw.keuringen.dagelijks", "openaec_bouw.onderaanneming.dagelijks"]}
 
 # Kwaliteitsborging: /borging/<sleutel> is het plan voor de kwaliteitsborger (lezen en beoordelen, de sleutel verloopt);
 # /herstel/<sleutel> is één afwijking voor de onderaannemer, die het herstel meldt (eenmalig).

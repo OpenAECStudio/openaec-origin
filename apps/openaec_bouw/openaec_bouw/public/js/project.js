@@ -4,6 +4,10 @@ frappe.ui.form.on("Project", {
 	refresh(frm) {
 		if (frm.is_new()) return;
 		bouw_magazijn(frm);
+		// Projectbewaking: een nieuwe stand maken, met het budget van de vorige.
+		frm.add_custom_button(__("Nieuwe stand projectbewaking"), () =>
+			frappe.call({ method: "openaec_bouw.projectbewaking.nieuw", args: { project: frm.doc.name }, freeze: true }).then((r) => frappe.set_route("Form", "Projectbewaking", r.message)),
+		);
 		const groep = __("Klantenportaal");
 		frm.add_custom_button(__("Zien als de klant"), () => window.open(`/portaal/p/${encodeURIComponent(frm.doc.name)}`), groep);
 		frm.add_custom_button(

@@ -4,6 +4,22 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.10 (10 december 2026): projectbewaking en onderaanneming
+
+Stap 5 van wat nog kwam.
+
+- **Projectbewaking**: de stand van een project op een peildatum. Per kostensoort het budget, wat er werkelijk is
+  uitgegeven (uren tegen kostprijs, inkoopfacturen naar hun grootboekrekening), wat besteld en nog niet gefactureerd
+  is, en wat er nog bij komt. Daaruit de prognose einde werk, de afwijking en het verwachte resultaat. Een nieuwe stand
+  neemt het budget van de vorige over; een vastgestelde stand verandert niet meer. Concepten tellen mee.
+- **Onderaanneming** (Wet ketenaansprakelijkheid): op de leverancier het vinkje Onderaannemer, het
+  loonheffingennummer en de verklaring betalingsgedrag (drie maanden geldig). `onderaanneming.dossier` zegt wat er
+  ontbreekt; het formulier toont het bovenaan, een inkoopfactuur van een onderaannemer met een gat in het dossier
+  krijgt een waarschuwing, en de administratie krijgt een melding voordat een verklaring verloopt.
+- **Mandagenregister**: per project, onderaannemer en week wie er werkte, met BSN (afgeschermd), het gecontroleerde
+  identiteitsbewijs en de uren.
+- Het demonstratiebedrijf: `demo_bewaking.maak`.
+
 ## 0.14.9 (10 december 2026): handboek op het intranet
 
 Stap 4 van wat nog kwam.
