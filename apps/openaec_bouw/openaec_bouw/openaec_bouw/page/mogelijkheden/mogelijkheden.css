@@ -32,3 +32,4 @@
 .mo-merk.mo-komt { background: var(--bg-blue); color: var(--text-on-blue, var(--text-color)); }
 .mo-wacht { color: var(--text-muted); font-size: var(--text-sm); }
 .mo-leeg { color: var(--text-muted); }
+.mo-bedrijf { flex: none; width: auto; max-width: 22rem; }

@@ -112,3 +112,72 @@ class TestMogelijkheden(IntegrationTestCase):
 	def test_portaalgebruiker_ziet_niets(self):
 		frappe.set_user("Guest")
 		self.assertRaises(frappe.PermissionError, mogelijkheden.overzicht)
+
+
+class TestMogelijkhedenPerBedrijf(IntegrationTestCase):
+	"""Een bedrijf in een groep zet voor zichzelf uit wat het niet gebruikt; de omgeving en de andere bedrijven houden het."""
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		bestaand = frappe.get_all("Company", pluck="name", order_by="name")
+		if not bestaand:
+			# Eén keer en vastgelegd: elke test draait zijn eigen wijzigingen terug, en een bedrijf half terugdraaien kan niet.
+			frappe.get_doc({"doctype": "Company", "company_name": "Proefbedrijf Mogelijkheden BV", "abbr": "PBM", "default_currency": "EUR", "country": "Netherlands"}).insert()
+			frappe.db.commit()
+		cls.bedrijf = bestaand[0] if bestaand else "Proefbedrijf Mogelijkheden BV"
+
+	def setUp(self):
+		frappe.set_user("Administrator")
+
+	def tearDown(self):
+		frappe.set_user("Administrator")
+		profiel.draai_terug()
+
+	def test_bedrijf_zet_een_module_voor_zichzelf_uit(self):
+		with patch.object(profiel, "ingeschakeld", return_value=["basis", "projecten"]):
+			self.assertTrue(mogelijkheden.staat_aan("projecten/projecten", self.bedrijf))
+			mogelijkheden.zet_bij_bedrijf(self.bedrijf, "projecten/projecten", 0)
+			self.assertEqual(mogelijkheden.uit_bij(self.bedrijf), {"projecten/projecten"})
+			self.assertFalse(mogelijkheden.staat_aan("projecten/projecten", self.bedrijf))
+			# De omgeving zelf heeft de module nog.
+			self.assertTrue(mogelijkheden.staat_aan("projecten/projecten"))
+			self.assertEqual(_vind(mogelijkheden.overzicht(), "projecten/projecten")["stand"], "aan")
+			bij = _vind(mogelijkheden.overzicht(self.bedrijf), "projecten/projecten")
+			self.assertEqual(bij["stand"], "uit")
+			self.assertFalse(bij["bij_bedrijf"])
+			self.assertTrue(bij["bedrijf_schakelbaar"])
+			# De module zelf zet je bij de groep aan of uit, niet bij een bedrijf.
+			self.assertFalse(bij["schakelbaar"])
+			mogelijkheden.zet_bij_bedrijf(self.bedrijf, "projecten/projecten", 1)
+			self.assertEqual(_vind(mogelijkheden.overzicht(self.bedrijf), "projecten/projecten")["stand"], "aan")
+			self.assertEqual(mogelijkheden.uit_bij(self.bedrijf), set())
+
+	def test_ook_wat_altijd_aan_staat(self):
+		mogelijkheden.zet_bij_bedrijf(self.bedrijf, "projecten/onderhanden-werk", 0)
+		bij = _vind(mogelijkheden.overzicht(self.bedrijf), "projecten/onderhanden-werk")
+		self.assertEqual(bij["stand"], "uit")
+		self.assertNotIn("open", bij)
+		self.assertEqual(_vind(mogelijkheden.overzicht(), "projecten/onderhanden-werk")["stand"], "altijd")
+
+	def test_wat_eronder_hangt_volgt(self):
+		with patch.object(profiel, "ingeschakeld", return_value=["basis", "voorraad"]):
+			# Het magazijn heeft een eigen vinkje: uit tot het bedrijf het aanzet.
+			mogelijkheden.zet_bij_bedrijf(self.bedrijf, "voorraad/magazijn", 1)
+			self.assertEqual(frappe.db.get_value("Bedrijfsinstellingen", self.bedrijf, "voorraadbeheer"), 1)
+			self.assertTrue(mogelijkheden.staat_aan("voorraad/magazijn/scanner", self.bedrijf))
+			mogelijkheden.zet_bij_bedrijf(self.bedrijf, "voorraad/magazijn", 0)
+			self.assertFalse(mogelijkheden.staat_aan("voorraad/magazijn/scanner", self.bedrijf))
+			uit = mogelijkheden.overzicht(self.bedrijf)
+			self.assertEqual(_vind(uit, "voorraad/magazijn/scanner")["stand"], "uit")
+			self.assertRaises(frappe.ValidationError, mogelijkheden.zet_bij_bedrijf, self.bedrijf, "voorraad/magazijn/scanner", 1)
+
+	def test_wat_op_de_omgeving_uit_staat_blijft_uit(self):
+		with patch.object(profiel, "ingeschakeld", return_value=["basis"]):
+			self.assertRaises(frappe.ValidationError, mogelijkheden.zet_bij_bedrijf, self.bedrijf, "voorraad/magazijn", 1)
+			self.assertNotIn("bij_bedrijf", _vind(mogelijkheden.overzicht(self.bedrijf), "voorraad/magazijn"))
+		self.assertRaises(frappe.ValidationError, mogelijkheden.zet_bij_bedrijf, self.bedrijf, "bestaat/niet", 0)
+
+	def test_alleen_een_beheerder(self):
+		frappe.set_user("Guest")
+		self.assertRaises(frappe.PermissionError, mogelijkheden.zet_bij_bedrijf, self.bedrijf, "projecten/projecten", 0)

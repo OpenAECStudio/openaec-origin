@@ -102,6 +102,7 @@
   "projectnummer_uitbesteed",
   "tab_voorraad",
   "voorraadbeheer",
+  "mogelijkheden_uit",
   "tab_website",
   "huisstijl_logo",
   "huisstijl_kleur",
@@ -615,6 +616,14 @@
    "label": "Dit bedrijf houdt voorraad bij",
    "default": "0",
    "description": "Aan: de magazijnen van dit bedrijf staan in de scanner (/magazijn) en in het werkscherm Voorraad en magazijn, en een project kan een magazijn op de bouwplaats krijgen. Uit: dit bedrijf koopt in op het project en houdt niets op voorraad. Werkt alleen als de module Voorraad en magazijn aan staat."
+  },
+  {
+   "fieldname": "mogelijkheden_uit",
+   "fieldtype": "Small Text",
+   "label": "Mogelijkheden die bij dit bedrijf uit staan",
+   "hidden": 1,
+   "read_only": 1,
+   "description": "Eén pad per regel (tak/onderdeel). Het scherm Mogelijkheden schrijft dit veld; daar zet je per bedrijf iets aan of uit."
   },
   {
    "fieldname": "tab_website",

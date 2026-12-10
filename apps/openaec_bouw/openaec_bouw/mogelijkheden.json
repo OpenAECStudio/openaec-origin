@@ -9,7 +9,7 @@
     {"id": "basis", "titel": "Basis", "omschrijving": "Groepen voor klanten, leveranciers en artikelen, eenheden en functies.", "module": "basis"},
     {"id": "rust", "titel": "Rustig menu", "omschrijving": "Wat een bouwbedrijf niet gebruikt (productie, activa, kwaliteit, support) staat niet in de navigatie.", "module": "rust"},
     {"id": "bedrijfsinstellingen", "titel": "Bedrijfsinstellingen", "omschrijving": "Per bedrijf: facturen, inkoop, projecten, tarieven, werktijden en documenten.", "altijd": true, "open": "/desk/bedrijfsinstellingen"},
-    {"id": "groep", "titel": "Groep met meerdere bedrijven", "omschrijving": "Dochters onder een holding, elk met een eigen administratie.", "altijd": true},
+    {"id": "groep", "titel": "Groep met meerdere bedrijven", "omschrijving": "Dochters onder een holding, elk met een eigen administratie. Elk bedrijf zet voor zichzelf uit wat het niet gebruikt: kies hierboven het bedrijf.", "altijd": true},
     {"id": "concern", "titel": "Concern", "omschrijving": "Onderlinge facturen en consolidatie.", "gepland": "0.16"}
    ]
   },
