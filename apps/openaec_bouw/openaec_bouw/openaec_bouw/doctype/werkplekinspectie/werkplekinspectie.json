@@ -1,0 +1,155 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Werkplekinspectie",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:WPI-{#####}",
+ "title_field": "titel",
+ "show_title_field_in_link": 1,
+ "search_fields": "titel,project",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "titel",
+  "project",
+  "bedrijf",
+  "plek",
+  "kolom_wie",
+  "datum",
+  "inspecteur",
+  "status",
+  "niet_in_orde",
+  "sectie_punten",
+  "punten",
+  "sectie_slot",
+  "samenvatting"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "read_only": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "plek",
+   "fieldtype": "Data",
+   "label": "Waar",
+   "description": "De bouwplaats, de werkplaats of het deel van het werk."
+  },
+  {
+   "fieldname": "kolom_wie",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "datum",
+   "fieldtype": "Date",
+   "label": "Datum",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "inspecteur",
+   "fieldtype": "Link",
+   "label": "Inspecteur",
+   "options": "User",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Concept\nAfgerond",
+   "default": "Concept",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "niet_in_orde",
+   "fieldtype": "Int",
+   "label": "Niet in orde",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sectie_punten",
+   "fieldtype": "Section Break",
+   "label": "Wat is bekeken"
+  },
+  {
+   "fieldname": "punten",
+   "fieldtype": "Table",
+   "label": "Punten",
+   "options": "Werkplekinspectie Punt"
+  },
+  {
+   "fieldname": "sectie_slot",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "samenvatting",
+   "fieldtype": "Small Text",
+   "label": "Samenvatting"
+  }
+ ]
+}

@@ -35,6 +35,14 @@
     {"id": "vergunningen", "titel": "Vergunningen", "menu": ["Vergunning"], "omschrijving": "Omgevingsvergunningen, meldingen en ontheffingen per project en plek, met de beslistermijn, voorwaarden als taken en de meldingen van de Wkb.", "module": "vergunningen", "open": "/desk/vergunning"},
     {"id": "vergaderingen", "titel": "Vergaderverslagen", "menu": ["Vergaderverslag"], "omschrijving": "Bouwvergadering, ontwerp- en werkoverleg met deelnemers en actiepunten; intern en extern, als taken in het project. Ook in het scherm van Y.", "altijd": true, "open": "/desk/vergaderverslag"},
     {"id": "kwaliteitsborging", "titel": "Kwaliteitsborging (Wkb)", "menu": ["Borgingsplan"], "omschrijving": "Borgingsplan, borgingsmomenten met bewijs, afwijkingen, de dossiers voor het bevoegd gezag en de consument, een leeslink voor de borger en de stand in het IFCX-model.", "module": "kwaliteitsborging", "open": "/desk/borgingsplan"},
+    {
+     "id": "veiligheid", "titel": "Kwaliteit en veiligheid", "omschrijving": "Werkplekinspecties, incidenten en de certificaten van mensen.", "module": "veiligheid", "open": "/desk/werkplekinspectie", "menu": ["Werkplekinspectie", "Incident", "Certificaat"],
+     "onderdelen": [
+      {"id": "inspecties", "titel": "Werkplekinspecties", "omschrijving": "Een ronde langs vaste punten; wat niet in orde is, wordt een taak in het project.", "open": "/desk/werkplekinspectie"},
+      {"id": "incidenten", "titel": "Incidenten", "omschrijving": "Ongevallen, bijna-ongevallen en gevaarlijke situaties melden, onderzoeken en afhandelen.", "open": "/desk/incident"},
+      {"id": "certificaten", "titel": "Certificaten", "omschrijving": "Wat iemand mag (VCA, BHV, heftruck), met een melding voordat het verloopt.", "open": "/desk/certificaat"}
+     ]
+    },
     {"id": "onderhanden-werk", "titel": "Onderhanden werk", "omschrijving": "De stand van het onderhanden werk per periode als document.", "altijd": true, "open": "/desk/onderhanden-werk"},
     {"id": "onderaanneming", "titel": "Onderaanneming", "omschrijving": "Wet ketenaansprakelijkheid: verklaring betalingsgedrag, mandagenregister, inkoopcontracten.", "gepland": "0.14"},
     {"id": "projectbewaking", "titel": "Projectbewaking", "omschrijving": "Budget tegen werkelijk en de prognose einde werk.", "gepland": "0.14"}
@@ -162,8 +170,7 @@
       {"id": "keuringen", "titel": "Keuringen en inspecties", "omschrijving": "Keuringen met een vervaldatum en inspecties volgens NEN 2767.", "gepland": "stap 4"}
      ]
     },
-    {"id": "installatietechniek", "titel": "Installatietechniek", "omschrijving": "Installaties per adres en artikeldata van de groothandel.", "gepland": "0.13"},
-    {"id": "kwaliteit", "titel": "Kwaliteit en veiligheid", "omschrijving": "Werkplekinspecties, incidenten en certificaten van mensen.", "gepland": "0.16"}
+    {"id": "installatietechniek", "titel": "Installatietechniek", "omschrijving": "Installaties per adres en artikeldata van de groothandel.", "gepland": "0.13"}
    ]
   },
   {

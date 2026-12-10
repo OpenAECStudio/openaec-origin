@@ -1,0 +1,78 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Werkplekinspectie Punt",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": [],
+ "field_order": [
+  "onderwerp",
+  "oordeel",
+  "opmerking",
+  "foto",
+  "wie",
+  "uiterlijk",
+  "taak"
+ ],
+ "fields": [
+  {
+   "fieldname": "onderwerp",
+   "fieldtype": "Data",
+   "label": "Onderwerp",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "oordeel",
+   "fieldtype": "Select",
+   "label": "Oordeel",
+   "options": "\nIn orde\nNiet in orde\nN.v.t.",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "opmerking",
+   "fieldtype": "Small Text",
+   "label": "Wat is er gezien",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "foto",
+   "fieldtype": "Attach Image",
+   "label": "Foto"
+  },
+  {
+   "fieldname": "wie",
+   "fieldtype": "Link",
+   "label": "Wie lost het op",
+   "options": "User"
+  },
+  {
+   "fieldname": "uiterlijk",
+   "fieldtype": "Date",
+   "label": "Uiterlijk",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "taak",
+   "fieldtype": "Link",
+   "label": "Taak",
+   "options": "Task",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ]
+}

@@ -21,13 +21,13 @@ _BOUWPLAATS = ["projecten/uitvoering", "projecten/aannemerij", "projecten/vergun
 
 UIT = {
 	# Bestuurt en rekent door: geen projecten, geen bouwplaats, geen klantenportaal. Wel de panden van de groep.
-	"holding": ["projecten/projecten", "projecten/ontwerp", *_BOUWPLAATS, "projecten/onderhanden-werk", "website/portaal"],
+	"holding": ["projecten/projecten", "projecten/ontwerp", *_BOUWPLAATS, "projecten/veiligheid", "projecten/onderhanden-werk", "website/portaal"],
 	# Bouwt: bijna alles, behalve het ontwerpwerk van een bureau.
 	"bouw": ["projecten/ontwerp"],
 	# Installeert in de werken van anderen: uitvoering en onderhanden werk, zonder eigen vergunningen of borging.
 	"installatie": ["projecten/ontwerp", "projecten/aannemerij", "projecten/vergunningen", "projecten/kwaliteitsborging", "vastgoed/vastgoed"],
 	# Ontwerpt en vraagt vergunningen aan; staat niet op de bouwplaats.
-	"advies": ["projecten/uitvoering", "projecten/aannemerij", "projecten/kwaliteitsborging", "vastgoed/vastgoed"],
+	"advies": ["projecten/uitvoering", "projecten/aannemerij", "projecten/kwaliteitsborging", "projecten/veiligheid", "vastgoed/vastgoed"],
 	# Veldwerk per opdracht.
 	"sonderingen": ["projecten/ontwerp", "projecten/aannemerij", "projecten/vergunningen", "projecten/kwaliteitsborging", "vastgoed/vastgoed", "website/portaal"],
 	# Handel: verkoop, inkoop en het magazijn; geen bouwprojecten.
