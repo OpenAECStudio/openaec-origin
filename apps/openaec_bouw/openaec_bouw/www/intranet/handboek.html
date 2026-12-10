@@ -1,0 +1,47 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+{% include "openaec_bouw/templates/includes/intranet_stijl.html" %}
+<div class="intranet"{% if huisstijl and huisstijl.kleur %} style="--kleur: {{ huisstijl.kleur }}"{% endif %}>
+{% if geen_toegang %}
+	<h1>{{ _("Niet gevonden") }}</h1>
+	<p class="intranet-leeg">{{ _("Deze pagina bestaat niet of staat niet in jouw handboek.") }} <a href="/intranet">{{ _("Naar het intranet") }}</a></p>
+{% else %}
+	<header class="intranet-kop">
+		{% if huisstijl.logo %}<img src="{{ huisstijl.logo }}" alt="{{ huisstijl.naam | e }}">{% endif %}
+		<div><a href="/intranet?bedrijf={{ bedrijf | urlencode }}">{{ _("Intranet {0}").format(huisstijl.naam) | e }}</a></div>
+	</header>
+	<article class="intranet-artikel">
+		<small style="display: block; margin-top: 18px">{{ _("Handboek") }} · {{ pagina.hoofdstuk | e }}</small>
+		<h1 style="margin-top: 4px">{{ pagina.titel | e }}</h1>
+		<small>{{ _("Versie {0}, bijgewerkt op {1}").format(pagina.versie, frappe.format(pagina.modified, {"fieldtype": "Date"})) }}</small>
+		<div class="tekst">{{ pagina.tekst | safe }}</div>
+		{% if pagina.bijlage %}<p><a href="{{ pagina.bijlage }}" target="_blank" rel="noopener">{{ _("Bijlage openen") }}</a></p>{% endif %}
+		{% if pagina.verplicht %}
+		<p id="handboek-gelezen" style="margin-top: 18px">
+			{% if pagina.gelezen %}
+			<span class="intranet-merk">{{ _("Gelezen") }}</span> {{ _("Je hebt deze versie gelezen.") }}
+			{% else %}
+			<button type="button" class="btn btn-primary" onclick="handboekGelezen(this)">{{ _("Ik heb dit gelezen") }}</button>
+			<small>{{ _("Lezen is verplicht: bevestig het als je de pagina gelezen hebt.") }}</small>
+			{% endif %}
+		</p>
+		<script>
+			function handboekGelezen(knop) {
+				knop.disabled = true;
+				fetch("/api/method/openaec_bouw.handboek.bevestig", {
+					method: "POST",
+					credentials: "same-origin",
+					headers: { "Content-Type": "application/json", "X-Frappe-CSRF-Token": {{ csrf_token | tojson }} },
+					body: JSON.stringify({ naam: {{ pagina.name | tojson }} }),
+				}).then((antwoord) => {
+					if (antwoord.ok) document.getElementById("handboek-gelezen").innerHTML = '<span class="intranet-merk">{{ _("Gelezen") }}</span> {{ _("Je hebt deze versie gelezen.") }}';
+					else knop.disabled = false;
+				});
+			}
+		</script>
+		{% endif %}
+	</article>
+{% endif %}
+</div>
+{% endblock %}

@@ -146,7 +146,7 @@
       {"id": "nieuws", "titel": "Nieuws", "menu": ["Intranetbericht"], "omschrijving": "Berichten per bedrijf of voor de hele groep, vastgezet of met een einddatum.", "open": "/desk/intranetbericht"},
       {"id": "collegas", "titel": "Collega's", "omschrijving": "Wie is wie, met functie, afdeling en zakelijke gegevens; jarig en nieuw in dienst."},
       {"id": "voor-jou", "titel": "Voor jou", "omschrijving": "Je verlofsaldo in uren en je open taken."},
-      {"id": "handboek", "titel": "Handboek", "omschrijving": "Werkinstructies en regelingen uit de kennisbank of Storage.", "gepland": ""}
+      {"id": "handboek", "titel": "Handboek", "menu": ["Handboekpagina"], "omschrijving": "Werkinstructies en regelingen per hoofdstuk, voor een bedrijf of de hele groep; verplichte pagina's bevestigt de medewerker als gelezen.", "open": "/desk/handboekpagina"}
      ]
     },
     {"id": "huisstijl", "titel": "Huisstijl per bedrijf", "omschrijving": "Logo en kleur op het klantenportaal en het intranet.", "altijd": true, "open": "/desk/bedrijfsinstellingen"},

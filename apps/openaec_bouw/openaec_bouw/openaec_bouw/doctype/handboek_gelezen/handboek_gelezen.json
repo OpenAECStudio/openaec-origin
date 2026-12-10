@@ -1,0 +1,70 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Handboek Gelezen",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "hash",
+ "in_create": 1,
+ "read_only": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "delete": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "field_order": [
+  "pagina",
+  "gebruiker",
+  "versie",
+  "gelezen_op"
+ ],
+ "fields": [
+  {
+   "fieldname": "pagina",
+   "fieldtype": "Link",
+   "label": "Pagina",
+   "options": "Handboekpagina",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "gebruiker",
+   "fieldtype": "Link",
+   "label": "Gebruiker",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "versie",
+   "fieldtype": "Int",
+   "label": "Versie",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gelezen_op",
+   "fieldtype": "Datetime",
+   "label": "Gelezen op",
+   "in_list_view": 1
+  }
+ ]
+}

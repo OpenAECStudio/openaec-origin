@@ -262,6 +262,8 @@ def snelkoppelingen(bedrijf: str) -> list[frappe._dict]:
 
 def gegevens(t: frappe._dict) -> frappe._dict:
 	"""Alles wat de voorpagina van het intranet toont, voor deze bezoeker en dit bedrijf."""
+	from openaec_bouw import handboek
+
 	mensen = collegas(t.bedrijf)
 	return frappe._dict(
 		bedrijf=t.bedrijf,
@@ -277,5 +279,7 @@ def gegevens(t: frappe._dict) -> frappe._dict:
 		kalender=kalender(t.bedrijf),
 		voor_jou=voor_jou(t.medewerker) if t.medewerker and t.medewerker.company == t.bedrijf else None,
 		snelkoppelingen=snelkoppelingen(t.bedrijf),
+		handboek=handboek.hoofdstukken(t.bedrijf),
+		mag_handboek_schrijven=frappe.has_permission("Handboekpagina", "create"),
 		mag_schrijven=frappe.has_permission("Intranetbericht", "create"),
 	)
