@@ -1,0 +1,98 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Keuringsoort",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:soortnaam",
+ "naming_rule": "By fieldname",
+ "permissions": [
+  {
+   "role": "Maintenance Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Maintenance User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "field_order": [
+  "soortnaam",
+  "interval_maanden",
+  "norm",
+  "conditiemeting",
+  "omschrijving"
+ ],
+ "fields": [
+  {
+   "fieldname": "soortnaam",
+   "fieldtype": "Data",
+   "label": "Naam",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "interval_maanden",
+   "fieldtype": "Int",
+   "label": "Om de (maanden)",
+   "in_list_view": 1,
+   "description": "Zoveel maanden na de keuring is de volgende nodig. Leeg of 0: eenmalig."
+  },
+  {
+   "fieldname": "norm",
+   "fieldtype": "Data",
+   "label": "Norm of regeling",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "conditiemeting",
+   "fieldtype": "Check",
+   "label": "Conditiemeting",
+   "description": "Aan: bij deze keuring hoort een conditiescore (NEN 2767). De laatste score komt op het element te staan."
+  },
+  {
+   "fieldname": "omschrijving",
+   "fieldtype": "Small Text",
+   "label": "Omschrijving"
+  }
+ ]
+}

@@ -167,7 +167,7 @@
       {"id": "kaart", "titel": "Kaart en 3D", "omschrijving": "De kaart, de locatie in 3D en het gebouw van binnen."},
       {"id": "ifc", "titel": "IFC-model inlezen", "omschrijving": "Ruimten en elementen uit het model, gekoppeld op GlobalId."},
       {"id": "meetpunten", "titel": "Meetpunten", "omschrijving": "Live meetwaarden bij een ruimte of installatie.", "gepland": "stap 3"},
-      {"id": "keuringen", "titel": "Keuringen en inspecties", "omschrijving": "Keuringen met een vervaldatum en inspecties volgens NEN 2767.", "gepland": "stap 4"}
+      {"id": "keuringen", "titel": "Keuringen en inspecties", "menu": ["Keuring"], "omschrijving": "Keuringen met een vervaldatum en inspecties volgens NEN 2767, met een melding voordat ze verlopen.", "open": "/desk/keuring"}
      ]
     },
     {"id": "installatietechniek", "titel": "Installatietechniek", "omschrijving": "Installaties per adres en artikeldata van de groothandel.", "gepland": "0.13"}
@@ -223,7 +223,7 @@
    "onderdelen": [
     {"id": "streepjescodes", "titel": "Streepjescodes scannen", "omschrijving": "EAN-codes op verpakkingen, in de scanner van het magazijn.", "module": "voorraad"},
     {"id": "qr-magazijn", "titel": "QR-code op een magazijn of vak", "omschrijving": "Scan de container en de scanner weet waar je staat. De stickers druk je hier af, of vanaf het magazijn.", "module": "voorraad", "open": "/etiketten?soort=m"},
-    {"id": "qr-object", "titel": "QR-code op een installatie of ruimte", "omschrijving": "Scan de sticker en open de installatie of de ruimte. De stickers druk je af vanaf de plek of de installatie.", "altijd": true, "open": "/etiketten?soort=e"},
+    {"id": "qr-object", "titel": "QR-code op een installatie of ruimte", "omschrijving": "Scan de sticker en open de installatie met haar keuringen, of de ruimte. De stickers druk je af vanaf de plek of de installatie.", "altijd": true, "open": "/etiketten?soort=e"},
     {"id": "qr-materieel", "titel": "QR-code op materieel", "omschrijving": "Wie heeft het, waar staat het, wanneer is de keuring.", "gepland": "0.15"},
     {"id": "etiketten", "titel": "Etiketten afdrukken", "omschrijving": "Stickers met een code voor artikelen zonder streepjescode, 21 op een vel A4.", "module": "voorraad", "open": "/etiketten?soort=p"}
    ]
