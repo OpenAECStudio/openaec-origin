@@ -9,6 +9,7 @@ from openaec_bouw import profiel
 
 class TestProfiel(IntegrationTestCase):
 	def setUp(self):
+		frappe.local.lang = "nl"  # de tests lezen de brontaal
 		if not frappe.db.count("Company"):
 			self.skipTest("ERPNext is op deze site niet ingericht (geen bedrijf)")
 		frappe.set_user("Administrator")

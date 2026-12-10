@@ -13,6 +13,7 @@ SOORT = "Testvakantie in uren"
 
 class TestPersoneel(IntegrationTestCase):
 	def setUp(self):
+		frappe.local.lang = "nl"  # de tests lezen de brontaal
 		if "hrms" not in frappe.get_installed_apps():
 			self.skipTest("Frappe HR staat niet op deze site")
 		if not frappe.db.count("Company"):

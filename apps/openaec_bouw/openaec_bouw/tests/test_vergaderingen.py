@@ -24,6 +24,7 @@ class TestVergaderverslag(IntegrationTestCase):
 			raise unittest.SkipTest("geen medewerker met een gebruiker")
 
 	def setUp(self):
+		frappe.local.lang = "nl"  # de tests lezen de brontaal
 		frappe.set_user("Administrator")
 		for naam in frappe.get_all("Vergaderverslag", filters={"title": ("like", f"{TITEL}%")}, pluck="name"):
 			frappe.delete_doc("Vergaderverslag", naam, force=True)
@@ -108,6 +109,7 @@ class TestSchermY(IntegrationTestCase):
 	"""Het scherm van Y schrijft JSON in de tekstvelden; het model houdt die gelijk met de tabellen."""
 
 	def setUp(self):
+		frappe.local.lang = "nl"  # de tests lezen de brontaal
 		frappe.set_user("Administrator")
 		for naam in frappe.get_all("Vergaderverslag", filters={"title": ("like", f"{TITEL} Y%")}, pluck="name"):
 			frappe.delete_doc("Vergaderverslag", naam, force=True)

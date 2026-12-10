@@ -46,6 +46,7 @@ def camt(iban: str, regels: list[dict]) -> bytes:
 
 class TestBank(IntegrationTestCase):
 	def setUp(self):
+		frappe.local.lang = "nl"  # de tests lezen de brontaal
 		if not frappe.db.count("Company"):
 			self.skipTest("ERPNext is op deze site niet ingericht (geen bedrijf)")
 		frappe.set_user("Administrator")

@@ -39,6 +39,7 @@ class TestVergunning(IntegrationTestCase):
 		).insert().name
 
 	def setUp(self):
+		frappe.local.lang = "nl"  # de tests lezen de brontaal
 		frappe.set_user("Administrator")
 		for naam in frappe.get_all("Vergunning", filters={"titel": ("like", f"{TITEL}%")}, pluck="name"):
 			frappe.delete_doc("Vergunning", naam, force=True)

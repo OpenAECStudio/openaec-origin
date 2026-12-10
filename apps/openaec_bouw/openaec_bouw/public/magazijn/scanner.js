@@ -27,6 +27,11 @@
 		wil_camera: false, // de gebruiker heeft hem aangezet: terug in het scanbeeld gaat hij weer aan
 	};
 
+	// De teksten staan hier in het Nederlands; de pagina geeft de vertaling mee in de taal van de gebruiker
+	// (`www/magazijn.py`). `{0}` is een invulplek.
+	const vertaling = window.magazijn_teksten || {};
+	const t = (tekst, ...waarden) => (vertaling[tekst] || tekst).replace(/\{(\d)\}/g, (_, n) => waarden[+n]);
+
 	// Onthouden per telefoon: waar je staat en voor welk project je pakt.
 	const onthoud = {
 		lees(sleutel) {
@@ -59,7 +64,7 @@
 		try {
 			antwoord = await fetch(url, opties);
 		} catch {
-			throw new Error("Geen verbinding. Probeer het opnieuw als je weer bereik hebt.");
+			throw new Error(t("Geen verbinding. Probeer het opnieuw als je weer bereik hebt."));
 		}
 		const tekst = await antwoord.text();
 		let inhoud = {};
@@ -71,7 +76,7 @@
 		if (antwoord.status === 401 || antwoord.status === 403) {
 			if (inhoud.session_expired) location.href = "/login?redirect-to=/magazijn";
 		}
-		if (!antwoord.ok) throw new Error(foutmelding(inhoud) || "Het lukte niet (" + antwoord.status + ").");
+		if (!antwoord.ok) throw new Error(foutmelding(inhoud) || t("Het lukte niet ({0}).", antwoord.status));
 		return inhoud.message;
 	}
 
@@ -95,7 +100,7 @@
 			const s = document.createElement("script");
 			s.src = ZXING;
 			s.onload = () => klaar(window.ZXing);
-			s.onerror = () => mis(new Error("De scanner kon niet geladen worden."));
+			s.onerror = () => mis(new Error(t("De scanner kon niet geladen worden.")));
 			document.head.appendChild(s);
 		});
 	}
@@ -114,7 +119,7 @@
 	// De sticker op een magazijn of vak: daar sta je nu.
 	function sta_in(naam) {
 		if (!stand.begin || !stand.begin.magazijnen.some((x) => x.name === naam)) {
-			stand.melding = { soort: "let-op", tekst: "Dit magazijn staat niet in jouw lijst." };
+			stand.melding = { soort: "let-op", tekst: t("Dit magazijn staat niet in jouw lijst.") };
 		} else {
 			stand.magazijn = naam;
 			onthoud.zet("magazijn", naam);
@@ -140,7 +145,7 @@
 
 	async function start_camera() {
 		if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-			stand.melding = { soort: "let-op", tekst: "Deze browser geeft geen camera. Typ de code in." };
+			stand.melding = { soort: "let-op", tekst: t("Deze browser geeft geen camera. Typ de code in.") };
 			return teken();
 		}
 		stand.camera = stand.wil_camera = true;
@@ -175,7 +180,7 @@
 			stop_camera();
 			stand.wil_camera = false;
 			const geweigerd = fout && (fout.name === "NotAllowedError" || fout.name === "SecurityError");
-			stand.melding = { soort: "let-op", tekst: geweigerd ? "De camera is niet toegestaan. Sta hem toe in de browser, of typ de code in." : "De camera start niet. Typ de code in." };
+			stand.melding = { soort: "let-op", tekst: geweigerd ? t("De camera is niet toegestaan. Sta hem toe in de browser, of typ de code in.") : t("De camera start niet. Typ de code in.") };
 			teken();
 		}
 	}
@@ -199,7 +204,7 @@
 		code = String(code || "").replace(/\s+/g, "");
 		if (!code || stand.bezig) return;
 		if (!stand.magazijn) {
-			stand.melding = { soort: "let-op", tekst: "Kies eerst het magazijn waar je staat." };
+			stand.melding = { soort: "let-op", tekst: t("Kies eerst het magazijn waar je staat.") };
 			return teken();
 		}
 		stand.bezig = true;
@@ -229,7 +234,7 @@
 			stand.zojuist.unshift({ naam: uit.naam, hoeveel: (uit.terug ? "+" : "−") + hoeveel, geboekt: uit.geboekt });
 			stand.zojuist = stand.zojuist.slice(0, 8);
 			stand.melding = uit.geboekt
-				? { soort: "goed", tekst: (uit.terug ? "Teruggelegd: " : "Gepakt: ") + hoeveel + " " + uit.naam + ". Er ligt nu " + getal(uit.ligt) + " " + uit.eenheid + "." }
+				? { soort: "goed", tekst: uit.terug ? t("Teruggelegd: {0} {1}. Er ligt nu {2} {3}.", hoeveel, uit.naam, getal(uit.ligt), uit.eenheid) : t("Gepakt: {0} {1}. Er ligt nu {2} {3}.", hoeveel, uit.naam, getal(uit.ligt), uit.eenheid) }
 				: { soort: "let-op", tekst: uit.melding + " Je kunt gewoon verder." };
 			stand.gevonden = null;
 		} catch (fout) {
@@ -253,11 +258,11 @@
 		const veld = (naam) => (wortel.querySelector(`[name="${naam}"]`) || {}).value || "";
 		const productnaam = veld("productnaam").trim();
 		if (!productnaam) {
-			stand.melding = { soort: "let-op", tekst: "Geef het product een naam, zoals het op de verpakking staat." };
+			stand.melding = { soort: "let-op", tekst: t("Geef het product een naam, zoals het op de verpakking staat.") };
 			return teken();
 		}
 		if (!o.artikel && !veld("nieuw_artikel").trim()) {
-			stand.melding = { soort: "let-op", tekst: "Kies het artikel waar dit bij hoort, of geef het nieuwe artikel een naam." };
+			stand.melding = { soort: "let-op", tekst: t("Kies het artikel waar dit bij hoort, of geef het nieuwe artikel een naam.") };
 			return teken();
 		}
 		Object.assign(o, { productnaam, per: veld("per"), nieuw_artikel: veld("nieuw_artikel") });
@@ -280,24 +285,24 @@
 	function kaart_gevonden(wat) {
 		const stand_ = stand.terug ? "terug" : "pak";
 		const eenheid = esc(wat.artikel.eenheid);
-		const verpakking = wat.product && wat.product.verpakking ? esc(wat.product.verpakking) : "verpakking";
+		const verpakking = wat.product && wat.product.verpakking ? esc(wat.product.verpakking) : t("verpakking");
 		const per = wat.per_verpakking;
 		const hoeveel = stand.los || per === 1 ? stand.aantal : stand.aantal * per;
 		return `
 			<section class="mz-kaart" aria-live="polite">
 				<div>
 					<h2>${esc(wat.product ? wat.product.productnaam : wat.artikel.naam)}</h2>
-					<p>${wat.product ? esc(wat.artikel.naam) + " · " : ""}${per !== 1 ? getal(per) + " " + eenheid + " per " + verpakking : "per " + eenheid}</p>
-					${wat.ligt == null ? "" : `<p class="mz-ligt">Er ligt ${getal(wat.ligt)} ${eenheid}</p>`}
+					<p>${wat.product ? esc(wat.artikel.naam) + " · " : ""}${per !== 1 ? t("{0} {1} per {2}", getal(per), eenheid, verpakking) : t("per {0}", eenheid)}</p>
+					${wat.ligt == null ? "" : `<p class="mz-ligt">${t("Er ligt {0} {1}", getal(wat.ligt), eenheid)}</p>`}
 				</div>
 				<div class="mz-aantal">
-					<button type="button" data-doe="min" aria-label="Eén minder">−</button>
+					<button type="button" data-doe="min" aria-label="${t("Eén minder")}">−</button>
 					<input name="aantal" inputmode="decimal" value="${esc(String(stand.aantal).replace(".", ","))}" aria-label="Aantal" />
-					<button type="button" data-doe="plus" aria-label="Eén meer">+</button>
+					<button type="button" data-doe="plus" aria-label="${t("Eén meer")}">+</button>
 				</div>
 				${per !== 1 ? `<label class="mz-los"><input type="checkbox" name="los" ${stand.los ? "checked" : ""} /> Los tellen (per ${eenheid})</label>` : ""}
-				<button type="button" class="mz-doe ${stand_}" data-doe="boek" ${stand.bezig ? "disabled" : ""}>${stand.terug ? "Leg terug" : "Pak"}: ${getal(hoeveel)} ${eenheid}</button>
-				<button type="button" class="mz-knop" data-doe="weg">Niet deze, verder scannen</button>
+				<button type="button" class="mz-doe ${stand_}" data-doe="boek" ${stand.bezig ? "disabled" : ""}>${stand.terug ? t("Leg terug") : t("Pak")}: ${getal(hoeveel)} ${eenheid}</button>
+				<button type="button" class="mz-knop" data-doe="weg">${t("Niet deze, verder scannen")}</button>
 			</section>`;
 	}
 
@@ -305,24 +310,24 @@
 		if (o.stap === "vraag") {
 			return `
 				<section class="mz-kaart" aria-live="polite">
-					<div><h2>Code niet herkend</h2><p>${esc(o.code)}</p></div>
+					<div><h2>${t("Code niet herkend")}</h2><p>${esc(o.code)}</p></div>
 					<div class="mz-rij">
-						<button type="button" class="mz-knop vol" data-doe="weg">Verder scannen</button>
-						<button type="button" class="mz-knop" data-doe="nieuw">Product aanmaken</button>
+						<button type="button" class="mz-knop vol" data-doe="weg">${t("Verder scannen")}</button>
+						<button type="button" class="mz-knop" data-doe="nieuw">${t("Product aanmaken")}</button>
 					</div>
 				</section>`;
 		}
 		return `
 			<section class="mz-kaart">
-				<div><h2>Nieuw product</h2><p>Code ${esc(o.code)}. Alleen als het echt in dit magazijn hoort.</p></div>
-				<label class="mz-veld">Naam op de verpakking<input name="productnaam" value="${esc(o.productnaam || "")}" autocomplete="off" /></label>
-				<label class="mz-veld">Aantal per verpakking<input name="per" inputmode="decimal" value="${esc(o.per || "1")}" /></label>
-				<label class="mz-veld">Bij welk artikel hoort het<input name="zoek_artikel" value="${esc(o.zoektekst || "")}" placeholder="Zoek op naam, bijvoorbeeld schroef 4x40" autocomplete="off" /></label>
+				<div><h2>${t("Nieuw product")}</h2><p>${t("Code {0}. Alleen als het echt in dit magazijn hoort.", esc(o.code))}</p></div>
+				<label class="mz-veld">${t("Naam op de verpakking")}<input name="productnaam" value="${esc(o.productnaam || "")}" autocomplete="off" /></label>
+				<label class="mz-veld">${t("Aantal per verpakking")}<input name="per" inputmode="decimal" value="${esc(o.per || "1")}" /></label>
+				<label class="mz-veld">${t("Bij welk artikel hoort het")}<input name="zoek_artikel" value="${esc(o.zoektekst || "")}" placeholder="${t("Zoek op naam, bijvoorbeeld schroef 4x40")}" autocomplete="off" /></label>
 				<div class="mz-keuzes" data-keuzes></div>
-				<label class="mz-veld">Staat het er niet bij: naam van het nieuwe artikel<input name="nieuw_artikel" value="${esc(o.nieuw_artikel || "")}" autocomplete="off" ${o.artikel ? "disabled" : ""} /></label>
+				<label class="mz-veld">${t("Staat het er niet bij: naam van het nieuwe artikel")}<input name="nieuw_artikel" value="${esc(o.nieuw_artikel || "")}" autocomplete="off" ${o.artikel ? "disabled" : ""} /></label>
 				<div class="mz-rij">
-					<button type="button" class="mz-knop" data-doe="weg">Annuleren</button>
-					<button type="button" class="mz-knop vol" data-doe="maak" ${stand.bezig ? "disabled" : ""}>Aanmaken</button>
+					<button type="button" class="mz-knop" data-doe="weg">${t("Annuleren")}</button>
+					<button type="button" class="mz-knop vol" data-doe="maak" ${stand.bezig ? "disabled" : ""}>${t("Aanmaken")}</button>
 				</div>
 			</section>`;
 	}
@@ -341,16 +346,16 @@
 	function teken() {
 		const b = stand.begin;
 		if (!b) {
-			wortel.innerHTML = `<div class="mz-leeg"><p>Even geduld…</p></div>`;
+			wortel.innerHTML = `<div class="mz-leeg"><p>${t("Even geduld…")}</p></div>`;
 			return;
 		}
 		if (!b.aan || !b.mag) {
 			wortel.innerHTML = `
-				<header class="mz-kop"><h1>Magazijn</h1></header>
+				<header class="mz-kop"><h1>${t("Magazijn")}</h1></header>
 				<div class="mz-leeg">
-					<h2>${b.aan ? "Je hebt nog geen toegang tot het magazijn" : "Het magazijn staat niet aan"}</h2>
-					<p>${b.aan ? "Vraag de beheerder om de rol Magazijnmedewerker." : "De module Voorraad en magazijn staat uit op deze omgeving. De beheerder zet haar aan in ERPNext, bij Voorraad en magazijn."}</p>
-					<p><a href="/">Terug</a></p>
+					<h2>${b.aan ? t("Je hebt nog geen toegang tot het magazijn") : t("Het magazijn staat niet aan")}</h2>
+					<p>${b.aan ? t("Vraag de beheerder om de rol Magazijnmedewerker.") : t("De module Voorraad en magazijn staat uit op deze omgeving. De beheerder zet haar aan in ERPNext, bij Voorraad en magazijn.")}</p>
+					<p><a href="/">${t("Terug")}</a></p>
 				</div>`;
 			return;
 		}
@@ -362,34 +367,34 @@
 				? kaart_onbekend(stand.onbekend)
 				: `
 					<div class="mz-beeld">
-						${stand.camera ? `<video playsinline muted></video><div class="mz-richt"></div>` : `<div><button type="button" data-doe="camera">Camera openen</button><p>Richt op de streepjescode van de verpakking.</p></div>`}
+						${stand.camera ? `<video playsinline muted></video><div class="mz-richt"></div>` : `<div><button type="button" data-doe="camera">${t("Camera openen")}</button><p>${t("Richt op de streepjescode van de verpakking.")}</p></div>`}
 					</div>
 					<form class="mz-code" data-doe="typ">
-						<input name="code" inputmode="numeric" autocomplete="off" placeholder="Of typ de code" aria-label="Code intypen" />
-						<button class="mz-knop" ${stand.bezig ? "disabled" : ""}>Zoek</button>
+						<input name="code" inputmode="numeric" autocomplete="off" placeholder="${t("Of typ de code")}" aria-label="${t("Code intypen")}" />
+						<button class="mz-knop" ${stand.bezig ? "disabled" : ""}>${t("Zoek")}</button>
 					</form>`;
 		wortel.innerHTML = `
 			<header class="mz-kop">
-				<h1>Magazijn <small>${esc(b.gebruiker)}</small></h1>
+				<h1>${t("Magazijn")} <small>${esc(b.gebruiker)}</small></h1>
 				<div class="mz-kies">
-					<label>Waar sta je
-						<select name="magazijn">${optie("", "Kies een magazijn", stand.magazijn)}${b.magazijnen.map((m) => optie(m.name, m.naam + (m.projectnaam ? " · " + m.projectnaam : meer_bedrijven ? " · " + m.bedrijf : ""), stand.magazijn)).join("")}</select>
+					<label>${t("Waar sta je")}
+						<select name="magazijn">${optie("", t("Kies een magazijn"), stand.magazijn)}${b.magazijnen.map((m) => optie(m.name, m.naam + (m.projectnaam ? " · " + m.projectnaam : meer_bedrijven ? " · " + m.bedrijf : ""), stand.magazijn)).join("")}</select>
 					</label>
-					<label>Voor welk project
-						<select name="project">${optie("", "Geen project", stand.project)}${b.projecten.map((p) => optie(p.name, p.naam || p.name, stand.project)).join("")}</select>
+					<label>${t("Voor welk project")}
+						<select name="project">${optie("", t("Geen project"), stand.project)}${b.projecten.map((p) => optie(p.name, p.naam || p.name, stand.project)).join("")}</select>
 					</label>
 				</div>
 			</header>
-			<div class="mz-stand" role="group" aria-label="Wat doe je">
-				<button type="button" class="pak" data-doe="pakken" aria-pressed="${!stand.terug}">Pakken</button>
-				<button type="button" class="terug" data-doe="terugleggen" aria-pressed="${stand.terug}">Terugleggen</button>
+			<div class="mz-stand" role="group" aria-label="${t("Wat doe je")}">
+				<button type="button" class="pak" data-doe="pakken" aria-pressed="${!stand.terug}">${t("Pakken")}</button>
+				<button type="button" class="terug" data-doe="terugleggen" aria-pressed="${stand.terug}">${t("Terugleggen")}</button>
 			</div>
 			<main class="mz-werk">
 				${stand.melding ? `<div class="mz-melding ${stand.melding.soort}" role="status">${esc(stand.melding.tekst)}</div>` : ""}
 				${midden}
 				${
 					stand.zojuist.length
-						? `<section class="mz-zojuist"><h3>Zojuist</h3><ul>${stand.zojuist.map((z) => `<li class="${z.geboekt ? "" : "niet"}"><span>${esc(z.naam)}${z.geboekt ? "" : " (niet geboekt)"}</span><span>${esc(z.hoeveel)}</span></li>`).join("")}</ul></section>`
+						? `<section class="mz-zojuist"><h3>${t("Zojuist")}</h3><ul>${stand.zojuist.map((z) => `<li class="${z.geboekt ? "" : "niet"}"><span>${esc(z.naam)}${z.geboekt ? "" : " " + t("(niet geboekt)")}</span><span>${esc(z.hoeveel)}</span></li>`).join("")}</ul></section>`
 						: ""
 				}
 			</main>`;
@@ -508,6 +513,6 @@
 			teken();
 		})
 		.catch((fout) => {
-			wortel.innerHTML = `<div class="mz-leeg"><h2>De scanner start niet</h2><p>${esc(fout.message)}</p><p><a href="/magazijn">Opnieuw proberen</a></p></div>`;
+			wortel.innerHTML = `<div class="mz-leeg"><h2>${t("De scanner start niet")}</h2><p>${esc(fout.message)}</p><p><a href="/magazijn">${t("Opnieuw proberen")}</a></p></div>`;
 		});
 })();

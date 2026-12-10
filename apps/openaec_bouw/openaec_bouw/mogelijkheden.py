@@ -109,7 +109,9 @@ class _Omgeving:
 
 def _beschrijf(onderdeel: dict, pad: tuple[str, ...], ouder: str | None, ouder_bij: dict, o: _Omgeving) -> dict:
 	stand = _stand(onderdeel, ouder, o.gekozen, o.apps)
-	uit = {k: onderdeel.get(k) for k in ("id", "titel", "omschrijving", "icoon", "open") if onderdeel.get(k) is not None}
+	uit = {k: onderdeel.get(k) for k in ("id", "icoon", "open") if onderdeel.get(k) is not None}
+	# De boom is in het Nederlands geschreven; de gebruiker leest hem in zijn eigen taal (`vertaling.py`).
+	uit.update({k: _(onderdeel[k]) for k in ("titel", "omschrijving") if onderdeel.get(k)})
 	uit["pad"] = "/".join(pad)
 	if "gepland" in onderdeel:
 		uit["gepland"] = onderdeel["gepland"]
@@ -160,8 +162,8 @@ def overzicht(bedrijf: str | None = None) -> dict:
 		takken.append(
 			{
 				"id": tak["id"],
-				"titel": tak["titel"],
-				"omschrijving": tak.get("omschrijving"),
+				"titel": _(tak["titel"]),
+				"omschrijving": _(tak["omschrijving"]) if tak.get("omschrijving") else None,
 				"icoon": tak.get("icoon"),
 				"telling": _tel(onderdelen, {}),
 				"onderdelen": onderdelen,
@@ -215,9 +217,9 @@ def zet_bij_bedrijf(bedrijf: str, pad: str, aan: int | str | bool = 1) -> dict:
 	for eigen, onderdeel in stappen:
 		stand = _stand(onderdeel, stand, o.gekozen, o.apps)
 		if eigen != stappen[-1][0] and stand in (AAN, ALTIJD) and not o.aan_bij(onderdeel, eigen, bedrijf):
-			frappe.throw(_("{0} staat bij dit bedrijf uit; zet dat eerst aan").format(onderdeel["titel"]))
+			frappe.throw(_("{0} staat bij dit bedrijf uit; zet dat eerst aan").format(_(onderdeel["titel"])))
 	if stand not in (AAN, ALTIJD):
-		frappe.throw(_("{0} staat op deze omgeving niet aan").format(stappen[-1][1]["titel"]))
+		frappe.throw(_("{0} staat op deze omgeving niet aan").format(_(stappen[-1][1]["titel"])))
 	from openaec_bouw import bedrijfsinstellingen
 
 	bedrijfsinstellingen.voor(bedrijf)

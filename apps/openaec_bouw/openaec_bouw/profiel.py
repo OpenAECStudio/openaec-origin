@@ -93,8 +93,8 @@ def stand() -> list[dict]:
 	return [
 		{
 			"id": m["id"],
-			"titel": m["titel"],
-			"omschrijving": m.get("omschrijving"),
+			"titel": _(m["titel"]),
+			"omschrijving": _(m["omschrijving"]) if m.get("omschrijving") else None,
 			"standaard": bool(m.get("standaard")),
 			"versie": m.get("versie", 1),
 			"aan": m["id"] in gekozen,

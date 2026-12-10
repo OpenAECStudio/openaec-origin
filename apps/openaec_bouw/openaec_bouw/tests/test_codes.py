@@ -10,6 +10,7 @@ from openaec_bouw import codes, voorraad
 
 class TestCodes(IntegrationTestCase):
 	def setUp(self):
+		frappe.local.lang = "nl"  # de tests lezen de brontaal
 		frappe.set_user("Administrator")
 
 	def tearDown(self):
