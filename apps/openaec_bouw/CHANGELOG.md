@@ -4,6 +4,33 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.11 (10 december 2026): uren en weekstaat
+
+Stap 6 van wat nog kwam.
+
+- **Weekstaat**: één week van één medewerker, per regel een project en een activiteit met de uren van maandag tot en
+  met zondag. Ernaast wat het rooster van het arbeidscontract vraagt, het goedgekeurde verlof en de vrije dagen; het
+  verschil laat zien of de week klopt.
+- **Indienen en beoordelen**: de medewerker dient in, de leidinggevende (zonder leidinggevende personeelszaken) keurt
+  goed of af met een reden. Goedkeuren zet de uren in een ingediende urenstaat van ERPNext: de projectkosten, de
+  projectbewaking en de opbouw van verlof per gewerkt uur rekenen daar al mee. Heropenen annuleert die urenstaat,
+  zolang er niets van gefactureerd is. Een medewerker ziet zijn eigen weken en die van wie aan hem rapporteert.
+- **Doorbelasten**: een regel met het vinkje gaat als factureerbaar uur de urenstaat in, tegen het tarief van de
+  activiteit. Op het project staat wat er open staat; **Uren doorbelasten** zet het op een conceptfactuur, één regel
+  per activiteit.
+- **Kilometers en onkosten** staan op de week en gaan mee met indienen, goedkeuren en afkeuren. Ze komen uit de
+  Kilometerregistratie en de Onkosten; op een site die de kilometers in de reisaanvraag van de maand boekt (instelling
+  `km-via-reisaanvraag`) uit die ritten, en declaraties van Frappe HR tellen mee. Een rit zonder bedrag rekent het
+  zelf uit met het tarief van de instelling `km-tarief`; een retour telt dubbel.
+- **Klaarzetten**: per bedrijf *Niet automatisch*, *Elke week* of *Alleen als ingepland* (Bedrijfsinstellingen →
+  Werktijden en planning), per medewerker af te wijken (`xyz_weekstaat`). Bij *Elke week* krijgt een nuluren- of
+  oproepcontract alleen een week als hij is ingepland: een planitem van het scherm van Z, een dienst van Frappe HR of
+  een toegewezen taak met een datum in die week. De week begint met de regels uit de planning, anders met die van de
+  vorige week. De planner doet het elke dag; **Weken klaarzetten** op de lijst doet het met de hand.
+- **Herinnering** op maandag aan wie over de week ervoor niets indiende, alleen in een bedrijf dat de weekstaat
+  gebruikt.
+- Het demonstratiebedrijf: `demo_uren.maak`.
+
 ## 0.14.10 (10 december 2026): projectbewaking en onderaanneming
 
 Stap 5 van wat nog kwam.

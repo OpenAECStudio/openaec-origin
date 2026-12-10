@@ -8,6 +8,14 @@ frappe.ui.form.on("Project", {
 		frm.add_custom_button(__("Nieuwe stand projectbewaking"), () =>
 			frappe.call({ method: "openaec_bouw.projectbewaking.nieuw", args: { project: frm.doc.name }, freeze: true }).then((r) => frappe.set_route("Form", "Projectbewaking", r.message)),
 		);
+		// Uren doorbelasten: de goedgekeurde, factureerbare uren van het project op een conceptfactuur.
+		frappe.call({ method: "openaec_bouw.uren.door_te_belasten", args: { project: frm.doc.name } }).then((r) => {
+			const open = (r.message || [])[0];
+			if (!open || !open.uren) return;
+			frm.add_custom_button(__("Uren doorbelasten ({0} uur)", [format_number(open.uren, null, 2)]), () =>
+				frappe.call({ method: "openaec_bouw.uren.factuur", args: { project: frm.doc.name }, freeze: true }).then((f) => frappe.set_route("Form", "Sales Invoice", f.message)),
+			);
+		});
 		const groep = __("Klantenportaal");
 		frm.add_custom_button(__("Zien als de klant"), () => window.open(`/portaal/p/${encodeURIComponent(frm.doc.name)}`), groep);
 		frm.add_custom_button(

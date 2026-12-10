@@ -1,6 +1,8 @@
-# import frappe
 from frappe.model.document import Document
+
+from openaec_bouw import uren
 
 
 class Kilometerregistratie(Document):
-	pass
+	def validate(self):
+		uren.reken_rit(self)

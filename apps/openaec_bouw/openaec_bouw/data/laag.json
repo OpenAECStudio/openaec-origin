@@ -452,6 +452,18 @@
    }
   ]
  },
+ "uren": {
+  "Employee": [
+   {
+    "description": "Leeg: zoals het bedrijf het heeft ingesteld. Alleen als ingepland is voor oproepkrachten.",
+    "fieldname": "xyz_weekstaat",
+    "fieldtype": "Select",
+    "insert_after": "xyz_cao",
+    "label": "Weekstaat klaarzetten",
+    "options": "\nNiet automatisch\nElke week\nAlleen als ingepland"
+   }
+  ]
+ },
  "vastgoed": {
   "Location": [
    {

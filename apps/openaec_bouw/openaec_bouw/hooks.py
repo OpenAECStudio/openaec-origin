@@ -26,8 +26,8 @@ add_to_apps_screen = [
 # kolom erbij ("Row size too large"), en de stappen daarna zetten er velden op.
 # Daarna Frappe HR afmaken als de installatie daarop gestrand was (`maak_hr_af`): het profiel zet records die de velden
 # van Frappe HR nodig hebben. Bij een migratie loopt `neem_z_over` al eerder, als patch, vóór de fixtures.
-after_install = ["openaec_bouw.patches.y_naar_het_model.execute", "openaec_bouw.bedrijfsinstellingen.neem_z_over", "openaec_bouw.personeel.maak_hr_af", "openaec_bouw.laag.na_migratie", "openaec_bouw.z_naar_model.na_migratie", "openaec_bouw.boekhouding.na_migratie", "openaec_bouw.onderaanneming.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_installatie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.keuringen.na_migratie", "openaec_bouw.voorraad.na_migratie", "openaec_bouw.intranet.na_migratie", "openaec_bouw.scherm_y.na_migratie"]
-after_migrate = ["openaec_bouw.bedrijfsinstellingen.neem_z_over", "openaec_bouw.personeel.maak_hr_af", "openaec_bouw.laag.na_migratie", "openaec_bouw.z_naar_model.na_migratie", "openaec_bouw.boekhouding.na_migratie", "openaec_bouw.onderaanneming.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_migratie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.keuringen.na_migratie", "openaec_bouw.voorraad.na_migratie", "openaec_bouw.intranet.na_migratie", "openaec_bouw.scherm_y.na_migratie"]
+after_install = ["openaec_bouw.patches.y_naar_het_model.execute", "openaec_bouw.bedrijfsinstellingen.neem_z_over", "openaec_bouw.personeel.maak_hr_af", "openaec_bouw.laag.na_migratie", "openaec_bouw.z_naar_model.na_migratie", "openaec_bouw.boekhouding.na_migratie", "openaec_bouw.onderaanneming.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_installatie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.uren.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.keuringen.na_migratie", "openaec_bouw.voorraad.na_migratie", "openaec_bouw.intranet.na_migratie", "openaec_bouw.scherm_y.na_migratie"]
+after_migrate = ["openaec_bouw.bedrijfsinstellingen.neem_z_over", "openaec_bouw.personeel.maak_hr_af", "openaec_bouw.laag.na_migratie", "openaec_bouw.z_naar_model.na_migratie", "openaec_bouw.boekhouding.na_migratie", "openaec_bouw.onderaanneming.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_migratie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.uren.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.keuringen.na_migratie", "openaec_bouw.voorraad.na_migratie", "openaec_bouw.intranet.na_migratie", "openaec_bouw.scherm_y.na_migratie"]
 
 # Op het bedrijf: de auditfile downloaden en het Nederlandse rekeningschema zetten.
 doctype_js = {
@@ -60,13 +60,14 @@ doc_events = {
 		"on_cancel": "openaec_bouw.personeel.aanvraag_geannuleerd",
 	},
 	"Purchase Invoice": {"validate": ["openaec_bouw.sepa.vul_g_bedrag", "openaec_bouw.onderaanneming.inkoopfactuur"]},
-	"Sales Invoice": {"validate": ["openaec_bouw.sepa.controleer_g_verkoop", "openaec_bouw.scherm_y.referentie_van_het_project"]},
+	"Sales Invoice": {"validate": ["openaec_bouw.sepa.controleer_g_verkoop", "openaec_bouw.scherm_y.referentie_van_het_project"], "on_trash": "openaec_bouw.uren.factuur_weg", "on_cancel": "openaec_bouw.uren.factuur_weg"},
 	"Task": {"on_update": ["openaec_bouw.vergunningen.taak_bijgewerkt", "openaec_bouw.vergaderingen.taak_bijgewerkt", "openaec_bouw.borging.taak_bijgewerkt", "openaec_bouw.veiligheid.taak_bijgewerkt"]},
 }
 
 # Het berichtenarchief van het scherm van Y: alleen afzender en ontvanger (zie chatberichten.py).
-permission_query_conditions = {"Chatbericht": "openaec_bouw.chatberichten.query"}
-has_permission = {"Chatbericht": "openaec_bouw.chatberichten.has_permission"}
+# De weekstaat: de eigen weken en die van wie aan je rapporteert; personeelszaken en projectleiding zien alles.
+permission_query_conditions = {"Chatbericht": "openaec_bouw.chatberichten.query", "Weekstaat": "openaec_bouw.uren.query"}
+has_permission = {"Chatbericht": "openaec_bouw.chatberichten.has_permission", "Weekstaat": "openaec_bouw.uren.has_permission"}
 
 # Bij een project: de vergunningen en de vergaderverslagen onder de verbindingen.
 override_doctype_dashboards = {"Project": ["openaec_bouw.vergunningen.project_dashboard", "openaec_bouw.vergaderingen.project_dashboard", "openaec_bouw.borging.project_dashboard", "openaec_bouw.veiligheid.project_dashboard", "openaec_bouw.projectbewaking.project_dashboard"]}
@@ -76,7 +77,7 @@ override_doctype_class = {"Leave Application": "openaec_bouw.verlofaanvraag.Verl
 
 # Opbouw aan het eind van de maand, verval, contracten en cao-periodes bijwerken, kalenders een jaar vooruit; de
 # meldingen over de termijnen van vergunningen.
-scheduler_events = {"daily": ["openaec_bouw.personeel.dagelijks", "openaec_bouw.vergunningen.dagelijks", "openaec_bouw.borging.dagelijks", "openaec_bouw.veiligheid.dagelijks", "openaec_bouw.keuringen.dagelijks", "openaec_bouw.onderaanneming.dagelijks"]}
+scheduler_events = {"daily": ["openaec_bouw.personeel.dagelijks", "openaec_bouw.vergunningen.dagelijks", "openaec_bouw.borging.dagelijks", "openaec_bouw.veiligheid.dagelijks", "openaec_bouw.keuringen.dagelijks", "openaec_bouw.onderaanneming.dagelijks", "openaec_bouw.uren.dagelijks"]}
 
 # Kwaliteitsborging: /borging/<sleutel> is het plan voor de kwaliteitsborger (lezen en beoordelen, de sleutel verloopt);
 # /herstel/<sleutel> is één afwijking voor de onderaannemer, die het herstel meldt (eenmalig).

@@ -1,0 +1,142 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 17:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 17:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Weekstaat Regel",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": [],
+ "field_order": [
+  "project",
+  "activiteit",
+  "ma",
+  "di",
+  "wo",
+  "do",
+  "vr",
+  "za",
+  "zo",
+  "totaal",
+  "sectie_meer",
+  "taak",
+  "doorbelasten",
+  "kolom_meer",
+  "omschrijving"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Leeg: uren die niet bij een project horen, zoals overleg of opleiding."
+  },
+  {
+   "fieldname": "activiteit",
+   "fieldtype": "Link",
+   "label": "Activiteit",
+   "options": "Activity Type",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "ma",
+   "fieldtype": "Float",
+   "label": "Ma",
+   "in_list_view": 1,
+   "columns": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "di",
+   "fieldtype": "Float",
+   "label": "Di",
+   "in_list_view": 1,
+   "columns": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "wo",
+   "fieldtype": "Float",
+   "label": "Wo",
+   "in_list_view": 1,
+   "columns": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "do",
+   "fieldtype": "Float",
+   "label": "Do",
+   "in_list_view": 1,
+   "columns": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "vr",
+   "fieldtype": "Float",
+   "label": "Vr",
+   "in_list_view": 1,
+   "columns": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "za",
+   "fieldtype": "Float",
+   "label": "Za",
+   "in_list_view": 1,
+   "columns": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "zo",
+   "fieldtype": "Float",
+   "label": "Zo",
+   "in_list_view": 1,
+   "columns": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "totaal",
+   "fieldtype": "Float",
+   "label": "Totaal",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_meer",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "taak",
+   "fieldtype": "Link",
+   "label": "Taak",
+   "options": "Task"
+  },
+  {
+   "fieldname": "doorbelasten",
+   "fieldtype": "Check",
+   "label": "Doorbelasten",
+   "description": "Aan: deze uren gaan naar de klant, tegen het tarief van de activiteit."
+  },
+  {
+   "fieldname": "kolom_meer",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "omschrijving",
+   "fieldtype": "Small Text",
+   "label": "Omschrijving"
+  }
+ ]
+}
