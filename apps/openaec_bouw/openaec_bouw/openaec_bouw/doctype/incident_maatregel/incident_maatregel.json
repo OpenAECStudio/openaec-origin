@@ -1,0 +1,65 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Incident Maatregel",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": [],
+ "field_order": [
+  "omschrijving",
+  "wie",
+  "uiterlijk",
+  "gereed",
+  "taak"
+ ],
+ "fields": [
+  {
+   "fieldname": "omschrijving",
+   "fieldtype": "Small Text",
+   "label": "Maatregel",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "wie",
+   "fieldtype": "Link",
+   "label": "Wie",
+   "options": "User",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "uiterlijk",
+   "fieldtype": "Date",
+   "label": "Uiterlijk",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "gereed",
+   "fieldtype": "Check",
+   "label": "Gereed",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "taak",
+   "fieldtype": "Link",
+   "label": "Taak",
+   "options": "Task",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ]
+}

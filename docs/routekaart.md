@@ -104,7 +104,7 @@ gebouwd tot waar het zonder die partij kan, en zegt in het scherm wat er nog ont
 | Stap | Onderdelen | Stand |
 |---|---|---|
 | 1 | **Codes en etiketten**: QR op magazijn, installatie en ruimte, stickers afdrukken | klaar (0.14.5) |
-| 2 | **Kwaliteit en veiligheid**: werkplekinspecties, incidenten, certificaten van mensen | |
+| 2 | **Kwaliteit en veiligheid**: werkplekinspecties, incidenten, certificaten van mensen | klaar (0.14.7) |
 | 3 | **Keuringen en inspecties** op installaties, met vervaldatum | |
 | 4 | **Handboek** op het intranet | |
 | 5 | **Projectbewaking** en **Onderaanneming** (Wka, mandagenregister) | |

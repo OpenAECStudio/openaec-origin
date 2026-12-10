@@ -139,3 +139,15 @@ def invulplekken(tekst: str) -> list[str]:
 def ontbreekt() -> list[str]:
 	bekend = vertaald()
 	return [t for t in teksten() if t not in bekend]
+
+
+def schrijf(nieuw: dict[str, str] | None = None) -> int:
+	"""Schrijf `en.csv` opnieuw: wat er stond plus `nieuw`, zonder wat niet meer in de app staat, op volgorde."""
+	bekend = {**vertaald(), **(nieuw or {})}
+	rijen = [(t, bekend[t]) for t in teksten() if t in bekend]
+	CSV.parent.mkdir(exist_ok=True)
+	with CSV.open("w", encoding="utf-8", newline="") as f:
+		schrijver = csv.writer(f, quoting=csv.QUOTE_ALL, lineterminator="\n")
+		for bron, engels in rijen:
+			schrijver.writerow([bron, engels, ""])
+	return len(rijen)

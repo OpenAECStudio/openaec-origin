@@ -4,6 +4,22 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.7 (10 december 2026): kwaliteit en veiligheid
+
+Stap 2 van wat nog kwam (`docs/routekaart.md`). Een nieuwe module, standaard aan; een bedrijf in een groep kan haar
+voor zichzelf uitzetten en legt dan niets vast.
+
+- **Werkplekinspectie.** Een ronde langs elf vaste punten, elk met een oordeel. Wat niet in orde is, wordt een taak in
+  het project. Afronden kan pas als elk punt een oordeel heeft.
+- **Incident.** Ongeval met of zonder verzuim, bijna-ongeval, gevaarlijke situatie, milieu of schade. Iedere
+  medewerker mag melden; de maatregelen worden taken, en een taak die klaar is zet de maatregel op gereed. Bij een
+  ernstig ongeval herinnert het formulier aan de melding bij de Arbeidsinspectie.
+- **Certificaat.** Wat iemand mag (VCA, BHV, heftruck en tien andere soorten als stamgegevens), met de einddatum uit
+  de soort. De status schuift elke dag mee; HR en de medewerker krijgen 60, 30 en 7 dagen vooraf en op de dag zelf een
+  melding. `veiligheid.mag_werken(medewerker, soort)` zegt of iemand het certificaat nu heeft.
+- In het menu Bouwbedrijf onder Veiligheid, en bij het project onder de verbindingen.
+- Het demonstratiebedrijf: `demo_veiligheid.maak`.
+
 ## 0.14.6 (10 december 2026): de app volgt de taal van ERPNext
 
 De app is in het Nederlands geschreven en was alleen in het Nederlands te lezen. Staat ERPNext (of de gebruiker) op

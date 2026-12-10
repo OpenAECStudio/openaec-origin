@@ -1,0 +1,160 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Certificaat",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:CERT-{#####}",
+ "title_field": "medewerker_naam",
+ "show_title_field_in_link": 1,
+ "search_fields": "medewerker_naam,soort",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "medewerker",
+  "medewerker_naam",
+  "bedrijf",
+  "soort",
+  "nummer",
+  "kolom_datum",
+  "afgegeven_op",
+  "geldig_tot",
+  "status",
+  "bestand",
+  "sectie_opmerking",
+  "opmerking"
+ ],
+ "fields": [
+  {
+   "fieldname": "medewerker",
+   "fieldtype": "Link",
+   "label": "Medewerker",
+   "options": "Employee",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "medewerker_naam",
+   "fieldtype": "Data",
+   "label": "Naam",
+   "fetch_from": "medewerker.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "fetch_from": "medewerker.company",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Link",
+   "label": "Certificaat",
+   "options": "Certificaatsoort",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "nummer",
+   "fieldtype": "Data",
+   "label": "Nummer"
+  },
+  {
+   "fieldname": "kolom_datum",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "afgegeven_op",
+   "fieldtype": "Date",
+   "label": "Afgegeven op"
+  },
+  {
+   "fieldname": "geldig_tot",
+   "fieldtype": "Date",
+   "label": "Geldig tot",
+   "in_list_view": 1,
+   "description": "Leeg: volgt uit de afgifte en de soort. Een certificaat zonder einddatum verloopt niet."
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Geldig\nVerloopt binnenkort\nVerlopen",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bestand",
+   "fieldtype": "Attach",
+   "label": "Bestand",
+   "description": "Een scan of foto van het certificaat."
+  },
+  {
+   "fieldname": "sectie_opmerking",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "opmerking",
+   "fieldtype": "Small Text",
+   "label": "Opmerking"
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Incident",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:INC-{#####}",
+ "title_field": "titel",
+ "show_title_field_in_link": 1,
+ "search_fields": "titel,project,soort",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "if_owner": 1
+  }
+ ],
+ "field_order": [
+  "titel",
+  "soort",
+  "ernst",
+  "status",
+  "kolom_waar",
+  "datum",
+  "project",
+  "bedrijf",
+  "plek",
+  "sectie_wat",
+  "omschrijving",
+  "direct_gedaan",
+  "kolom_wie",
+  "betrokkene",
+  "gemeld_door",
+  "verzuim_dagen",
+  "arbeidsinspectie",
+  "sectie_onderzoek",
+  "oorzaak",
+  "maatregelen"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Wat is er gebeurd (kort)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Select",
+   "label": "Soort",
+   "options": "Ongeval met verzuim\nOngeval zonder verzuim\nBijna-ongeval\nGevaarlijke situatie\nMilieu\nSchade",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "ernst",
+   "fieldtype": "Select",
+   "label": "Ernst",
+   "options": "Laag\nMidden\nHoog",
+   "default": "Laag",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Gemeld\nIn onderzoek\nAfgehandeld",
+   "default": "Gemeld",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_waar",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "datum",
+   "fieldtype": "Datetime",
+   "label": "Wanneer",
+   "reqd": 1,
+   "default": "Now",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "plek",
+   "fieldtype": "Data",
+   "label": "Waar"
+  },
+  {
+   "fieldname": "sectie_wat",
+   "fieldtype": "Section Break",
+   "label": "Wat is er gebeurd"
+  },
+  {
+   "fieldname": "omschrijving",
+   "fieldtype": "Text",
+   "label": "Omschrijving",
+   "reqd": 1
+  },
+  {
+   "fieldname": "direct_gedaan",
+   "fieldtype": "Small Text",
+   "label": "Wat is er direct gedaan"
+  },
+  {
+   "fieldname": "kolom_wie",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "betrokkene",
+   "fieldtype": "Link",
+   "label": "Betrokken medewerker",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "gemeld_door",
+   "fieldtype": "Link",
+   "label": "Gemeld door",
+   "options": "User"
+  },
+  {
+   "fieldname": "verzuim_dagen",
+   "fieldtype": "Int",
+   "label": "Dagen verzuim",
+   "depends_on": "eval:doc.soort=='Ongeval met verzuim'"
+  },
+  {
+   "fieldname": "arbeidsinspectie",
+   "fieldtype": "Check",
+   "label": "Gemeld bij de Arbeidsinspectie",
+   "description": "Een ongeval met ziekenhuisopname, blijvend letsel of dodelijke afloop meld je direct bij de Nederlandse Arbeidsinspectie."
+  },
+  {
+   "fieldname": "sectie_onderzoek",
+   "fieldtype": "Section Break",
+   "label": "Onderzoek en maatregelen"
+  },
+  {
+   "fieldname": "oorzaak",
+   "fieldtype": "Small Text",
+   "label": "Oorzaak"
+  },
+  {
+   "fieldname": "maatregelen",
+   "fieldtype": "Table",
+   "label": "Maatregelen",
+   "options": "Incident Maatregel"
+  }
+ ]
+}

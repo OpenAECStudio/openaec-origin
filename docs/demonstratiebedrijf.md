@@ -79,6 +79,7 @@ banktransacties tegen de facturen. Pas dan zijn de jaarrekeningen, de grafieken 
     bench --site <site> execute openaec_bouw.demo.stand
     bench --site <site> execute openaec_bouw.demo_magazijn.maak
     bench --site <site> execute openaec_bouw.demo_mogelijkheden.maak
+    bench --site <site> execute openaec_bouw.demo_veiligheid.maak
 
 De eerste maakt wat er nog niet is; de tweede geeft per bedrijf en per jaar de omzet, de inkoop, de lonen en het
 resultaat uit de concepten. Een startgetal (`zaad`) bepaalt de gegevens; hetzelfde getal geeft hetzelfde bedrijf.

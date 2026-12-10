@@ -59,7 +59,7 @@ doc_events = {
 	},
 	"Purchase Invoice": {"validate": "openaec_bouw.sepa.vul_g_bedrag"},
 	"Sales Invoice": {"validate": ["openaec_bouw.sepa.controleer_g_verkoop", "openaec_bouw.scherm_y.referentie_van_het_project"]},
-	"Task": {"on_update": ["openaec_bouw.vergunningen.taak_bijgewerkt", "openaec_bouw.vergaderingen.taak_bijgewerkt", "openaec_bouw.borging.taak_bijgewerkt"]},
+	"Task": {"on_update": ["openaec_bouw.vergunningen.taak_bijgewerkt", "openaec_bouw.vergaderingen.taak_bijgewerkt", "openaec_bouw.borging.taak_bijgewerkt", "openaec_bouw.veiligheid.taak_bijgewerkt"]},
 }
 
 # Het berichtenarchief van het scherm van Y: alleen afzender en ontvanger (zie chatberichten.py).
@@ -67,14 +67,14 @@ permission_query_conditions = {"Chatbericht": "openaec_bouw.chatberichten.query"
 has_permission = {"Chatbericht": "openaec_bouw.chatberichten.has_permission"}
 
 # Bij een project: de vergunningen en de vergaderverslagen onder de verbindingen.
-override_doctype_dashboards = {"Project": ["openaec_bouw.vergunningen.project_dashboard", "openaec_bouw.vergaderingen.project_dashboard", "openaec_bouw.borging.project_dashboard"]}
+override_doctype_dashboards = {"Project": ["openaec_bouw.vergunningen.project_dashboard", "openaec_bouw.vergaderingen.project_dashboard", "openaec_bouw.borging.project_dashboard", "openaec_bouw.veiligheid.project_dashboard"]}
 
 # Verlof in uren: de verlofaanvraag slaat voor die soorten de controles in dagen over.
 override_doctype_class = {"Leave Application": "openaec_bouw.verlofaanvraag.Verlofaanvraag"}
 
 # Opbouw aan het eind van de maand, verval, contracten en cao-periodes bijwerken, kalenders een jaar vooruit; de
 # meldingen over de termijnen van vergunningen.
-scheduler_events = {"daily": ["openaec_bouw.personeel.dagelijks", "openaec_bouw.vergunningen.dagelijks", "openaec_bouw.borging.dagelijks"]}
+scheduler_events = {"daily": ["openaec_bouw.personeel.dagelijks", "openaec_bouw.vergunningen.dagelijks", "openaec_bouw.borging.dagelijks", "openaec_bouw.veiligheid.dagelijks"]}
 
 # Kwaliteitsborging: /borging/<sleutel> is het plan voor de kwaliteitsborger (lezen en beoordelen, de sleutel verloopt);
 # /herstel/<sleutel> is één afwijking voor de onderaannemer, die het herstel meldt (eenmalig).

@@ -1,0 +1,126 @@
+{
+ "id": "veiligheid",
+ "titel": "Kwaliteit en veiligheid",
+ "omschrijving": "Werkplekinspecties langs vaste punten met taken voor wat niet in orde is, incidenten en bijna-ongevallen met onderzoek en maatregelen, en de certificaten van mensen (VCA, BHV, heftruck) met een melding voordat ze verlopen. Zet de soorten certificaten als stamgegevens.",
+ "standaard": true,
+ "versie": 1,
+ "records": [
+  {
+   "doctype": "Certificaatsoort",
+   "naam": "VCA Basis",
+   "velden": {
+    "soortnaam": "VCA Basis",
+    "geldig_jaren": 10,
+    "omschrijving": "Basisveiligheid voor uitvoerenden."
+   }
+  },
+  {
+   "doctype": "Certificaatsoort",
+   "naam": "VCA VOL",
+   "velden": {
+    "soortnaam": "VCA VOL",
+    "geldig_jaren": 10,
+    "omschrijving": "Veiligheid voor operationeel leidinggevenden."
+   }
+  },
+  {
+   "doctype": "Certificaatsoort",
+   "naam": "VIL-VCU",
+   "velden": {
+    "soortnaam": "VIL-VCU",
+    "geldig_jaren": 10,
+    "omschrijving": "Veiligheid voor intercedenten en leidinggevenden van uitzendbureaus."
+   }
+  },
+  {
+   "doctype": "Certificaatsoort",
+   "naam": "BHV",
+   "velden": {
+    "soortnaam": "BHV",
+    "geldig_jaren": 1,
+    "omschrijving": "Bedrijfshulpverlener; elk jaar herhalen."
+   }
+  },
+  {
+   "doctype": "Certificaatsoort",
+   "naam": "EHBO",
+   "velden": {
+    "soortnaam": "EHBO",
+    "geldig_jaren": 2,
+    "omschrijving": "Eerste hulp."
+   }
+  },
+  {
+   "doctype": "Certificaatsoort",
+   "naam": "Heftruck",
+   "velden": {
+    "soortnaam": "Heftruck",
+    "geldig_jaren": 5,
+    "omschrijving": "Veilig werken met de heftruck."
+   }
+  },
+  {
+   "doctype": "Certificaatsoort",
+   "naam": "Hoogwerker",
+   "velden": {
+    "soortnaam": "Hoogwerker",
+    "geldig_jaren": 5,
+    "omschrijving": "Veilig werken met de hoogwerker."
+   }
+  },
+  {
+   "doctype": "Certificaatsoort",
+   "naam": "Verreiker",
+   "velden": {
+    "soortnaam": "Verreiker",
+    "geldig_jaren": 5,
+    "omschrijving": "Veilig werken met de verreiker, ook met hijsfunctie."
+   }
+  },
+  {
+   "doctype": "Certificaatsoort",
+   "naam": "Steigerbouw",
+   "velden": {
+    "soortnaam": "Steigerbouw",
+    "geldig_jaren": 5,
+    "omschrijving": "Steigers monteren en demonteren."
+   }
+  },
+  {
+   "doctype": "Certificaatsoort",
+   "naam": "Hijsen en aanslaan",
+   "velden": {
+    "soortnaam": "Hijsen en aanslaan",
+    "geldig_jaren": 5,
+    "omschrijving": "Lasten aanslaan en de kraan begeleiden."
+   }
+  },
+  {
+   "doctype": "Certificaatsoort",
+   "naam": "NEN 3140 VP",
+   "velden": {
+    "soortnaam": "NEN 3140 VP",
+    "geldig_jaren": 3,
+    "omschrijving": "Voldoende onderricht persoon voor werk aan laagspanning."
+   }
+  },
+  {
+   "doctype": "Certificaatsoort",
+   "naam": "Asbestherkenning",
+   "velden": {
+    "soortnaam": "Asbestherkenning",
+    "geldig_jaren": 3,
+    "omschrijving": "Asbest herkennen en weten wat je dan doet."
+   }
+  },
+  {
+   "doctype": "Certificaatsoort",
+   "naam": "Code 95",
+   "velden": {
+    "soortnaam": "Code 95",
+    "geldig_jaren": 5,
+    "omschrijving": "Vakbekwaamheid voor beroepschauffeurs."
+   }
+  }
+ ]
+}
