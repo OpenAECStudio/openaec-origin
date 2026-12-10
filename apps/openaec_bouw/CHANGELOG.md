@@ -4,6 +4,25 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.4 (10 december 2026): mogelijkheden per bedrijf
+
+Een omgeving is vaak een groep: een holding met dochters. Tot nu toe stond alles voor alle bedrijven tegelijk aan of
+uit; alleen het magazijn had een vinkje per bedrijf.
+
+- **Per bedrijf aan of uit.** Het scherm Mogelijkheden heeft een keuze voor het bedrijf. Bij een bedrijf zet een
+  beheerder elk onderdeel uit dat het niet gebruikt, ook wat altijd aan staat; wat eronder hangt, volgt. Een holding
+  houdt zo een paar onderdelen over. Er gaat niets weg: stamgegevens zijn van de hele omgeving.
+- **De groep ziet het verschil.** Bij Hele groep staat bij een onderdeel dat niet overal aan staat bij welke bedrijven
+  het aan staat. Een module voor de hele omgeving aan- of uitzetten doe je daar.
+- `mogelijkheden.staat_aan(pad, bedrijf)` en `overzicht(bedrijf)` geven de stand bij één bedrijf; de keuze staat in de
+  Bedrijfsinstellingen (`mogelijkheden_uit`).
+- **Het menu volgt het bedrijf.** Het menu en het overzicht Bouwbedrijf tonen alleen wat het bedrijf van de gebruiker
+  aan heeft (zijn standaardbedrijf in de Sessie-standaarden). De boom zegt per onderdeel welke menuregels erbij horen
+  (`menu`). Alleen het menu: de rechten blijven zoals ze zijn, en de menu's van ERPNext zelf veranderen niet.
+- **Verkoop en Inkoop** staan als onderdeel in de boom, zodat een holding ze uit kan zetten.
+- **Het demonstratiebedrijf** laat het zien: elk van de zeven bedrijven gebruikt zijn eigen deel
+  (`demo_mogelijkheden.maak`).
+
 ## 0.14.3 (10 december 2026): migreren op een omgeving met Y en Z
 
 De eerste echte omgeving met Y en Z strandde bij `migrate` op twee punten die de proefinstallatie niet liet zien.

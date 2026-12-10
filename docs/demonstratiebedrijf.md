@@ -78,10 +78,14 @@ banktransacties tegen de facturen. Pas dan zijn de jaarrekeningen, de grafieken 
     bench --site <site> execute openaec_bouw.demo.maak
     bench --site <site> execute openaec_bouw.demo.stand
     bench --site <site> execute openaec_bouw.demo_magazijn.maak
+    bench --site <site> execute openaec_bouw.demo_mogelijkheden.maak
 
 De eerste maakt wat er nog niet is; de tweede geeft per bedrijf en per jaar de omzet, de inkoop, de lonen en het
 resultaat uit de concepten. Een startgetal (`zaad`) bepaalt de gegevens; hetzelfde getal geeft hetzelfde bedrijf.
 
+
+De vierde zet per bedrijf uit wat het niet gebruikt (de holding geen projecten, het adviesbureau geen bouwplaats): in
+het scherm Mogelijkheden kies je het bedrijf, en het menu Bouwbedrijf volgt het bedrijf van de gebruiker.
 
 De derde zet de module Voorraad en magazijn aan en maakt het magazijn van de aannemer, ook als concept. Voorraad die als
 concept staat, ligt er nog niet: het werkscherm en de scanner tonen dan lege magazijnen. Met

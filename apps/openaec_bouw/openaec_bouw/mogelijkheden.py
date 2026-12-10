@@ -10,7 +10,16 @@ ouder.
 - `gepland`: is er nog niet; de waarde is de versie of de stap uit de routekaart, of leeg.
 
 Daarnaast `per_bedrijf` (een vinkje in de Bedrijfsinstellingen: het onderdeel geldt alleen voor bedrijven die het aan
-hebben) en `open` (waar het onderdeel te vinden is).
+hebben) en `open` (waar het onderdeel te vinden is), en `menu` (de doctypes, pagina's en rapporten in het menu en het overzicht
+Bouwbedrijf die bij het onderdeel horen).
+
+**Per bedrijf.** Een omgeving is vaak een groep: een holding met dochters, en niet elk bedrijf gebruikt alles. Wat op
+de omgeving aan staat, kan een bedrijf voor zichzelf uitzetten (`zet_bij_bedrijf`); dat staat als pad in de
+Bedrijfsinstellingen (`mogelijkheden_uit`). Een onderdeel met `per_bedrijf` werkt andersom: uit tot het bedrijf het
+aanzet. Wat bij een bedrijf uit staat, is daar met alles eronder uit. Er gaat niets weg: stamgegevens zijn van de hele
+omgeving. `overzicht(bedrijf)` en `staat_aan(pad, bedrijf)` geven de stand bij één bedrijf.
+Het menu en het overzicht Bouwbedrijf volgen het bedrijf van de gebruiker (`boot`, `werkruimte`): wat dat bedrijf uit
+heeft staan, staat er niet in. Dat is alleen het menu; de rechten blijven zoals ze zijn.
 
 Het scherm staat op `/desk/mogelijkheden`. Een nieuw onderdeel van de app hoort hier een regel te krijgen; de test
 bewaakt dat elke module in de boom hangt.
@@ -28,6 +37,8 @@ BESTAND = Path(__file__).parent / "mogelijkheden.json"
 BRONNEN = ("module", "altijd", "app", "gepland")
 # De standen van een onderdeel, van de boom naar het scherm.
 AAN, UIT, ALTIJD, ONTBREEKT, KOMT = "aan", "uit", "altijd", "ontbreekt", "komt"
+# Het veld in de Bedrijfsinstellingen met wat een bedrijf uitzette: één pad per regel.
+VELD_UIT = "mogelijkheden_uit"
 
 
 def boom() -> list[dict]:
@@ -60,31 +71,70 @@ def _stand(onderdeel: dict, ouder: str | None, gekozen: set[str], apps: set[str]
 	return AAN if onderdeel["module"] in gekozen else UIT
 
 
-def _bedrijven(veld: str) -> list[dict]:
-	"""Per bedrijf of het vinkje in de Bedrijfsinstellingen aan staat."""
-	aan = set(frappe.get_all("Bedrijfsinstellingen", filters={veld: 1}, pluck="bedrijf"))
-	return [{"naam": b, "aan": b in aan} for b in frappe.get_all("Company", pluck="name", order_by="name")]
+def uit_bij(bedrijf: str) -> set[str]:
+	"""De paden (`tak/onderdeel`) die bij dit bedrijf uit staan."""
+	return _paden(frappe.db.get_value("Bedrijfsinstellingen", bedrijf, VELD_UIT))
 
 
-def _beschrijf(onderdeel: dict, ouder: str | None, gekozen: set[str], apps: set[str], modules: dict, beheerder: bool) -> dict:
-	stand = _stand(onderdeel, ouder, gekozen, apps)
+def _paden(waarde: str | None) -> set[str]:
+	return {regel.strip() for regel in (waarde or "").splitlines() if regel.strip()}
+
+
+class _Omgeving:
+	"""Wat de stand van een onderdeel bepaalt: de modules en apps van de omgeving, en per bedrijf wat er uit staat."""
+
+	def __init__(self, bedrijf: str | None = None):
+		self.gekozen = set(profiel.ingeschakeld() or [])
+		self.apps = set(frappe.get_installed_apps())
+		self.modules = profiel.modules()
+		self.beheerder = "System Manager" in frappe.get_roles()
+		self.bedrijf = bedrijf
+		self.bedrijven = frappe.get_all("Company", pluck="name", order_by="name")
+		self.uit = {r.name: _paden(r.get(VELD_UIT)) for r in frappe.get_all("Bedrijfsinstellingen", fields=["name", VELD_UIT])}
+		self._vinkjes = {}
+
+	def vinkje(self, veld: str) -> set[str]:
+		"""De bedrijven waar dit vinkje in de Bedrijfsinstellingen aan staat."""
+		if veld not in self._vinkjes:
+			self._vinkjes[veld] = set(frappe.get_all("Bedrijfsinstellingen", filters={veld: 1}, pluck="bedrijf"))
+		return self._vinkjes[veld]
+
+	def aan_bij(self, onderdeel: dict, pad: tuple[str, ...], bedrijf: str) -> bool:
+		"""Of het bedrijf dit onderdeel zelf aan heeft; de ouder telt hier niet mee. Een onderdeel met een eigen vinkje
+		(`per_bedrijf`) gaat per bedrijf aan; al het andere staat aan tot het bedrijf het uitzet."""
+		if onderdeel.get("per_bedrijf"):
+			return bedrijf in self.vinkje(onderdeel["per_bedrijf"])
+		return "/".join(pad) not in self.uit.get(bedrijf, set())
+
+
+def _beschrijf(onderdeel: dict, pad: tuple[str, ...], ouder: str | None, ouder_bij: dict, o: _Omgeving) -> dict:
+	stand = _stand(onderdeel, ouder, o.gekozen, o.apps)
 	uit = {k: onderdeel.get(k) for k in ("id", "titel", "omschrijving", "icoon", "open") if onderdeel.get(k) is not None}
-	uit["stand"] = stand
+	uit["pad"] = "/".join(pad)
 	if "gepland" in onderdeel:
 		uit["gepland"] = onderdeel["gepland"]
 	if "app" in onderdeel:
 		uit["app"] = onderdeel["app"]
 	if "module" in onderdeel:
-		module = modules[onderdeel["module"]]
+		module = o.modules[onderdeel["module"]]
 		uit["module"] = module["id"]
-		uit["vereist"] = [a for a in module.get("vereist") or [] if a not in apps]
-		uit["schakelbaar"] = beheerder and not uit["vereist"]
-	if onderdeel.get("per_bedrijf") and stand == AAN:
-		uit["bedrijven"] = _bedrijven(onderdeel["per_bedrijf"])
+		uit["vereist"] = [a for a in module.get("vereist") or [] if a not in o.apps]
+		# De module zelf gaat voor de hele omgeving aan of uit; dat doe je in het overzicht van de groep.
+		uit["schakelbaar"] = o.beheerder and not uit["vereist"] and not o.bedrijf
+	# Per bedrijf: alleen wat op de omgeving aan staat, kan een bedrijf uitzetten. Wat bij de ouder uit staat, is uit.
+	bij = {b: ouder_bij.get(b, True) and o.aan_bij(onderdeel, pad, b) for b in o.bedrijven} if stand in (AAN, ALTIJD) else None
+	if bij is not None and o.bedrijf:
+		uit["bij_bedrijf"] = bij[o.bedrijf]
+		uit["bedrijf_schakelbaar"] = o.beheerder and ouder_bij.get(o.bedrijf, True)
+		if not bij[o.bedrijf]:
+			stand = UIT
+	elif bij is not None and (onderdeel.get("per_bedrijf") or (len(o.bedrijven) > 1 and not all(bij.values()))):
+		uit["bedrijven"] = [{"naam": b, "aan": bij[b]} for b in o.bedrijven]
+	uit["stand"] = stand
 	# Wat uit staat of ontbreekt, is nergens te openen.
 	if stand in (UIT, ONTBREEKT, KOMT):
 		uit.pop("open", None)
-	uit["onderdelen"] = [_beschrijf(o, stand, gekozen, apps, modules, beheerder) for o in onderdeel.get("onderdelen") or []]
+	uit["onderdelen"] = [_beschrijf(k, (*pad, k["id"]), stand, bij or {}, o) for k in onderdeel.get("onderdelen") or []]
 	return uit
 
 
@@ -96,15 +146,17 @@ def _tel(onderdelen: list[dict], telling: dict) -> dict:
 
 
 @frappe.whitelist()
-def overzicht() -> dict:
-	"""De boom met per onderdeel de stand op deze omgeving, voor wie in het bureaublad werkt."""
+def overzicht(bedrijf: str | None = None) -> dict:
+	"""De boom met per onderdeel de stand, voor wie in het bureaublad werkt. Zonder bedrijf: de omgeving (de groep), met
+	bij een onderdeel dat niet overal aan staat de bedrijven erbij. Met een bedrijf: wat dat bedrijf aan heeft."""
 	if not start.mag_zien():
 		frappe.throw(_("Niet toegestaan"), frappe.PermissionError)
-	beheerder = "System Manager" in frappe.get_roles()
-	gekozen, apps, modules = set(profiel.ingeschakeld() or []), set(frappe.get_installed_apps()), profiel.modules()
+	if bedrijf and not frappe.db.exists("Company", bedrijf):
+		frappe.throw(_("Bedrijf {0} bestaat niet").format(bedrijf))
+	o = _Omgeving(bedrijf or None)
 	takken = []
 	for tak in boom():
-		onderdelen = [_beschrijf(o, None, gekozen, apps, modules, beheerder) for o in tak["onderdelen"]]
+		onderdelen = [_beschrijf(k, (tak["id"], k["id"]), None, {}, o) for k in tak["onderdelen"]]
 		takken.append(
 			{
 				"id": tak["id"],
@@ -119,22 +171,139 @@ def overzicht() -> dict:
 	for tak in takken:
 		for stand, aantal in tak["telling"].items():
 			telling[stand] = telling.get(stand, 0) + aantal
-	return {"takken": takken, "telling": telling, "beheerder": beheerder}
+	return {"takken": takken, "telling": telling, "beheerder": o.beheerder, "bedrijven": o.bedrijven, "bedrijf": o.bedrijf}
 
 
-def staat_aan(pad: str) -> bool:
-	"""Of het onderdeel op dit pad (`voorraad/magazijn/scanner`) op deze omgeving te gebruiken is."""
+def _volg(pad: str):
+	"""Elk onderdeel op weg naar dit pad, met zijn eigen pad; niets als het pad niet bestaat."""
 	doel = tuple(pad.split("/"))
-	gekozen, apps = set(profiel.ingeschakeld() or []), set(frappe.get_installed_apps())
+	tak = next((t for t in boom() if t["id"] == doel[0]), None)
+	onderdelen, gevonden = (tak or {}).get("onderdelen") or [], []
+	for diepte, stap in enumerate(doel[1:], start=2):
+		onderdeel = next((k for k in onderdelen if k["id"] == stap), None)
+		if onderdeel is None:
+			return []
+		gevonden.append((doel[:diepte], onderdeel))
+		onderdelen = onderdeel.get("onderdelen") or []
+	return gevonden
+
+
+def staat_aan(pad: str, bedrijf: str | None = None) -> bool:
+	"""Of het onderdeel op dit pad (`voorraad/magazijn/scanner`) te gebruiken is: op deze omgeving, en met een bedrijf
+	erbij ook bij dat bedrijf."""
+	o, stand = _Omgeving(bedrijf), None
+	stappen = _volg(pad)
+	for eigen, onderdeel in stappen:
+		stand = _stand(onderdeel, stand, o.gekozen, o.apps)
+		if bedrijf and stand in (AAN, ALTIJD) and not o.aan_bij(onderdeel, eigen, bedrijf):
+			return False
+	return bool(stappen) and stand in (AAN, ALTIJD)
+
+
+@frappe.whitelist(methods=["POST"])
+def zet_bij_bedrijf(bedrijf: str, pad: str, aan: int | str | bool = 1) -> dict:
+	"""Zet een onderdeel bij één bedrijf aan of uit. Er gaat niets weg: het bedrijf gebruikt het onderdeel alleen niet
+	(meer). Wat op de omgeving uit staat, zet je daar eerst aan."""
+	frappe.only_for("System Manager")
+	if not frappe.db.exists("Company", bedrijf):
+		frappe.throw(_("Bedrijf {0} bestaat niet").format(bedrijf))
+	stappen = _volg(pad)
+	if not stappen:
+		frappe.throw(_("Onbekend onderdeel {0}").format(pad))
+	wil_aan = frappe.utils.cint(aan) == 1
+	o, stand = _Omgeving(bedrijf), None
+	for eigen, onderdeel in stappen:
+		stand = _stand(onderdeel, stand, o.gekozen, o.apps)
+		if eigen != stappen[-1][0] and stand in (AAN, ALTIJD) and not o.aan_bij(onderdeel, eigen, bedrijf):
+			frappe.throw(_("{0} staat bij dit bedrijf uit; zet dat eerst aan").format(onderdeel["titel"]))
+	if stand not in (AAN, ALTIJD):
+		frappe.throw(_("{0} staat op deze omgeving niet aan").format(stappen[-1][1]["titel"]))
+	from openaec_bouw import bedrijfsinstellingen
+
+	bedrijfsinstellingen.voor(bedrijf)
+	veld = stappen[-1][1].get("per_bedrijf")
+	if veld:
+		frappe.db.set_value("Bedrijfsinstellingen", bedrijf, veld, 1 if wil_aan else 0)
+	else:
+		paden = uit_bij(bedrijf)
+		paden.discard(pad) if wil_aan else paden.add(pad)
+		frappe.db.set_value("Bedrijfsinstellingen", bedrijf, VELD_UIT, "\n".join(sorted(paden)))
+	return {"bedrijf": bedrijf, "pad": pad, "aan": wil_aan}
+
+
+# --- het menu en het overzicht volgen het bedrijf ------------------------------------------------------------------
+
+# De zijbalk en de werkruimte van deze app; die van ERPNext zelf blijven zoals ze zijn.
+MENU = "Bouwbedrijf"
+
+
+def bedrijf_van_gebruiker() -> str | None:
+	"""Het bedrijf waarin de gebruiker werkt: zijn standaardbedrijf (Sessie-standaarden), anders dat van de omgeving."""
+	return frappe.defaults.get_user_default("Company")
+
+
+def verborgen_menu(bedrijf: str) -> set[str]:
+	"""Wat bij dit bedrijf niet in het menu hoort: de `menu`-regels van elk onderdeel dat het bedrijf uit heeft staan,
+	met alles eronder. Wat op de hele omgeving uit staat, telt hier niet: dat menu blijft zoals het was."""
+	o, weg = _Omgeving(bedrijf), set()
+
+	def loop(onderdelen, pad, ouder, verborgen):
+		for onderdeel in onderdelen:
+			eigen = (*pad, onderdeel["id"])
+			stand = _stand(onderdeel, ouder, o.gekozen, o.apps)
+			hier = verborgen or (stand in (AAN, ALTIJD) and not o.aan_bij(onderdeel, eigen, bedrijf))
+			if hier:
+				weg.update(onderdeel.get("menu") or [])
+			loop(onderdeel.get("onderdelen") or [], eigen, stand, hier)
+
 	for tak in boom():
-		if tak["id"] != doel[0]:
+		loop(tak["onderdelen"], (tak["id"],), None, False)
+	return weg
+
+
+def _filter_menu(regels: list[dict], weg: set[str]) -> list[dict]:
+	"""De regels zonder wat weg moet; een kopje waar niets meer onder staat, gaat mee weg."""
+	blijft = [r for r in regels if not (r.get("type") == "Link" and r.get("link_to") in weg)]
+	uit = []
+	for i, regel in enumerate(blijft):
+		if regel.get("type") == "Section Break" and not (i + 1 < len(blijft) and blijft[i + 1].get("child")):
 			continue
-		onderdelen, stand = tak["onderdelen"], None
-		for stap in doel[1:]:
-			onderdeel = next((o for o in onderdelen if o["id"] == stap), None)
-			if onderdeel is None:
-				return False
-			stand = _stand(onderdeel, stand, gekozen, apps)
-			onderdelen = onderdeel.get("onderdelen") or []
-		return stand in (AAN, ALTIJD)
-	return False
+		uit.append(regel)
+	return uit
+
+
+def boot(bootinfo) -> None:
+	"""`extend_bootinfo`: het menu Bouwbedrijf toont alleen wat het bedrijf van de gebruiker aan heeft. Een fout hier
+	mag het bureaublad niet tegenhouden."""
+	try:
+		zijbalk = (bootinfo.get("module_sidebars") or {}).get(MENU)
+		bedrijf = bedrijf_van_gebruiker()
+		if not zijbalk or not bedrijf:
+			return
+		weg = verborgen_menu(bedrijf)
+		if weg:
+			zijbalk["items"] = _filter_menu(zijbalk["items"], weg)
+	except Exception:
+		frappe.log_error(title="OpenAEC Bouw: menu per bedrijf mislukt")
+
+
+@frappe.whitelist()
+def werkruimte(page: str):
+	"""Vervangt `frappe.desk.desktop.get_desktop_page`: het overzicht Bouwbedrijf zonder de snelkoppelingen en links
+	van wat het bedrijf van de gebruiker uit heeft staan. Elke andere werkruimte gaat ongewijzigd door."""
+	from frappe.desk.desktop import get_desktop_page
+
+	uit = get_desktop_page(page)
+	try:
+		bedrijf = bedrijf_van_gebruiker()
+		if not uit or not bedrijf or frappe.parse_json(page).get("name") != MENU:
+			return uit
+		weg = verborgen_menu(bedrijf)
+		if weg:
+			uit["shortcuts"]["items"] = [s for s in uit["shortcuts"]["items"] if s.get("link_to") not in weg]
+			for kaart in uit["cards"]["items"]:
+				kaart["links"] = [k for k in kaart.get("links") or [] if k.get("link_to") not in weg]
+			uit["cards"]["items"] = [k for k in uit["cards"]["items"] if k.get("links")]
+	except Exception:
+		frappe.log_error(title="OpenAEC Bouw: overzicht per bedrijf mislukt")
+	return uit

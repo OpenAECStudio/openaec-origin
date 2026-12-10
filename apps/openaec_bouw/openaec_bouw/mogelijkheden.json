@@ -9,7 +9,7 @@
     {"id": "basis", "titel": "Basis", "omschrijving": "Groepen voor klanten, leveranciers en artikelen, eenheden en functies.", "module": "basis"},
     {"id": "rust", "titel": "Rustig menu", "omschrijving": "Wat een bouwbedrijf niet gebruikt (productie, activa, kwaliteit, support) staat niet in de navigatie.", "module": "rust"},
     {"id": "bedrijfsinstellingen", "titel": "Bedrijfsinstellingen", "omschrijving": "Per bedrijf: facturen, inkoop, projecten, tarieven, werktijden en documenten.", "altijd": true, "open": "/desk/bedrijfsinstellingen"},
-    {"id": "groep", "titel": "Groep met meerdere bedrijven", "omschrijving": "Dochters onder een holding, elk met een eigen administratie.", "altijd": true},
+    {"id": "groep", "titel": "Groep met meerdere bedrijven", "omschrijving": "Dochters onder een holding, elk met een eigen administratie. Elk bedrijf zet voor zichzelf uit wat het niet gebruikt: kies hierboven het bedrijf.", "altijd": true},
     {"id": "concern", "titel": "Concern", "omschrijving": "Onderlinge facturen en consolidatie.", "gepland": "0.16"}
    ]
   },
@@ -19,7 +19,7 @@
    "icoon": "folder-kanban",
    "omschrijving": "Van ontwerp tot oplevering: types, fasen, sjablonen, calculatie, planning en bewaking.",
    "onderdelen": [
-    {"id": "projecten", "titel": "Projecten", "omschrijving": "Projecttypes, uursoorten en projectsjablonen met fasen.", "module": "projecten"},
+    {"id": "projecten", "titel": "Projecten", "menu": ["Project", "Task", "Timesheet", "Project Template", "Project Type", "Activity Type", "Project Summary", "Daily Timesheet Summary", "Timesheet Billing Summary"], "omschrijving": "Projecttypes, uursoorten en projectsjablonen met fasen.", "module": "projecten"},
     {"id": "ontwerp", "titel": "Ontwerp en engineering", "omschrijving": "Fasen en uursoorten voor ingenieurs- en architectenbureaus.", "module": "ontwerp"},
     {"id": "uitvoering", "titel": "Uitvoering", "omschrijving": "Sjablonen en uursoorten voor de bouwplaats, de termijnstaat.", "module": "uitvoering"},
     {"id": "werkschermen", "titel": "Werkschermen voor medewerkers", "omschrijving": "Projecten, uren, agenda en post in één scherm (Y-Next).", "app": "y_next", "open": "/y-next"},
@@ -32,9 +32,9 @@
       {"id": "terugkerend", "titel": "Terugkerende taken", "omschrijving": "Taken die elke week, maand of jaar terugkomen."}
      ]
     },
-    {"id": "vergunningen", "titel": "Vergunningen", "omschrijving": "Omgevingsvergunningen, meldingen en ontheffingen per project en plek, met de beslistermijn, voorwaarden als taken en de meldingen van de Wkb.", "module": "vergunningen", "open": "/desk/vergunning"},
-    {"id": "vergaderingen", "titel": "Vergaderverslagen", "omschrijving": "Bouwvergadering, ontwerp- en werkoverleg met deelnemers en actiepunten; intern en extern, als taken in het project. Ook in het scherm van Y.", "altijd": true, "open": "/desk/vergaderverslag"},
-    {"id": "kwaliteitsborging", "titel": "Kwaliteitsborging (Wkb)", "omschrijving": "Borgingsplan, borgingsmomenten met bewijs, afwijkingen, de dossiers voor het bevoegd gezag en de consument, een leeslink voor de borger en de stand in het IFCX-model.", "module": "kwaliteitsborging", "open": "/desk/borgingsplan"},
+    {"id": "vergunningen", "titel": "Vergunningen", "menu": ["Vergunning"], "omschrijving": "Omgevingsvergunningen, meldingen en ontheffingen per project en plek, met de beslistermijn, voorwaarden als taken en de meldingen van de Wkb.", "module": "vergunningen", "open": "/desk/vergunning"},
+    {"id": "vergaderingen", "titel": "Vergaderverslagen", "menu": ["Vergaderverslag"], "omschrijving": "Bouwvergadering, ontwerp- en werkoverleg met deelnemers en actiepunten; intern en extern, als taken in het project. Ook in het scherm van Y.", "altijd": true, "open": "/desk/vergaderverslag"},
+    {"id": "kwaliteitsborging", "titel": "Kwaliteitsborging (Wkb)", "menu": ["Borgingsplan"], "omschrijving": "Borgingsplan, borgingsmomenten met bewijs, afwijkingen, de dossiers voor het bevoegd gezag en de consument, een leeslink voor de borger en de stand in het IFCX-model.", "module": "kwaliteitsborging", "open": "/desk/borgingsplan"},
     {"id": "onderhanden-werk", "titel": "Onderhanden werk", "omschrijving": "De stand van het onderhanden werk per periode als document.", "altijd": true, "open": "/desk/onderhanden-werk"},
     {"id": "onderaanneming", "titel": "Onderaanneming", "omschrijving": "Wet ketenaansprakelijkheid: verklaring betalingsgedrag, mandagenregister, inkoopcontracten.", "gepland": "0.14"},
     {"id": "projectbewaking", "titel": "Projectbewaking", "omschrijving": "Budget tegen werkelijk en de prognose einde werk.", "gepland": "0.14"}
@@ -51,8 +51,8 @@
      "id": "btw", "titel": "Btw", "omschrijving": "Btw-codes en de aangifte.", "altijd": true,
      "onderdelen": [
       {"id": "btw-codes", "titel": "Btw-codes", "omschrijving": "21%, 9%, 0%, verlegd, binnen en buiten de EU."},
-      {"id": "btw-aangifte", "titel": "Btw-aangifte", "omschrijving": "De aangifte als document per tijdvak.", "open": "/desk/btw-aangifte"},
-      {"id": "icp", "titel": "Opgaaf ICP", "omschrijving": "Leveringen en diensten binnen de EU."},
+      {"id": "btw-aangifte", "titel": "Btw-aangifte", "menu": ["Btw-aangifte"], "omschrijving": "De aangifte als document per tijdvak.", "open": "/desk/btw-aangifte"},
+      {"id": "icp", "titel": "Opgaaf ICP", "menu": ["Opgaaf ICP"], "omschrijving": "Leveringen en diensten binnen de EU."},
       {"id": "digipoort", "titel": "Indienen via Digipoort", "omschrijving": "De aangifte rechtstreeks naar de Belastingdienst.", "gepland": ""}
      ]
     },
@@ -96,8 +96,9 @@
    "icoon": "package",
    "omschrijving": "Het magazijn op de werf, de container op de bouwplaats, bestellen en materieel.",
    "onderdelen": [
+    {"id": "inkoop", "titel": "Inkoop", "menu": ["Supplier", "Purchase Order", "Purchase Invoice"], "omschrijving": "Leveranciers, inkooporders en inkoopfacturen.", "altijd": true},
     {
-     "id": "magazijn", "titel": "Voorraad en magazijn", "omschrijving": "Het magazijn bedienen met de telefoon. Per bedrijf aan of uit.", "module": "voorraad", "per_bedrijf": "voorraadbeheer", "open": "/desk/magazijn",
+     "id": "magazijn", "titel": "Voorraad en magazijn", "menu": ["magazijn", "Voorraadproduct", "Warehouse", "Standaardvoorraad", "Stock Entry"], "omschrijving": "Het magazijn bedienen met de telefoon. Per bedrijf aan of uit.", "module": "voorraad", "per_bedrijf": "voorraadbeheer", "open": "/desk/magazijn",
      "onderdelen": [
       {"id": "producten", "titel": "Producten met een streepjescode", "omschrijving": "Wat je koopt en scant: merk, verpakking, aantal en EAN-code."},
       {"id": "scanner", "titel": "Scanner op de telefoon", "omschrijving": "Pakken en terugleggen door te scannen; laat zich als app op de telefoon zetten.", "open": "/magazijn"},
@@ -118,6 +119,7 @@
    "icoon": "handshake",
    "omschrijving": "Van eerste contact tot nazorg.",
    "onderdelen": [
+    {"id": "verkoop", "titel": "Verkoop", "menu": ["Customer", "Quotation", "Sales Order", "Sales Invoice"], "omschrijving": "Klanten, offertes, opdrachten en verkoopfacturen.", "altijd": true},
     {"id": "crm", "titel": "CRM", "omschrijving": "Leads en kansen (Frappe CRM).", "app": "crm", "open": "/crm"},
     {"id": "helpdesk", "titel": "Helpdesk", "omschrijving": "Meldingen van klanten (Frappe Helpdesk).", "app": "helpdesk", "open": "/helpdesk"},
     {"id": "service", "titel": "Service en onderhoud", "omschrijving": "Onderhoudscontracten, storingen en werkbonnen op de telefoon.", "gepland": "0.13"}
@@ -133,7 +135,7 @@
     {
      "id": "intranet", "titel": "Intranet", "omschrijving": "Nieuws, collega's, kalender en snelkoppelingen voor de medewerkers van een bedrijf.", "altijd": true, "open": "/intranet",
      "onderdelen": [
-      {"id": "nieuws", "titel": "Nieuws", "omschrijving": "Berichten per bedrijf of voor de hele groep, vastgezet of met een einddatum.", "open": "/desk/intranetbericht"},
+      {"id": "nieuws", "titel": "Nieuws", "menu": ["Intranetbericht"], "omschrijving": "Berichten per bedrijf of voor de hele groep, vastgezet of met een einddatum.", "open": "/desk/intranetbericht"},
       {"id": "collegas", "titel": "Collega's", "omschrijving": "Wie is wie, met functie, afdeling en zakelijke gegevens; jarig en nieuw in dienst."},
       {"id": "voor-jou", "titel": "Voor jou", "omschrijving": "Je verlofsaldo in uren en je open taken."},
       {"id": "handboek", "titel": "Handboek", "omschrijving": "Werkinstructies en regelingen uit de kennisbank of Storage.", "gepland": ""}
@@ -152,7 +154,7 @@
    "omschrijving": "Van de kaart van Nederland tot de lamp in een ruimte.",
    "onderdelen": [
     {
-     "id": "vastgoed", "titel": "Vastgoed", "omschrijving": "Locaties, percelen, gebouwen, bouwlagen, ruimten en installaties.", "altijd": true, "open": "/desk/vastgoed",
+     "id": "vastgoed", "titel": "Vastgoed", "menu": ["vastgoed", "Location", "Gebouwelement"], "omschrijving": "Locaties, percelen, gebouwen, bouwlagen, ruimten en installaties.", "altijd": true, "open": "/desk/vastgoed",
      "onderdelen": [
       {"id": "kaart", "titel": "Kaart en 3D", "omschrijving": "De kaart, de locatie in 3D en het gebouw van binnen."},
       {"id": "ifc", "titel": "IFC-model inlezen", "omschrijving": "Ruimten en elementen uit het model, gekoppeld op GlobalId."},

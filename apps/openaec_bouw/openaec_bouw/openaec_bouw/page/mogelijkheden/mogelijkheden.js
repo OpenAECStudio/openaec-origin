@@ -1,5 +1,6 @@
 // Mogelijkheden: de boom van alles wat XYZ kan, met per onderdeel of het op deze omgeving aan staat.
-// De boom zelf staat in mogelijkheden.json; dit scherm tekent hem en zet modules aan of uit.
+// De boom zelf staat in mogelijkheden.json; dit scherm tekent hem en zet modules aan of uit: voor de hele omgeving (de
+// groep), of bij één bedrijf.
 
 frappe.pages["mogelijkheden"].on_page_load = function (wrapper) {
 	const page = frappe.ui.make_app_page({ parent: wrapper, title: __("Mogelijkheden"), single_column: true });
@@ -14,6 +15,7 @@ class Mogelijkheden {
 		this.page = page;
 		this.toon = "alles";
 		this.zoek = "";
+		this.bedrijf = "";
 		this.dicht = new Set();
 		this.$body = $('<div class="mo"></div>').appendTo(page.body);
 		this.page.set_secondary_action(__("Vernieuwen"), () => this.laad(), "refresh");
@@ -30,6 +32,14 @@ class Mogelijkheden {
 			this.dicht.has(tak) ? this.dicht.delete(tak) : this.dicht.add(tak);
 			this.teken_takken();
 		});
+		this.$body.on("change", "[data-bedrijf]", (e) => {
+			this.bedrijf = $(e.currentTarget).val();
+			this.laad();
+		});
+		this.$body.on("click", "[data-pad]", (e) => {
+			const knop = $(e.currentTarget);
+			this.zet_bij_bedrijf(knop.attr("data-pad"), knop.attr("data-titel"), knop.attr("data-zet") === "1");
+		});
 		this.$body.on("click", "[data-module]", (e) => {
 			const knop = $(e.currentTarget);
 			this.zet(knop.attr("data-module"), knop.attr("data-titel"), knop.attr("data-zet") === "1");
@@ -37,7 +47,7 @@ class Mogelijkheden {
 	}
 
 	laad() {
-		return frappe.call({ method: "openaec_bouw.mogelijkheden.overzicht" }).then((r) => {
+		return frappe.call({ method: "openaec_bouw.mogelijkheden.overzicht", args: { bedrijf: this.bedrijf || null } }).then((r) => {
 			this.d = r.message;
 			this.teken();
 		});
@@ -53,6 +63,17 @@ class Mogelijkheden {
 				this.laad();
 			}),
 		);
+	}
+
+	// Bij één bedrijf: er gaat niets weg, dus geen vraag vooraf.
+	zet_bij_bedrijf(pad, titel, aan) {
+		return frappe.call({ method: "openaec_bouw.mogelijkheden.zet_bij_bedrijf", args: { bedrijf: this.bedrijf, pad, aan: aan ? 1 : 0 }, freeze: true }).then(() => {
+			frappe.show_alert({
+				message: aan ? __("{0} staat aan bij {1}", [titel, this.bedrijf]) : __("{0} staat uit bij {1}", [titel, this.bedrijf]),
+				indicator: "green",
+			});
+			this.laad();
+		});
 	}
 
 	// Welke standen bij een keuze bovenaan horen.
@@ -81,9 +102,22 @@ class Mogelijkheden {
 		const uit = (t.uit || 0) + (t.ontbreekt || 0);
 		const keuze = (id, tekst, aantal) =>
 			`<button class="mo-keuze${this.toon === id ? " mo-gekozen" : ""}" data-toon="${id}">${tekst} <span>${aantal}</span></button>`;
+		const esc = (v) => frappe.utils.escape_html(v == null ? "" : String(v));
+		// Met meer dan één bedrijf: de hele groep, of wat één bedrijf aan heeft.
+		const kies =
+			this.d.bedrijven.length > 1
+				? `<select class="form-control mo-bedrijf" data-bedrijf aria-label="${__("Bedrijf")}">
+					<option value="">${__("Hele groep")}</option>
+					${this.d.bedrijven.map((b) => `<option value="${esc(b)}"${b === this.d.bedrijf ? " selected" : ""}>${esc(b)}</option>`).join("")}
+				</select>`
+				: "";
+		const uitleg = this.d.bedrijf
+			? __("Wat {0} gebruikt. Zet uit wat dit bedrijf niet nodig heeft; de andere bedrijven houden het, en er gaat niets weg. Een module voor de hele groep aan- of uitzetten doe je bij Hele groep.", [esc(this.d.bedrijf)])
+			: __("Alles wat XYZ kan, per tak. Wat aan staat gebruik je; wat uit staat zet een beheerder aan; wat nog komt staat erbij, zodat je ziet waar het heen gaat.");
 		this.$body.html(`
-			<p class="mo-uitleg">${__("Alles wat XYZ kan, per tak. Wat aan staat gebruik je; wat uit staat zet een beheerder aan; wat nog komt staat erbij, zodat je ziet waar het heen gaat.")}</p>
+			<p class="mo-uitleg">${uitleg}</p>
 			<div class="mo-balk">
+				${kies}
 				<input type="search" class="form-control mo-zoek" data-zoek placeholder="${__("Zoek een mogelijkheid")}">
 				<div class="mo-keuzes">
 					${keuze("alles", __("Alles"), aan + uit + (t.komt || 0))}
@@ -113,6 +147,12 @@ class Mogelijkheden {
 			const aan = o.stand === "aan";
 			return `<button class="btn btn-xs ${aan ? "btn-default" : "btn-primary"}" data-module="${esc(o.module)}" data-titel="${esc(o.titel)}" data-zet="${aan ? 0 : 1}">${aan ? __("Uitzetten") : __("Aanzetten")}</button>`;
 		};
+		// Bij één bedrijf: aan of uit voor dat bedrijf. Wat onder iets hangt dat uit staat, volgt.
+		const knop_bedrijf = (o) => {
+			if (!o.bedrijf_schakelbaar) return "";
+			const aan = o.bij_bedrijf;
+			return `<button class="btn btn-xs ${aan ? "btn-default" : "btn-primary"}" data-pad="${esc(o.pad)}" data-titel="${esc(o.titel)}" data-zet="${aan ? 0 : 1}">${aan ? __("Uit bij dit bedrijf") : __("Aan bij dit bedrijf")}</button>`;
+		};
 		const bedrijven = (o) => {
 			if (!o.bedrijven || o.bedrijven.length < 2) return "";
 			const aan = o.bedrijven.filter((b) => b.aan);
@@ -125,7 +165,7 @@ class Mogelijkheden {
 					<small>${esc(o.omschrijving)}</small>
 					${bedrijven(o)}
 				</div>
-				<div class="mo-stand">${knop(o)}${merk(o)}</div>
+				<div class="mo-stand">${knop(o)}${knop_bedrijf(o)}${merk(o)}</div>
 			</li>
 			${o.onderdelen.map((k) => rij(k, diepte + 1)).join("")}`;
 		const takken = this.d.takken
