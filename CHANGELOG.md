@@ -1,0 +1,50 @@
+# Wat er veranderde
+
+De app `openaec_bouw` begon op 20 november 2026. Dit is het overzicht per week; elke versie staat uitgebreid in
+[`apps/openaec_bouw/CHANGELOG.md`](apps/openaec_bouw/CHANGELOG.md). Een versie hier is nog geen versie bij een klant:
+dat gebeurt pas als de omgeving naar de nieuwe tag wijst.
+
+## Week 50 (7 tot en met 10 december)
+
+| Versie | Wat |
+|---|---|
+| 0.14.13 | **Verslagen bij elk document** (lead, kans, klant, project) en een **gespreksverslag inspreken** dat het taalmodel uitwerkt |
+| 0.14.12 | **Magazijn**: aanvragen, besteladvies, bestellijst, levering aannemen, telronde, verplaatsen, werken zonder bereik, verbruik tegen budget, prijslijst van een leverancier |
+| 0.14.11 | **Uren en weekstaat**: indienen en goedkeuren, doorbelasten, kilometers en onkosten op de week, automatisch klaarzetten per bedrijf of medewerker |
+| 0.14.10 | **Projectbewaking** (budget, werkelijk, prognose einde werk) en **onderaanneming** (Wet ketenaansprakelijkheid, mandagenregister) |
+| 0.14.9 | **Handboek** op het intranet, met lezen verplicht |
+| 0.14.8 | **Keuringen en inspecties** op installaties, met vervaldatum |
+| 0.14.7 | **Kwaliteit en veiligheid**: werkplekinspecties, incidenten, certificaten van mensen |
+| 0.14.6 | **Engels**: de app volgt de taal van ERPNext |
+| 0.14.5 | **Codes en etiketten**: QR-stickers voor magazijnen, installaties, ruimten en artikelen |
+| 0.14.4 | **Mogelijkheden per bedrijf** in een groep; het menu volgt het bedrijf |
+| 0.14.1 tot 0.14.3 | Koppelingen op het model; installeren en migreren op een omgeving met Y en Z |
+
+## Week 49 (30 november tot en met 6 december)
+
+| Versie | Wat |
+|---|---|
+| 0.14.0 | **De laag van XYZ**: Y en Z op één model, eigen velden met het voorvoegsel `xyz_` |
+| 0.13.0, 0.13.1 | **Kwaliteitsborging** (Wkb): borgingsplan, risico's, momenten, afwijkingen; borging in het veld |
+| 0.12.0 | **Y op het model**; vergaderverslagen met deelnemers en actiepunten |
+| 0.11.0 | **Vergunningen** met termijnen en voorwaarden |
+| 0.10.0 | **Intranet** per bedrijf en huisstijl |
+| 0.9.0 | **Voorraad en magazijn**, stap 1: producten met een streepjescode, de scanner op de telefoon; de boom van mogelijkheden |
+| 0.8.1 | **Vastgoed en beheer**, stap 2: kaart en 3D |
+
+## Week 48 (23 tot en met 29 november)
+
+| Versie | Wat |
+|---|---|
+| 0.8.0 | **Vastgoed en beheer**, stap 1: locaties, gebouwen, ruimten en installaties |
+| 0.7.0 | **Klantenportaal**, stap 1 |
+| 0.6.0 | **Personeel**: verlof in uren, cao's met een looptijd, Bedrijfsinstellingen |
+| 0.5.0 | Fundament voor een **groep** van bedrijven, en het demonstratiebedrijf |
+| 0.3.0, 0.4.0 | **Nederlandse administratie**: rekeningschema met RGS, btw en ICP, auditfile, SEPA, bankafschriften, UBL |
+| 0.2.0 tot 0.2.3 | Startscherm Bouwbedrijf, rustig menu, btw-aangifte, begin van loon |
+
+## Week 47 (20 tot en met 22 november)
+
+| Versie | Wat |
+|---|---|
+| 0.1.0 | De app: de inrichting van ERPNext voor de bouw, in modules die aan en uit kunnen |

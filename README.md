@@ -1,7 +1,20 @@
 # OpenAEC XYZ
 
-Eén laag op ERPNext voor de hele bouwsector: van eenmanszaak en installatiebedrijf tot grote aannemer en
-ingenieursbureau. Deze repo is openbaar.
+**ERPNext ingericht voor de bouw.** Eén laag op ERPNext voor de hele sector: van eenmanszaak en installatiebedrijf
+tot grote aannemer, houthandel en ingenieursbureau. De boekhouding, de projecten en het personeel blijven die van
+ERPNext en Frappe HR; XYZ voegt toe wat een Nederlands bouwbedrijf daarbovenop nodig heeft, in modules die per
+omgeving en per bedrijf aan of uit kunnen.
+
+Deze repo is openbaar. De beelden hieronder zijn van het demonstratiebedrijf, een verzonnen bouwgroep
+([`docs/demonstratiebedrijf.md`](docs/demonstratiebedrijf.md)).
+
+![De werkruimte Bouwbedrijf](docs/beelden/bouwbedrijf.png)
+
+- **Wat er veranderde, per week:** [`CHANGELOG.md`](CHANGELOG.md)
+- **Hoe een omgeving is ingericht** (ERPNext, Frappe HR, Raven, CRM, Insights): [`docs/inrichting-erpnext.md`](docs/inrichting-erpnext.md)
+- **Wat nog komt:** [`docs/routekaart.md`](docs/routekaart.md)
+
+## Wat het kan
 
 XYZ bestaat uit drie delen:
 
@@ -12,11 +25,102 @@ XYZ bestaat uit drie delen:
 De gegevens zijn **één model in X**; Y en Z zijn schermen op dat model en hebben geen eigen doctypes of velden meer.
 Het ontwerp daarvan staat in `docs/y-en-z-in-xyz.md`.
 
+### Alles in één boom
+
+Het scherm **Mogelijkheden** laat zien wat er is, wat aan staat en wat nog komt. In een groep kiest elk bedrijf voor
+zichzelf; het menu volgt.
+
+![Mogelijkheden](docs/beelden/mogelijkheden.png)
+
+### Projecten
+
+Projectbewaking per peildatum: per kostensoort het budget naast wat er is uitgegeven en besteld, de prognose einde
+werk en het verwachte resultaat. Daarnaast vergunningen, vergaderverslagen, kwaliteitsborging (Wkb), onderaanneming
+volgens de Wet ketenaansprakelijkheid en het mandagenregister.
+
+![Projectbewaking](docs/beelden/projectbewaking.png)
+
+![Het dossier van een onderaannemer](docs/beelden/onderaannemer.png)
+
+### Uren, kilometers en onkosten
+
+Een weekstaat per medewerker, naast het rooster uit het arbeidscontract. De leidinggevende keurt goed; dat wordt een
+urenstaat van ERPNext. Kilometers en onkosten gaan met de week mee. De week kan vanzelf klaarstaan: elke week, of
+alleen als iemand is ingepland.
+
+![Een weekstaat](docs/beelden/weekstaat.png)
+
+![De weekstaten](docs/beelden/weekstaten.png)
+
+### Magazijn op de bouw
+
+De container op de bouwplaats bedien je met de telefoon: pakken, terugleggen, aanvragen, een levering aannemen,
+tellen en verplaatsen, ook zonder bereik. Kantoor ziet wat er ligt, wat besteld moet worden en wat een project
+verbruikt.
+
+| De scanner | Het werkscherm |
+|---|---|
+| <img src="docs/beelden/scanner.png" width="260" alt="De scanner op de telefoon"> | ![Wat er ligt](docs/beelden/magazijn.png) |
+
+![Tellen](docs/beelden/magazijn-tellen.png)
+
+![Een telronde](docs/beelden/telronde.png)
+
+![Verbruik per project](docs/beelden/magazijn-projecten.png)
+
+### Vastgoed, keuringen en codes
+
+Van de kaart van Nederland naar een gebouw, een ruimte en een installatie, gekoppeld aan het IFC-model. Keuringen
+met een vervaldatum, en een QR-sticker op alles wat je wilt terugvinden.
+
+![Vastgoed op de kaart](docs/beelden/vastgoed.png)
+
+![Keuringen](docs/beelden/keuringen.png)
+
+![Etiketten met een QR-code](docs/beelden/etiketten.png)
+
+### Kwaliteit en veiligheid
+
+Werkplekinspecties langs vaste punten, incidenten met maatregelen, en de certificaten van mensen met een melding
+voordat ze verlopen.
+
+![Een werkplekinspectie](docs/beelden/werkplekinspectie.png)
+
+![Certificaten](docs/beelden/certificaten.png)
+
+### Verslagen, ook ingesproken
+
+Een verslag hangt aan een project, een lead, een kans of een klant. Je kunt het inspreken: de opname wordt tekst, en
+het taalmodel maakt er een verslag van met afspraken en actiepunten.
+
+![Een verslag inspreken](docs/beelden/verslag-inspreken.png)
+
+### Intranet en klantenportaal
+
+Per bedrijf een intranet met nieuws en een handboek, en een portaal waar de klant zijn project volgt.
+
+![Het intranet](docs/beelden/intranet.png)
+
+![Wat de klant ziet](docs/beelden/portaal.png)
+
+### De omgeving eromheen
+
+XYZ staat naast ERPNext, Frappe HR, Raven en wat een beheerder er verder bij zet (CRM, Insights, Helpdesk).
+Hoe dat samenhangt, staat in [`docs/inrichting-erpnext.md`](docs/inrichting-erpnext.md).
+
+![Het startscherm](docs/beelden/startscherm.png)
+
+![Een project in ERPNext](docs/beelden/project.png)
+
+## Licentie
+
+`openaec_bouw` is uitgegeven onder AGPL-3.0 (`app_license` in `apps/openaec_bouw/openaec_bouw/hooks.py`).
+
 ## Waar staat wat
 
 | Wat | Repo | Zichtbaar | Opmerking |
 |---|---|---|---|
-| X: `openaec_bouw` | deze repo, `apps/openaec_bouw` | openbaar | de bron; versies in `CHANGELOG.md`, tags `openaec-bouw-v*` |
+| X: `openaec_bouw` | deze repo, `apps/openaec_bouw` | openbaar | de bron; versies in `apps/openaec_bouw/CHANGELOG.md`, tags `openaec-bouw-v*` |
 | Y: bron | `OpenAEC-Foundation/Y-app-ERPNext`, branch `brainstorm` | openbaar | React-scherm, desktop-app en de Frappe-app in `frappe-app/` |
 | Y: uitgave | `OpenAEC-Foundation/y_next`, branch `version-16` | openbaar | de Frappe-app met het gebouwde scherm; wordt uit de bron samengesteld |
 | Z | `OpenAEC-Foundation/Z-Next`, branch `main` | privé | bevat klantmaatwerk; wat algemeen is, verhuist naar X |
@@ -129,6 +233,8 @@ pas uit als XYZ op elke omgeving met Y staat.
 
 | Stuk | Waarover |
 |---|---|
+| `docs/inrichting-erpnext.md` | Wat er in een omgeving staat (ERPNext, Frappe HR, Raven, CRM, Insights) en hoe XYZ erop aansluit |
+| `docs/voorraad-en-magazijn.md` | Het magazijn op de bouw: artikel en product, de scanner, bestellen en tellen |
 | `docs/voorstel-xyz.md` | XYZ als één app: assistent, post, bellen, intranet, installatietechniek, de lokale vorm |
 | `docs/routekaart.md` | De versies van OpenAEC Bouw en de sectoren |
 | `docs/standaard-bouwinrichting.md` | Het ontwerp van de inrichting met modules |
