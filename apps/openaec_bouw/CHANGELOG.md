@@ -4,6 +4,17 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.3 (10 december 2026): migreren op een omgeving met Y en Z
+
+De eerste echte omgeving met Y en Z strandde bij `migrate` op twee punten die de proefinstallatie niet liet zien.
+
+- **De velden van Z gaan eerder van het bedrijf af.** Dat gebeurde na de migratie, maar de fixtures lopen daarvóór:
+  bewaart een app daar een eigen veld op Company, dan werkt Frappe de tabel bij en past er geen kolom meer bij
+  ("Row size too large"). De omzetting loopt nu ook als patch, na de doctypes en vóór de fixtures.
+- **Een half geïnstalleerde Frappe HR wordt afgemaakt.** Op zo'n omgeving was `install-app hrms` om dezelfde reden
+  gestrand: de app stond ingeschreven, zijn velden en kolommen niet. Het profiel faalde daardoor op een onbekende
+  kolom. Ontbreekt er een kolom van Frappe HR, dan loopt zijn installatiestap alsnog (`personeel.maak_hr_af`).
+
 ## 0.14.2 (8 december 2026): installeren op een omgeving met Y en Z
 
 Een proefinstallatie op een schone site met de oude Y-Next en Z-Next (zoals een bestaande omgeving) bracht vier
