@@ -68,6 +68,18 @@ verbruikt.
 
 ![Verbruik per project](docs/beelden/magazijn-projecten.png)
 
+### Materieel en handel
+
+Elk stuk materieel heeft een nummer en een sticker. Wie hem scant, ziet wie het heeft en of de keuring geldt, en
+neemt het mee of brengt het terug. De houthandel heeft een balie: wat er vandaag afgehaald en bezorgd wordt, met
+het zaagwerk op maat.
+
+| De sticker gescand | Het stuk in ERPNext |
+|---|---|
+| <img src="docs/beelden/materieel-telefoon.png" width="260" alt="Materieel op de telefoon"> | ![Een stuk materieel](docs/beelden/materieel.png) |
+
+![De balie](docs/beelden/balie.png)
+
 ### Vastgoed, keuringen en codes
 
 Van de kaart van Nederland naar een gebouw, een ruimte en een installatie, gekoppeld aan het IFC-model. Keuringen
@@ -134,7 +146,7 @@ gebouwd en niet bijgewerkt; werk aan Y en Z in hun eigen repo. De kopie van Z is
 
 ## Stand
 
-Versie **0.14.13** (10 december 2026) staat op `main`:
+Versie **0.14.14** (10 december 2026) staat op `main`:
 
 - X, Y en Z delen één model. De doctypes van Y staan in X (`scherm_y.py`); de velden van Z zijn omgezet
   (`z_naar_model.py`).

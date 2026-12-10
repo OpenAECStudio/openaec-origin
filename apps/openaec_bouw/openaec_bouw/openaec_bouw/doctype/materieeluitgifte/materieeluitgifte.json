@@ -1,0 +1,222 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Materieeluitgifte",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:MU-{#####}",
+ "title_field": "materieel_naam",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Stock Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Stock User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "materieel",
+  "materieel_naam",
+  "bedrijf",
+  "status",
+  "kolom_1",
+  "project",
+  "medewerker",
+  "klant",
+  "sectie_tijd",
+  "van",
+  "tot",
+  "kolom_tijd",
+  "dagen",
+  "dagtarief",
+  "bedrag",
+  "verkoopfactuur",
+  "sectie_opmerking",
+  "opmerking"
+ ],
+ "fields": [
+  {
+   "fieldname": "materieel",
+   "fieldtype": "Link",
+   "label": "Materieel",
+   "options": "Materieel",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "materieel_naam",
+   "fieldtype": "Data",
+   "label": "Naam",
+   "fetch_from": "materieel.naam",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "fetch_from": "materieel.bedrijf",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Loopt\nTerug",
+   "default": "Loopt",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "medewerker",
+   "fieldtype": "Link",
+   "label": "Medewerker",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "klant",
+   "fieldtype": "Link",
+   "label": "Verhuurd aan",
+   "options": "Customer",
+   "description": "Voor verhuur aan een klant; dan geldt het verhuurtarief."
+  },
+  {
+   "fieldname": "sectie_tijd",
+   "fieldtype": "Section Break",
+   "label": "Van en tot"
+  },
+  {
+   "fieldname": "van",
+   "fieldtype": "Date",
+   "label": "Van",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tot",
+   "fieldtype": "Date",
+   "label": "Tot en met",
+   "description": "Leeg: het is nog niet terug."
+  },
+  {
+   "fieldname": "kolom_tijd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dagen",
+   "fieldtype": "Float",
+   "label": "Werkdagen",
+   "description": "Maandag tot en met vrijdag; nog niet terug: tot vandaag.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dagtarief",
+   "fieldtype": "Currency",
+   "label": "Dagtarief"
+  },
+  {
+   "fieldname": "bedrag",
+   "fieldtype": "Currency",
+   "label": "Bedrag",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "verkoopfactuur",
+   "fieldtype": "Link",
+   "label": "Verkoopfactuur",
+   "options": "Sales Invoice",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_opmerking",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "opmerking",
+   "fieldtype": "Small Text",
+   "label": "Opmerking"
+  }
+ ]
+}

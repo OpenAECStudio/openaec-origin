@@ -1,0 +1,323 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Materieel",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:MAT-{#####}",
+ "title_field": "naam",
+ "search_fields": "naam,nummer,soort",
+ "image_field": "foto",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Stock Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Stock User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "naam",
+  "nummer",
+  "soort",
+  "bedrijf",
+  "kolom_1",
+  "status",
+  "merk",
+  "serienummer",
+  "foto",
+  "sectie_waar",
+  "thuis",
+  "project",
+  "klant",
+  "kolom_waar",
+  "medewerker",
+  "medewerker_naam",
+  "sinds",
+  "uitgifte",
+  "sectie_tarief",
+  "dagtarief",
+  "kolom_tarief",
+  "verhuurtarief",
+  "activum",
+  "sectie_keuring",
+  "keuring_maanden",
+  "keuring_status",
+  "kolom_keuring",
+  "keuring_tot",
+  "sectie_keuringen",
+  "keuringen",
+  "sectie_opmerking",
+  "opmerking"
+ ],
+ "fields": [
+  {
+   "fieldname": "naam",
+   "fieldtype": "Data",
+   "label": "Naam",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "nummer",
+   "fieldtype": "Data",
+   "label": "Eigen nummer",
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "Het nummer dat op het materieel staat, als dat er is."
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Link",
+   "label": "Soort",
+   "options": "Materieelsoort",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Beschikbaar\nUitgegeven\nIn onderhoud\nAfgevoerd",
+   "default": "Beschikbaar",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Uitgegeven volgt uit de uitgifte; In onderhoud en Afgevoerd zet je zelf."
+  },
+  {
+   "fieldname": "merk",
+   "fieldtype": "Data",
+   "label": "Merk en type"
+  },
+  {
+   "fieldname": "serienummer",
+   "fieldtype": "Data",
+   "label": "Serienummer"
+  },
+  {
+   "fieldname": "foto",
+   "fieldtype": "Attach Image",
+   "label": "Foto"
+  },
+  {
+   "fieldname": "sectie_waar",
+   "fieldtype": "Section Break",
+   "label": "Waar het is"
+  },
+  {
+   "fieldname": "thuis",
+   "fieldtype": "Link",
+   "label": "Hoort thuis in",
+   "options": "Warehouse",
+   "description": "De werf of het magazijn waar het ligt als niemand het heeft."
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Nu op project",
+   "options": "Project",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "klant",
+   "fieldtype": "Link",
+   "label": "Nu verhuurd aan",
+   "options": "Customer",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_waar",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "medewerker",
+   "fieldtype": "Link",
+   "label": "Nu bij",
+   "options": "Employee",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "medewerker_naam",
+   "fieldtype": "Data",
+   "label": "Naam medewerker",
+   "fetch_from": "medewerker.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sinds",
+   "fieldtype": "Date",
+   "label": "Sinds",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "uitgifte",
+   "fieldtype": "Link",
+   "label": "Uitgifte",
+   "options": "Materieeluitgifte",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_tarief",
+   "fieldtype": "Section Break",
+   "label": "Tarief"
+  },
+  {
+   "fieldname": "dagtarief",
+   "fieldtype": "Currency",
+   "label": "Dagtarief intern",
+   "description": "Leeg: het tarief van de soort."
+  },
+  {
+   "fieldname": "kolom_tarief",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "verhuurtarief",
+   "fieldtype": "Currency",
+   "label": "Dagtarief verhuur",
+   "description": "Leeg: het tarief van de soort."
+  },
+  {
+   "fieldname": "activum",
+   "fieldtype": "Link",
+   "label": "Activum",
+   "options": "Asset",
+   "description": "Voor groot materieel dat in de boekhouding als activum staat."
+  },
+  {
+   "fieldname": "sectie_keuring",
+   "fieldtype": "Section Break",
+   "label": "Keuring"
+  },
+  {
+   "fieldname": "keuring_maanden",
+   "fieldtype": "Int",
+   "label": "Keuren om de (maanden)",
+   "description": "Leeg: zoals de soort. Nul bij de soort en hier: geen keuring nodig."
+  },
+  {
+   "fieldname": "keuring_status",
+   "fieldtype": "Select",
+   "label": "Keuring",
+   "options": "\nGeldig\nVerloopt binnenkort\nVerlopen\nAfgekeurd\nNiet gekeurd",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_keuring",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "keuring_tot",
+   "fieldtype": "Date",
+   "label": "Keuring geldig tot",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_keuringen",
+   "fieldtype": "Section Break",
+   "hide_border": 1
+  },
+  {
+   "fieldname": "keuringen",
+   "fieldtype": "Table",
+   "label": "Keuringen",
+   "options": "Materieelkeuring",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sectie_opmerking",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "opmerking",
+   "fieldtype": "Small Text",
+   "label": "Opmerking"
+  }
+ ]
+}

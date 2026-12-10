@@ -1,0 +1,67 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<div class="mat" style="max-width: 30rem; margin: 1.5rem auto">
+	{% if not stuk %}
+	<h2>{{ _("Materieel") }}</h2>
+	<p>{% if mag %}{{ _("Deze sticker hoort bij iets dat hier niet (meer) staat.") }}{% else %}{{ _("Je mag geen materieel meenemen of terugbrengen.") }}{% endif %}</p>
+	{% else %}
+	{% if stuk.foto %}<img src="{{ stuk.foto }}" alt="" style="width: 100%; border-radius: 0.75rem; margin-bottom: 1rem" />{% endif %}
+	<h2 style="margin-bottom: 0.25rem">{{ stuk.naam }}</h2>
+	<p class="text-muted">{{ stuk.soort }}{% if stuk.nummer %} · {{ stuk.nummer }}{% endif %} · {{ stuk.bedrijf }}</p>
+
+	<table class="table" style="margin: 1rem 0">
+		<tr><th>{{ _("Status") }}</th><td>{{ _(stuk.status) }}</td></tr>
+		{% if stuk.project %}<tr><th>{{ _("Op project") }}</th><td>{{ stuk.projectnaam or stuk.project }}</td></tr>{% endif %}
+		{% if stuk.klant %}<tr><th>{{ _("Verhuurd aan") }}</th><td>{{ stuk.klant }}</td></tr>{% endif %}
+		{% if stuk.medewerker_naam %}<tr><th>{{ _("Bij") }}</th><td>{{ stuk.medewerker_naam }}</td></tr>{% endif %}
+		{% if stuk.sinds %}<tr><th>{{ _("Sinds") }}</th><td>{{ frappe.utils.formatdate(stuk.sinds) }}</td></tr>{% endif %}
+		{% if stuk.thuis_naam %}<tr><th>{{ _("Hoort thuis in") }}</th><td>{{ stuk.thuis_naam }}</td></tr>{% endif %}
+		{% if stuk.keuring_status %}
+		<tr><th>{{ _("Keuring") }}</th><td>{{ _(stuk.keuring_status) }}{% if stuk.keuring_tot %}, {{ _("tot {0}").format(frappe.utils.formatdate(stuk.keuring_tot)) }}{% endif %}</td></tr>
+		{% endif %}
+	</table>
+
+	<p id="mat-melding" role="status" style="font-weight: 600"></p>
+	{% if stuk.status == "Uitgegeven" %}
+	<button class="btn btn-primary btn-lg btn-block" data-doe="neem_terug">{{ _("Ik breng het terug") }}</button>
+	{% elif stuk.mag_uit %}
+	<label style="display: block; margin-bottom: 0.75rem">{{ _("Voor welk project") }}
+		<select id="mat-project" class="form-control">
+			<option value="">{{ _("Geen project") }}</option>
+			{% for p in projecten %}<option value="{{ p.name }}">{{ p.project_name or p.name }}</option>{% endfor %}
+		</select>
+	</label>
+	<button class="btn btn-primary btn-lg btn-block" data-doe="geef_uit">{{ _("Ik neem het mee") }}</button>
+	{% elif stuk.status == "Beschikbaar" %}
+	<p class="text-danger">{{ _("Niet gebruiken: de keuring is niet in orde.") }}</p>
+	{% endif %}
+	{% endif %}
+</div>
+{% if stuk %}
+<script>
+	document.querySelectorAll("[data-doe]").forEach((knop) =>
+		knop.addEventListener("click", async () => {
+			knop.disabled = true;
+			const project = document.getElementById("mat-project");
+			const antwoord = await fetch("/api/method/openaec_bouw.materieel." + knop.dataset.doe, {
+				method: "POST",
+				credentials: "same-origin",
+				headers: { "Content-Type": "application/json", Accept: "application/json", "X-Frappe-CSRF-Token": {{ csrf_token | tojson }} },
+				body: JSON.stringify({ materieel: {{ stuk.name | tojson }}, project: project ? project.value || null : null }),
+			}).catch(() => null);
+			if (antwoord && antwoord.ok) return location.reload();
+			let tekst = {{ _("Het lukte niet. Probeer het opnieuw.") | tojson }};
+			try {
+				const inhoud = await antwoord.json();
+				const berichten = JSON.parse(inhoud._server_messages || "[]").map((b) => JSON.parse(b).message);
+				if (berichten.length) tekst = berichten.join(" ").replace(/<[^>]+>/g, "");
+			} catch {
+				/* de vaste tekst volstaat */
+			}
+			document.getElementById("mat-melding").textContent = tekst;
+			knop.disabled = false;
+		}),
+	);
+</script>
+{% endif %}
+{% endblock %}

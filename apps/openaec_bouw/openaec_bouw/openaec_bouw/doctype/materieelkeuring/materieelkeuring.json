@@ -1,0 +1,70 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Materieelkeuring",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": [],
+ "field_order": [
+  "datum",
+  "uitslag",
+  "geldig_tot",
+  "keurder",
+  "rapport",
+  "opmerking"
+ ],
+ "fields": [
+  {
+   "fieldname": "datum",
+   "fieldtype": "Date",
+   "label": "Datum",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "uitslag",
+   "fieldtype": "Select",
+   "label": "Uitslag",
+   "options": "Goedgekeurd\nAfgekeurd",
+   "default": "Goedgekeurd",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "geldig_tot",
+   "fieldtype": "Date",
+   "label": "Geldig tot",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Leeg: volgt uit de datum en het aantal maanden."
+  },
+  {
+   "fieldname": "keurder",
+   "fieldtype": "Data",
+   "label": "Gekeurd door",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "rapport",
+   "fieldtype": "Attach",
+   "label": "Rapport"
+  },
+  {
+   "fieldname": "opmerking",
+   "fieldtype": "Small Text",
+   "label": "Opmerking"
+  }
+ ]
+}

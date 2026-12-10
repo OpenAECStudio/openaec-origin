@@ -149,6 +149,92 @@
    }
   ]
  },
+ "handel": {
+  "Sales Order": [
+   {
+    "allow_on_submit": 1,
+    "fieldname": "xyz_levering",
+    "fieldtype": "Select",
+    "in_standard_filter": 1,
+    "insert_after": "delivery_date",
+    "label": "Afhalen of bezorgen",
+    "options": "\nAfhalen\nBezorgen"
+   },
+   {
+    "allow_on_submit": 1,
+    "depends_on": "xyz_levering",
+    "fieldname": "xyz_dagdeel",
+    "fieldtype": "Select",
+    "insert_after": "xyz_levering",
+    "label": "Dagdeel",
+    "options": "\nOchtend\nMiddag"
+   },
+   {
+    "allow_on_submit": 1,
+    "depends_on": "xyz_levering",
+    "description": "Voor de chauffeur of de balie: waar het moet staan, wie het ophaalt.",
+    "fieldname": "xyz_leverinstructie",
+    "fieldtype": "Small Text",
+    "insert_after": "xyz_dagdeel",
+    "label": "Leverinstructie"
+   },
+   {
+    "allow_on_submit": 1,
+    "depends_on": "xyz_levering",
+    "fieldname": "xyz_klaargezet",
+    "fieldtype": "Check",
+    "insert_after": "xyz_leverinstructie",
+    "label": "Staat klaar",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "allow_on_submit": 1,
+    "depends_on": "xyz_klaargezet",
+    "fieldname": "xyz_klaargezet_op",
+    "fieldtype": "Datetime",
+    "insert_after": "xyz_klaargezet",
+    "label": "Klaargezet op",
+    "no_copy": 1,
+    "read_only": 1
+   }
+  ],
+  "Sales Order Item": [
+   {
+    "collapsible": 1,
+    "fieldname": "xyz_sectie_zaagwerk",
+    "fieldtype": "Section Break",
+    "insert_after": "description",
+    "label": "Zaagwerk op maat"
+   },
+   {
+    "fieldname": "xyz_zaaglengte",
+    "fieldtype": "Int",
+    "insert_after": "xyz_sectie_zaagwerk",
+    "label": "Lengte (mm)"
+   },
+   {
+    "description": "Leeg bij hout op lengte.",
+    "fieldname": "xyz_zaagbreedte",
+    "fieldtype": "Int",
+    "insert_after": "xyz_zaaglengte",
+    "label": "Breedte (mm)"
+   },
+   {
+    "fieldname": "xyz_zaagstuks",
+    "fieldtype": "Int",
+    "insert_after": "xyz_zaagbreedte",
+    "label": "Aantal stukken"
+   },
+   {
+    "description": "Leeg: één snede per stuk, twee als er ook een breedte is.",
+    "fieldname": "xyz_zaagsneden",
+    "fieldtype": "Int",
+    "insert_after": "xyz_zaagstuks",
+    "label": "Zaagsneden"
+   }
+  ]
+ },
  "onderaanneming": {
   "Supplier": [
    {
