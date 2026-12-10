@@ -36,6 +36,7 @@ doctype_js = {
 	"Project": "public/js/project.js",
 	"Portaaltoegang": "public/js/portaaltoegang.js",
 	"Location": "public/js/location.js",
+	"Warehouse": "public/js/warehouse.js",
 }
 # Op de lijsten: een bankafschrift (CAMT.053) inlezen, een UBL-factuur inlezen en een SEPA-betaalbestand maken.
 doctype_list_js = {
@@ -85,4 +86,6 @@ website_route_rules = [
 	{"from_route": "/intranet/b/<naam>", "to_route": "intranet/bericht"},
 	{"from_route": "/borging/<sleutel>", "to_route": "borging/plan"},
 	{"from_route": "/herstel/<sleutel>", "to_route": "herstel/afwijking"},
+	# Het adres op een QR-sticker: magazijn, installatie, ruimte of artikel.
+	{"from_route": "/c/<soort>/<path:naam>", "to_route": "c"},
 ]

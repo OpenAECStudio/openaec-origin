@@ -4,6 +4,19 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.5 (10 december 2026): codes en etiketten
+
+De eerste van de onderdelen die in de boom nog op "komt" stonden; de volgorde van de rest staat in
+`docs/routekaart.md` (Wat nog komt, in volgorde).
+
+- **QR-code op een magazijn of vak.** Een sticker met het adres `/c/m/<magazijn>`. De scanner herkent hem en weet
+  waar je staat; met de camera van de telefoon opent hij de scanner in dat magazijn.
+- **QR-code op een installatie of ruimte.** Scannen opent het gebouwelement of de plek (`/c/e/...`, `/c/r/...`).
+- **Etiketten afdrukken** (`/etiketten`): een vel A4 met 21 stickers van 63,5 bij 38,1 mm, per soort. Ook voor
+  artikelen zonder streepjescode: de sticker draagt de artikelcode, die de scanner al kende.
+- Knop **QR-sticker** op het magazijn, het gebouwelement en de plek (ook voor alles wat eronder hangt).
+- Er komt geen veld bij: de code is de naam van het document. Na hernoemen druk je een nieuwe sticker af.
+
 ## 0.14.4 (10 december 2026): mogelijkheden per bedrijf
 
 Een omgeving is vaak een groep: een holding met dochters. Tot nu toe stond alles voor alle bedrijven tegelijk aan of
