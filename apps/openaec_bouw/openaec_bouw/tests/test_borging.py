@@ -45,6 +45,7 @@ class TestBorgingsplan(IntegrationTestCase):
 			{"doctype": "Project", "project_name": "Borgingtest", "company": cls.bedrijf, "expected_start_date": "2026-06-01"}).insert().name
 
 	def setUp(self):
+		frappe.local.lang = "nl"  # de tests lezen de brontaal
 		frappe.set_user("Administrator")
 		for naam in frappe.get_all("Borgingsplan", filters={"titel": ("like", f"{TITEL}%")}, pluck="name"):
 			frappe.delete_doc("Borgingsplan", naam, force=True)
@@ -173,6 +174,7 @@ class TestInHetVeld(IntegrationTestCase):
 			{"doctype": "Project", "project_name": "Borgingtest", "company": frappe.db.get_value("Company", {}, "name"), "expected_start_date": "2026-06-01"}).insert().name
 
 	def setUp(self):
+		frappe.local.lang = "nl"  # de tests lezen de brontaal
 		frappe.set_user("Administrator")
 		for naam in frappe.get_all("Borgingsplan", filters={"titel": ("like", f"{TITEL} veld%")}, pluck="name"):
 			frappe.delete_doc("Borgingsplan", naam, force=True)

@@ -4,6 +4,22 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.6 (10 december 2026): de app volgt de taal van ERPNext
+
+De app is in het Nederlands geschreven en was alleen in het Nederlands te lezen. Staat ERPNext (of de gebruiker) op
+Engels, dan is de app nu Engels; op Nederlands blijft alles zoals het was.
+
+- **Engelse vertaling** van alle teksten van de app (`translations/en.csv`, bijna 2000 regels): schermen, meldingen,
+  de doctypes met hun velden en keuzes, de eigen velden op de doctypes van ERPNext, het menu, de rapporten, de boom
+  van mogelijkheden en de modules.
+- **De boom en de modules** gingen niet door de vertaling; nu wel.
+- **De scanner van het magazijn** had vaste teksten; hij krijgt de vertaling nu mee van de pagina.
+- `vertaling.py` verzamelt alle teksten; de test faalt als er een tekst bij komt zonder vertaling of met andere
+  invulplekken. Een brontekst die bij Frappe of ERPNext zelf een Engels woord is (Post, Agenda), blijft onvertaald:
+  anders verandert dat woord ook daar.
+- Niet vertaald: gegevens. De stamgegevens van de modules, het demonstratiebedrijf en de teksten in pdf's blijven
+  Nederlands.
+
 ## 0.14.5 (10 december 2026): codes en etiketten
 
 De eerste van de onderdelen die in de boom nog op "komt" stonden; de volgorde van de rest staat in

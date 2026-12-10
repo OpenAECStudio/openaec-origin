@@ -19,6 +19,7 @@ def _vind(overzicht: dict, pad: str) -> dict:
 
 class TestMogelijkheden(IntegrationTestCase):
 	def setUp(self):
+		frappe.local.lang = "nl"  # de tests lezen de brontaal
 		frappe.set_user("Administrator")
 
 	def tearDown(self):
@@ -128,6 +129,7 @@ class TestMogelijkhedenPerBedrijf(IntegrationTestCase):
 		cls.bedrijf = bestaand[0] if bestaand else "Proefbedrijf Mogelijkheden BV"
 
 	def setUp(self):
+		frappe.local.lang = "nl"  # de tests lezen de brontaal
 		frappe.set_user("Administrator")
 
 	def tearDown(self):

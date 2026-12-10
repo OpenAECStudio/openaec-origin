@@ -15,6 +15,7 @@ KLANT = "intranet-klant@voorbeeld.test"
 
 class TestIntranet(IntegrationTestCase):
 	def setUp(self):
+		frappe.local.lang = "nl"  # de tests lezen de brontaal
 		frappe.set_user("Administrator")
 		intranet.na_migratie()
 		self.a = self._bedrijf("Intranettest A BV", "ITA")

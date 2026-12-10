@@ -93,6 +93,7 @@ class TestBerichtenArchief(IntegrationTestCase):
 		_gebruiker(BEHEER, ("System Manager",))
 
 	def setUp(self):
+		frappe.local.lang = "nl"  # de tests lezen de brontaal
 		frappe.set_user("Administrator")
 		self.naam = frappe.get_doc({"doctype": "Chatbericht", "afzender": ANNA, "ontvanger": BRAM, "bericht": "<p>Oud bericht</p>"}).insert().name
 		self.addCleanup(frappe.db.delete, "Chatbericht", {"name": self.naam})
@@ -145,6 +146,7 @@ class TestOverzetten(IntegrationTestCase):
 			frappe.db.sql_ddl(f"drop table if exists `tab{naam}`")
 
 	def setUp(self):
+		frappe.local.lang = "nl"  # de tests lezen de brontaal
 		frappe.set_user("Administrator")
 		self._weg()
 		self.addCleanup(self._weg)

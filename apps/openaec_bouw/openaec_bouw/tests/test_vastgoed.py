@@ -61,6 +61,7 @@ class TestIfc(IntegrationTestCase):
 
 class TestVastgoed(IntegrationTestCase):
 	def setUp(self):
+		frappe.local.lang = "nl"  # de tests lezen de brontaal
 		frappe.set_user("Administrator")
 		vastgoed.na_migratie()
 		self.onder = frappe.get_doc({"doctype": "Location", "location_name": f"Proeflocatie {frappe.generate_hash(length=6)}", "is_group": 1, "xyz_soort_locatie": "Locatie"}).insert().name

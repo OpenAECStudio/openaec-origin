@@ -12,6 +12,7 @@ ANDER = "anderklant@voorbeeld.test"
 
 class TestPortaal(IntegrationTestCase):
 	def setUp(self):
+		frappe.local.lang = "nl"  # de tests lezen de brontaal
 		frappe.set_user("Administrator")
 		portaal.na_migratie()
 		self.project = self._project("Portaaltest A")

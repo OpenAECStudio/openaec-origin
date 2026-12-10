@@ -24,6 +24,7 @@ EAN, EAN_2, EAN_3, EAN_4, EAN_5 = (_code(n) for n in range(1, 6))
 
 class TestVoorraad(IntegrationTestCase):
 	def setUp(self):
+		frappe.local.lang = "nl"  # de tests lezen de brontaal
 		frappe.set_user("Administrator")
 		voorraad.na_migratie()
 		for doctype, veld in (("Voorraadproduct", "ean"), ("Item Barcode", "barcode")):
@@ -275,6 +276,7 @@ class TestDemoMagazijn(IntegrationTestCase):
 	"""Het demonstratiebedrijf: de aannemer met een werf en containers, en bedrijven die geen voorraad bijhouden."""
 
 	def setUp(self):
+		frappe.local.lang = "nl"  # de tests lezen de brontaal
 		from openaec_bouw import demo
 
 		frappe.set_user("Administrator")

@@ -8,6 +8,8 @@ Wat je daarnaast moet weten als je hier met een assistent aan werkt:
 - **Eerst native.** Zoek of ERPNext of Frappe HR het veld of het record al heeft voordat je iets toevoegt.
 - **`xyz_`.** Elk eigen veld op een standaard-doctype krijgt dat voorvoegsel en staat in de `VELDEN` van een onderdeel;
   daarna `laag.schrijf_json()`.
+- **Nederlands is de brontaal, Engels de vertaling.** Elke tekst die een gebruiker leest, gaat door `_()` of `__()` en
+  krijgt een regel in `translations/en.csv`; `test_vertaling` bewaakt dat (`vertaling.ontbreekt` zegt wat mist).
 - **Deze repo is openbaar.** Geen namen van klanten of personen, geen e-mailadressen. Controleer dat ook in tests en
   commitberichten.
 - **`apps/y_next` en `apps/z_next` hier zijn een oude kopie.** Wijzig Y in `OpenAEC-Foundation/Y-app-ERPNext` en Z in
