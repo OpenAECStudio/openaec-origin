@@ -4,6 +4,30 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.12 (10 december 2026): het magazijn bestelt, ontvangt en telt
+
+Stap 7 van wat nog kwam; de stappen 2 tot en met 5 van `docs/voorraad-en-magazijn.md`. Nieuwe module `magazijn.py`,
+naast `voorraad.py`.
+
+- **Aanvragen** vanuit de scanner: een aanvraag van ERPNext, die het besteladvies meetelt.
+- **Besteladvies**: per artikel en magazijn wat er ligt, onderweg is en per week uit gaat (acht weken terug); het
+  voorstel is vier weken verbruik of het minimum, op hele verpakkingen van het laatst gekochte product.
+- **Bestellijst** (`Bestelregel`): regels opsparen, en per leverancier één inkooporder (concept, of meteen geboekt).
+  Een open aanvraag van de bouw hangt aan de order.
+- **Levering** in de scanner: scan één product, de open bestelling komt vanzelf; afvinken maakt de ontvangst.
+- **Telronde** (`Telronde`, `Telregel`): een regel per artikel dat er ligt, meerdere mensen tellen tegelijk in de
+  scanner, goedkeuren boekt de verschillen als voorraadtelling. **Teladvies** zegt wat aan de beurt is; een **partij
+  zonder prijs** krijgt een prijs van de beheerder.
+- **Verplaatsen** tussen magazijnen in de scanner.
+- **Zonder bereik**: wat gepakt, teruggelegd of geteld is, blijft op de telefoon staan en gaat weg zodra er weer
+  verbinding is.
+- **Verbruik tegen budget**: wat een project uit het magazijn pakt, per artikelgroep, naast het materiaalbudget van
+  de projectbewaking. De projectbewaking telt dit verbruik nu mee als materiaal.
+- **Prijslijst van een leverancier** inlezen (csv of Excel) bij de leverancier: eerst op proef, daarna echt; wat niet
+  bekend is, wordt gemeld en alleen op verzoek aangemaakt.
+- Het werkscherm Voorraad en magazijn heeft de tabbladen Bestellen, Tellen en Projecten.
+- Het demonstratiebedrijf: `demo_bestellen.maak`.
+
 ## 0.14.11 (10 december 2026): uren en weekstaat
 
 Stap 6 van wat nog kwam.

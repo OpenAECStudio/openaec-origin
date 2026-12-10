@@ -7,6 +7,7 @@ de prognose einde werk, de afwijking van het budget en het verwachte resultaat.
 - **Werkelijk** komt uit de administratie: de uren van het project tegen kostprijs (Arbeid) en de inkoopfacturen op
   het project, verdeeld naar de grootboekrekening van de regel (`REKENINGEN`: 70 materiaal, 71 onderaanneming,
   72 inhuur, 73 materieel; de rest overig).
+  Wat uit het magazijn op het project is gepakt (uitgifte met de scanner), telt mee als materiaal.
 - **Verplicht** komt uit de inkooporders op het project: besteld en nog niet gefactureerd.
 - **Budget** en **nog te besteden** vult de projectleider in. Een nieuwe stand neemt ze over van de vorige stand van
   hetzelfde project (`nieuw`); zonder invoer is "nog te besteden" wat er van het budget over is.
@@ -54,6 +55,14 @@ def cijfers(project: str, tot=None) -> frappe._dict:
 		werkelijk[_soort(rekening, nummers)] += flt(bedrag)
 	for rekening, bedrag in orders:
 		verplicht[_soort(rekening, nummers)] += flt(bedrag)
+	# Wat uit het magazijn op het project is gepakt, is materiaal: de inkoop daarvan stond op voorraad, niet op het project.
+	gepakt = frappe.db.sql(
+		"""select coalesce(sum(case when se.purpose = 'Material Issue' then d.amount else -d.amount end), 0)
+		from `tabStock Entry Detail` d join `tabStock Entry` se on se.name = d.parent
+		where se.docstatus = 1 and se.purpose in ('Material Issue', 'Material Receipt') and coalesce(nullif(d.project, ''), se.project) = %s and se.posting_date <= %s""",
+		(project, tot),
+	)
+	werkelijk["Materiaal"] += flt(gepakt[0][0])
 	gefactureerd = frappe.db.sql("select coalesce(sum(base_net_total), 0) from `tabSales Invoice` where project = %s and docstatus < 2 and posting_date <= %s", (project, tot))
 	return frappe._dict(werkelijk=werkelijk, verplicht=verplicht, gefactureerd=flt(gefactureerd[0][0]))
 

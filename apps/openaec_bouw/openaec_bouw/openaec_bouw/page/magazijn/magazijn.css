@@ -23,3 +23,6 @@
 .mg-tabel small { color: var(--text-muted); display: block; }
 .mg-negatief { color: var(--red-600, #c0392b); }
 .mg-leeg { padding: 18px 14px; color: var(--text-muted); }
+.mg-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.mg-kop { margin: 4px 0 0; font-size: var(--text-md); }
+.mg-vak h4 small { font-weight: 400; }

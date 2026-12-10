@@ -1,6 +1,6 @@
 # Voorraad en magazijn: scannen op de bouw, bestellen op kantoor
 
-Stand 3 december 2026. Stap 1 is gebouwd (OpenAEC Bouw 0.9.0); de rest is ontwerp. Een module van XYZ, **Voorraad en magazijn**, die een bedrijf aan
+Stand 10 december 2026. Alle vijf de stappen zijn gebouwd (stap 1 in 0.9.0, de rest in 0.14.12); wat er nog niet is, staat onder Stappen. Een module van XYZ, **Voorraad en magazijn**, die een bedrijf aan
 of uit zet. Aan: het magazijn op de werf en de container op de bouwplaats zijn met de telefoon te bedienen, en
 kantoor ziet op elk moment wat er ligt, wat het waard is, wat er per project is verbruikt en wat er besteld moet
 worden. Uit: er verandert niets; het rustige menu houdt voorraad uit beeld zoals nu.
@@ -123,10 +123,14 @@ module zet ze daarom bij het aanzetten, en vraagt alleen wat een bedrijf echt mo
 | Stap | Wat | Versie |
 |---|---|---|
 | 1 | Module aan en uit; `Voorraadproduct`; magazijn bij een project met standaardvoorraad; de scanner met Pakken, Terugleggen en onbekende code; overzicht per magazijn | 0.9.0, gebouwd |
-| 2 | Aanvragen, besteladvies, bestellijst en versturen per leverancier; Levering in de scanner | 0.9.1 |
-| 3 | Telronde met meerdere mensen, teladvies, ongewaardeerde partij, rechten per project, grijpvoorraad | 0.9.2 |
-| 4 | Verbruik per project tegen budget; werken zonder bereik; verplaatsen | 0.9.3 |
-| 5 | Prijslijsten van leveranciers inlezen; de koppeling met het boekhoudpakket sluit aan in 0.10 | later |
+| 2 | Aanvragen, besteladvies, bestellijst en een inkooporder per leverancier; Levering in de scanner | 0.14.12, gebouwd |
+| 3 | Telronde met meerdere mensen, teladvies, ongewaardeerde partij | 0.14.12, gebouwd |
+| 4 | Verbruik per project tegen budget; werken zonder bereik; verplaatsen | 0.14.12, gebouwd |
+| 5 | Prijslijsten van leveranciers inlezen (csv en Excel) | 0.14.12, gebouwd |
+
+Nog niet gebouwd uit dit ontwerp: de **grijpvoorraad** per magazijn (pakken zonder boeking), **rechten per project**
+voor de scanner (nu geldt de rol), het **mailen** van de inkooporder vanuit de bestellijst (de order staat klaar in
+ERPNext en gaat daar de deur uit), en een **koppeling per groothandel** (nu een bestand).
 
 Elke stap is bruikbaar zonder de volgende. Stap 1 komt eerst op de modelomgeving en in het demonstratiebedrijf: de
 houthandel heeft al magazijnen en een grijpvoorraad, de aannemer krijgt een container op een project.

@@ -252,7 +252,15 @@ def start() -> dict:
 		"gebruiker": frappe.utils.get_fullname(frappe.session.user),
 		"magazijnen": _magazijnen(),
 		"projecten": frappe.get_all("Project", filters={"status": "Open"}, fields=["name", "project_name as naam"], order_by="modified desc", limit_page_length=500),
+		# De lopende telrondes: in een magazijn waar geteld wordt, kan de scanner meetellen.
+		"telrondes": _telrondes(),
 	}
+
+
+def _telrondes() -> list[dict]:
+	from openaec_bouw import magazijn
+
+	return magazijn.open_telrondes()
 
 
 def _prijs(artikel: str, magazijn: str) -> float:
