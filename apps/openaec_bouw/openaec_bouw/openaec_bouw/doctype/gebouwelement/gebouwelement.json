@@ -3,7 +3,7 @@
  "creation": "2026-11-28 09:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-11-28 09:00:00.000000",
+ "modified": "2026-12-10 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -41,6 +41,8 @@
   "sectie_staat",
   "conditie",
   "conditie_datum",
+  "keuring_status",
+  "keuring_tot",
   "kolom_staat",
   "asset",
   "opmerking",
@@ -229,6 +231,21 @@
    "label": "Conditie gemeten op"
   },
   {
+   "fieldname": "keuring_status",
+   "fieldtype": "Select",
+   "label": "Keuringen",
+   "options": "\nGeldig\nVerloopt binnenkort\nVerlopen\nAfgekeurd",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "description": "De slechtste stand van de laatste keuring per soort."
+  },
+  {
+   "fieldname": "keuring_tot",
+   "fieldtype": "Date",
+   "label": "Eerstvolgende keuring uiterlijk",
+   "read_only": 1
+  },
+  {
    "fieldname": "kolom_staat",
    "fieldtype": "Column Break"
   },
@@ -355,5 +372,11 @@
  "autoname": "format:ELM-{#####}",
  "search_fields": "naam,soort,locatie,serienummer",
  "show_title_field_in_link": 1,
- "track_changes": 1
+ "track_changes": 1,
+ "links": [
+  {
+   "link_doctype": "Keuring",
+   "link_fieldname": "element"
+  }
+ ]
 }

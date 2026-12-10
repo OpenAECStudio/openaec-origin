@@ -105,7 +105,7 @@ gebouwd tot waar het zonder die partij kan, en zegt in het scherm wat er nog ont
 |---|---|---|
 | 1 | **Codes en etiketten**: QR op magazijn, installatie en ruimte, stickers afdrukken | klaar (0.14.5) |
 | 2 | **Kwaliteit en veiligheid**: werkplekinspecties, incidenten, certificaten van mensen | klaar (0.14.7) |
-| 3 | **Keuringen en inspecties** op installaties, met vervaldatum | |
+| 3 | **Keuringen en inspecties** op installaties, met vervaldatum | klaar (0.14.8) |
 | 4 | **Handboek** op het intranet | |
 | 5 | **Projectbewaking** en **Onderaanneming** (Wka, mandagenregister) | |
 | 6 | **Uren en weekstaat** | |

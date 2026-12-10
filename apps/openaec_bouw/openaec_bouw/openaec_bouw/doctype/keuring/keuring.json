@@ -1,0 +1,210 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Keuring",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:KEU-{#####}",
+ "title_field": "element_naam",
+ "show_title_field_in_link": 1,
+ "search_fields": "element_naam,soort",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Maintenance Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Maintenance User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "field_order": [
+  "element",
+  "element_naam",
+  "soort",
+  "locatie",
+  "bedrijf",
+  "kolom_datum",
+  "datum",
+  "uitslag",
+  "geldig_tot",
+  "status",
+  "sectie_wie",
+  "keurder",
+  "leverancier",
+  "rapport",
+  "kolom_conditie",
+  "conditie",
+  "sectie_bevindingen",
+  "bevindingen",
+  "herstel"
+ ],
+ "fields": [
+  {
+   "fieldname": "element",
+   "fieldtype": "Link",
+   "label": "Installatie of element",
+   "options": "Gebouwelement",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "element_naam",
+   "fieldtype": "Data",
+   "label": "Naam",
+   "fetch_from": "element.naam",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Link",
+   "label": "Keuring",
+   "options": "Keuringsoort",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "locatie",
+   "fieldtype": "Link",
+   "label": "Plek",
+   "options": "Location",
+   "fetch_from": "element.locatie",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "fetch_from": "element.bedrijf",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_datum",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "datum",
+   "fieldtype": "Date",
+   "label": "Gekeurd op",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "uitslag",
+   "fieldtype": "Select",
+   "label": "Uitslag",
+   "options": "Goedgekeurd\nGoedgekeurd met opmerkingen\nAfgekeurd",
+   "default": "Goedgekeurd",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "geldig_tot",
+   "fieldtype": "Date",
+   "label": "Geldig tot",
+   "in_list_view": 1,
+   "description": "Leeg: volgt uit de datum en de soort. Een keuring zonder einddatum verloopt niet."
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Geldig\nVerloopt binnenkort\nVerlopen\nAfgekeurd\nVervangen",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Vervangen: er is een nieuwere keuring van dezelfde soort op dit element."
+  },
+  {
+   "fieldname": "sectie_wie",
+   "fieldtype": "Section Break",
+   "label": "Uitvoering"
+  },
+  {
+   "fieldname": "keurder",
+   "fieldtype": "Data",
+   "label": "Gekeurd door",
+   "description": "De persoon of het keuringsbedrijf."
+  },
+  {
+   "fieldname": "leverancier",
+   "fieldtype": "Link",
+   "label": "Leverancier",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "rapport",
+   "fieldtype": "Attach",
+   "label": "Rapport of certificaat"
+  },
+  {
+   "fieldname": "kolom_conditie",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "conditie",
+   "fieldtype": "Select",
+   "label": "Conditie (NEN 2767)",
+   "options": "\n1 - Uitstekend\n2 - Goed\n3 - Redelijk\n4 - Matig\n5 - Slecht\n6 - Zeer slecht"
+  },
+  {
+   "fieldname": "sectie_bevindingen",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "bevindingen",
+   "fieldtype": "Small Text",
+   "label": "Bevindingen"
+  },
+  {
+   "fieldname": "herstel",
+   "fieldtype": "Small Text",
+   "label": "Wat moet er hersteld worden"
+  }
+ ]
+}

@@ -4,6 +4,20 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.8 (10 december 2026): keuringen en inspecties
+
+Stap 3 van wat nog kwam. Hoort bij Vastgoed en beheer en volgt dat onderdeel, ook per bedrijf.
+
+- **Keuring** van een installatie of element: soort, datum, uitslag, rapport en de datum tot wanneer hij geldt. Die
+  volgt uit de soort. Een nieuwere keuring van dezelfde soort vervangt de vorige.
+- **Keuringsoort** met dertien gangbare soorten op een omgeving die er nog geen heeft (stookinstallatie, elektra,
+  brandmeldinstallatie, blusmiddelen, noodverlichting, lift, legionella en meer), elk met zijn norm en zijn termijn.
+- **Conditiemeting** volgens NEN 2767: een keuring met een score van 1 tot 6; de laatste score komt op het element.
+- **Het element** toont de stand (de slechtste van zijn keuringen) en wanneer de eerstvolgende uiterlijk moet; het
+  formulier meldt bovenaan wat verlopen of afgekeurd is. De sticker met de QR-code opent dat formulier.
+- Meldingen 60, 30 en 7 dagen vooraf en op de dag zelf, aan wie het onderhoud beheert.
+- Het demonstratiebedrijf: `demo_keuringen.maak`.
+
 ## 0.14.7 (10 december 2026): kwaliteit en veiligheid
 
 Stap 2 van wat nog kwam (`docs/routekaart.md`). Een nieuwe module, standaard aan; een bedrijf in een groep kan haar
