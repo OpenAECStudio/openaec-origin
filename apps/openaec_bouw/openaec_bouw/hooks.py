@@ -45,6 +45,9 @@ doctype_list_js = {
 
 # Een nieuwe gebruiker krijgt het rustige menu (module `rust`), als dat aan staat.
 # Het deel van een factuur dat naar de G-rekening gaat, wordt bij het opslaan gevuld en bewaakt.
+# Het menu en het overzicht Bouwbedrijf volgen wat het bedrijf van de gebruiker aan heeft (mogelijkheden per bedrijf).
+extend_bootinfo = "openaec_bouw.mogelijkheden.boot"
+override_whitelisted_methods = {"frappe.desk.desktop.get_desktop_page": "openaec_bouw.mogelijkheden.werkruimte"}
 doc_events = {
 	"User": {"before_insert": "openaec_bouw.profiel.nieuwe_gebruiker"},
 	"Company": {"after_insert": "openaec_bouw.bedrijfsinstellingen.nieuw_bedrijf"},

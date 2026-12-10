@@ -181,3 +181,55 @@ class TestMogelijkhedenPerBedrijf(IntegrationTestCase):
 	def test_alleen_een_beheerder(self):
 		frappe.set_user("Guest")
 		self.assertRaises(frappe.PermissionError, mogelijkheden.zet_bij_bedrijf, self.bedrijf, "projecten/projecten", 0)
+
+	def test_menu_volgt_het_bedrijf(self):
+		with patch.object(profiel, "ingeschakeld", return_value=["basis", "projecten"]):
+			self.assertEqual(mogelijkheden.verborgen_menu(self.bedrijf), set())
+			mogelijkheden.zet_bij_bedrijf(self.bedrijf, "projecten/projecten", 0)
+			mogelijkheden.zet_bij_bedrijf(self.bedrijf, "klanten/verkoop", 0)
+			weg = mogelijkheden.verborgen_menu(self.bedrijf)
+			self.assertLessEqual({"Project", "Task", "Timesheet", "Customer", "Sales Invoice"}, weg)
+			self.assertNotIn("Supplier", weg)
+			# Voorraad staat op de omgeving uit: dat menu blijft zoals het was.
+			self.assertNotIn("Warehouse", weg)
+			regels = [
+				{"type": "Link", "link_to": "Project", "child": 0},
+				{"type": "Section Break", "label": "Verkoop", "child": 0},
+				{"type": "Link", "link_to": "Customer", "child": 1},
+				{"type": "Link", "link_to": "Sales Invoice", "child": 1},
+				{"type": "Section Break", "label": "Inkoop", "child": 0},
+				{"type": "Link", "link_to": "Supplier", "child": 1},
+			]
+			bootinfo = frappe._dict(module_sidebars={mogelijkheden.MENU: {"items": list(regels)}})
+			with patch.object(mogelijkheden, "bedrijf_van_gebruiker", return_value=self.bedrijf):
+				mogelijkheden.boot(bootinfo)
+			# Het kopje Verkoop gaat mee weg: er staat niets meer onder.
+			self.assertEqual([r.get("label") or r["link_to"] for r in bootinfo.module_sidebars[mogelijkheden.MENU]["items"]], ["Inkoop", "Supplier"])
+
+	def test_overzicht_volgt_het_bedrijf(self):
+		pagina = frappe.as_json({"name": mogelijkheden.MENU, "title": mogelijkheden.MENU, "public": 1})
+		voor = mogelijkheden.werkruimte(pagina)
+		self.assertIn("Projecten", [s["label"] for s in voor["shortcuts"]["items"]])
+		mogelijkheden.zet_bij_bedrijf(self.bedrijf, "projecten/projecten", 0)
+		with patch.object(mogelijkheden, "bedrijf_van_gebruiker", return_value=self.bedrijf):
+			na = mogelijkheden.werkruimte(pagina)
+		self.assertNotIn("Project", [s.get("link_to") for s in na["shortcuts"]["items"]])
+		self.assertNotIn("Project Type", [k.get("link_to") for kaart in na["cards"]["items"] for k in kaart["links"]])
+
+	def test_menuregels_bestaan(self):
+		"""Elke `menu`-regel in de boom wijst naar iets dat in het menu of het overzicht Bouwbedrijf staat, en hoort bij
+		één onderdeel."""
+		import json
+		from pathlib import Path
+
+		app = Path(mogelijkheden.__file__).parent / "openaec_bouw"
+		zijbalk = json.loads((app / "sidebar" / "bouwbedrijf" / "bouwbedrijf.json").read_text())
+		werkruimte = json.loads((app / "workspace" / "bouwbedrijf" / "bouwbedrijf.json").read_text())
+		bekend = {r.get("link_to") for r in [*zijbalk["items"], *werkruimte["shortcuts"], *werkruimte["links"]]}
+		gezien = set()
+		for tak in mogelijkheden.boom():
+			for pad, onderdeel in mogelijkheden.loop(tak["onderdelen"], (tak["id"],)):
+				for regel in onderdeel.get("menu") or []:
+					self.assertIn(regel, bekend, "/".join(pad))
+					self.assertNotIn(regel, gezien, f"{regel} staat bij meer dan één onderdeel")
+					gezien.add(regel)

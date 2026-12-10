@@ -10,13 +10,16 @@ ouder.
 - `gepland`: is er nog niet; de waarde is de versie of de stap uit de routekaart, of leeg.
 
 Daarnaast `per_bedrijf` (een vinkje in de Bedrijfsinstellingen: het onderdeel geldt alleen voor bedrijven die het aan
-hebben) en `open` (waar het onderdeel te vinden is).
+hebben) en `open` (waar het onderdeel te vinden is), en `menu` (de doctypes, pagina's en rapporten in het menu en het overzicht
+Bouwbedrijf die bij het onderdeel horen).
 
 **Per bedrijf.** Een omgeving is vaak een groep: een holding met dochters, en niet elk bedrijf gebruikt alles. Wat op
 de omgeving aan staat, kan een bedrijf voor zichzelf uitzetten (`zet_bij_bedrijf`); dat staat als pad in de
 Bedrijfsinstellingen (`mogelijkheden_uit`). Een onderdeel met `per_bedrijf` werkt andersom: uit tot het bedrijf het
 aanzet. Wat bij een bedrijf uit staat, is daar met alles eronder uit. Er gaat niets weg: stamgegevens zijn van de hele
 omgeving. `overzicht(bedrijf)` en `staat_aan(pad, bedrijf)` geven de stand bij één bedrijf.
+Het menu en het overzicht Bouwbedrijf volgen het bedrijf van de gebruiker (`boot`, `werkruimte`): wat dat bedrijf uit
+heeft staan, staat er niet in. Dat is alleen het menu; de rechten blijven zoals ze zijn.
 
 Het scherm staat op `/desk/mogelijkheden`. Een nieuw onderdeel van de app hoort hier een regel te krijgen; de test
 bewaakt dat elke module in de boom hangt.
@@ -226,3 +229,81 @@ def zet_bij_bedrijf(bedrijf: str, pad: str, aan: int | str | bool = 1) -> dict:
 		paden.discard(pad) if wil_aan else paden.add(pad)
 		frappe.db.set_value("Bedrijfsinstellingen", bedrijf, VELD_UIT, "\n".join(sorted(paden)))
 	return {"bedrijf": bedrijf, "pad": pad, "aan": wil_aan}
+
+
+# --- het menu en het overzicht volgen het bedrijf ------------------------------------------------------------------
+
+# De zijbalk en de werkruimte van deze app; die van ERPNext zelf blijven zoals ze zijn.
+MENU = "Bouwbedrijf"
+
+
+def bedrijf_van_gebruiker() -> str | None:
+	"""Het bedrijf waarin de gebruiker werkt: zijn standaardbedrijf (Sessie-standaarden), anders dat van de omgeving."""
+	return frappe.defaults.get_user_default("Company")
+
+
+def verborgen_menu(bedrijf: str) -> set[str]:
+	"""Wat bij dit bedrijf niet in het menu hoort: de `menu`-regels van elk onderdeel dat het bedrijf uit heeft staan,
+	met alles eronder. Wat op de hele omgeving uit staat, telt hier niet: dat menu blijft zoals het was."""
+	o, weg = _Omgeving(bedrijf), set()
+
+	def loop(onderdelen, pad, ouder, verborgen):
+		for onderdeel in onderdelen:
+			eigen = (*pad, onderdeel["id"])
+			stand = _stand(onderdeel, ouder, o.gekozen, o.apps)
+			hier = verborgen or (stand in (AAN, ALTIJD) and not o.aan_bij(onderdeel, eigen, bedrijf))
+			if hier:
+				weg.update(onderdeel.get("menu") or [])
+			loop(onderdeel.get("onderdelen") or [], eigen, stand, hier)
+
+	for tak in boom():
+		loop(tak["onderdelen"], (tak["id"],), None, False)
+	return weg
+
+
+def _filter_menu(regels: list[dict], weg: set[str]) -> list[dict]:
+	"""De regels zonder wat weg moet; een kopje waar niets meer onder staat, gaat mee weg."""
+	blijft = [r for r in regels if not (r.get("type") == "Link" and r.get("link_to") in weg)]
+	uit = []
+	for i, regel in enumerate(blijft):
+		if regel.get("type") == "Section Break" and not (i + 1 < len(blijft) and blijft[i + 1].get("child")):
+			continue
+		uit.append(regel)
+	return uit
+
+
+def boot(bootinfo) -> None:
+	"""`extend_bootinfo`: het menu Bouwbedrijf toont alleen wat het bedrijf van de gebruiker aan heeft. Een fout hier
+	mag het bureaublad niet tegenhouden."""
+	try:
+		zijbalk = (bootinfo.get("module_sidebars") or {}).get(MENU)
+		bedrijf = bedrijf_van_gebruiker()
+		if not zijbalk or not bedrijf:
+			return
+		weg = verborgen_menu(bedrijf)
+		if weg:
+			zijbalk["items"] = _filter_menu(zijbalk["items"], weg)
+	except Exception:
+		frappe.log_error(title="OpenAEC Bouw: menu per bedrijf mislukt")
+
+
+@frappe.whitelist()
+def werkruimte(page: str):
+	"""Vervangt `frappe.desk.desktop.get_desktop_page`: het overzicht Bouwbedrijf zonder de snelkoppelingen en links
+	van wat het bedrijf van de gebruiker uit heeft staan. Elke andere werkruimte gaat ongewijzigd door."""
+	from frappe.desk.desktop import get_desktop_page
+
+	uit = get_desktop_page(page)
+	try:
+		bedrijf = bedrijf_van_gebruiker()
+		if not uit or not bedrijf or frappe.parse_json(page).get("name") != MENU:
+			return uit
+		weg = verborgen_menu(bedrijf)
+		if weg:
+			uit["shortcuts"]["items"] = [s for s in uit["shortcuts"]["items"] if s.get("link_to") not in weg]
+			for kaart in uit["cards"]["items"]:
+				kaart["links"] = [k for k in kaart.get("links") or [] if k.get("link_to") not in weg]
+			uit["cards"]["items"] = [k for k in uit["cards"]["items"] if k.get("links")]
+	except Exception:
+		frappe.log_error(title="OpenAEC Bouw: overzicht per bedrijf mislukt")
+	return uit

@@ -16,7 +16,10 @@ uit; alleen het magazijn had een vinkje per bedrijf.
   het aan staat. Een module voor de hele omgeving aan- of uitzetten doe je daar.
 - `mogelijkheden.staat_aan(pad, bedrijf)` en `overzicht(bedrijf)` geven de stand bij één bedrijf; de keuze staat in de
   Bedrijfsinstellingen (`mogelijkheden_uit`).
-- Nog niet: het menu en de werkschermen volgen de keuze van het bedrijf nog niet. Dat is de volgende stap.
+- **Het menu volgt het bedrijf.** Het menu en het overzicht Bouwbedrijf tonen alleen wat het bedrijf van de gebruiker
+  aan heeft (zijn standaardbedrijf in de Sessie-standaarden). De boom zegt per onderdeel welke menuregels erbij horen
+  (`menu`). Alleen het menu: de rechten blijven zoals ze zijn, en de menu's van ERPNext zelf veranderen niet.
+- **Verkoop en Inkoop** staan als onderdeel in de boom, zodat een holding ze uit kan zetten.
 
 ## 0.14.3 (10 december 2026): migreren op een omgeving met Y en Z
 
