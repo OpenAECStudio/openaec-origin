@@ -4,6 +4,18 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.15 (10 december 2026): lokalisaties, en de laatste resten in het Engels
+
+- **Land in de boom van mogelijkheden**: een onderdeel dat bij één land hoort, heeft `land` (nu alleen `NL`): de
+  btw met aangifte en ICP, het rekeningschema met RGS, de auditfile, de G-rekening, onderaanneming (Wka),
+  kwaliteitsborging (Wkb), vergunningen, cao's, verlof in uren, loon en de loonkoppeling. Zo'n onderdeel geldt, met
+  alles eronder, alleen voor een bedrijf in dat land (het land van het bedrijf in ERPNext): bij een ander bedrijf
+  staat het niet in het menu, is het niet aan te zetten en zegt `staat_aan` nee. Een bedrijf zonder land telt overal
+  mee. Het scherm Mogelijkheden laat het land zien. `docs/lokalisaties.md` beschrijft wat gedeeld is en wat niet.
+- **Engels**: de kopjes en de tellers op de snelkoppelingen van de werkruimte Bouwbedrijf volgen nu ook de taal van
+  de gebruiker (`public/js/werkruimte.js`, `mogelijkheden.werkruimte`). *Vernieuwen* is *Refresh*.
+- **`README.en.md`**: de README in het Engels.
+
 ## 0.14.14 (10 december 2026): materieel en handel
 
 Stap 8 van wat nog kwam. Twee modules die per omgeving aan of uit kunnen.

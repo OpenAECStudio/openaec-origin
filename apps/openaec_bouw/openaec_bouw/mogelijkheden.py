@@ -9,6 +9,12 @@ ouder.
 - `app`: komt uit een andere app op de omgeving (Y-Next, Storage, CRM); aan als die app er staat.
 - `gepland`: is er nog niet; de waarde is de versie of de stap uit de routekaart, of leeg.
 
+**Land.** De app is voor de bouw in elk land; een deel is Nederlands (de btw-aangifte, het rekeningschema met RGS, de
+Wet ketenaansprakelijkheid, de Wkb, cao's). Zo'n onderdeel heeft `land` (een landcode, of een lijst) en geldt, met
+alles eronder, alleen voor een bedrijf in dat land (het land van het bedrijf in ERPNext). Bij een ander bedrijf is de
+stand `land`: het staat niet in het menu en `staat_aan` zegt nee. Een bedrijf zonder land telt overal mee.
+`docs/lokalisaties.md` zegt wat gedeeld is en wat bij een land hoort.
+
 Daarnaast `per_bedrijf` (een vinkje in de Bedrijfsinstellingen: het onderdeel geldt alleen voor bedrijven die het aan
 hebben) en `open` (waar het onderdeel te vinden is), en `menu` (de doctypes, pagina's en rapporten in het menu en het overzicht
 Bouwbedrijf die bij het onderdeel horen).
@@ -36,7 +42,7 @@ from openaec_bouw import profiel, start
 BESTAND = Path(__file__).parent / "mogelijkheden.json"
 BRONNEN = ("module", "altijd", "app", "gepland")
 # De standen van een onderdeel, van de boom naar het scherm.
-AAN, UIT, ALTIJD, ONTBREEKT, KOMT = "aan", "uit", "altijd", "ontbreekt", "komt"
+AAN, UIT, ALTIJD, ONTBREEKT, KOMT, LAND = "aan", "uit", "altijd", "ontbreekt", "komt", "land"
 # Het veld in de Bedrijfsinstellingen met wat een bedrijf uitzette: één pad per regel.
 VELD_UIT = "mogelijkheden_uit"
 
@@ -92,6 +98,17 @@ class _Omgeving:
 		self.bedrijven = frappe.get_all("Company", pluck="name", order_by="name")
 		self.uit = {r.name: _paden(r.get(VELD_UIT)) for r in frappe.get_all("Bedrijfsinstellingen", fields=["name", VELD_UIT])}
 		self._vinkjes = {}
+		# Het land van elk bedrijf als code (NL, DE, BE); leeg als het bedrijf geen land heeft.
+		codes = {c.name: (c.code or "").upper() for c in frappe.get_all("Country", fields=["name", "code"])}
+		self.landen = {b.name: codes.get(b.country, "") for b in frappe.get_all("Company", fields=["name", "country"])}
+
+	def in_land(self, land: tuple[str, ...], bedrijf: str | None = None) -> bool:
+		"""Of een onderdeel van dit land geldt voor het bedrijf; zonder bedrijf: voor minstens één bedrijf van de
+		omgeving. Een bedrijf zonder land telt overal mee."""
+		if not land:
+			return True
+		bedrijven = [bedrijf] if bedrijf else self.bedrijven
+		return any(not self.landen.get(b) or self.landen[b] in land for b in bedrijven)
 
 	def vinkje(self, veld: str) -> set[str]:
 		"""De bedrijven waar dit vinkje in de Bedrijfsinstellingen aan staat."""
@@ -107,9 +124,18 @@ class _Omgeving:
 		return "/".join(pad) not in self.uit.get(bedrijf, set())
 
 
-def _beschrijf(onderdeel: dict, pad: tuple[str, ...], ouder: str | None, ouder_bij: dict, o: _Omgeving) -> dict:
+def _land(onderdeel: dict, geerfd: tuple[str, ...] = ()) -> tuple[str, ...]:
+	"""De landen waarvoor het onderdeel geldt: zijn eigen `land`, anders dat van zijn ouder; leeg is elk land."""
+	eigen = onderdeel.get("land")
+	return tuple(eigen) if isinstance(eigen, list) else (eigen,) if eigen else geerfd
+
+
+def _beschrijf(onderdeel: dict, pad: tuple[str, ...], ouder: str | None, ouder_bij: dict, o: _Omgeving, land: tuple[str, ...] = ()) -> dict:
 	stand = _stand(onderdeel, ouder, o.gekozen, o.apps)
+	land = _land(onderdeel, land)
 	uit = {k: onderdeel.get(k) for k in ("id", "icoon", "open") if onderdeel.get(k) is not None}
+	if land:
+		uit["land"] = list(land)
 	# De boom is in het Nederlands geschreven; de gebruiker leest hem in zijn eigen taal (`vertaling.py`).
 	uit.update({k: _(onderdeel[k]) for k in ("titel", "omschrijving") if onderdeel.get(k)})
 	uit["pad"] = "/".join(pad)
@@ -124,8 +150,11 @@ def _beschrijf(onderdeel: dict, pad: tuple[str, ...], ouder: str | None, ouder_b
 		# De module zelf gaat voor de hele omgeving aan of uit; dat doe je in het overzicht van de groep.
 		uit["schakelbaar"] = o.beheerder and not uit["vereist"] and not o.bedrijf
 	# Per bedrijf: alleen wat op de omgeving aan staat, kan een bedrijf uitzetten. Wat bij de ouder uit staat, is uit.
-	bij = {b: ouder_bij.get(b, True) and o.aan_bij(onderdeel, pad, b) for b in o.bedrijven} if stand in (AAN, ALTIJD) else None
-	if bij is not None and o.bedrijf:
+	bij = {b: ouder_bij.get(b, True) and o.in_land(land, b) and o.aan_bij(onderdeel, pad, b) for b in o.bedrijven} if stand in (AAN, ALTIJD) else None
+	if bij is not None and not o.in_land(land, o.bedrijf):
+		# Een onderdeel van een ander land: niet uit te zetten en niet aan te zetten, het geldt hier niet.
+		stand = LAND
+	elif bij is not None and o.bedrijf:
 		uit["bij_bedrijf"] = bij[o.bedrijf]
 		uit["bedrijf_schakelbaar"] = o.beheerder and ouder_bij.get(o.bedrijf, True)
 		if not bij[o.bedrijf]:
@@ -134,9 +163,9 @@ def _beschrijf(onderdeel: dict, pad: tuple[str, ...], ouder: str | None, ouder_b
 		uit["bedrijven"] = [{"naam": b, "aan": bij[b]} for b in o.bedrijven]
 	uit["stand"] = stand
 	# Wat uit staat of ontbreekt, is nergens te openen.
-	if stand in (UIT, ONTBREEKT, KOMT):
+	if stand in (UIT, ONTBREEKT, KOMT, LAND):
 		uit.pop("open", None)
-	uit["onderdelen"] = [_beschrijf(k, (*pad, k["id"]), stand, bij or {}, o) for k in onderdeel.get("onderdelen") or []]
+	uit["onderdelen"] = [_beschrijf(k, (*pad, k["id"]), stand, bij or {}, o, land) for k in onderdeel.get("onderdelen") or []]
 	return uit
 
 
@@ -158,7 +187,7 @@ def overzicht(bedrijf: str | None = None) -> dict:
 	o = _Omgeving(bedrijf or None)
 	takken = []
 	for tak in boom():
-		onderdelen = [_beschrijf(k, (tak["id"], k["id"]), None, {}, o) for k in tak["onderdelen"]]
+		onderdelen = [_beschrijf(k, (tak["id"], k["id"]), None, {}, o, _land(tak)) for k in tak["onderdelen"]]
 		takken.append(
 			{
 				"id": tak["id"],
@@ -173,7 +202,7 @@ def overzicht(bedrijf: str | None = None) -> dict:
 	for tak in takken:
 		for stand, aantal in tak["telling"].items():
 			telling[stand] = telling.get(stand, 0) + aantal
-	return {"takken": takken, "telling": telling, "beheerder": o.beheerder, "bedrijven": o.bedrijven, "bedrijf": o.bedrijf}
+	return {"takken": takken, "telling": telling, "beheerder": o.beheerder, "bedrijven": o.bedrijven, "bedrijf": o.bedrijf, "land": o.landen.get(o.bedrijf) if o.bedrijf else None}
 
 
 def _volg(pad: str):
@@ -193,10 +222,13 @@ def _volg(pad: str):
 def staat_aan(pad: str, bedrijf: str | None = None) -> bool:
 	"""Of het onderdeel op dit pad (`voorraad/magazijn/scanner`) te gebruiken is: op deze omgeving, en met een bedrijf
 	erbij ook bij dat bedrijf."""
-	o, stand = _Omgeving(bedrijf), None
+	o, stand, land = _Omgeving(bedrijf), None, ()
 	stappen = _volg(pad)
 	for eigen, onderdeel in stappen:
 		stand = _stand(onderdeel, stand, o.gekozen, o.apps)
+		land = _land(onderdeel, land)
+		if not o.in_land(land, bedrijf):
+			return False
 		if bedrijf and stand in (AAN, ALTIJD) and not o.aan_bij(onderdeel, eigen, bedrijf):
 			return False
 	return bool(stappen) and stand in (AAN, ALTIJD)
@@ -213,9 +245,12 @@ def zet_bij_bedrijf(bedrijf: str, pad: str, aan: int | str | bool = 1) -> dict:
 	if not stappen:
 		frappe.throw(_("Onbekend onderdeel {0}").format(pad))
 	wil_aan = frappe.utils.cint(aan) == 1
-	o, stand = _Omgeving(bedrijf), None
+	o, stand, land = _Omgeving(bedrijf), None, ()
 	for eigen, onderdeel in stappen:
 		stand = _stand(onderdeel, stand, o.gekozen, o.apps)
+		land = _land(onderdeel, land)
+		if not o.in_land(land, bedrijf):
+			frappe.throw(_("{0} hoort bij een ander land dan dat van dit bedrijf").format(_(onderdeel["titel"])))
 		if eigen != stappen[-1][0] and stand in (AAN, ALTIJD) and not o.aan_bij(onderdeel, eigen, bedrijf):
 			frappe.throw(_("{0} staat bij dit bedrijf uit; zet dat eerst aan").format(_(onderdeel["titel"])))
 	if stand not in (AAN, ALTIJD):
@@ -249,17 +284,19 @@ def verborgen_menu(bedrijf: str) -> set[str]:
 	met alles eronder. Wat op de hele omgeving uit staat, telt hier niet: dat menu blijft zoals het was."""
 	o, weg = _Omgeving(bedrijf), set()
 
-	def loop(onderdelen, pad, ouder, verborgen):
+	def loop(onderdelen, pad, ouder, verborgen, land):
 		for onderdeel in onderdelen:
 			eigen = (*pad, onderdeel["id"])
 			stand = _stand(onderdeel, ouder, o.gekozen, o.apps)
-			hier = verborgen or (stand in (AAN, ALTIJD) and not o.aan_bij(onderdeel, eigen, bedrijf))
+			hier_land = _land(onderdeel, land)
+			# Uitgezet door het bedrijf, of van een ander land dan dat van het bedrijf.
+			hier = verborgen or (stand in (AAN, ALTIJD) and not (o.in_land(hier_land, bedrijf) and o.aan_bij(onderdeel, eigen, bedrijf)))
 			if hier:
 				weg.update(onderdeel.get("menu") or [])
-			loop(onderdeel.get("onderdelen") or [], eigen, stand, hier)
+			loop(onderdeel.get("onderdelen") or [], eigen, stand, hier, hier_land)
 
 	for tak in boom():
-		loop(tak["onderdelen"], (tak["id"],), None, False)
+		loop(tak["onderdelen"], (tak["id"],), None, False, ())
 	return weg
 
 
@@ -297,6 +334,11 @@ def werkruimte(page: str):
 
 	uit = get_desktop_page(page)
 	try:
+		if uit and frappe.parse_json(page).get("name") == MENU:
+			# De teller op een snelkoppeling ("{} Lopend") is tekst van deze app: hij volgt de taal van de gebruiker.
+			for snelkoppeling in (uit.get("shortcuts") or {}).get("items") or []:
+				if snelkoppeling.get("format"):
+					snelkoppeling["format"] = _(snelkoppeling["format"])
 		bedrijf = bedrijf_van_gebruiker()
 		if not uit or not bedrijf or frappe.parse_json(page).get("name") != MENU:
 			return uit

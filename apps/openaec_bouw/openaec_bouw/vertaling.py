@@ -95,6 +95,11 @@ def _uit_schermen() -> set[str]:
 		uit.update(x for x in (d.get("label"), d.get("title")) if x)
 		for lijst in ("shortcuts", "links", "number_cards", "charts"):
 			uit.update(r["label"] for r in d.get(lijst) or [] if r.get("label"))
+		# De teller op een snelkoppeling ("{} Lopend") en de kopjes in de indeling.
+		uit.update(r["format"] for r in d.get("shortcuts") or [] if r.get("format"))
+		for blok in json.loads(d.get("content") or "[]"):
+			if blok.get("type") == "header":
+				uit.add(re.sub(r"<[^>]+>", "", blok["data"].get("text") or "").strip())
 	for bestand in (APP / "openaec_bouw" / "sidebar").glob("*/*.json"):
 		d = json.loads(bestand.read_text(encoding="utf-8"))
 		uit.add(d["title"])
