@@ -34,6 +34,7 @@
     },
     {"id": "vergunningen", "titel": "Vergunningen", "menu": ["Vergunning"], "omschrijving": "Omgevingsvergunningen, meldingen en ontheffingen per project en plek, met de beslistermijn, voorwaarden als taken en de meldingen van de Wkb.", "module": "vergunningen", "open": "/desk/vergunning"},
     {"id": "vergaderingen", "titel": "Vergaderverslagen", "menu": ["Vergaderverslag"], "omschrijving": "Bouwvergadering, ontwerp- en werkoverleg met deelnemers en actiepunten; intern en extern, als taken in het project. Ook in het scherm van Y.", "altijd": true, "open": "/desk/vergaderverslag"},
+    {"id": "verslag-koppelen", "titel": "Verslag bij elk document", "omschrijving": "Elk verslag hangt aan een project of aan een ander document: een lead, een kans, een klant, een leverancier. Op het formulier staan de verslagen die erbij horen, en in de tijdlijn dat er een is gemaakt.", "altijd": true, "open": "/desk/vergaderverslag"},
     {"id": "kwaliteitsborging", "titel": "Kwaliteitsborging (Wkb)", "menu": ["Borgingsplan"], "omschrijving": "Borgingsplan, borgingsmomenten met bewijs, afwijkingen, de dossiers voor het bevoegd gezag en de consument, een leeslink voor de borger en de stand in het IFCX-model.", "module": "kwaliteitsborging", "open": "/desk/borgingsplan"},
     {
      "id": "veiligheid", "titel": "Kwaliteit en veiligheid", "omschrijving": "Werkplekinspecties, incidenten en de certificaten van mensen.", "module": "veiligheid", "open": "/desk/werkplekinspectie", "menu": ["Werkplekinspectie", "Incident", "Certificaat"],
@@ -211,6 +212,7 @@
    "onderdelen": [
     {"id": "assistent", "titel": "Assistent", "omschrijving": "Vragen stellen over de eigen administratie en documenten.", "app": "openaec_beheer"},
     {"id": "ai-werkplek", "titel": "AI in de werkplek", "omschrijving": "AI-sessies in de tools van de werkplek.", "app": "openaec_werkplek"},
+    {"id": "gespreksverslag", "titel": "Gespreksverslag inspreken met het taalmodel", "omschrijving": "Praten in plaats van typen: de opname wordt tekst, en het taalmodel maakt er een verslag van met samenvatting, afspraken, deelnemers en actiepunten.", "app": "openaec_sso", "open": "/desk/vergaderverslag"},
     {"id": "voorboeken", "titel": "De assistent boekt voor", "omschrijving": "Een inkoopfactuur lezen en een boeking voorstellen: project, kostensoort en btw-code.", "gepland": ""},
     {"id": "nog-te-doen", "titel": "Eén lijst nog te doen", "omschrijving": "Wat op iemand wacht, uit alle onderdelen bij elkaar.", "gepland": ""}
    ]

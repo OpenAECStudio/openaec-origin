@@ -4,6 +4,18 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.13 (10 december 2026): verslagen bij elk document, en een verslag inspreken
+
+- **Verslag bij elk document**: een `Vergaderverslag` hangt aan een project of, met *Gekoppeld aan*, aan een lead, een
+  kans, een klant, een leverancier of welk document ook. Op het formulier van zo'n document staat de groep
+  **Verslagen** met wat erbij hoort; in de tijdlijn staat dat er een verslag is gemaakt. Nieuwe soort
+  *Gespreksverslag*; verkoop mag verslagen maken.
+- **Verslag inspreken** (`spraak.py`, `public/js/gespreksverslag.js`): de browser neemt de microfoon op en stuurt de
+  opname in stukken naar de spraakdienst van de SuperCloud; de tekst verschijnt terwijl je praat. **Maak verslag**
+  laat het taalmodel (bij voorkeur Amazon Ergo) er een verslag van maken: titel, samenvatting, besproken punten,
+  afspraken, deelnemers en actiepunten. De ingesproken tekst blijft erbij als transcriptie.
+- Buiten de SuperCloud, of als het model niet antwoordt, wordt de getypte of ingesproken tekst zelf het verslag.
+
 ## 0.14.12 (10 december 2026): het magazijn bestelt, ontvangt en telt
 
 Stap 7 van wat nog kwam; de stappen 2 tot en met 5 van `docs/voorraad-en-magazijn.md`. Nieuwe module `magazijn.py`,

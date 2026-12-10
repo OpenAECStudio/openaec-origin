@@ -7,6 +7,9 @@ class Vergaderverslag(Document):
 	def validate(self):
 		vergaderingen.valideer(self)
 
+	def after_insert(self):
+		vergaderingen.meld_koppeling(self)
+
 	def on_update(self):
 		vergaderingen.zet_agenda(self)
 

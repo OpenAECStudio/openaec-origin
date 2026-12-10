@@ -1,6 +1,8 @@
 """Vergaderverslagen: de bouwvergadering, het ontwerpoverleg en het werkoverleg, met deelnemers en actiepunten.
 
-Een verslag hoort bij een project (of bij het bedrijf, voor een intern overleg). Wat deze module doet:
+Een verslag hoort bij een project (of bij het bedrijf, voor een intern overleg), of bij iets anders: met
+`linked_doctype` en `linked_name` hangt het aan een lead, een kans, een klant of welk document ook. Een verslag kan ook
+worden ingesproken (`spraak.py`). Wat deze module doet:
 
 - **Volgnummer en vorig verslag**: het hoeveelste verslag van deze soort in het project, en welk verslag ervoor kwam.
 - **Open punten overnemen** (`neem_open_punten_over`): wat in het vorige verslag nog open stond, komt in het nieuwe,
@@ -107,10 +109,49 @@ def _naar_y(doc) -> None:
 	doc.action_points = json.dumps(_acties_voor_y(doc), ensure_ascii=False)
 
 
+def _koppeling(doc) -> None:
+	"""Een verslag hoort bij een project, of bij iets anders: een lead, een kans, een klant. Wat aan een project is
+	gekoppeld, is ook een verslag van dat project; het bedrijf volgt uit waar het verslag bij hoort."""
+	if bool(doc.linked_doctype) != bool(doc.linked_name):
+		doc.linked_doctype = doc.linked_name = None
+	if not doc.linked_doctype:
+		return
+	if not frappe.db.exists("DocType", doc.linked_doctype) or not frappe.db.exists(doc.linked_doctype, doc.linked_name):
+		frappe.throw(_("{0} {1} bestaat niet.").format(doc.linked_doctype, doc.linked_name))
+	if doc.linked_doctype == "Project":
+		doc.project = doc.project or doc.linked_name
+	elif not doc.project and frappe.get_meta(doc.linked_doctype).has_field("project"):
+		doc.project = frappe.db.get_value(doc.linked_doctype, doc.linked_name, "project")
+	if not doc.project and not doc.bedrijf and frappe.get_meta(doc.linked_doctype).has_field("company"):
+		doc.bedrijf = frappe.db.get_value(doc.linked_doctype, doc.linked_name, "company")
+
+
+def meld_koppeling(doc) -> None:
+	"""In de tijdlijn van waar het verslag bij hoort staat dat het er is. Zo werkt het bij elk doctype, ook waar de
+	verbindingen het verslag niet tonen."""
+	if not doc.linked_doctype or not doc.linked_name:
+		return
+	link = f'<a href="/desk/vergaderverslag/{doc.name}">{escape_html(doc.title or doc.name)}</a>'
+	frappe.get_doc(
+		{"doctype": "Comment", "comment_type": "Info", "reference_doctype": doc.linked_doctype, "reference_name": doc.linked_name, "content": _("{0} vastgelegd: {1}").format(_(doc.soort or "Verslag"), link)}
+	).insert(ignore_permissions=True)
+
+
+@frappe.whitelist()
+def bij(doctype: str, naam: str) -> list[dict]:
+	"""De verslagen die bij een document horen, voor het formulier van dat document."""
+	frappe.has_permission(doctype, "read", doc=naam, throw=True)
+	filters = [["linked_doctype", "=", doctype], ["linked_name", "=", naam]]
+	if doctype == "Project":
+		filters = [["project", "=", naam]]
+	return frappe.get_list("Vergaderverslag", filters=filters, fields=["name", "title", "soort", "meeting_date", "status"], order_by="meeting_date desc, creation desc", limit_page_length=20)
+
+
 def valideer(doc) -> None:
 	"""Bij het opslaan: volgnummer, vorig verslag, deelnemers en actiepunten op orde."""
 	_uit_y(doc)
 	doc.meeting_date = doc.meeting_date or today()
+	_koppeling(doc)
 	if doc.project and not doc.bedrijf:
 		doc.bedrijf = frappe.db.get_value("Project", doc.project, "company")
 	if not doc.vorige:

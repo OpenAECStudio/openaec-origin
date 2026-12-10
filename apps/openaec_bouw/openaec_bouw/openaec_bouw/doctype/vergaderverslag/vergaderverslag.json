@@ -21,6 +21,8 @@
   "sectie_project",
   "project",
   "bedrijf",
+  "linked_doctype",
+  "linked_name",
   "kolom_2",
   "voorzitter",
   "notulist",
@@ -38,9 +40,7 @@
   "bron",
   "opname",
   "transcriptie",
-  "agenda",
-  "linked_doctype",
-  "linked_name"
+  "agenda"
  ],
  "fields": [
   {
@@ -54,7 +54,7 @@
    "fieldname": "soort",
    "fieldtype": "Select",
    "label": "Soort",
-   "options": "Bouwvergadering\nOntwerpoverleg\nWerkoverleg\nOpleveringsoverleg\nKick-off\nIntern overleg\nAnders",
+   "options": "Bouwvergadering\nOntwerpoverleg\nWerkoverleg\nOpleveringsoverleg\nKick-off\nIntern overleg\nGespreksverslag\nAnders",
    "default": "Bouwvergadering",
    "in_list_view": 1,
    "in_standard_filter": 1
@@ -128,6 +128,21 @@
    "options": "Company",
    "fetch_from": "project.company",
    "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "linked_doctype",
+   "fieldtype": "Link",
+   "label": "Gekoppeld aan (soort)",
+   "options": "DocType",
+   "in_standard_filter": 1,
+   "description": "Waar dit verslag bij hoort als het geen project is: een lead, een kans, een klant, een leverancier, of wat dan ook."
+  },
+  {
+   "fieldname": "linked_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Gekoppeld aan",
+   "options": "linked_doctype",
+   "in_standard_filter": 1
   },
   {
    "fieldname": "kolom_2",
@@ -213,7 +228,7 @@
    "label": "Bron",
    "options": "Handmatig\nTranscriptie",
    "default": "Handmatig",
-   "description": "Transcriptie: het verslag is gemaakt uit de opname van de vergadering"
+   "description": "Transcriptie: het verslag is gemaakt uit een opname of uit wat er is ingesproken"
   },
   {
    "fieldname": "opname",
@@ -232,24 +247,12 @@
    "options": "Event",
    "read_only": 1,
    "no_copy": 1
-  },
-  {
-   "fieldname": "linked_doctype",
-   "fieldtype": "Data",
-   "label": "Linked Doctype",
-   "hidden": 1
-  },
-  {
-   "fieldname": "linked_name",
-   "fieldtype": "Data",
-   "label": "Linked Name",
-   "hidden": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-04 00:30:00.000000",
+ "modified": "2026-12-10 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "name": "Vergaderverslag",
@@ -285,6 +288,42 @@
    "read": 1,
    "report": 1,
    "print": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "share": 1
   }
  ],
  "row_format": "Dynamic",
