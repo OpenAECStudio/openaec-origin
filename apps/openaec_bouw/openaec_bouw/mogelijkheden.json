@@ -94,7 +94,7 @@
     {"id": "cao", "titel": "Cao's en arbeidscontract", "omschrijving": "Cao's met een looptijd, werknemersgroepen en het contract van de medewerker.", "altijd": true, "open": "/desk/cao"},
     {"id": "verlof", "titel": "Verlof in uren", "omschrijving": "Opbouw, verval en aanvragen in uren in plaats van dagen.", "altijd": true},
     {"id": "kalender", "titel": "Bedrijfskalender", "omschrijving": "Feestdagen en collectieve dagen, een jaar vooruit.", "altijd": true, "open": "/desk/bedrijfskalender"},
-    {"id": "uren", "titel": "Uren en weekstaat", "omschrijving": "Weekstaat per project, goedkeuren en doorbelasten.", "gepland": "0.11"},
+    {"id": "uren", "titel": "Uren en weekstaat", "menu": ["Weekstaat"], "omschrijving": "Een week per medewerker met de uren per project naast het rooster, verlof en vrije dagen; indienen, goedkeuren door de leidinggevende, en doorbelasten aan de klant.", "altijd": true, "open": "/desk/weekstaat"},
     {"id": "loonkoppeling", "titel": "Loonkoppeling", "omschrijving": "Uren en mutaties naar het loonpakket, de loonjournaalpost terug.", "gepland": "0.10"}
    ]
   },

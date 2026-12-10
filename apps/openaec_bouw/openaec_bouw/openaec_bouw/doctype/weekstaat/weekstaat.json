@@ -1,0 +1,349 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 17:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 17:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Weekstaat",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:WST-{#####}",
+ "title_field": "medewerker_naam",
+ "search_fields": "medewerker_naam,week",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "medewerker",
+  "medewerker_naam",
+  "bedrijf",
+  "kolom_week",
+  "week_van",
+  "week",
+  "status",
+  "klaargezet",
+  "sectie_regels",
+  "regels",
+  "sectie_totaal",
+  "uren",
+  "doorbelastbaar",
+  "elders",
+  "kolom_totaal",
+  "contracturen",
+  "verlof",
+  "feestdagen",
+  "verschil",
+  "sectie_vergoeding",
+  "kilometers",
+  "kilometervergoeding",
+  "kolom_vergoeding",
+  "onkosten",
+  "vergoeding",
+  "sectie_ritten",
+  "overzicht_vergoeding",
+  "sectie_beoordeling",
+  "ingediend_op",
+  "beoordeeld_door",
+  "beoordeeld_op",
+  "kolom_beoordeling",
+  "reden",
+  "urenstaat",
+  "sectie_opmerking",
+  "opmerking"
+ ],
+ "fields": [
+  {
+   "fieldname": "medewerker",
+   "fieldtype": "Link",
+   "label": "Medewerker",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "medewerker_naam",
+   "fieldtype": "Data",
+   "label": "Naam",
+   "fetch_from": "medewerker.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "fetch_from": "medewerker.company",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_week",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "week_van",
+   "fieldtype": "Date",
+   "label": "Week van",
+   "reqd": 1,
+   "description": "De maandag van de week."
+  },
+  {
+   "fieldname": "week",
+   "fieldtype": "Data",
+   "label": "Week",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Concept\nIngediend\nGoedgekeurd\nAfgekeurd",
+   "default": "Concept",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "klaargezet",
+   "fieldtype": "Check",
+   "label": "Automatisch klaargezet",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_regels",
+   "fieldtype": "Section Break",
+   "label": "Uren"
+  },
+  {
+   "fieldname": "regels",
+   "fieldtype": "Table",
+   "label": "Uren per project",
+   "options": "Weekstaat Regel"
+  },
+  {
+   "fieldname": "sectie_totaal",
+   "fieldtype": "Section Break",
+   "label": "De week"
+  },
+  {
+   "fieldname": "uren",
+   "fieldtype": "Float",
+   "label": "Gewerkt",
+   "precision": "2",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "doorbelastbaar",
+   "fieldtype": "Float",
+   "label": "Waarvan door te belasten",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "elders",
+   "fieldtype": "Float",
+   "label": "Al elders geboekt",
+   "precision": "2",
+   "description": "Uren van deze week die buiten de weekstaat om in een urenstaat staan.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_totaal",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contracturen",
+   "fieldtype": "Float",
+   "label": "Volgens het rooster",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verlof",
+   "fieldtype": "Float",
+   "label": "Verlof",
+   "precision": "2",
+   "description": "Goedgekeurd verlof in deze week, in uren.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "feestdagen",
+   "fieldtype": "Float",
+   "label": "Vrije dagen",
+   "precision": "2",
+   "description": "Roosteruren op een feestdag of een collectieve dag.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verschil",
+   "fieldtype": "Float",
+   "label": "Verschil",
+   "precision": "2",
+   "in_list_view": 1,
+   "description": "Gewerkt, verlof en vrije dagen samen, min de uren volgens het rooster.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_vergoeding",
+   "fieldtype": "Section Break",
+   "label": "Kilometers en onkosten"
+  },
+  {
+   "fieldname": "kilometers",
+   "fieldtype": "Float",
+   "label": "Kilometers",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kilometervergoeding",
+   "fieldtype": "Currency",
+   "label": "Kilometervergoeding",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_vergoeding",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "onkosten",
+   "fieldtype": "Currency",
+   "label": "Onkosten",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vergoeding",
+   "fieldtype": "Currency",
+   "label": "Te vergoeden",
+   "description": "Kilometervergoeding en onkosten van deze week samen. Ze gaan mee met het indienen en goedkeuren van de week.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_ritten",
+   "fieldtype": "Section Break",
+   "hide_border": 1
+  },
+  {
+   "fieldname": "overzicht_vergoeding",
+   "fieldtype": "HTML",
+   "label": "Ritten en onkosten"
+  },
+  {
+   "fieldname": "sectie_beoordeling",
+   "fieldtype": "Section Break",
+   "label": "Beoordeling"
+  },
+  {
+   "fieldname": "ingediend_op",
+   "fieldtype": "Datetime",
+   "label": "Ingediend op",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "beoordeeld_door",
+   "fieldtype": "Link",
+   "label": "Beoordeeld door",
+   "options": "User",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "beoordeeld_op",
+   "fieldtype": "Datetime",
+   "label": "Beoordeeld op",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_beoordeling",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reden",
+   "fieldtype": "Small Text",
+   "label": "Reden van afkeuren",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "urenstaat",
+   "fieldtype": "Link",
+   "label": "Urenstaat",
+   "options": "Timesheet",
+   "no_copy": 1,
+   "description": "Bij het goedkeuren gaan de uren naar een urenstaat: daar rekenen de projecten, het loon en de facturen mee.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_opmerking",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "opmerking",
+   "fieldtype": "Small Text",
+   "label": "Opmerking"
+  }
+ ]
+}

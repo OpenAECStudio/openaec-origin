@@ -3,7 +3,7 @@
  "creation": "2026-11-27 12:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-12-04 12:00:00.000000",
+ "modified": "2026-12-10 17:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -83,6 +83,10 @@
   "planning_eindtijd",
   "planning_volledige_dagen",
   "planning_weken_vooruit",
+  "sectie_weekstaat",
+  "weekstaat_maken",
+  "kolom_weekstaat",
+  "weekstaat_activiteit",
   "tab_documenten",
   "bestandstype_financieel",
   "bestandstype_inkoop",
@@ -507,6 +511,30 @@
    "fieldtype": "Data",
    "label": "Aantal weken vooruit kijken",
    "default": "Alle"
+  },
+  {
+   "fieldname": "sectie_weekstaat",
+   "fieldtype": "Section Break",
+   "label": "Weekstaat"
+  },
+  {
+   "fieldname": "weekstaat_maken",
+   "fieldtype": "Select",
+   "label": "Weekstaat klaarzetten",
+   "options": "Niet automatisch\nElke week\nAlleen als ingepland",
+   "default": "Niet automatisch",
+   "description": "Elke week: op maandag staat voor elke medewerker een weekstaat klaar; wie een nuluren- of oproepcontract heeft, alleen in een week waarin hij is ingepland. Alleen als ingepland: voor iedereen alleen in een week met planning. Per medewerker is hiervan af te wijken."
+  },
+  {
+   "fieldname": "kolom_weekstaat",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "weekstaat_activiteit",
+   "fieldtype": "Link",
+   "label": "Activiteit voor ingeplande uren",
+   "options": "Activity Type",
+   "description": "De activiteit op een regel die uit de planning komt, als de medewerker op dat project nog niet eerder schreef."
   },
   {
    "fieldname": "tab_documenten",
