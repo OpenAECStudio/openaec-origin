@@ -44,8 +44,8 @@
      ]
     },
     {"id": "onderhanden-werk", "titel": "Onderhanden werk", "omschrijving": "De stand van het onderhanden werk per periode als document.", "altijd": true, "open": "/desk/onderhanden-werk"},
-    {"id": "onderaanneming", "titel": "Onderaanneming", "omschrijving": "Wet ketenaansprakelijkheid: verklaring betalingsgedrag, mandagenregister, inkoopcontracten.", "gepland": "0.14"},
-    {"id": "projectbewaking", "titel": "Projectbewaking", "omschrijving": "Budget tegen werkelijk en de prognose einde werk.", "gepland": "0.14"}
+    {"id": "onderaanneming", "titel": "Onderaanneming", "menu": ["Mandagenregister"], "omschrijving": "Wet ketenaansprakelijkheid: het dossier per onderaannemer met de verklaring betalingsgedrag en de G-rekening, een waarschuwing op de factuur en het mandagenregister per week.", "altijd": true, "open": "/desk/mandagenregister"},
+    {"id": "projectbewaking", "titel": "Projectbewaking", "menu": ["Projectbewaking"], "omschrijving": "Per kostensoort het budget tegen werkelijk en besteld, de prognose einde werk en het verwachte resultaat, als stand per peildatum.", "altijd": true, "open": "/desk/projectbewaking"}
    ]
   },
   {

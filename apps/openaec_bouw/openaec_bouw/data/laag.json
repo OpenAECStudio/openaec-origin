@@ -149,6 +149,43 @@
    }
   ]
  },
+ "onderaanneming": {
+  "Supplier": [
+   {
+    "collapsible": 1,
+    "fieldname": "xyz_sectie_onderaanneming",
+    "fieldtype": "Section Break",
+    "insert_after": "xyz_g_percentage",
+    "label": "Onderaanneming"
+   },
+   {
+    "description": "Aan: voor deze leverancier geldt de ketenaansprakelijkheid. Het dossier wordt bewaakt.",
+    "fieldname": "xyz_onderaannemer",
+    "fieldtype": "Check",
+    "insert_after": "xyz_sectie_onderaanneming",
+    "label": "Onderaannemer"
+   },
+   {
+    "fieldname": "xyz_loonheffingennummer",
+    "fieldtype": "Data",
+    "insert_after": "xyz_onderaannemer",
+    "label": "Loonheffingennummer"
+   },
+   {
+    "description": "De datum op de verklaring van de Belastingdienst. Ze geldt drie maanden.",
+    "fieldname": "xyz_verklaring_betalingsgedrag",
+    "fieldtype": "Date",
+    "insert_after": "xyz_loonheffingennummer",
+    "label": "Verklaring betalingsgedrag van"
+   },
+   {
+    "fieldname": "xyz_verklaring_bestand",
+    "fieldtype": "Attach",
+    "insert_after": "xyz_verklaring_betalingsgedrag",
+    "label": "Verklaring (bestand)"
+   }
+  ]
+ },
  "personeel": {
   "Employee": [
    {

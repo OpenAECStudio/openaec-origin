@@ -1,0 +1,168 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Mandagenregister",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:MDR-{#####}",
+ "title_field": "leverancier",
+ "search_fields": "project,leverancier",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "Projects Manager",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  }
+ ],
+ "field_order": [
+  "project",
+  "leverancier",
+  "bedrijf",
+  "kolom_week",
+  "week_van",
+  "uren",
+  "mandagen",
+  "inkoopfactuur",
+  "sectie_regels",
+  "regels"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "leverancier",
+   "fieldtype": "Link",
+   "label": "Onderaannemer",
+   "options": "Supplier",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "fetch_from": "project.company",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_week",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "week_van",
+   "fieldtype": "Date",
+   "label": "Week van",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "De maandag van de week."
+  },
+  {
+   "fieldname": "uren",
+   "fieldtype": "Float",
+   "label": "Uren",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "mandagen",
+   "fieldtype": "Float",
+   "label": "Mandagen",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "De uren gedeeld door acht."
+  },
+  {
+   "fieldname": "inkoopfactuur",
+   "fieldtype": "Link",
+   "label": "Inkoopfactuur",
+   "options": "Purchase Invoice",
+   "description": "De factuur waar deze week bij hoort."
+  },
+  {
+   "fieldname": "sectie_regels",
+   "fieldtype": "Section Break",
+   "label": "Wie werkte er"
+  },
+  {
+   "fieldname": "regels",
+   "fieldtype": "Table",
+   "label": "Mandagen",
+   "options": "Mandag"
+  }
+ ]
+}

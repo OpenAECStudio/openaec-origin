@@ -1,0 +1,235 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Projectbewaking",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:PBW-{#####}",
+ "title_field": "projectnaam",
+ "show_title_field_in_link": 1,
+ "search_fields": "project,projectnaam",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "project",
+  "projectnaam",
+  "bedrijf",
+  "kolom_stand",
+  "peildatum",
+  "status",
+  "sectie_opbrengst",
+  "aanneemsom",
+  "meerwerk",
+  "kolom_opbrengst",
+  "opbrengst",
+  "gefactureerd",
+  "sectie_kosten",
+  "regels",
+  "sectie_uitkomst",
+  "budget_totaal",
+  "werkelijk_totaal",
+  "prognose_totaal",
+  "kolom_uitkomst",
+  "resultaat_begroot",
+  "resultaat_prognose",
+  "afwijking_totaal",
+  "sectie_toelichting",
+  "toelichting"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "projectnaam",
+   "fieldtype": "Data",
+   "label": "Projectnaam",
+   "fetch_from": "project.project_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "fetch_from": "project.company",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_stand",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "peildatum",
+   "fieldtype": "Date",
+   "label": "Peildatum",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Concept\nVastgesteld",
+   "default": "Concept",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Vastgesteld: de cijfers blijven zoals ze op de peildatum waren."
+  },
+  {
+   "fieldname": "sectie_opbrengst",
+   "fieldtype": "Section Break",
+   "label": "Opbrengst"
+  },
+  {
+   "fieldname": "aanneemsom",
+   "fieldtype": "Currency",
+   "label": "Aanneemsom"
+  },
+  {
+   "fieldname": "meerwerk",
+   "fieldtype": "Currency",
+   "label": "Meer- en minderwerk"
+  },
+  {
+   "fieldname": "kolom_opbrengst",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "opbrengst",
+   "fieldtype": "Currency",
+   "label": "Opbrengst",
+   "read_only": 1
+  },
+  {
+   "fieldname": "gefactureerd",
+   "fieldtype": "Currency",
+   "label": "Gefactureerd",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_kosten",
+   "fieldtype": "Section Break",
+   "label": "Kosten per soort"
+  },
+  {
+   "fieldname": "regels",
+   "fieldtype": "Table",
+   "label": "Kosten",
+   "options": "Projectbewaking Regel"
+  },
+  {
+   "fieldname": "sectie_uitkomst",
+   "fieldtype": "Section Break",
+   "label": "Uitkomst"
+  },
+  {
+   "fieldname": "budget_totaal",
+   "fieldtype": "Currency",
+   "label": "Budget",
+   "read_only": 1
+  },
+  {
+   "fieldname": "werkelijk_totaal",
+   "fieldtype": "Currency",
+   "label": "Werkelijk",
+   "read_only": 1
+  },
+  {
+   "fieldname": "prognose_totaal",
+   "fieldtype": "Currency",
+   "label": "Prognose einde werk",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "kolom_uitkomst",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "resultaat_begroot",
+   "fieldtype": "Currency",
+   "label": "Begroot resultaat",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resultaat_prognose",
+   "fieldtype": "Currency",
+   "label": "Verwacht resultaat",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "afwijking_totaal",
+   "fieldtype": "Currency",
+   "label": "Afwijking van het budget",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sectie_toelichting",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "toelichting",
+   "fieldtype": "Small Text",
+   "label": "Toelichting"
+  }
+ ]
+}

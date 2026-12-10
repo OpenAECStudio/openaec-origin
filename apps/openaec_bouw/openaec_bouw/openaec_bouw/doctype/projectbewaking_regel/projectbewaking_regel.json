@@ -1,0 +1,86 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Projectbewaking Regel",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": [],
+ "field_order": [
+  "kostensoort",
+  "budget",
+  "werkelijk",
+  "verplicht",
+  "nog_te_besteden",
+  "prognose",
+  "afwijking"
+ ],
+ "fields": [
+  {
+   "fieldname": "kostensoort",
+   "fieldtype": "Select",
+   "label": "Kostensoort",
+   "options": "Arbeid\nMateriaal\nOnderaanneming\nInhuur\nMaterieel\nOverig",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "budget",
+   "fieldtype": "Currency",
+   "label": "Budget",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "werkelijk",
+   "fieldtype": "Currency",
+   "label": "Werkelijk",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "verplicht",
+   "fieldtype": "Currency",
+   "label": "Verplicht",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Besteld en nog niet gefactureerd."
+  },
+  {
+   "fieldname": "nog_te_besteden",
+   "fieldtype": "Currency",
+   "label": "Nog te besteden",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Wat er naar verwachting nog bij komt, boven wat al besteld is."
+  },
+  {
+   "fieldname": "prognose",
+   "fieldtype": "Currency",
+   "label": "Prognose einde werk",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "afwijking",
+   "fieldtype": "Currency",
+   "label": "Afwijking",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Budget min de prognose: onder nul is een overschrijding."
+  }
+ ]
+}
