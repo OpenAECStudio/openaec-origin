@@ -3,7 +3,7 @@
  "creation": "2026-11-28 09:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-12-10 14:00:00.000000",
+ "modified": "2026-12-16 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -19,6 +19,7 @@
   "locatie",
   "gebouw",
   "bedrijf",
+  "klant",
   "sectie_indeling",
   "nlsfb",
   "nlsfb_omschrijving",
@@ -26,6 +27,8 @@
   "kenmerk",
   "barcode",
   "sectie_product",
+  "artikel",
+  "product",
   "merk",
   "type_aanduiding",
   "artikelnummer",
@@ -113,6 +116,15 @@
    "in_standard_filter": 1
   },
   {
+   "fieldname": "klant",
+   "fieldtype": "Link",
+   "label": "Klant",
+   "options": "Customer",
+   "in_standard_filter": 1,
+   "read_only": 1,
+   "description": "De klant van de plek waar het hangt; volgt uit de plek."
+  },
+  {
    "fieldname": "sectie_indeling",
    "fieldtype": "Section Break",
    "label": "Indeling"
@@ -148,6 +160,20 @@
    "fieldname": "sectie_product",
    "fieldtype": "Section Break",
    "label": "Product"
+  },
+  {
+   "fieldname": "artikel",
+   "fieldtype": "Link",
+   "label": "Artikel",
+   "options": "Item",
+   "description": "Het artikel uit de eigen administratie, als het daar staat."
+  },
+  {
+   "fieldname": "product",
+   "fieldtype": "Link",
+   "label": "Product van de groothandel",
+   "options": "Voorraadproduct",
+   "description": "Merk, artikelnummer en leverancier komen uit het product als ze hier nog leeg zijn."
   },
   {
    "fieldname": "merk",

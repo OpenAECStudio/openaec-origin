@@ -1,0 +1,240 @@
+{
+ "actions": [],
+ "creation": "2026-12-16 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-16 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Onderhoudscontract",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:OC-{#####}",
+ "title_field": "titel",
+ "search_fields": "titel,klant",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Maintenance Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Maintenance User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "titel",
+  "klant",
+  "bedrijf",
+  "locatie",
+  "kolom_1",
+  "status",
+  "van",
+  "tot",
+  "project",
+  "sectie_prijs",
+  "prijs_per_jaar",
+  "facturering",
+  "volgende_factuur",
+  "kolom_prijs",
+  "dekking",
+  "responstijd_uren",
+  "sectie_regels",
+  "regels",
+  "sectie_opmerking",
+  "opmerking"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "klant",
+   "fieldtype": "Link",
+   "label": "Klant",
+   "options": "Customer",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "locatie",
+   "fieldtype": "Link",
+   "label": "Adres of gebouw",
+   "options": "Location",
+   "description": "De plek waar het onderhoud is; een storing op deze plek valt onder dit contract."
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Concept\nLopend\nBeëindigd",
+   "default": "Concept",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "van",
+   "fieldtype": "Date",
+   "label": "Loopt van",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tot",
+   "fieldtype": "Date",
+   "label": "Tot en met",
+   "description": "Leeg: het contract loopt door tot het wordt opgezegd."
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "description": "Als de uren en kosten van het onderhoud op een project komen."
+  },
+  {
+   "fieldname": "sectie_prijs",
+   "fieldtype": "Section Break",
+   "label": "Prijs en dekking"
+  },
+  {
+   "fieldname": "prijs_per_jaar",
+   "fieldtype": "Currency",
+   "label": "Prijs per jaar"
+  },
+  {
+   "fieldname": "facturering",
+   "fieldtype": "Select",
+   "label": "Factureren",
+   "options": "Jaarlijks\nPer kwartaal\nPer maand\nNiet",
+   "default": "Jaarlijks"
+  },
+  {
+   "fieldname": "volgende_factuur",
+   "fieldtype": "Date",
+   "label": "Volgende factuur",
+   "description": "Op deze dag staat de factuur van de volgende periode klaar als concept."
+  },
+  {
+   "fieldname": "kolom_prijs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dekking",
+   "fieldtype": "Select",
+   "label": "Wat het contract dekt",
+   "options": "Alleen onderhoud\nOnderhoud en storingen\nAlles inclusief",
+   "default": "Alleen onderhoud",
+   "description": "Onderhoud en storingen: arbeid en voorrijkosten van een storing zijn inbegrepen. Alles inclusief: ook het materiaal."
+  },
+  {
+   "fieldname": "responstijd_uren",
+   "fieldtype": "Int",
+   "label": "Reageren binnen (uren)",
+   "description": "Bij een storing: binnen hoeveel uur er iemand is. Leeg: geen afspraak."
+  },
+  {
+   "fieldname": "sectie_regels",
+   "fieldtype": "Section Break",
+   "label": "Terugkerend onderhoud"
+  },
+  {
+   "fieldname": "regels",
+   "fieldtype": "Table",
+   "label": "Wat er terugkomt",
+   "options": "Onderhoudscontract Regel"
+  },
+  {
+   "fieldname": "sectie_opmerking",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "opmerking",
+   "fieldtype": "Small Text",
+   "label": "Opmerking"
+  }
+ ]
+}
