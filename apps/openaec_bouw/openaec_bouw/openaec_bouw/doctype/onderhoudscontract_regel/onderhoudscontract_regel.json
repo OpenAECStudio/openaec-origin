@@ -1,0 +1,84 @@
+{
+ "actions": [],
+ "creation": "2026-12-16 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-16 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Onderhoudscontract Regel",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": [],
+ "field_order": [
+  "omschrijving",
+  "element",
+  "interval_maanden",
+  "keuringsoort",
+  "laatst",
+  "volgende",
+  "werkbon"
+ ],
+ "fields": [
+  {
+   "fieldname": "omschrijving",
+   "fieldtype": "Data",
+   "label": "Wat er gedaan wordt",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "element",
+   "fieldtype": "Link",
+   "label": "Installatie",
+   "options": "Gebouwelement",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "interval_maanden",
+   "fieldtype": "Int",
+   "label": "Om de (maanden)",
+   "reqd": 1,
+   "default": "12",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "keuringsoort",
+   "fieldtype": "Link",
+   "label": "Keuring",
+   "options": "Keuringsoort",
+   "description": "Als de beurt een keuring is: de werkbon legt de uitslag vast als keuring van de installatie."
+  },
+  {
+   "fieldname": "laatst",
+   "fieldtype": "Date",
+   "label": "Laatst gedaan",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "volgende",
+   "fieldtype": "Date",
+   "label": "Volgende keer",
+   "in_list_view": 1,
+   "columns": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "werkbon",
+   "fieldtype": "Link",
+   "label": "Werkbon",
+   "options": "Werkbon",
+   "no_copy": 1,
+   "description": "De werkbon die voor de volgende keer klaarstaat.",
+   "read_only": 1
+  }
+ ]
+}

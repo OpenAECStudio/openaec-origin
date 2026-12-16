@@ -17,6 +17,10 @@ frappe.ui.form.on("Gebouwelement", {
 						: __("{0}: verloopt op {1}", [__(k.soort), frappe.datetime.str_to_user(k.geldig_tot)]);
 			frm.dashboard.set_headline_alert(let_op.map(regel).join(" · "), let_op.some((k) => k.status !== "Verloopt binnenkort") ? "red" : "orange");
 		});
+		// Service: een werkbon voor deze installatie, of een storing melden als zij van een klant is.
+		if (frm.doc.klant && frappe.model.can_create("Werkbon")) {
+			frm.add_custom_button(__("Werkbon maken"), () => frappe.new_doc("Werkbon", { klant: frm.doc.klant, element: frm.doc.name, locatie: frm.doc.locatie, bedrijf: frm.doc.bedrijf }));
+		}
 		if (!frm.doc.gebouw) return;
 		frm.add_custom_button(__("Toon in het model"), () => {
 			frappe.call({ method: "openaec_bouw.vastgoed_scherm.waar", args: { doctype: "Gebouwelement", naam: frm.doc.name } }).then((r) => {

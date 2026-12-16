@@ -658,9 +658,18 @@
     "label": "Eigenaar of verhuurder"
    },
    {
+    "description": "Voor onderhoud en service: de klant bij wie deze plek hoort. Wat eronder ligt en hangt, is van dezelfde klant.",
+    "fieldname": "xyz_klant",
+    "fieldtype": "Link",
+    "in_standard_filter": 1,
+    "insert_after": "xyz_eigenaar",
+    "label": "Klant",
+    "options": "Customer"
+   },
+   {
     "fieldname": "xyz_contract_tot",
     "fieldtype": "Date",
-    "insert_after": "xyz_eigenaar",
+    "insert_after": "xyz_klant",
     "label": "Contract loopt tot"
    },
    {
