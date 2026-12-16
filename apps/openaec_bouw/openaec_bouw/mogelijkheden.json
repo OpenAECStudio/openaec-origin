@@ -131,6 +131,8 @@
     {"id": "verkoop", "titel": "Verkoop", "menu": ["Customer", "Quotation", "Sales Order", "Sales Invoice"], "omschrijving": "Klanten, offertes, opdrachten en verkoopfacturen.", "altijd": true},
     {"id": "crm", "titel": "CRM", "omschrijving": "Leads en kansen (Frappe CRM).", "app": "crm", "open": "/crm"},
     {"id": "helpdesk", "titel": "Helpdesk", "omschrijving": "Meldingen van klanten (Frappe Helpdesk).", "app": "helpdesk", "open": "/helpdesk"},
+    {"id": "kopers", "titel": "Kopersbegeleiding", "menu": ["kopers", "Bouwnummer", "Woningtype", "Kopersoptie"], "omschrijving": "Woningtypen met een moedermodel en een optielijst, bouwnummers met een koper, opties kiezen en eigen wensen aanwijzen in het model; de koper ziet het in het portaal en geeft daar akkoord.", "altijd": true, "open": "/desk/kopers"},
+    {"id": "wijzigingen", "titel": "Wijzigingen met goedkeuring", "menu": ["Wijziging", "Goedkeuringsregel"], "omschrijving": "Een wijziging is eerst een voorstel: per soort stel je in of er eerst een prijs moet komen en welke partijen akkoord geven. Pas dan is zij definitief en hoort zij bij het model. Ook voor het model van een leverancier.", "altijd": true, "open": "/desk/wijziging"},
     {"id": "service", "titel": "Service en onderhoud", "menu": ["Werkbon", "Onderhoudscontract"], "omschrijving": "Onderhoudscontracten met terugkerend onderhoud, storingen met een responstijd, en werkbonnen die de monteur op zijn telefoon afrondt met bevindingen, materiaal en de handtekening van de klant.", "altijd": true, "open": "/desk/werkbon"}
    ]
   },

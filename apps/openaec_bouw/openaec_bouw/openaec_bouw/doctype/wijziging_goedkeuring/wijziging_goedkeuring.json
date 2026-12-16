@@ -1,0 +1,85 @@
+{
+ "actions": [],
+ "creation": "2026-12-16 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-16 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Wijziging Goedkeuring",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": [],
+ "field_order": [
+  "partij",
+  "wie",
+  "verplicht",
+  "status",
+  "door",
+  "op",
+  "opmerking"
+ ],
+ "fields": [
+  {
+   "fieldname": "partij",
+   "fieldtype": "Select",
+   "label": "Partij",
+   "options": "Koper\nKopersbegeleider\nProjectleider\nCalculator\nConstructeur\nArchitect\nOpdrachtgever\nLeverancier\nUitvoerder\nAnders",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "wie",
+   "fieldtype": "Link",
+   "label": "Wie",
+   "options": "User",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Leeg: wie de verkoop of het project beheert, tekent namens deze partij. De koper tekent in het portaal."
+  },
+  {
+   "fieldname": "verplicht",
+   "fieldtype": "Check",
+   "label": "Verplicht",
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nAkkoord\nAfgewezen",
+   "default": "Open",
+   "in_list_view": 1,
+   "columns": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "door",
+   "fieldtype": "Data",
+   "label": "Door",
+   "in_list_view": 1,
+   "columns": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "op",
+   "fieldtype": "Datetime",
+   "label": "Op",
+   "read_only": 1
+  },
+  {
+   "fieldname": "opmerking",
+   "fieldtype": "Small Text",
+   "label": "Opmerking",
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ]
+}

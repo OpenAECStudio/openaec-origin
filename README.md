@@ -85,6 +85,16 @@ het zaagwerk op maat.
 
 ![De balie](docs/beelden/balie.png)
 
+### Kopersbegeleiding
+
+Een woonwijk met woningtypen, elk met een moedermodel en een optielijst. De kopersbegeleider kiest met de koper de
+opties en wijst in het model aan wat er verder anders moet. Dat is eerst een voorstel: er komt een prijs, de koper
+geeft akkoord in het portaal, en dan pas is het definitief ([`docs/kopersbegeleiding.md`](docs/kopersbegeleiding.md)).
+
+![Opties, wensen en het model van een bouwnummer](docs/beelden/kopers.png)
+
+![Wat de koper ziet in het portaal](docs/beelden/portaal-koper.png)
+
 ### Service en onderhoud
 
 Onderhoudscontracten met terugkerend onderhoud, storingen met een responstijd, en de werkbon die de monteur op zijn
@@ -160,7 +170,7 @@ gebouwd en niet bijgewerkt; werk aan Y en Z in hun eigen repo. De kopie van Z is
 
 ## Stand
 
-Versie **0.14.16** (10 december 2026) staat op `main`:
+Versie **0.14.17** (10 december 2026) staat op `main`:
 
 - X, Y en Z delen één model. De doctypes van Y staan in X (`scherm_y.py`); de velden van Z zijn omgezet
   (`z_naar_model.py`).
@@ -260,6 +270,7 @@ pas uit als XYZ op elke omgeving met Y staat.
 | Stuk | Waarover |
 |---|---|
 | `docs/inrichting-erpnext.md` | Wat er in een omgeving staat (ERPNext, Frappe HR, Raven, CRM, Insights) en hoe XYZ erop aansluit |
+| `docs/kopersbegeleiding.md` | Woningtypen, kopersopties en wensen in het model; wijzigingen die pas na goedkeuring definitief zijn |
 | `docs/voorraad-en-magazijn.md` | Het magazijn op de bouw: artikel en product, de scanner, bestellen en tellen |
 | `docs/voorstel-xyz.md` | XYZ als één app: assistent, post, bellen, intranet, installatietechniek, de lokale vorm |
 | `docs/routekaart.md` | De versies van OpenAEC Bouw en de sectoren |
@@ -272,6 +283,5 @@ pas uit als XYZ op elke omgeving met Y staat.
 | `docs/y-en-z-in-xyz.md` | Y en Z op één model: het ontwerp, de laag van XYZ en de versies 0.11 tot 0.14 |
 | `docs/klantenportaal.md` | Het klantenportaal: volg je project |
 | `docs/personeel-cao-verlof.md` | Personeel, cao's en verlof in uren |
-| `docs/voorraad-en-magazijn.md` | Voorraad, magazijn en de scanner |
 | `docs/vastgoed-en-beheer.md`, `docs/vastgoed-normen.md` | Vastgoed en beheer: van kaart tot installatie, en de normen |
 | `docs/website-portaal-intranet.md` | Website, portaal en intranet per bedrijf |

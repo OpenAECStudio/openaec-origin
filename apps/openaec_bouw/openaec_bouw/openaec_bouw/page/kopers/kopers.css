@@ -1,0 +1,34 @@
+/* Kopersbegeleiding: links de opties en wijzigingen van een bouwnummer, rechts het model van het woningtype. */
+.kp { display: grid; gap: 16px; padding-top: 8px; }
+.kp-werk { display: grid; grid-template-columns: minmax(22rem, 2fr) 3fr; gap: 16px; align-items: start; }
+@media (max-width: 1000px) { .kp-werk { grid-template-columns: 1fr; } }
+.kp-vak { border: 1px solid var(--border-color); border-radius: var(--border-radius-md); background: var(--card-bg); overflow: hidden; }
+.kp-vak h4 { margin: 0; padding: 10px 14px; font-size: var(--text-md); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.kp-vak h5 { margin: 0; padding: 8px 14px 2px; font-size: var(--text-sm); color: var(--text-muted); font-weight: 500; }
+.kp-tegels { display: flex; flex-wrap: wrap; gap: 12px; }
+.kp-tegel { flex: 1 1 9rem; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); background: var(--card-bg); }
+.kp-tegel small { display: block; color: var(--text-muted); font-size: var(--text-sm); }
+.kp-tegel strong { font-size: var(--text-xl); font-variant-numeric: tabular-nums; }
+.kp-rij { display: flex; justify-content: space-between; gap: 12px; padding: 8px 14px; border-top: 1px solid var(--border-color); align-items: flex-start; }
+.kp-rij:first-of-type { border-top: 0; }
+.kp-rij small { display: block; color: var(--text-muted); }
+.kp-rij .kp-rechts { text-align: right; white-space: nowrap; display: grid; gap: 4px; justify-items: end; }
+.kp-merk { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: var(--text-xs); background: var(--bg-gray); }
+.kp-merk.goed { background: var(--bg-green); color: var(--text-on-green); }
+.kp-merk.loopt { background: var(--bg-orange); color: var(--text-on-orange); }
+.kp-merk.fout { background: var(--bg-red); color: var(--text-on-red); }
+.kp-knoppen { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+.kp-leeg { padding: 16px 14px; color: var(--text-muted); }
+.kp-3d { position: relative; height: 30rem; background: #eef1f4; }
+.kp-3d canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.kp-wijs { padding: 10px 14px; display: grid; gap: 8px; border-top: 1px solid var(--border-color); }
+.kp-wijs .kp-assen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.kp-wijs label { font-size: var(--text-sm); color: var(--text-muted); margin: 0; }
+.kp-tabel { width: 100%; border-collapse: collapse; }
+.kp-tabel th { text-align: left; font-weight: 500; color: var(--text-muted); font-size: var(--text-sm); padding: 6px 14px; border-bottom: 1px solid var(--border-color); }
+.kp-tabel td { padding: 7px 14px; border-bottom: 1px solid var(--border-color); }
+.kp-tabel tbody tr { cursor: pointer; }
+.kp-tabel tbody tr:hover { background: var(--subtle-fg); }
+.kp-getal { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Het model blijft in beeld terwijl je door de optielijst loopt. */
+@media (min-width: 1001px) { .kp-werk > .kp-vak:last-child { position: sticky; top: 8px; } }

@@ -34,6 +34,51 @@
 		{% endif %}
 	</section>
 
+	{% for w in woningen %}
+	<section>
+		<h2>{{ _("Uw woning: bouwnummer {0}").format(w.nummer | e) }}</h2>
+		<p>{{ _("Type {0}").format((w.type or "") | e) }}{% if w.adres %} · {{ w.adres | e }}{% endif %}</p>
+		<table class="portaal-tabel" style="width: 100%; border-collapse: collapse">
+			<tr><td>{{ _("Koopsom") }}</td><td style="text-align: right">{{ frappe.format(w.koopsom, {"fieldtype": "Currency"}) }}</td></tr>
+			{% for x in w.wijzigingen %}
+			<tr style="border-top: 1px solid #ddd">
+				<td>
+					<strong>{{ x.titel | e }}</strong>
+					<small style="display: block">{{ _("Definitief") if x.status == "Goedgekeurd" else _(x.status) }}{% if x.omschrijving %} · {{ x.omschrijving | e }}{% endif %}</small>
+					{% if x.wacht_op_koper %}
+					<span data-wijziging="{{ x.name }}">
+						<button class="portaal-knop" data-akkoord="1">{{ _("Akkoord") }}</button>
+						<button class="portaal-knop" data-akkoord="0" style="background: transparent; color: inherit; border: 1px solid currentColor">{{ _("Niet akkoord") }}</button>
+					</span>
+					{% endif %}
+				</td>
+				<td style="text-align: right; white-space: nowrap; vertical-align: top">{% if x.geprijsd_op %}{{ frappe.format(x.prijs, {"fieldtype": "Currency"}) }}{% else %}{{ _("Prijs volgt") }}{% endif %}</td>
+			</tr>
+			{% endfor %}
+			<tr style="border-top: 2px solid #999"><td><strong>{{ _("Totaal, definitief") }}</strong></td><td style="text-align: right"><strong>{{ frappe.format(w.totaal, {"fieldtype": "Currency"}) }}</strong></td></tr>
+			{% if w.in_behandeling %}<tr><td>{{ _("Nog niet definitief") }}</td><td style="text-align: right">{{ frappe.format(w.in_behandeling, {"fieldtype": "Currency"}) }}</td></tr>{% endif %}
+		</table>
+	</section>
+	{% endfor %}
+	{% if woningen %}
+	<script>
+	document.querySelectorAll("[data-wijziging] button").forEach((knop) =>
+		knop.addEventListener("click", () => {
+			const akkoord = knop.dataset.akkoord === "1";
+			const opmerking = akkoord ? null : window.prompt({{ _("Wat klopt er niet?") | tojson }});
+			if (!akkoord && !opmerking) return;
+			knop.disabled = true;
+			frappe.call({
+				method: "openaec_bouw.kopers.portaal_akkoord",
+				args: { wijziging: knop.parentElement.dataset.wijziging, akkoord: akkoord ? 1 : 0, opmerking },
+				callback: () => window.location.reload(),
+				always: () => { knop.disabled = false; },
+			});
+		}),
+	);
+	</script>
+	{% endif %}
+
 	<section>
 		<h2>{{ _("Foto's") }}</h2>
 		{% if fotos %}
