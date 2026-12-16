@@ -245,3 +245,53 @@ class TestMogelijkhedenPerBedrijf(IntegrationTestCase):
 		paden = {"/".join(pad) for tak in mogelijkheden.boom() for pad, _ in mogelijkheden.loop(tak["onderdelen"], (tak["id"],))}
 		for sleutel, lijst in demo_mogelijkheden.UIT.items():
 			self.assertLessEqual(set(lijst), paden, sleutel)
+
+
+class TestLand(IntegrationTestCase):
+	"""Een onderdeel van één land geldt alleen voor een bedrijf in dat land."""
+
+	def setUp(self):
+		frappe.local.lang = "nl"  # de tests lezen de brontaal
+		frappe.set_user("Administrator")
+		self.bedrijf = frappe.get_all("Company", pluck="name", order_by="name")[0]
+		self.land = frappe.db.get_value("Company", self.bedrijf, "country")
+
+	def tearDown(self):
+		frappe.db.rollback()
+
+	def test_nederlands_onderdeel_bij_een_bedrijf_in_een_ander_land(self):
+		frappe.db.set_value("Company", self.bedrijf, "country", "Netherlands")
+		uit = mogelijkheden.overzicht(self.bedrijf)
+		self.assertEqual(uit["land"], "NL")
+		btw = _vind(uit, "financien/btw")
+		self.assertEqual((btw["stand"], btw["land"]), ("altijd", ["NL"]))
+		# Wat eronder hangt, is van hetzelfde land; de rest van de boom is van elk land.
+		self.assertEqual(_vind(uit, "financien/btw/btw-aangifte")["land"], ["NL"])
+		self.assertNotIn("land", _vind(uit, "projecten/projectbewaking"))
+		self.assertTrue(mogelijkheden.staat_aan("projecten/onderaanneming", self.bedrijf))
+		self.assertNotIn("Mandagenregister", mogelijkheden.verborgen_menu(self.bedrijf))
+
+		frappe.db.set_value("Company", self.bedrijf, "country", "Germany")
+		uit = mogelijkheden.overzicht(self.bedrijf)
+		self.assertEqual(uit["land"], "DE")
+		self.assertEqual(_vind(uit, "financien/btw")["stand"], "land")
+		self.assertEqual(_vind(uit, "financien/btw/btw-aangifte")["stand"], "land")
+		self.assertNotIn("open", _vind(uit, "projecten/onderaanneming"))
+		self.assertEqual(_vind(uit, "projecten/projectbewaking")["stand"], "altijd")
+		self.assertFalse(mogelijkheden.staat_aan("projecten/onderaanneming", self.bedrijf))
+		self.assertTrue(mogelijkheden.staat_aan("projecten/projectbewaking", self.bedrijf))
+		self.assertIn("Mandagenregister", mogelijkheden.verborgen_menu(self.bedrijf))
+		self.assertNotIn("Projectbewaking", mogelijkheden.verborgen_menu(self.bedrijf))
+		with self.assertRaises(frappe.ValidationError):
+			mogelijkheden.zet_bij_bedrijf(self.bedrijf, "projecten/onderaanneming", 1)
+
+	def test_een_bedrijf_zonder_land_telt_overal_mee(self):
+		frappe.db.set_value("Company", self.bedrijf, "country", None)
+		self.assertTrue(mogelijkheden.staat_aan("projecten/onderaanneming", self.bedrijf))
+		self.assertEqual(_vind(mogelijkheden.overzicht(self.bedrijf), "financien/btw")["stand"], "altijd")
+
+	def test_elk_land_in_de_boom_is_een_landcode(self):
+		for tak in mogelijkheden.boom():
+			for pad, onderdeel in mogelijkheden.loop(tak["onderdelen"], (tak["id"],)):
+				for code in mogelijkheden._land(onderdeel):
+					self.assertRegex(code, r"^[A-Z]{2}$", "/".join(pad))
