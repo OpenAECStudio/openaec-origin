@@ -49,7 +49,7 @@ doctype_list_js = {
 # Het menu en het overzicht Bouwbedrijf volgen wat het bedrijf van de gebruiker aan heeft (mogelijkheden per bedrijf).
 extend_bootinfo = ["openaec_bouw.mogelijkheden.boot", "openaec_bouw.spraak.boot"]
 # Op elk formulier: de verslagen die erbij horen, en een gespreksverslag inspreken.
-app_include_js = ["/assets/openaec_bouw/js/gespreksverslag.js"]
+app_include_js = ["/assets/openaec_bouw/js/gespreksverslag.js", "/assets/openaec_bouw/js/werkruimte.js"]
 override_whitelisted_methods = {"frappe.desk.desktop.get_desktop_page": "openaec_bouw.mogelijkheden.werkruimte"}
 # Het deel van een factuur dat naar de G-rekening gaat, wordt bij het opslaan gevuld en bewaakt; een factuur van een
 # onderaannemer met een gat in zijn dossier krijgt een waarschuwing.

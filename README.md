@@ -5,6 +5,10 @@ tot grote aannemer, houthandel en ingenieursbureau. De boekhouding, de projecten
 ERPNext en Frappe HR; XYZ voegt toe wat een Nederlands bouwbedrijf daarbovenop nodig heeft, in modules die per
 omgeving en per bedrijf aan of uit kunnen.
 
+**English:** see [`README.en.md`](README.en.md). The app follows the language of ERPNext: Dutch is the source
+language, English is complete, and what is specific to the Netherlands is marked as such
+([`docs/lokalisaties.md`](docs/lokalisaties.md)).
+
 Deze repo is openbaar. De beelden hieronder zijn van het demonstratiebedrijf, een verzonnen bouwgroep
 ([`docs/demonstratiebedrijf.md`](docs/demonstratiebedrijf.md)).
 
@@ -12,6 +16,7 @@ Deze repo is openbaar. De beelden hieronder zijn van het demonstratiebedrijf, ee
 
 - **Wat er veranderde, per week:** [`CHANGELOG.md`](CHANGELOG.md)
 - **Hoe een omgeving is ingericht** (ERPNext, Frappe HR, Raven, CRM, Insights): [`docs/inrichting-erpnext.md`](docs/inrichting-erpnext.md)
+- **Wat gedeeld is en wat Nederlands:** [`docs/lokalisaties.md`](docs/lokalisaties.md)
 - **Wat nog komt:** [`docs/routekaart.md`](docs/routekaart.md)
 
 ## Wat het kan
@@ -146,7 +151,7 @@ gebouwd en niet bijgewerkt; werk aan Y en Z in hun eigen repo. De kopie van Z is
 
 ## Stand
 
-Versie **0.14.14** (10 december 2026) staat op `main`:
+Versie **0.14.15** (10 december 2026) staat op `main`:
 
 - X, Y en Z delen één model. De doctypes van Y staan in X (`scherm_y.py`); de velden van Z zijn omgezet
   (`z_naar_model.py`).

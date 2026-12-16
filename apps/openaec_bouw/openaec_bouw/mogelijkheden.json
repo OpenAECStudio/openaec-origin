@@ -32,10 +32,10 @@
       {"id": "terugkerend", "titel": "Terugkerende taken", "omschrijving": "Taken die elke week, maand of jaar terugkomen."}
      ]
     },
-    {"id": "vergunningen", "titel": "Vergunningen", "menu": ["Vergunning"], "omschrijving": "Omgevingsvergunningen, meldingen en ontheffingen per project en plek, met de beslistermijn, voorwaarden als taken en de meldingen van de Wkb.", "module": "vergunningen", "open": "/desk/vergunning"},
+    {"id": "vergunningen", "land": "NL", "titel": "Vergunningen", "menu": ["Vergunning"], "omschrijving": "Omgevingsvergunningen, meldingen en ontheffingen per project en plek, met de beslistermijn, voorwaarden als taken en de meldingen van de Wkb.", "module": "vergunningen", "open": "/desk/vergunning"},
     {"id": "vergaderingen", "titel": "Vergaderverslagen", "menu": ["Vergaderverslag"], "omschrijving": "Bouwvergadering, ontwerp- en werkoverleg met deelnemers en actiepunten; intern en extern, als taken in het project. Ook in het scherm van Y.", "altijd": true, "open": "/desk/vergaderverslag"},
     {"id": "verslag-koppelen", "titel": "Verslag bij elk document", "omschrijving": "Elk verslag hangt aan een project of aan een ander document: een lead, een kans, een klant, een leverancier. Op het formulier staan de verslagen die erbij horen, en in de tijdlijn dat er een is gemaakt.", "altijd": true, "open": "/desk/vergaderverslag"},
-    {"id": "kwaliteitsborging", "titel": "Kwaliteitsborging (Wkb)", "menu": ["Borgingsplan"], "omschrijving": "Borgingsplan, borgingsmomenten met bewijs, afwijkingen, de dossiers voor het bevoegd gezag en de consument, een leeslink voor de borger en de stand in het IFCX-model.", "module": "kwaliteitsborging", "open": "/desk/borgingsplan"},
+    {"id": "kwaliteitsborging", "land": "NL", "titel": "Kwaliteitsborging (Wkb)", "menu": ["Borgingsplan"], "omschrijving": "Borgingsplan, borgingsmomenten met bewijs, afwijkingen, de dossiers voor het bevoegd gezag en de consument, een leeslink voor de borger en de stand in het IFCX-model.", "module": "kwaliteitsborging", "open": "/desk/borgingsplan"},
     {
      "id": "veiligheid", "titel": "Kwaliteit en veiligheid", "omschrijving": "Werkplekinspecties, incidenten en de certificaten van mensen.", "module": "veiligheid", "open": "/desk/werkplekinspectie", "menu": ["Werkplekinspectie", "Incident", "Certificaat"],
      "onderdelen": [
@@ -45,7 +45,7 @@
      ]
     },
     {"id": "onderhanden-werk", "titel": "Onderhanden werk", "omschrijving": "De stand van het onderhanden werk per periode als document.", "altijd": true, "open": "/desk/onderhanden-werk"},
-    {"id": "onderaanneming", "titel": "Onderaanneming", "menu": ["Mandagenregister"], "omschrijving": "Wet ketenaansprakelijkheid: het dossier per onderaannemer met de verklaring betalingsgedrag en de G-rekening, een waarschuwing op de factuur en het mandagenregister per week.", "altijd": true, "open": "/desk/mandagenregister"},
+    {"id": "onderaanneming", "land": "NL", "titel": "Onderaanneming", "menu": ["Mandagenregister"], "omschrijving": "Wet ketenaansprakelijkheid: het dossier per onderaannemer met de verklaring betalingsgedrag en de G-rekening, een waarschuwing op de factuur en het mandagenregister per week.", "altijd": true, "open": "/desk/mandagenregister"},
     {"id": "projectbewaking", "titel": "Projectbewaking", "menu": ["Projectbewaking"], "omschrijving": "Per kostensoort het budget tegen werkelijk en besteld, de prognose einde werk en het verwachte resultaat, als stand per peildatum.", "altijd": true, "open": "/desk/projectbewaking"}
    ]
   },
@@ -55,9 +55,9 @@
    "icoon": "landmark",
    "omschrijving": "Een Nederlandse administratie: rekeningschema, btw, bank en e-facturen.",
    "onderdelen": [
-    {"id": "rekeningschema", "titel": "Rekeningschema met RGS", "omschrijving": "Eigen Nederlands schema met een RGS-code per rekening.", "altijd": true},
+    {"id": "rekeningschema", "land": "NL", "titel": "Rekeningschema met RGS", "omschrijving": "Eigen Nederlands schema met een RGS-code per rekening.", "altijd": true},
     {
-     "id": "btw", "titel": "Btw", "omschrijving": "Btw-codes en de aangifte.", "altijd": true,
+     "id": "btw", "land": "NL", "titel": "Btw", "omschrijving": "Btw-codes en de aangifte.", "altijd": true,
      "onderdelen": [
       {"id": "btw-codes", "titel": "Btw-codes", "omschrijving": "21%, 9%, 0%, verlegd, binnen en buiten de EU."},
       {"id": "btw-aangifte", "titel": "Btw-aangifte", "menu": ["Btw-aangifte"], "omschrijving": "De aangifte als document per tijdvak.", "open": "/desk/btw-aangifte"},
@@ -65,13 +65,13 @@
       {"id": "digipoort", "titel": "Indienen via Digipoort", "omschrijving": "De aangifte rechtstreeks naar de Belastingdienst.", "gepland": ""}
      ]
     },
-    {"id": "auditfile", "titel": "Auditfile (XAF)", "omschrijving": "Per boekjaar, voor de accountant en de Belastingdienst.", "altijd": true},
+    {"id": "auditfile", "land": "NL", "titel": "Auditfile (XAF)", "omschrijving": "Per boekjaar, voor de accountant en de Belastingdienst.", "altijd": true},
     {
      "id": "bank", "titel": "Bank en betalen", "omschrijving": "Afschriften in, betalingen uit.", "altijd": true,
      "onderdelen": [
       {"id": "bankafschriften", "titel": "Bankafschriften", "omschrijving": "CAMT.053 inlezen, met regels om af te letteren."},
       {"id": "sepa", "titel": "SEPA-betaalbestand", "omschrijving": "Inkoopfacturen in één bestand naar de bank."},
-      {"id": "g-rekening", "titel": "G-rekening", "omschrijving": "Het deel van een factuur dat naar de G-rekening gaat."},
+      {"id": "g-rekening", "land": "NL", "titel": "G-rekening", "omschrijving": "Het deel van een factuur dat naar de G-rekening gaat."},
       {"id": "incasso", "titel": "Incasso", "omschrijving": "SEPA-incasso van klanten.", "gepland": ""}
      ]
     },
@@ -91,12 +91,12 @@
    "icoon": "users",
    "omschrijving": "Mensen, contracten, cao's en verlof, op Frappe HR.",
    "onderdelen": [
-    {"id": "loon", "titel": "Personeel en loon", "omschrijving": "Looncomponenten, verlofsoorten, dienstverbanden en declaratiesoorten.", "module": "loon"},
-    {"id": "cao", "titel": "Cao's en arbeidscontract", "omschrijving": "Cao's met een looptijd, werknemersgroepen en het contract van de medewerker.", "altijd": true, "open": "/desk/cao"},
-    {"id": "verlof", "titel": "Verlof in uren", "omschrijving": "Opbouw, verval en aanvragen in uren in plaats van dagen.", "altijd": true},
+    {"id": "loon", "land": "NL", "titel": "Personeel en loon", "omschrijving": "Looncomponenten, verlofsoorten, dienstverbanden en declaratiesoorten.", "module": "loon"},
+    {"id": "cao", "land": "NL", "titel": "Cao's en arbeidscontract", "omschrijving": "Cao's met een looptijd, werknemersgroepen en het contract van de medewerker.", "altijd": true, "open": "/desk/cao"},
+    {"id": "verlof", "land": "NL", "titel": "Verlof in uren", "omschrijving": "Opbouw, verval en aanvragen in uren in plaats van dagen.", "altijd": true},
     {"id": "kalender", "titel": "Bedrijfskalender", "omschrijving": "Feestdagen en collectieve dagen, een jaar vooruit.", "altijd": true, "open": "/desk/bedrijfskalender"},
     {"id": "uren", "titel": "Uren en weekstaat", "menu": ["Weekstaat"], "omschrijving": "Een week per medewerker met de uren per project naast het rooster, verlof en vrije dagen; indienen, goedkeuren door de leidinggevende, en doorbelasten aan de klant.", "altijd": true, "open": "/desk/weekstaat"},
-    {"id": "loonkoppeling", "titel": "Loonkoppeling", "omschrijving": "Uren en mutaties naar het loonpakket, de loonjournaalpost terug.", "gepland": "0.10"}
+    {"id": "loonkoppeling", "land": "NL", "titel": "Loonkoppeling", "omschrijving": "Uren en mutaties naar het loonpakket, de loonjournaalpost terug.", "gepland": "0.10"}
    ]
   },
   {

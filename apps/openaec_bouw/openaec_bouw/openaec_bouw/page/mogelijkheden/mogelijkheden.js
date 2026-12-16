@@ -79,7 +79,7 @@ class Mogelijkheden {
 	// Welke standen bij een keuze bovenaan horen.
 	past(stand) {
 		if (this.toon === "aan") return stand === "aan" || stand === "altijd";
-		if (this.toon === "uit") return stand === "uit" || stand === "ontbreekt";
+		if (this.toon === "uit") return stand === "uit" || stand === "ontbreekt" || stand === "land";
 		if (this.toon === "komt") return stand === "komt";
 		return true;
 	}
@@ -99,7 +99,7 @@ class Mogelijkheden {
 	teken() {
 		const t = this.d.telling;
 		const aan = (t.aan || 0) + (t.altijd || 0);
-		const uit = (t.uit || 0) + (t.ontbreekt || 0);
+		const uit = (t.uit || 0) + (t.ontbreekt || 0) + (t.land || 0);
 		const keuze = (id, tekst, aantal) =>
 			`<button class="mo-keuze${this.toon === id ? " mo-gekozen" : ""}" data-toon="${id}">${tekst} <span>${aantal}</span></button>`;
 		const esc = (v) => frappe.utils.escape_html(v == null ? "" : String(v));
@@ -138,6 +138,8 @@ class Mogelijkheden {
 			if (o.stand === "altijd") return `<span class="mo-merk mo-aan">${__("Aan")}</span>`;
 			if (o.stand === "uit") return `<span class="mo-merk mo-uit">${__("Uit")}</span>`;
 			if (o.stand === "ontbreekt") return `<span class="mo-merk mo-uit" title="${__("De app {0} staat niet op deze omgeving", [esc(o.app)])}">${__("Niet op deze omgeving")}</span>`;
+			// Een onderdeel van een ander land dan dat van het bedrijf: het geldt hier niet.
+			if (o.stand === "land") return `<span class="mo-merk mo-uit" title="${__("Dit onderdeel hoort bij een ander land dan dat van het bedrijf")}">${__("Alleen in {0}", [esc((o.land || []).join(", "))])}</span>`;
 			return `<span class="mo-merk mo-komt">${o.gepland ? __("Komt in {0}", [esc(o.gepland)]) : __("Komt nog")}</span>`;
 		};
 		const knop = (o) => {
@@ -162,6 +164,7 @@ class Mogelijkheden {
 			<li class="mo-rij mo-${o.stand}" style="--diepte:${diepte}">
 				<div class="mo-tekst">
 					${o.open ? `<a href="${esc(o.open)}">${esc(o.titel)}</a>` : `<strong>${esc(o.titel)}</strong>`}
+					${o.land && o.stand !== "land" ? `<span class="mo-merk mo-komt" title="${__("Dit onderdeel is van één land; de rest van de app is voor elk land")}">${esc(o.land.join(", "))}</span>` : ""}
 					<small>${esc(o.omschrijving)}</small>
 					${bedrijven(o)}
 				</div>
@@ -174,7 +177,7 @@ class Mogelijkheden {
 			.map((tak) => {
 				const t = tak.telling;
 				const aan = (t.aan || 0) + (t.altijd || 0);
-				const totaal = aan + (t.uit || 0) + (t.ontbreekt || 0) + (t.komt || 0);
+				const totaal = aan + (t.uit || 0) + (t.ontbreekt || 0) + (t.komt || 0) + (t.land || 0);
 				// Bij zoeken of kiezen staat alles open: je zoekt iets, dus je wilt het zien.
 				const dicht = this.dicht.has(tak.id) && !this.zoek && this.toon === "alles";
 				return `
