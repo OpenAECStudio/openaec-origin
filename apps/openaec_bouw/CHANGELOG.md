@@ -4,6 +4,27 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.14 (10 december 2026): materieel en handel
+
+Stap 8 van wat nog kwam. Twee modules die per omgeving aan of uit kunnen.
+
+- **Materieel** (module `materieel`, `materieel.py`): een `Materieel` per stuk met een eigen nummer, een
+  `Materieelsoort` met keurtermijn en dagtarieven, en de `Materieeluitgifte`: van wanneer tot wanneer een stuk op een
+  project, bij een medewerker of bij een klant was.
+- **QR-sticker op materieel** (`codes.py`, soort `g`): scannen opent `/materieel/<naam>` op de telefoon. Daar staat
+  wie het heeft, waar het is en hoe het met de keuring staat, met de knoppen *Ik neem het mee* en *Ik breng het terug*.
+- **Keuring** op het stuk: de laatste keuring bepaalt de stand. Wat is afgekeurd of verlopen, wordt niet uitgegeven;
+  de beheerder krijgt 30 en 7 dagen vooraf en op de dag zelf een melding.
+- **Doorbelasten**: een uitgifte op een project kost werkdagen maal het dagtarief en telt in de projectbewaking als
+  materieel. Verhuur aan een klant wordt een conceptfactuur.
+- **Handel** (module `handel`, `handel.py`): op de verkooporder *Afhalen of bezorgen* met dagdeel en leverinstructie;
+  het werkscherm **Balie** met wat er vandaag afgehaald en bezorgd wordt, klaarzetten en meegeven (de pakbon).
+- **Zaagwerk op maat**: maat, stukken en sneden op de orderregel; de zaagkosten komen vanzelf op de order, en de
+  **zaagstaat** is de lijst voor de zagerij. **Bezorgkosten** komen op een order die bezorgd wordt, tot het bedrag
+  waarboven bezorgen gratis is. De artikelen en bedragen staan in de Bedrijfsinstellingen.
+- **Prijslijsten per klantgroep** zijn die van ERPNext; de module zet vier klantgroepen met elk een prijslijst.
+- Het demonstratiebedrijf: `demo_materieel.maak`.
+
 ## 0.14.13 (10 december 2026): verslagen bij elk document, en een verslag inspreken
 
 - **Verslag bij elk document**: een `Vergaderverslag` hangt aan een project of, met *Gekoppeld aan*, aan een lead, een

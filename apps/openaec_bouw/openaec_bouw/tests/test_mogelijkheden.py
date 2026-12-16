@@ -64,7 +64,7 @@ class TestMogelijkheden(IntegrationTestCase):
 			# Onderdelen zonder eigen bron volgen de ouder; wat nog komt, blijft "komt".
 			self.assertEqual(_vind(uit, "voorraad/magazijn/scanner")["stand"], "uit")
 			self.assertEqual(_vind(uit, "voorraad/magazijn/telronde")["stand"], "uit")
-			self.assertEqual(_vind(uit, "voorraad/materieel")["stand"], "komt")
+			self.assertEqual(_vind(uit, "klanten/service")["stand"], "komt")
 			self.assertFalse(mogelijkheden.staat_aan("voorraad/magazijn/scanner"))
 		with patch.object(profiel, "ingeschakeld", return_value=["basis", "voorraad"]):
 			uit = mogelijkheden.overzicht()
@@ -76,7 +76,7 @@ class TestMogelijkheden(IntegrationTestCase):
 			self.assertEqual(_vind(uit, "codes/streepjescodes")["stand"], "aan")
 			self.assertTrue(mogelijkheden.staat_aan("voorraad/magazijn/scanner"))
 			self.assertTrue(mogelijkheden.staat_aan("voorraad/magazijn/telronde"))
-			self.assertFalse(mogelijkheden.staat_aan("voorraad/materieel"))
+			self.assertFalse(mogelijkheden.staat_aan("klanten/service"))
 			self.assertFalse(mogelijkheden.staat_aan("voorraad/bestaat-niet"))
 
 	def test_stand_volgt_app(self):

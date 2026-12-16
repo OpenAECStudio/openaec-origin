@@ -7,7 +7,8 @@ net.
 - `m` een magazijn of vak: de scanner weet waar je staat;
 - `e` een gebouwelement (installatie): het formulier, met wat eraan hangt;
 - `r` een plek (ruimte, bouwlaag, gebouw): het formulier van de plek;
-- `p` een artikel zonder streepjescode: de scanner zoekt het artikel op.
+- `p` een artikel zonder streepjescode: de scanner zoekt het artikel op;
+- `g` een stuk materieel of gereedschap: wie heeft het, waar is het, en meenemen of terugbrengen (`/materieel/<naam>`).
 
 Er komt geen veld bij: de code is de naam van het document. Hernoem je het document, dan klopt de sticker niet meer.
 
@@ -27,6 +28,7 @@ SOORTEN = {
 	"e": {"doctype": "Gebouwelement", "titel": "Installaties en elementen", "naam": "naam"},
 	"r": {"doctype": "Location", "titel": "Ruimten en plekken", "naam": "location_name"},
 	"p": {"doctype": "Item", "titel": "Artikelen zonder streepjescode", "naam": "item_name"},
+	"g": {"doctype": "Materieel", "titel": "Materieel en gereedschap", "naam": "naam"},
 }
 # Meer past niet zinvol op één vel; wie meer wil, filtert.
 MEESTE = 300
@@ -52,6 +54,8 @@ def doel(soort: str, naam: str) -> str:
 		return f"/magazijn?m={quote(naam, safe='')}"
 	if soort == "p":
 		return f"/magazijn?code={quote(naam, safe='')}"
+	if soort == "g":
+		return f"/materieel/{quote(naam, safe='')}"
 	return f"/desk/{frappe.scrub(s['doctype']).replace('_', '-')}/{quote(naam, safe='')}"
 
 
@@ -85,6 +89,11 @@ def _rijen(soort: str, bedrijf: str | None, plek: str | None, namen: list[str] |
 		velden.append("parent_location as onder")
 		if plek:
 			filters["parent_location"] = plek
+	elif soort == "g":
+		filters["status"] = ("!=", "Afgevoerd")
+		velden += ["soort as onder", "nummer"]
+		if bedrijf:
+			filters["bedrijf"] = bedrijf
 	else:
 		# Alleen wat op voorraad ligt en nergens een streepjescode heeft: op het artikel niet, en op een product niet.
 		filters.update({"is_stock_item": 1, "disabled": 0, "has_variants": 0})
@@ -108,5 +117,6 @@ def etiketten(soort: str, bedrijf: str | None = None, plek: str | None = None, n
 	for rij in _rijen(soort, bedrijf, plek, namen):
 		# Een artikel krijgt zijn eigen code op de sticker: de scanner zoekt die op, ook zonder bereik naar het adres.
 		tekst = rij.name if soort == "p" else adres(soort, rij.name)
-		uit.append({"naam": rij.name, "titel": rij.titel or rij.name, "onder": rij.onder, "tekst": tekst, "qr": qr_svg(tekst)})
+		onder = " · ".join(x for x in (rij.get("nummer"), rij.onder) if x) if soort == "g" else rij.onder
+		uit.append({"naam": rij.name, "titel": rij.titel or rij.name, "onder": onder, "tekst": tekst, "qr": qr_svg(tekst)})
 	return uit

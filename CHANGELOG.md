@@ -8,6 +8,7 @@ dat gebeurt pas als de omgeving naar de nieuwe tag wijst.
 
 | Versie | Wat |
 |---|---|
+| 0.14.14 | **Materieel** per stuk met QR-sticker, keuring en uitgifte, doorbelasten en verhuur; **Handel**: afhalen en bezorgen, de balie, zaagwerk op maat |
 | 0.14.13 | **Verslagen bij elk document** (lead, kans, klant, project) en een **gespreksverslag inspreken** dat het taalmodel uitwerkt |
 | 0.14.12 | **Magazijn**: aanvragen, besteladvies, bestellijst, levering aannemen, telronde, verplaatsen, werken zonder bereik, verbruik tegen budget, prijslijst van een leverancier |
 | 0.14.11 | **Uren en weekstaat**: indienen en goedkeuren, doorbelasten, kilometers en onkosten op de week, automatisch klaarzetten per bedrijf of medewerker |

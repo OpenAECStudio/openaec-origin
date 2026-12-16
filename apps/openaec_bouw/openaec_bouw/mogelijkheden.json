@@ -118,8 +118,8 @@
       {"id": "prijslijsten", "titel": "Prijslijsten van leveranciers", "omschrijving": "De prijslijst van een leverancier inlezen als csv of Excel: prijzen van bekende producten bijwerken, eerst op proef."}
      ]
     },
-    {"id": "handel", "titel": "Handel", "omschrijving": "Prijslijsten per klantgroep, afhalen en bezorgen, zaagwerk op maat.", "gepland": "0.15"},
-    {"id": "materieel", "titel": "Materieel", "omschrijving": "Eigen materieel en verhuur, keuringen, doorbelasten aan projecten.", "gepland": "0.15"}
+    {"id": "handel", "titel": "Handel", "menu": ["balie"], "omschrijving": "Afhalen of bezorgen op de verkooporder met een dagoverzicht voor de balie, zaagwerk op maat met een zaagstaat, zaag- en bezorgkosten vanzelf op de order, en prijslijsten per klantgroep.", "module": "handel", "open": "/desk/balie"},
+    {"id": "materieel", "titel": "Materieel", "menu": ["Materieel", "Materieeluitgifte"], "omschrijving": "Eigen materieel en gereedschap per stuk: wie heeft het, waar is het, wanneer moet het gekeurd. Uitgeven aan een project telt in de projectbewaking; verhuur aan een klant wordt een factuur.", "module": "materieel", "open": "/desk/materieel"}
    ]
   },
   {
@@ -226,7 +226,7 @@
     {"id": "streepjescodes", "titel": "Streepjescodes scannen", "omschrijving": "EAN-codes op verpakkingen, in de scanner van het magazijn.", "module": "voorraad"},
     {"id": "qr-magazijn", "titel": "QR-code op een magazijn of vak", "omschrijving": "Scan de container en de scanner weet waar je staat. De stickers druk je hier af, of vanaf het magazijn.", "module": "voorraad", "open": "/etiketten?soort=m"},
     {"id": "qr-object", "titel": "QR-code op een installatie of ruimte", "omschrijving": "Scan de sticker en open de installatie met haar keuringen, of de ruimte. De stickers druk je af vanaf de plek of de installatie.", "altijd": true, "open": "/etiketten?soort=e"},
-    {"id": "qr-materieel", "titel": "QR-code op materieel", "omschrijving": "Wie heeft het, waar staat het, wanneer is de keuring.", "gepland": "0.15"},
+    {"id": "qr-materieel", "titel": "QR-code op materieel", "omschrijving": "Scan de sticker: wie heeft het, waar staat het, wanneer is de keuring; meenemen en terugbrengen met de telefoon.", "module": "materieel", "open": "/etiketten?soort=g"},
     {"id": "etiketten", "titel": "Etiketten afdrukken", "omschrijving": "Stickers met een code voor artikelen zonder streepjescode, 21 op een vel A4.", "module": "voorraad", "open": "/etiketten?soort=p"}
    ]
   },

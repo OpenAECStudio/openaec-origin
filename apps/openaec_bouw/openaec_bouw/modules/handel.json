@@ -1,0 +1,89 @@
+{
+ "id": "handel",
+ "titel": "Handel",
+ "omschrijving": "Voor de houthandel en de bouwmaterialenhandel: afhalen of bezorgen op de verkooporder met een dagoverzicht voor de balie, zaagwerk op maat met een zaagstaat, zaag- en bezorgkosten die vanzelf op de order komen. Zet de gangbare klantgroepen met elk een eigen prijslijst.",
+ "standaard": false,
+ "versie": 1,
+ "records": [
+  {
+   "doctype": "Price List",
+   "naam": "Verkoop Aannemers",
+   "velden": {
+    "price_list_name": "Verkoop Aannemers",
+    "selling": 1,
+    "enabled": 1,
+    "currency": "EUR"
+   }
+  },
+  {
+   "doctype": "Customer Group",
+   "naam": "Aannemers",
+   "velden": {
+    "customer_group_name": "Aannemers",
+    "parent_customer_group": "@wortel",
+    "is_group": 0,
+    "default_price_list": "Verkoop Aannemers"
+   }
+  },
+  {
+   "doctype": "Price List",
+   "naam": "Verkoop Hoveniers",
+   "velden": {
+    "price_list_name": "Verkoop Hoveniers",
+    "selling": 1,
+    "enabled": 1,
+    "currency": "EUR"
+   }
+  },
+  {
+   "doctype": "Customer Group",
+   "naam": "Hoveniers",
+   "velden": {
+    "customer_group_name": "Hoveniers",
+    "parent_customer_group": "@wortel",
+    "is_group": 0,
+    "default_price_list": "Verkoop Hoveniers"
+   }
+  },
+  {
+   "doctype": "Price List",
+   "naam": "Verkoop Timmer- en meubelbedrijven",
+   "velden": {
+    "price_list_name": "Verkoop Timmer- en meubelbedrijven",
+    "selling": 1,
+    "enabled": 1,
+    "currency": "EUR"
+   }
+  },
+  {
+   "doctype": "Customer Group",
+   "naam": "Timmer- en meubelbedrijven",
+   "velden": {
+    "customer_group_name": "Timmer- en meubelbedrijven",
+    "parent_customer_group": "@wortel",
+    "is_group": 0,
+    "default_price_list": "Verkoop Timmer- en meubelbedrijven"
+   }
+  },
+  {
+   "doctype": "Price List",
+   "naam": "Verkoop Balieklanten",
+   "velden": {
+    "price_list_name": "Verkoop Balieklanten",
+    "selling": 1,
+    "enabled": 1,
+    "currency": "EUR"
+   }
+  },
+  {
+   "doctype": "Customer Group",
+   "naam": "Balieklanten",
+   "velden": {
+    "customer_group_name": "Balieklanten",
+    "parent_customer_group": "@wortel",
+    "is_group": 0,
+    "default_price_list": "Verkoop Balieklanten"
+   }
+  }
+ ]
+}

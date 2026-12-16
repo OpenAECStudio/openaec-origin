@@ -1,0 +1,165 @@
+{
+ "id": "materieel",
+ "titel": "Materieel",
+ "omschrijving": "Eigen materieel en gereedschap met een eigen nummer en een QR-sticker: wie heeft het, waar is het, wanneer moet het gekeurd. Uitgeven aan een project telt in de projectbewaking; verhuur aan een klant wordt een factuur. Zet de gangbare soorten met hun keurtermijn.",
+ "standaard": false,
+ "versie": 1,
+ "records": [
+  {
+   "doctype": "Materieelsoort",
+   "naam": "Rolsteiger",
+   "velden": {
+    "soortnaam": "Rolsteiger",
+    "keuring_maanden": 12,
+    "norm": "NEN-EN 1004",
+    "dagtarief": 35,
+    "verhuurtarief": 55,
+    "omschrijving": "Verrijdbare steiger; jaarlijks keuren."
+   }
+  },
+  {
+   "doctype": "Materieelsoort",
+   "naam": "Ladder en trap",
+   "velden": {
+    "soortnaam": "Ladder en trap",
+    "keuring_maanden": 12,
+    "norm": "NEN 2484, Warenwetbesluit draagbaar klimmaterieel",
+    "dagtarief": 4,
+    "verhuurtarief": 8,
+    "omschrijving": "Draagbaar klimmaterieel; jaarlijks keuren."
+   }
+  },
+  {
+   "doctype": "Materieelsoort",
+   "naam": "Hoogwerker",
+   "velden": {
+    "soortnaam": "Hoogwerker",
+    "keuring_maanden": 12,
+    "norm": "NEN-EN 280",
+    "dagtarief": 140,
+    "verhuurtarief": 210,
+    "omschrijving": "Jaarlijkse keuring door een deskundige."
+   }
+  },
+  {
+   "doctype": "Materieelsoort",
+   "naam": "Bouwlift en ladderlift",
+   "velden": {
+    "soortnaam": "Bouwlift en ladderlift",
+    "keuring_maanden": 12,
+    "norm": "Machinerichtlijn",
+    "dagtarief": 60,
+    "verhuurtarief": 95,
+    "omschrijving": "Hijs- en hefwerktuig; jaarlijks keuren."
+   }
+  },
+  {
+   "doctype": "Materieelsoort",
+   "naam": "Hijsmiddelen",
+   "velden": {
+    "soortnaam": "Hijsmiddelen",
+    "keuring_maanden": 12,
+    "norm": "NEN-EN 13155",
+    "dagtarief": 6,
+    "verhuurtarief": 12,
+    "omschrijving": "Kettingen, banden en haken; jaarlijks keuren."
+   }
+  },
+  {
+   "doctype": "Materieelsoort",
+   "naam": "Valbeveiliging",
+   "velden": {
+    "soortnaam": "Valbeveiliging",
+    "keuring_maanden": 12,
+    "norm": "NEN-EN 365",
+    "dagtarief": 5,
+    "verhuurtarief": 10,
+    "omschrijving": "Harnasgordels en lijnen; jaarlijks keuren."
+   }
+  },
+  {
+   "doctype": "Materieelsoort",
+   "naam": "Elektrisch handgereedschap",
+   "velden": {
+    "soortnaam": "Elektrisch handgereedschap",
+    "keuring_maanden": 12,
+    "norm": "NEN 3140",
+    "dagtarief": 8,
+    "verhuurtarief": 15,
+    "omschrijving": "Boorhamers, zaagmachines en slijptollen; jaarlijks keuren."
+   }
+  },
+  {
+   "doctype": "Materieelsoort",
+   "naam": "Aggregaat",
+   "velden": {
+    "soortnaam": "Aggregaat",
+    "keuring_maanden": 12,
+    "norm": "NEN 3140",
+    "dagtarief": 45,
+    "verhuurtarief": 70,
+    "omschrijving": "Stroomvoorziening op de bouwplaats."
+   }
+  },
+  {
+   "doctype": "Materieelsoort",
+   "naam": "Verdichtingsmaterieel",
+   "velden": {
+    "soortnaam": "Verdichtingsmaterieel",
+    "keuring_maanden": 0,
+    "norm": "",
+    "dagtarief": 40,
+    "verhuurtarief": 65,
+    "omschrijving": "Trilplaat en stamper."
+   }
+  },
+  {
+   "doctype": "Materieelsoort",
+   "naam": "Betonmolen",
+   "velden": {
+    "soortnaam": "Betonmolen",
+    "keuring_maanden": 12,
+    "norm": "NEN 3140",
+    "dagtarief": 25,
+    "verhuurtarief": 40,
+    "omschrijving": "Elektrische betonmolen."
+   }
+  },
+  {
+   "doctype": "Materieelsoort",
+   "naam": "Bouwkeet en container",
+   "velden": {
+    "soortnaam": "Bouwkeet en container",
+    "keuring_maanden": 0,
+    "norm": "",
+    "dagtarief": 18,
+    "verhuurtarief": 30,
+    "omschrijving": "Schaftkeet, toiletunit en opslagcontainer."
+   }
+  },
+  {
+   "doctype": "Materieelsoort",
+   "naam": "Aanhanger",
+   "velden": {
+    "soortnaam": "Aanhanger",
+    "keuring_maanden": 0,
+    "norm": "",
+    "dagtarief": 30,
+    "verhuurtarief": 45,
+    "omschrijving": "Aanhangwagen; de apk loopt apart."
+   }
+  },
+  {
+   "doctype": "Materieelsoort",
+   "naam": "Meetgereedschap",
+   "velden": {
+    "soortnaam": "Meetgereedschap",
+    "keuring_maanden": 24,
+    "norm": "Kalibratie",
+    "dagtarief": 12,
+    "verhuurtarief": 20,
+    "omschrijving": "Laser, waterpasinstrument en total station."
+   }
+  }
+ ]
+}
