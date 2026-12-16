@@ -3,7 +3,7 @@
  "creation": "2026-11-27 12:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-12-10 17:00:00.000000",
+ "modified": "2026-12-10 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -106,6 +106,13 @@
   "projectnummer_uitbesteed",
   "tab_voorraad",
   "voorraadbeheer",
+  "sectie_handel",
+  "zaagkosten_artikel",
+  "zaagkosten_per_snede",
+  "kolom_handel",
+  "bezorgkosten_artikel",
+  "bezorgkosten",
+  "gratis_bezorgen_vanaf",
   "mogelijkheden_uit",
   "tab_website",
   "huisstijl_logo",
@@ -644,6 +651,44 @@
    "label": "Dit bedrijf houdt voorraad bij",
    "default": "0",
    "description": "Aan: de magazijnen van dit bedrijf staan in de scanner (/magazijn) en in het werkscherm Voorraad en magazijn, en een project kan een magazijn op de bouwplaats krijgen. Uit: dit bedrijf koopt in op het project en houdt niets op voorraad. Werkt alleen als de module Voorraad en magazijn aan staat."
+  },
+  {
+   "fieldname": "sectie_handel",
+   "fieldtype": "Section Break",
+   "label": "Handel: zaagwerk en bezorgen",
+   "description": "De kosten komen vanzelf op een verkooporder, als hier het artikel ervoor is gekozen."
+  },
+  {
+   "fieldname": "zaagkosten_artikel",
+   "fieldtype": "Link",
+   "label": "Artikel voor zaagkosten",
+   "options": "Item"
+  },
+  {
+   "fieldname": "zaagkosten_per_snede",
+   "fieldtype": "Currency",
+   "label": "Zaagkosten per snede"
+  },
+  {
+   "fieldname": "kolom_handel",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bezorgkosten_artikel",
+   "fieldtype": "Link",
+   "label": "Artikel voor bezorgkosten",
+   "options": "Item"
+  },
+  {
+   "fieldname": "bezorgkosten",
+   "fieldtype": "Currency",
+   "label": "Bezorgkosten"
+  },
+  {
+   "fieldname": "gratis_bezorgen_vanaf",
+   "fieldtype": "Currency",
+   "label": "Gratis bezorgen vanaf",
+   "description": "Het orderbedrag zonder btw en zonder kosten. Leeg: bezorgen kost altijd."
   },
   {
    "fieldname": "mogelijkheden_uit",

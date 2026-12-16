@@ -110,7 +110,7 @@ gebouwd tot waar het zonder die partij kan, en zegt in het scherm wat er nog ont
 | 5 | **Projectbewaking** en **Onderaanneming** (Wka, mandagenregister) | klaar (0.14.10) |
 | 6 | **Uren en weekstaat**, met kilometers en onkosten en het automatisch klaarzetten | klaar (0.14.11) |
 | 7 | **Magazijn**: bestellijst en levering, telronde, verbruik tegen budget, prijslijsten van leveranciers | klaar (0.14.12) |
-| 8 | **Materieel** (met QR) en **Handel** | |
+| 8 | **Materieel** (met QR) en **Handel** | klaar (0.14.14) |
 | 9 | **Service en onderhoud** en **Installatietechniek** | |
 | 10 | **Eén lijst nog te doen** en **de assistent boekt voor** | |
 | 11 | **Incasso** (SEPA) en **Concern** (onderlinge facturen, consolidatie) | |

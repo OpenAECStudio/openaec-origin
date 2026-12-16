@@ -1,0 +1,125 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-10 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Materieelsoort",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:soortnaam",
+ "permissions": [
+  {
+   "role": "Stock Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "soortnaam",
+  "keuring_maanden",
+  "norm",
+  "kolom_1",
+  "dagtarief",
+  "verhuurtarief",
+  "artikel",
+  "sectie_omschrijving",
+  "omschrijving"
+ ],
+ "fields": [
+  {
+   "fieldname": "soortnaam",
+   "fieldtype": "Data",
+   "label": "Soort",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "keuring_maanden",
+   "fieldtype": "Int",
+   "label": "Keuren om de (maanden)",
+   "in_list_view": 1,
+   "description": "Nul: dit materieel hoeft niet gekeurd te worden."
+  },
+  {
+   "fieldname": "norm",
+   "fieldtype": "Data",
+   "label": "Norm of regeling"
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dagtarief",
+   "fieldtype": "Currency",
+   "label": "Dagtarief intern",
+   "in_list_view": 1,
+   "description": "Wat een project per werkdag betaalt."
+  },
+  {
+   "fieldname": "verhuurtarief",
+   "fieldtype": "Currency",
+   "label": "Dagtarief verhuur",
+   "description": "Wat een klant per werkdag betaalt."
+  },
+  {
+   "fieldname": "artikel",
+   "fieldtype": "Link",
+   "label": "Artikel",
+   "options": "Item",
+   "description": "Het artikel op de factuur van de verhuur, en waarmee het scherm van Z materieel boekt."
+  },
+  {
+   "fieldname": "sectie_omschrijving",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "omschrijving",
+   "fieldtype": "Small Text",
+   "label": "Omschrijving"
+  }
+ ]
+}

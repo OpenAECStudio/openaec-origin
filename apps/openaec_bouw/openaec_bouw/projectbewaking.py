@@ -63,6 +63,11 @@ def cijfers(project: str, tot=None) -> frappe._dict:
 		(project, tot),
 	)
 	werkelijk["Materiaal"] += flt(gepakt[0][0])
+	# Eigen materieel op het project: werkdagen maal het dagtarief.
+	if frappe.db.table_exists("Materieeluitgifte"):
+		from openaec_bouw import materieel
+
+		werkelijk["Materieel"] += materieel.kosten_project(project, tot)
 	gefactureerd = frappe.db.sql("select coalesce(sum(base_net_total), 0) from `tabSales Invoice` where project = %s and docstatus < 2 and posting_date <= %s", (project, tot))
 	return frappe._dict(werkelijk=werkelijk, verplicht=verplicht, gefactureerd=flt(gefactureerd[0][0]))
 
