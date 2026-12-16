@@ -1,0 +1,166 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<style>
+	.wb { max-width: 34rem; margin: 1rem auto; }
+	.wb-kaart { display: block; padding: 0.9rem 1rem; margin-bottom: 0.6rem; border: 1px solid var(--border-color, #ddd); border-radius: 0.75rem; color: inherit; text-decoration: none; }
+	.wb-kaart small { color: var(--text-muted, #666); display: block; }
+	.wb-spoed { color: #c0392b; font-weight: 600; }
+	.wb label { display: block; margin: 0.9rem 0 0.25rem; font-weight: 600; }
+	.wb textarea, .wb input[type="text"], .wb input[type="number"], .wb select { width: 100%; min-height: 2.8rem; padding: 0.5rem 0.7rem; border: 1px solid var(--border-color, #bbb); border-radius: 0.6rem; }
+	.wb canvas { width: 100%; height: 9rem; border: 1px dashed var(--border-color, #999); border-radius: 0.6rem; touch-action: none; background: #fff; }
+	.wb-rij { display: grid; grid-template-columns: 1fr 5rem; gap: 0.5rem; margin-bottom: 0.4rem; }
+	.wb .btn-block { margin-top: 1rem; }
+</style>
+<div class="wb">
+	{% if not mag %}
+	<h2>{{ _("Werkbonnen") }}</h2>
+	<p>{{ _("Je mag dit niet met werkbonnen.") }}</p>
+	{% elif bon %}
+	<p><a href="/werkbon">← {{ _("Alle werkbonnen") }}</a></p>
+	<h2 style="margin-bottom: 0.2rem">{{ bon.klant_naam or bon.klant }}</h2>
+	<p class="text-muted">{{ _(bon.soort) }} · {{ bon.name }} · {{ _(bon.status) }}{% if bon.spoed %} · <span class="wb-spoed">{{ _("Spoed") }}</span>{% endif %}</p>
+	<p>{{ bon.melding }}</p>
+	<table class="table">
+		{% if bon.adres or bon.plek %}<tr><th>{{ _("Waar") }}</th><td>{{ bon.plek or "" }}{% if bon.adres %}<br /><a href="https://www.openstreetmap.org/search?query={{ bon.adres | urlencode }}" rel="noopener" target="_blank">{{ bon.adres }}</a>{% endif %}</td></tr>{% endif %}
+		{% if bon.element_naam %}<tr><th>{{ _("Installatie") }}</th><td>{{ bon.element_naam }}</td></tr>{% endif %}
+		{% if bon.gepland_op %}<tr><th>{{ _("Gepland") }}</th><td>{{ frappe.utils.format_datetime(bon.gepland_op, "d MMMM HH:mm") }}</td></tr>{% endif %}
+		{% if bon.uiterlijk %}<tr><th>{{ _("Uiterlijk ter plaatse") }}</th><td>{{ frappe.utils.format_datetime(bon.uiterlijk, "d MMMM HH:mm") }}</td></tr>{% endif %}
+		{% if bon.onder_contract %}<tr><th>{{ _("Contract") }}</th><td>{{ _("Valt onder het contract") }}</td></tr>{% endif %}
+	</table>
+	<p id="wb-melding" role="status" style="font-weight: 600"></p>
+	{% if not bon.open %}
+	<p><strong>{{ _("Uitgevoerd") }}</strong>{% if bon.uren %}: {{ bon.uren }} {{ _("uur") }}{% endif %}</p>
+	<p>{{ bon.bevindingen or "" }}</p>
+	{% elif bon.status != "Onderweg" %}
+	<button class="btn btn-primary btn-lg btn-block" data-doe="begin">{{ _("Ik ga erheen") }}</button>
+	{% else %}
+	<label for="wb-bevindingen">{{ _("Wat heb je gedaan of gevonden") }}</label>
+	<textarea id="wb-bevindingen" rows="4">{{ bon.bevindingen or "" }}</textarea>
+	<label for="wb-uren">{{ _("Uren") }} <small class="text-muted">{{ _("leeg: de tijd sinds je begon") }}</small></label>
+	<input id="wb-uren" type="number" step="0.25" min="0" inputmode="decimal" />
+	{% if bon.keuringsoort %}
+	<label for="wb-uitslag">{{ _("Uitslag van de keuring") }}: {{ _(bon.keuringsoort) }}</label>
+	<select id="wb-uitslag"><option value="">{{ _("Geen keuring gedaan") }}</option>{% for u in ("Goedgekeurd", "Goedgekeurd met opmerkingen", "Afgekeurd") %}<option value="{{ u }}">{{ _(u) }}</option>{% endfor %}</select>
+	{% endif %}
+	<label>{{ _("Gebruikt materiaal") }}</label>
+	<div id="wb-materiaal"></div>
+	<button type="button" class="btn btn-default btn-sm" data-doe="regel">{{ _("Regel erbij") }}</button>
+	<label><input id="wb-opgelost" type="checkbox" checked /> {{ _("Het is opgelost") }}</label>
+	<label for="wb-vervolg">{{ _("Vervolg nodig") }}</label>
+	<input id="wb-vervolg" type="text" />
+	<label for="wb-naam">{{ _("Akkoord van de klant: naam") }}</label>
+	<input id="wb-naam" type="text" autocomplete="off" />
+	<label>{{ _("Handtekening") }} <button type="button" class="btn btn-default btn-xs" data-doe="wis">{{ _("Wissen") }}</button></label>
+	<canvas id="wb-teken"></canvas>
+	<button class="btn btn-primary btn-lg btn-block" data-doe="rond_af">{{ _("Werkbon afronden") }}</button>
+	{% endif %}
+	{% else %}
+	<h2>{{ _("Werkbonnen") }}</h2>
+	{% for b in bonnen %}
+	<a class="wb-kaart" href="/werkbon/{{ b.name }}">
+		<strong>{{ b.klant_naam or b.klant }}</strong>{% if b.spoed %} <span class="wb-spoed">{{ _("Spoed") }}</span>{% endif %}
+		<small>{{ _(b.soort) }} · {{ _(b.status) }}{% if b.gepland_op %} · {{ frappe.utils.format_datetime(b.gepland_op, "d MMM HH:mm") }}{% endif %}{% if not b.monteur %} · {{ _("nog van niemand") }}{% endif %}</small>
+		<span>{{ b.melding }}</span>
+		{% if b.adres %}<small>{{ b.adres }}</small>{% endif %}
+	</a>
+	{% else %}
+	<p class="text-muted">{{ _("Er staat niets voor je open.") }}</p>
+	{% endfor %}
+	{% endif %}
+</div>
+{% if bon and bon.open %}
+<script>
+	(() => {
+		const melding = document.getElementById("wb-melding");
+		const roep = async (functie, gegevens) => {
+			const antwoord = await fetch("/api/method/openaec_bouw.service." + functie, {
+				method: "POST",
+				credentials: "same-origin",
+				headers: { "Content-Type": "application/json", Accept: "application/json", "X-Frappe-CSRF-Token": {{ csrf_token | tojson }} },
+				body: JSON.stringify({ naam: {{ bon.name | tojson }}, ...gegevens }),
+			}).catch(() => null);
+			if (antwoord && antwoord.ok) return true;
+			let tekst = {{ _("Het lukte niet. Probeer het opnieuw.") | tojson }};
+			try {
+				const inhoud = await antwoord.json();
+				const berichten = JSON.parse(inhoud._server_messages || "[]").map((b) => JSON.parse(b).message);
+				if (berichten.length) tekst = berichten.join(" ").replace(/<[^>]+>/g, "");
+			} catch {
+				/* de vaste tekst volstaat */
+			}
+			melding.textContent = tekst;
+			return false;
+		};
+
+		// De handtekening: tekenen met de vinger; leeg blijft leeg.
+		const doek = document.getElementById("wb-teken");
+		let getekend = false;
+		if (doek) {
+			const maat = () => {
+				doek.width = doek.clientWidth * 2;
+				doek.height = doek.clientHeight * 2;
+			};
+			maat();
+			const pen = doek.getContext("2d");
+			const punt = (e) => {
+				const r = doek.getBoundingClientRect();
+				return [(e.clientX - r.left) * 2, (e.clientY - r.top) * 2];
+			};
+			let bezig = false;
+			doek.addEventListener("pointerdown", (e) => {
+				bezig = getekend = true;
+				pen.lineWidth = 3;
+				pen.lineCap = "round";
+				pen.beginPath();
+				pen.moveTo(...punt(e));
+			});
+			doek.addEventListener("pointermove", (e) => {
+				if (!bezig) return;
+				pen.lineTo(...punt(e));
+				pen.stroke();
+			});
+			["pointerup", "pointerleave"].forEach((soort) => doek.addEventListener(soort, () => (bezig = false)));
+		}
+		const regel = () => {
+			const vak = document.createElement("div");
+			vak.className = "wb-rij";
+			vak.innerHTML = `<input type="text" data-m="omschrijving" placeholder="{{ _("Wat") }}" /><input type="number" data-m="aantal" step="0.01" min="0" value="1" inputmode="decimal" />`;
+			document.getElementById("wb-materiaal").appendChild(vak);
+		};
+
+		document.querySelectorAll("[data-doe]").forEach((knop) =>
+			knop.addEventListener("click", async () => {
+				const doe = knop.dataset.doe;
+				if (doe === "regel") return regel();
+				if (doe === "wis") {
+					doek.getContext("2d").clearRect(0, 0, doek.width, doek.height);
+					getekend = false;
+					return;
+				}
+				knop.disabled = true;
+				let gelukt;
+				if (doe === "begin") gelukt = await roep("begin", {});
+				else {
+					const waarde = (id) => (document.getElementById(id) || {}).value || "";
+					const materiaal = [...document.querySelectorAll("#wb-materiaal .wb-rij")]
+						.map((r) => ({ omschrijving: r.querySelector('[data-m="omschrijving"]').value.trim(), aantal: parseFloat(r.querySelector('[data-m="aantal"]').value) || 0 }))
+						.filter((m) => m.omschrijving && m.aantal > 0);
+					gelukt = await roep("rond_af", {
+						bevindingen: waarde("wb-bevindingen"),
+						uren: waarde("wb-uren") || null,
+						opgelost: document.getElementById("wb-opgelost").checked ? 1 : 0,
+						uitslag: waarde("wb-uitslag") || null,
+						vervolg: waarde("wb-vervolg") || null,
+						ondertekenaar: waarde("wb-naam") || null,
+						handtekening: getekend ? doek.toDataURL("image/png") : null,
+						materiaal,
+					});
+				}
+				if (gelukt) return location.reload();
+				knop.disabled = false;
+			}),
+		);
+	})();
+</script>
+{% endif %}
+{% endblock %}

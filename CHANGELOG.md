@@ -4,6 +4,12 @@ De app `openaec_bouw` begon op 20 november 2026. Dit is het overzicht per week; 
 [`apps/openaec_bouw/CHANGELOG.md`](apps/openaec_bouw/CHANGELOG.md). Een versie hier is nog geen versie bij een klant:
 dat gebeurt pas als de omgeving naar de nieuwe tag wijst.
 
+## Week 51 (14 tot en met 16 december)
+
+| Versie | Wat |
+|---|---|
+| 0.14.16 | **Service en onderhoud**: onderhoudscontracten met terugkerend onderhoud, storingen, de werkbon op de telefoon van de monteur; **Installatietechniek**: installaties bij een klant, met het product van de groothandel |
+
 ## Week 50 (7 tot en met 10 december)
 
 | Versie | Wat |

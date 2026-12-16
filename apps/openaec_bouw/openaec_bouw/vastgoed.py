@@ -60,6 +60,7 @@ VELDEN = {
 			_v("kolom_eigendom", "Column Break"),
 			_v("eigendom", "Select", "Eigendom", options="\nEigendom\nHuur\nErfpacht\nOpstalrecht\nBeheer voor derden"),
 			_v("eigenaar", "Data", "Eigenaar of verhuurder"),
+			_v("klant", "Link", "Klant", options="Customer", in_standard_filter=1, description="Voor onderhoud en service: de klant bij wie deze plek hoort. Wat eronder ligt en hangt, is van dezelfde klant."),
 			_v("contract_tot", "Date", "Contract loopt tot"),
 			_v("bestemming", "Data", "Bestemming", description="Volgens het omgevingsplan."),
 			_v("sectie_kadaster", "Section Break", "Kadaster", depends_on="eval:doc.xyz_soort_locatie=='Perceel'"),

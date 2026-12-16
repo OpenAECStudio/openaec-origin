@@ -38,6 +38,7 @@ doctype_js = {
 	"Location": "public/js/location.js",
 	"Warehouse": "public/js/warehouse.js",
 	"Supplier": "public/js/supplier.js",
+	"Customer": "public/js/customer.js",
 }
 # Op de lijsten: een bankafschrift (CAMT.053) inlezen, een UBL-factuur inlezen en een SEPA-betaalbestand maken.
 doctype_list_js = {
@@ -64,6 +65,7 @@ doc_events = {
 	"Purchase Invoice": {"validate": ["openaec_bouw.sepa.vul_g_bedrag", "openaec_bouw.onderaanneming.inkoopfactuur"]},
 	"Sales Invoice": {"validate": ["openaec_bouw.sepa.controleer_g_verkoop", "openaec_bouw.scherm_y.referentie_van_het_project"], "on_trash": "openaec_bouw.uren.factuur_weg", "on_cancel": "openaec_bouw.uren.factuur_weg"},
 	"Sales Order": {"before_validate": "openaec_bouw.handel.order"},
+	"Location": {"on_update": "openaec_bouw.service.plek_gewijzigd"},
 	"Task": {"on_update": ["openaec_bouw.vergunningen.taak_bijgewerkt", "openaec_bouw.vergaderingen.taak_bijgewerkt", "openaec_bouw.borging.taak_bijgewerkt", "openaec_bouw.veiligheid.taak_bijgewerkt"]},
 }
 
@@ -80,7 +82,7 @@ override_doctype_class = {"Leave Application": "openaec_bouw.verlofaanvraag.Verl
 
 # Opbouw aan het eind van de maand, verval, contracten en cao-periodes bijwerken, kalenders een jaar vooruit; de
 # meldingen over de termijnen van vergunningen.
-scheduler_events = {"daily": ["openaec_bouw.personeel.dagelijks", "openaec_bouw.vergunningen.dagelijks", "openaec_bouw.borging.dagelijks", "openaec_bouw.veiligheid.dagelijks", "openaec_bouw.keuringen.dagelijks", "openaec_bouw.onderaanneming.dagelijks", "openaec_bouw.uren.dagelijks", "openaec_bouw.materieel.dagelijks"]}
+scheduler_events = {"daily": ["openaec_bouw.personeel.dagelijks", "openaec_bouw.vergunningen.dagelijks", "openaec_bouw.borging.dagelijks", "openaec_bouw.veiligheid.dagelijks", "openaec_bouw.keuringen.dagelijks", "openaec_bouw.onderaanneming.dagelijks", "openaec_bouw.uren.dagelijks", "openaec_bouw.materieel.dagelijks", "openaec_bouw.service.dagelijks"]}
 
 # Kwaliteitsborging: /borging/<sleutel> is het plan voor de kwaliteitsborger (lezen en beoordelen, de sleutel verloopt);
 # /herstel/<sleutel> is één afwijking voor de onderaannemer, die het herstel meldt (eenmalig).
@@ -97,4 +99,6 @@ website_route_rules = [
 	{"from_route": "/c/<soort>/<path:naam>", "to_route": "c"},
 	# Een stuk materieel op de telefoon: wie heeft het, meenemen en terugbrengen.
 	{"from_route": "/materieel/<path:naam>", "to_route": "materieel"},
+	# De werkbon op de telefoon van de monteur.
+	{"from_route": "/werkbon/<naam>", "to_route": "werkbon"},
 ]

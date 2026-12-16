@@ -85,6 +85,15 @@ het zaagwerk op maat.
 
 ![De balie](docs/beelden/balie.png)
 
+### Service en onderhoud
+
+Onderhoudscontracten met terugkerend onderhoud, storingen met een responstijd, en de werkbon die de monteur op zijn
+telefoon afrondt: bevindingen, materiaal, de uitslag van de keuring en de handtekening van de klant.
+
+| De werkbonnen van de monteur | Een werkbon op kantoor |
+|---|---|
+| <img src="docs/beelden/werkbon-telefoon-lijst.png" width="260" alt="Werkbonnen op de telefoon"> | ![Een werkbon](docs/beelden/werkbon.png) |
+
 ### Vastgoed, keuringen en codes
 
 Van de kaart van Nederland naar een gebouw, een ruimte en een installatie, gekoppeld aan het IFC-model. Keuringen
@@ -151,7 +160,7 @@ gebouwd en niet bijgewerkt; werk aan Y en Z in hun eigen repo. De kopie van Z is
 
 ## Stand
 
-Versie **0.14.15** (10 december 2026) staat op `main`:
+Versie **0.14.16** (10 december 2026) staat op `main`:
 
 - X, Y en Z delen één model. De doctypes van Y staan in X (`scherm_y.py`); de velden van Z zijn omgezet
   (`z_naar_model.py`).

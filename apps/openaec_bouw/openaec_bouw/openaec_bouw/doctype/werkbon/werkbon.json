@@ -1,0 +1,449 @@
+{
+ "actions": [],
+ "creation": "2026-12-16 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-16 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Werkbon",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:WB-{#####}",
+ "title_field": "klant",
+ "search_fields": "klant,melding",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Maintenance Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Maintenance User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "soort",
+  "status",
+  "spoed",
+  "klant",
+  "bedrijf",
+  "kolom_1",
+  "locatie",
+  "element",
+  "contract",
+  "contractregel",
+  "project",
+  "sectie_melding",
+  "melding",
+  "kolom_melding",
+  "gemeld_op",
+  "uiterlijk",
+  "sectie_planning",
+  "gepland_op",
+  "kolom_planning",
+  "monteur",
+  "monteur_naam",
+  "magazijn",
+  "sectie_uitvoering",
+  "begonnen_op",
+  "klaar_op",
+  "uren",
+  "opgelost",
+  "kolom_uitvoering",
+  "bevindingen",
+  "vervolg",
+  "sectie_keuring",
+  "keuringsoort",
+  "uitslag",
+  "kolom_keuring",
+  "keuring",
+  "sectie_materiaal",
+  "materiaal",
+  "sectie_akkoord",
+  "ondertekenaar",
+  "akkoord_op",
+  "kolom_akkoord",
+  "handtekening",
+  "sectie_kosten",
+  "onder_contract",
+  "uurtarief",
+  "voorrijkosten",
+  "kolom_kosten",
+  "arbeid_bedrag",
+  "materiaal_bedrag",
+  "totaal",
+  "verkoopfactuur"
+ ],
+ "fields": [
+  {
+   "fieldname": "soort",
+   "fieldtype": "Select",
+   "label": "Soort",
+   "options": "Onderhoud\nStoring\nInspectie\nInstallatie\nOverig",
+   "default": "Onderhoud",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nGepland\nOnderweg\nUitgevoerd\nGefactureerd\nVervallen",
+   "default": "Open",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "spoed",
+   "fieldtype": "Check",
+   "label": "Spoed"
+  },
+  {
+   "fieldname": "klant",
+   "fieldtype": "Link",
+   "label": "Klant",
+   "options": "Customer",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "locatie",
+   "fieldtype": "Link",
+   "label": "Adres of gebouw",
+   "options": "Location"
+  },
+  {
+   "fieldname": "element",
+   "fieldtype": "Link",
+   "label": "Installatie",
+   "options": "Gebouwelement",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "contract",
+   "fieldtype": "Link",
+   "label": "Onderhoudscontract",
+   "options": "Onderhoudscontract"
+  },
+  {
+   "fieldname": "contractregel",
+   "fieldtype": "Data",
+   "label": "Regel van het contract",
+   "hidden": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "sectie_melding",
+   "fieldtype": "Section Break",
+   "label": "Wat er moet gebeuren"
+  },
+  {
+   "fieldname": "melding",
+   "fieldtype": "Small Text",
+   "label": "Melding of opdracht",
+   "reqd": 1
+  },
+  {
+   "fieldname": "kolom_melding",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gemeld_op",
+   "fieldtype": "Datetime",
+   "label": "Gemeld op"
+  },
+  {
+   "fieldname": "uiterlijk",
+   "fieldtype": "Datetime",
+   "label": "Uiterlijk ter plaatse",
+   "description": "Bij een storing onder contract: gemeld plus de afgesproken responstijd.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_planning",
+   "fieldtype": "Section Break",
+   "label": "Planning"
+  },
+  {
+   "fieldname": "gepland_op",
+   "fieldtype": "Datetime",
+   "label": "Gepland op",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "kolom_planning",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "monteur",
+   "fieldtype": "Link",
+   "label": "Monteur",
+   "options": "Employee",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "monteur_naam",
+   "fieldtype": "Data",
+   "label": "Naam monteur",
+   "fetch_from": "monteur.employee_name",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "magazijn",
+   "fieldtype": "Link",
+   "label": "Materiaal uit",
+   "options": "Warehouse",
+   "description": "De bus of het magazijn waar het materiaal uit komt; dan boekt de werkbon het af."
+  },
+  {
+   "fieldname": "sectie_uitvoering",
+   "fieldtype": "Section Break",
+   "label": "Uitvoering"
+  },
+  {
+   "fieldname": "begonnen_op",
+   "fieldtype": "Datetime",
+   "label": "Begonnen op"
+  },
+  {
+   "fieldname": "klaar_op",
+   "fieldtype": "Datetime",
+   "label": "Klaar op"
+  },
+  {
+   "fieldname": "uren",
+   "fieldtype": "Float",
+   "label": "Uren",
+   "precision": "2"
+  },
+  {
+   "fieldname": "opgelost",
+   "fieldtype": "Check",
+   "label": "Opgelost"
+  },
+  {
+   "fieldname": "kolom_uitvoering",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bevindingen",
+   "fieldtype": "Small Text",
+   "label": "Bevindingen"
+  },
+  {
+   "fieldname": "vervolg",
+   "fieldtype": "Small Text",
+   "label": "Vervolg nodig",
+   "description": "Wat er nog moet gebeuren: een onderdeel bestellen, terugkomen."
+  },
+  {
+   "fieldname": "sectie_keuring",
+   "fieldtype": "Section Break",
+   "label": "Keuring",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "keuringsoort",
+   "fieldtype": "Link",
+   "label": "Keuring",
+   "options": "Keuringsoort",
+   "description": "Met een uitslag erbij wordt de werkbon een keuring van de installatie."
+  },
+  {
+   "fieldname": "uitslag",
+   "fieldtype": "Select",
+   "label": "Uitslag",
+   "options": "\nGoedgekeurd\nGoedgekeurd met opmerkingen\nAfgekeurd"
+  },
+  {
+   "fieldname": "kolom_keuring",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "keuring",
+   "fieldtype": "Link",
+   "label": "Vastgelegd als",
+   "options": "Keuring",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_materiaal",
+   "fieldtype": "Section Break",
+   "label": "Materiaal"
+  },
+  {
+   "fieldname": "materiaal",
+   "fieldtype": "Table",
+   "label": "Gebruikt materiaal",
+   "options": "Werkbon Materiaal"
+  },
+  {
+   "fieldname": "sectie_akkoord",
+   "fieldtype": "Section Break",
+   "label": "Akkoord van de klant"
+  },
+  {
+   "fieldname": "ondertekenaar",
+   "fieldtype": "Data",
+   "label": "Naam"
+  },
+  {
+   "fieldname": "akkoord_op",
+   "fieldtype": "Datetime",
+   "label": "Getekend op",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_akkoord",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "handtekening",
+   "fieldtype": "Signature",
+   "label": "Handtekening"
+  },
+  {
+   "fieldname": "sectie_kosten",
+   "fieldtype": "Section Break",
+   "label": "Kosten"
+  },
+  {
+   "fieldname": "onder_contract",
+   "fieldtype": "Check",
+   "label": "Valt onder het contract",
+   "description": "Arbeid en voorrijkosten zijn dan inbegrepen.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "uurtarief",
+   "fieldtype": "Currency",
+   "label": "Uurtarief"
+  },
+  {
+   "fieldname": "voorrijkosten",
+   "fieldtype": "Currency",
+   "label": "Voorrijkosten"
+  },
+  {
+   "fieldname": "kolom_kosten",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "arbeid_bedrag",
+   "fieldtype": "Currency",
+   "label": "Arbeid",
+   "read_only": 1
+  },
+  {
+   "fieldname": "materiaal_bedrag",
+   "fieldtype": "Currency",
+   "label": "Materiaal",
+   "read_only": 1
+  },
+  {
+   "fieldname": "totaal",
+   "fieldtype": "Currency",
+   "label": "Te factureren",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "verkoopfactuur",
+   "fieldtype": "Link",
+   "label": "Verkoopfactuur",
+   "options": "Sales Invoice",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ]
+}

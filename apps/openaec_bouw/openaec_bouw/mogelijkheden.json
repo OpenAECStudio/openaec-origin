@@ -131,7 +131,7 @@
     {"id": "verkoop", "titel": "Verkoop", "menu": ["Customer", "Quotation", "Sales Order", "Sales Invoice"], "omschrijving": "Klanten, offertes, opdrachten en verkoopfacturen.", "altijd": true},
     {"id": "crm", "titel": "CRM", "omschrijving": "Leads en kansen (Frappe CRM).", "app": "crm", "open": "/crm"},
     {"id": "helpdesk", "titel": "Helpdesk", "omschrijving": "Meldingen van klanten (Frappe Helpdesk).", "app": "helpdesk", "open": "/helpdesk"},
-    {"id": "service", "titel": "Service en onderhoud", "omschrijving": "Onderhoudscontracten, storingen en werkbonnen op de telefoon.", "gepland": "0.13"}
+    {"id": "service", "titel": "Service en onderhoud", "menu": ["Werkbon", "Onderhoudscontract"], "omschrijving": "Onderhoudscontracten met terugkerend onderhoud, storingen met een responstijd, en werkbonnen die de monteur op zijn telefoon afrondt met bevindingen, materiaal en de handtekening van de klant.", "altijd": true, "open": "/desk/werkbon"}
    ]
   },
   {
@@ -171,7 +171,7 @@
       {"id": "keuringen", "titel": "Keuringen en inspecties", "menu": ["Keuring"], "omschrijving": "Keuringen met een vervaldatum en inspecties volgens NEN 2767, met een melding voordat ze verlopen.", "open": "/desk/keuring"}
      ]
     },
-    {"id": "installatietechniek", "titel": "Installatietechniek", "omschrijving": "Installaties per adres en artikeldata van de groothandel.", "gepland": "0.13"}
+    {"id": "installatietechniek", "titel": "Installatietechniek", "omschrijving": "Installaties bij een klant: een plek heeft een klant, een installatie het product van de groothandel, en een werkbon legt de keuring vast.", "altijd": true, "open": "/desk/gebouwelement"}
    ]
   },
   {
