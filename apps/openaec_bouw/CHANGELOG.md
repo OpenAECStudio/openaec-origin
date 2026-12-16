@@ -4,6 +4,30 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.16 (16 december 2026): service en onderhoud, installatietechniek
+
+Stap 9 van wat nog kwam. Logica in `service.py`.
+
+- **Onderhoudscontract**: met een klant, voor een adres of gebouw. Per regel wat er terugkomt (een installatie, om
+  de hoeveel maanden, en of de beurt een keuring is), de prijs per jaar, hoe er gefactureerd wordt, wat het contract
+  dekt en binnen hoeveel uur er bij een storing iemand is.
+- **Werkbon**: onderhoud, een storing, een inspectie of een installatie; met de monteur, de planning, de uren, het
+  materiaal, de bevindingen en de handtekening van de klant.
+- **Op de telefoon** (`/werkbon`): de monteur ziet zijn werkbonnen en wat nog van niemand is, gaat erheen en rondt
+  af: bevindingen, uren (leeg: de tijd sinds hij begon), materiaal, de uitslag van de keuring en de handtekening.
+- **Terugkerend onderhoud** (elke dag): een regel van een lopend contract die binnen dertig dagen aan de beurt is,
+  krijgt een werkbon; na het afronden schuift de regel een termijn op.
+- **Storing melden** bij de klant of de installatie: een werkbon met spoed; onder een lopend contract staat erbij
+  wanneer er uiterlijk iemand moet zijn.
+- **Keuring**: een werkbon met een keuringsoort en een uitslag wordt bij het afronden een `Keuring` van de installatie.
+- **Materiaal uit de bus** wordt afgeboekt als het magazijn op de werkbon staat en Voorraad en magazijn aan staat.
+- **Factureren**: een werkbon op een conceptfactuur (arbeid, voorrijkosten, materiaal; wat het contract dekt blijft
+  eraf), en elke periode de contractprijs als conceptfactuur. Uurtarief en voorrijkosten uit de Bedrijfsinstellingen.
+- **Installatietechniek**: een plek heeft een klant (`xyz_klant` op `Location`), en wat eronder hangt is van die
+  klant. Op het gebouwelement het artikel en het product van de groothandel; merk en artikelnummer komen daaruit. Bij
+  de klant staan zijn installaties, contracten en open werkbonnen.
+- Het demonstratiebedrijf: `demo_service.maak`.
+
 ## 0.14.15 (10 december 2026): lokalisaties, en de laatste resten in het Engels
 
 - **Land in de boom van mogelijkheden**: een onderdeel dat bij één land hoort, heeft `land` (nu alleen `NL`): de

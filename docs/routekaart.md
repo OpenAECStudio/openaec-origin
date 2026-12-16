@@ -111,7 +111,7 @@ gebouwd tot waar het zonder die partij kan, en zegt in het scherm wat er nog ont
 | 6 | **Uren en weekstaat**, met kilometers en onkosten en het automatisch klaarzetten | klaar (0.14.11) |
 | 7 | **Magazijn**: bestellijst en levering, telronde, verbruik tegen budget, prijslijsten van leveranciers | klaar (0.14.12) |
 | 8 | **Materieel** (met QR) en **Handel** | klaar (0.14.14) |
-| 9 | **Service en onderhoud** en **Installatietechniek** | |
+| 9 | **Service en onderhoud** en **Installatietechniek** | klaar (0.14.16) |
 | 10 | **Eén lijst nog te doen** en **de assistent boekt voor** | |
 | 11 | **Incasso** (SEPA) en **Concern** (onderlinge facturen, consolidatie) | |
 | 12 | Met een partij van buiten: **Peppol** (toegangspunt), **Digipoort** (PKIoverheid-certificaat), **boekhoudpakketten** (Exact, AFAS, Twinfield: ontwikkelaarsaccount per pakket), **loonkoppeling**, **meetpunten** (een bron van meetwaarden) | |
