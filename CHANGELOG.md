@@ -8,6 +8,7 @@ dat gebeurt pas als de omgeving naar de nieuwe tag wijst.
 
 | Versie | Wat |
 |---|---|
+| 0.14.17 | **Kopersbegeleiding**: woningtypen met een moedermodel en een optielijst, bouwnummers, eigen wensen aanwijzen in het model, akkoord van de koper in het portaal; **wijzigingen met goedkeuring** door meerdere partijen, ook voor het model van een leverancier |
 | 0.14.16 | **Service en onderhoud**: onderhoudscontracten met terugkerend onderhoud, storingen, de werkbon op de telefoon van de monteur; **Installatietechniek**: installaties bij een klant, met het product van de groothandel |
 
 ## Week 50 (7 tot en met 10 december)

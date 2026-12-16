@@ -404,6 +404,7 @@ def vormen(tekst: str) -> dict:
 		dingen.append({
 			"id": b.a(nr, 0) or "",
 			"klasse": klasse,
+			"naam": b.a(nr, 2) or "",
 			"laag": laag(nr),
 			"kleur": [round(c, 3) for c in tint],
 			"doorzicht": round(doorzicht, 2),

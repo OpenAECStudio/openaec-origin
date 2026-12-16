@@ -1,0 +1,236 @@
+{
+ "actions": [],
+ "creation": "2026-12-16 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-16 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Bouwnummer",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:BN-{#####}",
+ "title_field": "nummer",
+ "search_fields": "nummer,koper,project",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Kopersbegeleider",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "nummer",
+  "project",
+  "woningtype",
+  "bedrijf",
+  "adres",
+  "kolom_1",
+  "status",
+  "koper",
+  "kopersbegeleider",
+  "locatie",
+  "sectie_bedragen",
+  "koopsom",
+  "opties_bedrag",
+  "wensen_bedrag",
+  "kolom_bedragen",
+  "totaal",
+  "in_behandeling",
+  "open_wijzigingen",
+  "sectie_opmerking",
+  "opmerking"
+ ],
+ "fields": [
+  {
+   "fieldname": "nummer",
+   "fieldtype": "Data",
+   "label": "Bouwnummer",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "woningtype",
+   "fieldtype": "Link",
+   "label": "Woningtype",
+   "options": "Woningtype",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "fetch_from": "project.company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "adres",
+   "fieldtype": "Data",
+   "label": "Adres of kavel"
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Te koop\nIn optie\nVerkocht\nOpgeleverd",
+   "default": "Te koop",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "koper",
+   "fieldtype": "Link",
+   "label": "Koper",
+   "options": "Customer",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kopersbegeleider",
+   "fieldtype": "Link",
+   "label": "Kopersbegeleider",
+   "options": "User"
+  },
+  {
+   "fieldname": "locatie",
+   "fieldtype": "Link",
+   "label": "Plek",
+   "options": "Location",
+   "description": "De woning in Vastgoed, als zij daar staat."
+  },
+  {
+   "fieldname": "sectie_bedragen",
+   "fieldtype": "Section Break",
+   "label": "Bedragen"
+  },
+  {
+   "fieldname": "koopsom",
+   "fieldtype": "Currency",
+   "label": "Koopsom",
+   "description": "Leeg: de basisprijs van het woningtype."
+  },
+  {
+   "fieldname": "opties_bedrag",
+   "fieldtype": "Currency",
+   "label": "Opties",
+   "description": "Wat definitief is gekozen uit de optielijst.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "wensen_bedrag",
+   "fieldtype": "Currency",
+   "label": "Individuele wensen",
+   "description": "Wat definitief is aan eigen wensen van de koper.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_bedragen",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "totaal",
+   "fieldtype": "Currency",
+   "label": "Totaal",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "in_behandeling",
+   "fieldtype": "Currency",
+   "label": "Nog niet definitief",
+   "description": "Wat is aangevraagd en nog op een prijs of op goedkeuring wacht.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "open_wijzigingen",
+   "fieldtype": "Int",
+   "label": "Open wijzigingen",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_opmerking",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "opmerking",
+   "fieldtype": "Small Text",
+   "label": "Opmerking"
+  }
+ ]
+}
