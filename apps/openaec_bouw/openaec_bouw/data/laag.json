@@ -361,6 +361,24 @@
    }
   ]
  },
+ "peppol": {
+  "Customer": [
+   {
+    "description": "Het adres van de klant op het Peppol-netwerk, zoals 0106:12345678 (KvK-nummer). Leeg: het btw-nummer wordt gebruikt.",
+    "fieldname": "xyz_peppol_id",
+    "fieldtype": "Data",
+    "insert_after": "tax_id",
+    "label": "Peppol-ID"
+   },
+   {
+    "description": "Een geboekte verkoopfactuur voor deze klant wordt vanzelf klaargezet voor Peppol.",
+    "fieldname": "xyz_peppol",
+    "fieldtype": "Check",
+    "insert_after": "xyz_peppol_id",
+    "label": "Facturen via Peppol"
+   }
+  ]
+ },
  "personeel": {
   "Employee": [
    {

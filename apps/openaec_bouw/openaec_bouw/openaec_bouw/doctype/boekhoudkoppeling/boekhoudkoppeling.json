@@ -1,0 +1,126 @@
+{
+ "actions": [],
+ "creation": "2026-12-17 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-17 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Boekhoudkoppeling",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:BK-{#####}",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "bedrijf",
+  "pakket",
+  "richting",
+  "kolom_1",
+  "status",
+  "geexporteerd_tot",
+  "laatste_export",
+  "sectie_uitleg",
+  "opmerking"
+ ],
+ "fields": [
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "pakket",
+   "fieldtype": "Select",
+   "label": "Boekhoudpakket",
+   "options": "Exact Online\nAFAS Profit\nTwinfield\nAnders",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "richting",
+   "fieldtype": "Select",
+   "label": "Wat is leidend",
+   "options": "ERPNext is leidend\nHet pakket is leidend",
+   "default": "ERPNext is leidend",
+   "description": "ERPNext is leidend: de boekingen gaan van hier naar het pakket. Het pakket is leidend: nog niet te gebruiken."
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Bestand\nRechtstreeks",
+   "default": "Bestand",
+   "description": "Bestand: je haalt een export op en leest die in het pakket in. Rechtstreeks: via de stekker van het pakket; die is er nog niet.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "geexporteerd_tot",
+   "fieldtype": "Date",
+   "label": "Geëxporteerd tot en met",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "laatste_export",
+   "fieldtype": "Attach",
+   "label": "Laatste export",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_uitleg",
+   "fieldtype": "Section Break",
+   "label": "Opmerking"
+  },
+  {
+   "fieldname": "opmerking",
+   "fieldtype": "Small Text",
+   "label": "Opmerking"
+  }
+ ]
+}

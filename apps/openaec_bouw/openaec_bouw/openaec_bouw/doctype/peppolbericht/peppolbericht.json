@@ -1,0 +1,153 @@
+{
+ "actions": [],
+ "creation": "2026-12-17 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-17 14:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Peppolbericht",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:PEP-{YYYY}-{#####}",
+ "in_create": 1,
+ "permissions": [
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "richting",
+  "status",
+  "bedrijf",
+  "kolom_1",
+  "verkoopfactuur",
+  "inkoopfactuur",
+  "tegenpartij",
+  "sectie_verloop",
+  "kenmerk",
+  "verzonden_op",
+  "melding",
+  "bestand"
+ ],
+ "fields": [
+  {
+   "fieldname": "richting",
+   "fieldtype": "Select",
+   "label": "Richting",
+   "options": "Uitgaand\nInkomend",
+   "default": "Uitgaand",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Klaar\nVerzonden\nAfgeleverd\nMislukt\nOntvangen\nIngelezen",
+   "default": "Klaar",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "verkoopfactuur",
+   "fieldtype": "Link",
+   "label": "Verkoopfactuur",
+   "options": "Sales Invoice",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "inkoopfactuur",
+   "fieldtype": "Link",
+   "label": "Inkoopfactuur",
+   "options": "Purchase Invoice",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "tegenpartij",
+   "fieldtype": "Data",
+   "label": "Peppol-ID van de tegenpartij",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_verloop",
+   "fieldtype": "Section Break",
+   "label": "Verloop"
+  },
+  {
+   "fieldname": "kenmerk",
+   "fieldtype": "Data",
+   "label": "Kenmerk van het toegangspunt",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "verzonden_op",
+   "fieldtype": "Datetime",
+   "label": "Verzonden of ontvangen op",
+   "read_only": 1
+  },
+  {
+   "fieldname": "melding",
+   "fieldtype": "Small Text",
+   "label": "Melding",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bestand",
+   "fieldtype": "Attach",
+   "label": "UBL",
+   "read_only": 1
+  }
+ ]
+}

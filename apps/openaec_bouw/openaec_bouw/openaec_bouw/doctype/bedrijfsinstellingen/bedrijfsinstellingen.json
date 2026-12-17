@@ -3,7 +3,7 @@
  "creation": "2026-11-27 12:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-12-17 10:00:00.000000",
+ "modified": "2026-12-17 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -29,6 +29,9 @@
   "n_rekening_tekst",
   "g_percentage",
   "incassant_id",
+  "peppol_id",
+  "peppol_dienst",
+  "peppol_sleutel",
   "concern_tegenfactuur",
   "kolom_facturen",
   "factuur_projectnummer",
@@ -224,6 +227,23 @@
    "fieldtype": "Data",
    "label": "Incassant-ID",
    "description": "Het nummer waarmee het bedrijf mag incasseren (van de bank), zoals NL00ZZZ123456780000. Nodig voor een incassobestand."
+  },
+  {
+   "fieldname": "peppol_id",
+   "fieldtype": "Data",
+   "label": "Peppol-ID",
+   "description": "Het adres van het bedrijf op het Peppol-netwerk, zoals 0106:12345678 (KvK-nummer) of 0190 met het OIN."
+  },
+  {
+   "fieldname": "peppol_dienst",
+   "fieldtype": "Data",
+   "label": "Adres van het Peppol-toegangspunt",
+   "description": "De dienst die facturen op het netwerk zet en ophaalt. Leeg: facturen staan klaar maar gaan niet weg."
+  },
+  {
+   "fieldname": "peppol_sleutel",
+   "fieldtype": "Password",
+   "label": "Sleutel van het toegangspunt"
   },
   {
    "fieldname": "concern_tegenfactuur",

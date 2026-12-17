@@ -62,7 +62,7 @@
       {"id": "btw-codes", "titel": "Btw-codes", "omschrijving": "21%, 9%, 0%, verlegd, binnen en buiten de EU."},
       {"id": "btw-aangifte", "titel": "Btw-aangifte", "menu": ["Btw-aangifte"], "omschrijving": "De aangifte als document per tijdvak.", "open": "/desk/btw-aangifte"},
       {"id": "icp", "titel": "Opgaaf ICP", "menu": ["Opgaaf ICP"], "omschrijving": "Leveringen en diensten binnen de EU."},
-      {"id": "digipoort", "titel": "Indienen via Digipoort", "omschrijving": "De aangifte rechtstreeks naar de Belastingdienst.", "gepland": ""}
+      {"id": "digipoort", "titel": "Indienen via Digipoort", "omschrijving": "De aangifte rechtstreeks naar de Belastingdienst. Vraagt een PKIoverheid-certificaat van het bedrijf en een aangifte in XBRL die tegen de taxonomie van het jaar is getoetst.", "gepland": ""}
      ]
     },
     {"id": "auditfile", "land": "NL", "titel": "Auditfile (XAF)", "omschrijving": "Per boekjaar, voor de accountant en de Belastingdienst.", "altijd": true},
@@ -79,10 +79,10 @@
      "id": "e-factuur", "titel": "E-factureren", "omschrijving": "Facturen als gegevens in plaats van als pdf.", "altijd": true,
      "onderdelen": [
       {"id": "ubl", "titel": "UBL in en uit", "omschrijving": "Een verkoopfactuur als UBL, een inkoopfactuur uit UBL."},
-      {"id": "peppol", "titel": "Peppol", "omschrijving": "Versturen en ontvangen over het Peppol-netwerk.", "gepland": ""}
+      {"id": "peppol", "titel": "Peppol", "menu": ["Peppolbericht"], "omschrijving": "Verkoopfacturen klaarzetten en versturen over het Peppol-netwerk, en ontvangen facturen als concept-inkoopfactuur. Versturen vraagt een toegangspunt; zonder staat de factuur klaar en zegt het scherm wat ontbreekt.", "open": "/desk/peppolbericht"}
      ]
     },
-    {"id": "koppelingen", "titel": "Koppeling met een boekhoudpakket", "omschrijving": "Exact Online, AFAS en Twinfield: stamgegevens en journaalposten heen en terug.", "gepland": "0.10"}
+    {"id": "koppelingen", "titel": "Koppeling met een boekhoudpakket", "menu": ["Boekhoudkoppeling"], "omschrijving": "De relaties, het rekeningschema met RGS-codes en de boekingen als bestanden voor Exact Online, AFAS of Twinfield; elke export gaat verder waar de vorige ophield. Rechtstreeks via de API van het pakket kan nog niet.", "altijd": true, "open": "/desk/boekhoudkoppeling"}
    ]
   },
   {
@@ -96,7 +96,7 @@
     {"id": "verlof", "land": "NL", "titel": "Verlof in uren", "omschrijving": "Opbouw, verval en aanvragen in uren in plaats van dagen.", "altijd": true},
     {"id": "kalender", "titel": "Bedrijfskalender", "omschrijving": "Feestdagen en collectieve dagen, een jaar vooruit.", "altijd": true, "open": "/desk/bedrijfskalender"},
     {"id": "uren", "titel": "Uren en weekstaat", "menu": ["Weekstaat"], "omschrijving": "Een week per medewerker met de uren per project naast het rooster, verlof en vrije dagen; indienen, goedkeuren door de leidinggevende, en doorbelasten aan de klant.", "altijd": true, "open": "/desk/weekstaat"},
-    {"id": "loonkoppeling", "land": "NL", "titel": "Loonkoppeling", "omschrijving": "Uren en mutaties naar het loonpakket, de loonjournaalpost terug.", "gepland": "0.10"}
+    {"id": "loonkoppeling", "land": "NL", "titel": "Loonkoppeling", "menu": ["Loonaanlevering"], "omschrijving": "Per periode de uren, het verlof, de vergoedingen en de mutaties als bestand naar het loonpakket, en de loonjournaalpost terug als concept. Een rechtstreekse stekker naar één pakket is er nog niet.", "altijd": true, "open": "/desk/loonaanlevering"}
    ]
   },
   {
@@ -169,7 +169,7 @@
      "onderdelen": [
       {"id": "kaart", "titel": "Kaart en 3D", "omschrijving": "De kaart, de locatie in 3D en het gebouw van binnen."},
       {"id": "ifc", "titel": "IFC-model inlezen", "omschrijving": "Ruimten en elementen uit het model, gekoppeld op GlobalId."},
-      {"id": "meetpunten", "titel": "Meetpunten", "omschrijving": "Live meetwaarden bij een ruimte of installatie.", "gepland": "stap 3"},
+      {"id": "meetpunten", "titel": "Meetpunten", "menu": ["Meetpunt"], "omschrijving": "Meetwaarden bij een ruimte, een installatie of een bouwplaats: een sensor of gebouwbeheersysteem stuurt ze in met een sleutel. Grenzen bewaken, met een melding of een storing als de waarde erbuiten komt.", "open": "/desk/meetpunt"},
       {"id": "keuringen", "titel": "Keuringen en inspecties", "menu": ["Keuring"], "omschrijving": "Keuringen met een vervaldatum en inspecties volgens NEN 2767, met een melding voordat ze verlopen.", "open": "/desk/keuring"}
      ]
     },

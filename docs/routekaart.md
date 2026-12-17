@@ -114,7 +114,7 @@ gebouwd tot waar het zonder die partij kan, en zegt in het scherm wat er nog ont
 | 9 | **Service en onderhoud** en **Installatietechniek** | klaar (0.14.16) |
 | 10 | **Eén lijst nog te doen** en **de assistent boekt voor** | klaar (0.14.18) |
 | 11 | **Incasso** (SEPA) en **Concern** (onderlinge facturen, consolidatie) | klaar (0.14.18) |
-| 12 | Met een partij van buiten: **Peppol** (toegangspunt), **Digipoort** (PKIoverheid-certificaat), **boekhoudpakketten** (Exact, AFAS, Twinfield: ontwikkelaarsaccount per pakket), **loonkoppeling**, **meetpunten** (een bron van meetwaarden) | |
+| 12 | Met een partij van buiten: **meetpunten**, **loonkoppeling**, **boekhoudpakketten** en **Peppol** zijn gebouwd tot aan die partij (`docs/koppelingen.md`); **Digipoort** wacht op een PKIoverheid-certificaat en de proefomgeving | deels (0.14.19) |
 | 13 | **Website per bedrijf**, **eigen variant** en **eigen app**: hangt aan de Git-server en de code-omgeving van de SuperCloud | |
 
 ## Koppelingen met boekhoudpakketten (0.10)

@@ -1,0 +1,265 @@
+{
+ "actions": [],
+ "creation": "2026-12-17 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-17 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Meetpunt",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:MP-{#####}",
+ "title_field": "naam",
+ "search_fields": "naam,grootheid",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Maintenance Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Maintenance User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "naam",
+  "grootheid",
+  "eenheid",
+  "actief",
+  "kolom_1",
+  "locatie",
+  "element",
+  "project",
+  "bedrijf",
+  "sectie_stand",
+  "status",
+  "laatste_waarde",
+  "kolom_2",
+  "laatste_op",
+  "sectie_grenzen",
+  "bewaak_onder",
+  "ondergrens",
+  "bewaak_boven",
+  "bovengrens",
+  "kolom_3",
+  "stil_na_uren",
+  "verantwoordelijke",
+  "bij_alarm",
+  "sectie_bron",
+  "sleutel",
+  "bewaar_dagen"
+ ],
+ "fields": [
+  {
+   "fieldname": "naam",
+   "fieldtype": "Data",
+   "label": "Naam",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "grootheid",
+   "fieldtype": "Select",
+   "label": "Wat er gemeten wordt",
+   "options": "Temperatuur\nLuchtvochtigheid\nCO2\nEnergie\nWater\nGas\nDruk\nTrilling\nGeluid\nZetting\nGrondwaterstand\nAnders",
+   "default": "Temperatuur",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "eenheid",
+   "fieldtype": "Data",
+   "label": "Eenheid",
+   "description": "Zoals °C, %, ppm, kWh, m³, bar, mm."
+  },
+  {
+   "fieldname": "actief",
+   "fieldtype": "Check",
+   "label": "Actief",
+   "default": "1"
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "locatie",
+   "fieldtype": "Link",
+   "label": "Ruimte of gebouw",
+   "options": "Location",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "element",
+   "fieldtype": "Link",
+   "label": "Installatie",
+   "options": "Gebouwelement",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "description": "Voor een meting op de bouw, zoals trillingen of zettingen bij de buren."
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sectie_stand",
+   "fieldtype": "Section Break",
+   "label": "Stand"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Geen waarde\nIn orde\nTe laag\nTe hoog\nStil",
+   "default": "Geen waarde",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "laatste_waarde",
+   "fieldtype": "Float",
+   "label": "Laatste waarde",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "laatste_op",
+   "fieldtype": "Datetime",
+   "label": "Gemeten op",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_grenzen",
+   "fieldtype": "Section Break",
+   "label": "Bewaken"
+  },
+  {
+   "fieldname": "bewaak_onder",
+   "fieldtype": "Check",
+   "label": "Ondergrens bewaken"
+  },
+  {
+   "fieldname": "ondergrens",
+   "fieldtype": "Float",
+   "label": "Ondergrens",
+   "depends_on": "bewaak_onder"
+  },
+  {
+   "fieldname": "bewaak_boven",
+   "fieldtype": "Check",
+   "label": "Bovengrens bewaken"
+  },
+  {
+   "fieldname": "bovengrens",
+   "fieldtype": "Float",
+   "label": "Bovengrens",
+   "depends_on": "bewaak_boven"
+  },
+  {
+   "fieldname": "kolom_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "stil_na_uren",
+   "fieldtype": "Int",
+   "label": "Stil na (uren)",
+   "description": "Komt er zo lang geen waarde, dan is het meetpunt stil. Leeg: niet bewaken."
+  },
+  {
+   "fieldname": "verantwoordelijke",
+   "fieldtype": "Link",
+   "label": "Melden aan",
+   "options": "User",
+   "description": "Krijgt een melding als de waarde buiten de grenzen komt of het meetpunt stil valt."
+  },
+  {
+   "fieldname": "bij_alarm",
+   "fieldtype": "Select",
+   "label": "Buiten de grenzen",
+   "options": "Alleen melden\nStoring aanmaken",
+   "default": "Alleen melden",
+   "description": "Storing aanmaken: er komt een werkbon voor de klant van de installatie of de plek."
+  },
+  {
+   "fieldname": "sectie_bron",
+   "fieldtype": "Section Break",
+   "label": "Bron"
+  },
+  {
+   "fieldname": "sleutel",
+   "fieldtype": "Data",
+   "label": "Sleutel",
+   "no_copy": 1,
+   "description": "Hiermee stuurt de sensor of het gebouwbeheersysteem waarden in. Wie de sleutel heeft, kan alleen dit meetpunt vullen.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bewaar_dagen",
+   "fieldtype": "Int",
+   "label": "Waarden bewaren (dagen)",
+   "default": "400"
+  }
+ ]
+}
