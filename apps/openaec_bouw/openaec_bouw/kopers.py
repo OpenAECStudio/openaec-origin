@@ -196,6 +196,10 @@ def _verder(doc) -> str:
 	_sla_op(doc)
 	if doc.status == "Goedgekeurd":
 		_definitief(doc)
+		if doc.bouwnummer:
+			from openaec_bouw import woning
+
+			woning.model_is_veranderd(doc.bouwnummer)
 		_meld(_begeleider(doc), _("Wijziging is definitief: {0}").format(doc.titel), doc.name)
 	elif doc.status == "Afgewezen":
 		_meld(_begeleider(doc), _("Wijziging is afgewezen: {0}").format(doc.titel), doc.name)
@@ -287,8 +291,12 @@ def portaal_akkoord(wijziging: str, akkoord: int | str = 1, opmerking: str | Non
 def trek_in(naam: str) -> str:
 	"""De wijziging vervalt. Wat al goedgekeurd is, kan alleen wie de verkoop beheert nog laten vervallen."""
 	_vereis(BEGELEIDEN)
+	return _vervalt(naam, _beheert())
+
+
+def _vervalt(naam: str, ook_definitief: bool) -> str:
 	doc = frappe.get_doc("Wijziging", naam)
-	if doc.status in ("Afgewezen", "Vervallen") or (doc.status == "Goedgekeurd" and not _beheert()):
+	if doc.status in ("Afgewezen", "Vervallen") or (doc.status == "Goedgekeurd" and not ook_definitief):
 		frappe.throw(_("Deze wijziging ligt vast; maak een nieuwe als er iets anders moet."))
 	doc.status = "Vervallen"
 	_sla_op(doc)
@@ -318,19 +326,25 @@ def opties(bouwnummer: str) -> list[dict]:
 def kies_optie(bouwnummer: str, optie: str, aan: int | str = 1) -> dict:
 	"""Kies een optie voor de koper van dit bouwnummer, of haal haar weer weg."""
 	_vereis(BEGELEIDEN)
+	return kies(bouwnummer, optie, aan, beheert=_beheert())
+
+
+def kies(bouwnummer: str, optie: str, aan: int | str = 1, beheert: bool = False) -> dict:
+	"""De keuze zelf, zonder te kijken wie het doet: voor de kopersbegeleider (`kies_optie`) en voor de koper in het
+	portaal (`woning.portaal_kies`)."""
 	o = frappe.db.get_value("Kopersoptie", optie, ["titel", "keuzegroep", "sluitingsdatum", "actief", "woningtype"], as_dict=True)
 	if not o or o.woningtype != frappe.db.get_value("Bouwnummer", bouwnummer, "woningtype"):
 		frappe.throw(_("Kies een optie uit de lijst van het woningtype van dit bouwnummer."))
 	gekozen = _actief(bouwnummer, optie)
 	if cint(aan) != 1:
 		if gekozen:
-			trek_in(gekozen.name)
+			_vervalt(gekozen.name, beheert)
 		return {"optie": optie, "gekozen": False}
 	if gekozen:
 		return {"optie": optie, "gekozen": True, "wijziging": gekozen.name, "status": gekozen.status}
 	if not o.actief:
 		frappe.throw(_("Deze optie is niet meer te kiezen."))
-	if o.sluitingsdatum and getdate(o.sluitingsdatum) < getdate(today()) and not _beheert():
+	if o.sluitingsdatum and getdate(o.sluitingsdatum) < getdate(today()) and not beheert:
 		frappe.throw(_("De sluitingsdatum van deze optie is voorbij ({0}).").format(frappe.utils.formatdate(o.sluitingsdatum)))
 	if o.keuzegroep:
 		for ander in frappe.get_all("Kopersoptie", filters={"woningtype": o.woningtype, "keuzegroep": o.keuzegroep, "name": ("!=", optie)}, fields=["name", "titel"]):
@@ -429,11 +443,9 @@ def wijk(project: str | None = None) -> dict:
 
 def _klanten_van(project: str) -> set[str]:
 	"""De klanten waarvoor de ingelogde portaalgebruiker toegang heeft tot dit project."""
-	gebruiker = frappe.session.user
-	email = (frappe.db.get_value("User", gebruiker, "email") or gebruiker).lower()
-	namen = set(frappe.get_all("Portaaltoegang", filters={"project": project, "actief": 1, "email": email}, pluck="klant"))
-	namen |= set(frappe.get_all("Portaaltoegang", filters={"project": project, "actief": 1, "gebruiker": gebruiker}, pluck="klant"))
-	return {n for n in namen if n}
+	from openaec_bouw import portaal
+
+	return set(portaal.klanten_van(project))
 
 
 def voor_portaal(t) -> list[dict]:

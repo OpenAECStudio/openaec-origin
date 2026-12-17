@@ -1,5 +1,8 @@
 from frappe.model.document import Document
 
+from openaec_bouw import woning
+
 
 class Woningtype(Document):
-	pass
+	def validate(self):
+		woning.reken_type(self)

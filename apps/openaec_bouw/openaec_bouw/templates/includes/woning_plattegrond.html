@@ -1,0 +1,28 @@
+{#- De plattegrond van een woning per verdieping: elke ruimte een vlak in de kleur van de gekozen vloer. -#}
+{% macro plattegrond(ruimtes, inrichting, schaal=42) %}
+{% set verdiepingen = [] %}
+{% for r in ruimtes %}{% if r.verdieping not in verdiepingen %}{% set _ = verdiepingen.append(r.verdieping) %}{% endif %}{% endfor %}
+<div class="woning-verdiepingen">
+{% for v in verdiepingen %}
+	{% set rijen = ruimtes | selectattr("verdieping", "equalto", v) | list %}
+	{% set ns = namespace(b=0, d=0) %}
+	{% for r in rijen %}
+		{% if r.x + r.breedte > ns.b %}{% set ns.b = r.x + r.breedte %}{% endif %}
+		{% if r.y + r.diepte > ns.d %}{% set ns.d = r.y + r.diepte %}{% endif %}
+	{% endfor %}
+	<figure class="woning-verdieping">
+		<figcaption>{{ _(v) }}</figcaption>
+		<svg viewBox="-6 -6 {{ (ns.b * schaal + 12) | round(1) }} {{ (ns.d * schaal + 12) | round(1) }}" style="max-width: {{ (ns.b * schaal + 12) | round | int }}px" role="img" aria-label="{{ _(v) }}">
+		{% for r in rijen %}
+			{% set vloer = (inrichting.get(r.ruimte) or {}).get("Vloer") or {} %}
+			<g class="woning-ruimte{{ '' if r.binnen else ' buiten' }}" data-ruimte="{{ r.ruimte | e }}" tabindex="0">
+				<rect x="{{ (r.x * schaal) | round(1) }}" y="{{ ((ns.d - r.y - r.diepte) * schaal) | round(1) }}" width="{{ (r.breedte * schaal) | round(1) }}" height="{{ (r.diepte * schaal) | round(1) }}" fill="{{ vloer.get('kleur') or ('#eef3ea' if not r.binnen else '#f4f4f2') }}"></rect>
+				<text x="{{ ((r.x + r.breedte / 2) * schaal) | round(1) }}" y="{{ ((ns.d - r.y - r.diepte / 2) * schaal - 3) | round(1) }}">{{ r.ruimte | e }}</text>
+				<text class="maat" x="{{ ((r.x + r.breedte / 2) * schaal) | round(1) }}" y="{{ ((ns.d - r.y - r.diepte / 2) * schaal + 11) | round(1) }}">{{ "%.1f" | format(r.oppervlakte) | replace(".", ",") }} m²</text>
+			</g>
+		{% endfor %}
+		</svg>
+	</figure>
+{% endfor %}
+</div>
+{% endmacro %}
