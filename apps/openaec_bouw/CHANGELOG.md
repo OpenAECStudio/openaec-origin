@@ -4,6 +4,32 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.19 (17 december 2026): meetpunten en de koppelingen naar buiten
+
+Stap 12 van de routekaart: wat een partij van buiten vraagt, gebouwd tot waar het zonder die partij kan. Per
+koppeling staat in `docs/koppelingen.md` wat er werkt, wat er ontbreekt en wie dat levert.
+
+- **Meetpunten** (`meetpunten.py`, doctypes Meetpunt en Meetwaarde): een sensor of gebouwbeheersysteem stuurt waarden
+  in met de sleutel van het meetpunt (`meet`, `meet_reeks`); er hoort geen account bij en met de sleutel is niets te
+  lezen. Onder- en bovengrens en stilvallen worden bewaakt: bij de overgang een melding, en als dat is ingesteld een
+  storing (werkbon) voor de klant van de installatie. Het meetpunt toont de grafiek van de laatste dagen. Oude waarden
+  worden opgeruimd.
+- **Loonkoppeling** (`loonkoppeling.py`, doctype Loonaanlevering): per bedrijf en periode één CSV met de gewerkte
+  uren, het verlof, de feestdagen, de kilometers en de onkosten uit de goedgekeurde weekstaten, het verlof uit Frappe
+  HR, en de mutaties (in dienst, uit dienst, nieuw contract). Wat ontbreekt (een week die nog niet is goedgekeurd)
+  staat erbij. De loonjournaalpost uit het pakket wordt een concept-journaalpost.
+- **Koppeling met een boekhoudpakket** (`boekhoudpakket.py`, doctype Boekhoudkoppeling): relaties, rekeningschema met
+  RGS-codes en boekingen per boekstuk als zip met CSV-bestanden; elke export gaat verder waar de vorige ophield.
+- **Peppol** (`peppol.py`, doctype Peppolbericht): het Peppol-ID bij het bedrijf en de klant, een verkoopfactuur
+  klaarzetten (vanzelf bij klanten die dat willen), versturen naar een toegangspunt en ontvangen facturen inlezen als
+  concept-inkoopfactuur. Zonder toegangspunt blijft de factuur klaarstaan en zegt het scherm wat er ontbreekt.
+- Menu: Meetpunten onder Vastgoed; Peppol, Boekhoudpakket en Loonaanlevering onder Administratie.
+- Demo: `demo_meetpunten.maak`.
+
+Nog niet, en waarom: **Digipoort** (een aangifte in XBRL is alleen te toetsen met een PKIoverheid-certificaat tegen
+de proefomgeving); de rechtstreekse stekkers naar Exact, AFAS, Twinfield en een loonpakket (een ontwikkelaarsaccount
+per pakket); een toegangspunt voor Peppol met zijn vertaler.
+
 ## 0.14.18 (17 december 2026): nog te doen, voorboeken, incasso en concern
 
 Stap 10 en 11 van de routekaart.

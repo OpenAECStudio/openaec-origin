@@ -113,6 +113,16 @@ wat niet op elkaar aansluit.
 
 ![Een incassobatch](docs/beelden/incassobatch.png)
 
+### Meetpunten en koppelingen naar buiten
+
+Een sensor of gebouwbeheersysteem stuurt meetwaarden in bij een ruimte, een installatie of een bouwplaats; komt een
+waarde buiten de grenzen, dan volgt een melding of een storing. Daarnaast de koppelingen met partijen van buiten, elk
+gebouwd tot waar het zonder die partij kan: de aanlevering voor het loonpakket, de export voor het boekhoudpakket en
+Peppol tot aan het toegangspunt. Wat er per koppeling nog ontbreekt, staat in
+[`docs/koppelingen.md`](docs/koppelingen.md).
+
+![Een meetpunt dat onder zijn grens zakt](docs/beelden/meetpunt.png)
+
 ### Service en onderhoud
 
 Onderhoudscontracten met terugkerend onderhoud, storingen met een responstijd, en de werkbon die de monteur op zijn
@@ -188,7 +198,7 @@ gebouwd en niet bijgewerkt; werk aan Y en Z in hun eigen repo. De kopie van Z is
 
 ## Stand
 
-Versie **0.14.18** (17 december 2026) is de laatste:
+Versie **0.14.19** (17 december 2026) is de laatste:
 
 - X, Y en Z delen één model. De doctypes van Y staan in X (`scherm_y.py`); de velden van Z zijn omgezet
   (`z_naar_model.py`).
@@ -288,6 +298,7 @@ pas uit als XYZ op elke omgeving met Y staat.
 | Stuk | Waarover |
 |---|---|
 | `docs/inrichting-erpnext.md` | Wat er in een omgeving staat (ERPNext, Frappe HR, Raven, CRM, Insights) en hoe XYZ erop aansluit |
+| `docs/koppelingen.md` | Wat een partij van buiten vraagt (loonpakket, boekhoudpakket, Peppol, Digipoort, sensoren): wat werkt en wat ontbreekt |
 | `docs/kopersbegeleiding.md` | Woningtypen, kopersopties en wensen in het model; wijzigingen die pas na goedkeuring definitief zijn |
 | `docs/voorraad-en-magazijn.md` | Het magazijn op de bouw: artikel en product, de scanner, bestellen en tellen |
 | `docs/voorstel-xyz.md` | XYZ als één app: assistent, post, bellen, intranet, installatietechniek, de lokale vorm |
