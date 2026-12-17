@@ -66,6 +66,7 @@ doc_events = {
 	"Purchase Invoice": {"validate": ["openaec_bouw.sepa.vul_g_bedrag", "openaec_bouw.onderaanneming.inkoopfactuur"]},
 	"Sales Invoice": {"validate": ["openaec_bouw.sepa.controleer_g_verkoop", "openaec_bouw.scherm_y.referentie_van_het_project"], "on_submit": ["openaec_bouw.concern.verkoopfactuur_geboekt", "openaec_bouw.peppol.verkoopfactuur_geboekt"], "on_trash": "openaec_bouw.uren.factuur_weg", "on_cancel": "openaec_bouw.uren.factuur_weg"},
 	"Sales Order": {"before_validate": "openaec_bouw.handel.order"},
+	"Bedrijfsinstellingen": {"validate": "openaec_bouw.website.instellingen"},
 	"Customer": {"validate": ["openaec_bouw.incasso.klant", "openaec_bouw.peppol.klant"]},
 	"Location": {"on_update": "openaec_bouw.service.plek_gewijzigd"},
 	"Task": {"on_update": ["openaec_bouw.vergunningen.taak_bijgewerkt", "openaec_bouw.vergaderingen.taak_bijgewerkt", "openaec_bouw.borging.taak_bijgewerkt", "openaec_bouw.veiligheid.taak_bijgewerkt"]},
@@ -90,6 +91,8 @@ scheduler_events = {"daily": ["openaec_bouw.personeel.dagelijks", "openaec_bouw.
 # /herstel/<sleutel> is één afwijking voor de onderaannemer, die het herstel meldt (eenmalig).
 # Klantenportaal: /portaal (mijn projecten), /portaal/p/<project> na inloggen, /portaal/l/<sleutel> met een verborgen link.
 # Intranet: /intranet (het bedrijf van de medewerker) en /intranet/b/<naam> voor één bericht.
+# De website van een bedrijf (/w/<naam>) heeft een eigen sjabloon, buiten het paginasjabloon van Frappe om.
+page_renderer = ["openaec_bouw.website.Renderer"]
 website_route_rules = [
 	{"from_route": "/portaal/p/<project>", "to_route": "portaal/project"},
 	{"from_route": "/portaal/l/<sleutel>", "to_route": "portaal/project"},
