@@ -4,6 +4,31 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.20 (17 december 2026): website per bedrijf en een eigen variant
+
+Stap 13 van de routekaart. Logica in `website.py`.
+
+- **Websitepagina**: de pagina's van de website van een bedrijf, met één voorpagina die de andere als tegels toont.
+  De website gaat aan in de Bedrijfsinstellingen (tabblad met de huisstijl), waar ook het adres, de regel onder de
+  naam en het contact onderaan staan.
+- **Het adres** is `/w/<naam>` en `/w/<naam>/<pagina>`. Een bedrijf zonder website en een pagina die niet is
+  gepubliceerd, bestaan voor een bezoeker niet (404). Een eigen domein wordt bij het bedrijf onthouden; het moet in
+  de SuperCloud naar de omgeving wijzen.
+- **Het sjabloon** is één HTML-bestand met Jinja en één stylesheet (`templates/website/`), buiten het paginasjabloon
+  van Frappe om. Menu met het klantenportaal en het intranet, de kleur uit de huisstijl.
+- **Websitevariant**: een eigen sjabloon en stijl voor één bedrijf. `publiceer` neemt ze aan van de Git-server, met de
+  sleutel van de variant; een sjabloon dat op proef een fout geeft, wordt geweigerd en de vorige versie blijft staan.
+  Geeft een variant bij het tonen toch een fout, dan valt de pagina terug op het standaardsjabloon.
+- **Afgesloten**: een sjabloon van buiten draait in een afgesloten Jinja-omgeving zonder Frappe en zonder database,
+  alles wat het toont is tekst behalve de tekst van de pagina zelf, en de pagina gaat de deur uit met een
+  Content-Security-Policy zonder scripts.
+- Demo: `demo_website.maak`.
+
+Nog niet, en waarom: het **eigen domein** en de **haak in de Git-server** die na een push publiceert, zijn van de
+SuperCloud (de ingang en de Git-server per omgeving), niet van deze app. Een eigen variant van het **portaal en het
+intranet**: die volgen de huisstijl. **Eigen app**: eigen Python vraagt een eigen bench per klant; dat is een keuze
+in de SuperCloud en staat nog op "komt".
+
 ## 0.14.19 (17 december 2026): meetpunten en de koppelingen naar buiten
 
 Stap 12 van de routekaart: wat een partij van buiten vraagt, gebouwd tot waar het zonder die partij kan. Per

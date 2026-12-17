@@ -1,0 +1,144 @@
+{
+ "actions": [],
+ "creation": "2026-12-17 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-17 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Websitepagina",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:WP-{#####}",
+ "title_field": "titel",
+ "search_fields": "titel,bedrijf",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "field_order": [
+  "titel",
+  "bedrijf",
+  "voorpagina",
+  "adres",
+  "kolom_1",
+  "gepubliceerd",
+  "in_menu",
+  "volgorde",
+  "afbeelding",
+  "sectie_inhoud",
+  "samenvatting",
+  "inhoud"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "voorpagina",
+   "fieldtype": "Check",
+   "label": "Dit is de voorpagina",
+   "description": "Eén pagina per bedrijf is de voorpagina; de andere hangen eronder."
+  },
+  {
+   "fieldname": "adres",
+   "fieldtype": "Data",
+   "label": "Adres van de pagina",
+   "depends_on": "eval:!doc.voorpagina",
+   "description": "Het stukje achter het adres van de website, zoals diensten of over-ons. Leeg: gemaakt van de titel."
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gepubliceerd",
+   "fieldtype": "Check",
+   "label": "Gepubliceerd",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "in_menu",
+   "fieldtype": "Check",
+   "label": "In het menu",
+   "default": "1"
+  },
+  {
+   "fieldname": "volgorde",
+   "fieldtype": "Int",
+   "label": "Volgorde in het menu",
+   "default": "10"
+  },
+  {
+   "fieldname": "afbeelding",
+   "fieldtype": "Attach Image",
+   "label": "Afbeelding bovenaan",
+   "description": "Een openbaar bestand; een afgeschermd bestand ziet de bezoeker niet."
+  },
+  {
+   "fieldname": "sectie_inhoud",
+   "fieldtype": "Section Break",
+   "label": "Inhoud"
+  },
+  {
+   "fieldname": "samenvatting",
+   "fieldtype": "Small Text",
+   "label": "Samenvatting",
+   "description": "Eén of twee zinnen: onder de titel, en voor zoekmachines."
+  },
+  {
+   "fieldname": "inhoud",
+   "fieldtype": "Text Editor",
+   "label": "Tekst"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{ taal }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if not pagina.voorpagina %}{{ pagina.titel }} · {% endif %}{{ bedrijf.naam }}</title>
+{% if pagina.samenvatting %}<meta name="description" content="{{ pagina.samenvatting }}">{% endif %}
+{% if adres %}<link rel="canonical" href="{{ adres }}">{% endif %}
+<style>:root { --kleur: {{ bedrijf.kleur or "#1f4e79" }}; --tekst-op-kleur: {{ bedrijf.tekstkleur or "#ffffff" }}; }
+{{ stijl }}</style>
+</head>
+<body>
+<header class="kop">
+	<div class="binnen">
+		<a class="merk" href="{{ start }}">
+			{% if bedrijf.logo %}<img src="{{ bedrijf.logo }}" alt="{{ bedrijf.naam }}">{% else %}<span>{{ bedrijf.naam }}</span>{% endif %}
+		</a>
+		<nav>
+			{% for m in menu %}<a href="{{ m.url }}"{% if m.actief %} class="actief" aria-current="page"{% endif %}>{{ m.titel }}</a>{% endfor %}
+			<a class="knop" href="{{ portaal_url }}">{{ tekst.portaal }}</a>
+		</nav>
+	</div>
+</header>
+<main>
+	<section class="held"{% if pagina.afbeelding %} style="background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('{{ pagina.afbeelding }}')"{% endif %}>
+		<div class="binnen">
+			<h1>{{ pagina.titel if not pagina.voorpagina else (bedrijf.kop or pagina.titel) }}</h1>
+			{% if pagina.samenvatting %}<p>{{ pagina.samenvatting }}</p>{% endif %}
+		</div>
+	</section>
+	{% if pagina.inhoud %}<section class="binnen tekst">{{ pagina.inhoud }}</section>{% endif %}
+	{% if pagina.voorpagina and paginas %}
+	<section class="binnen tegels">
+		{% for p in paginas %}
+		<a class="tegel" href="{{ p.url }}">
+			{% if p.afbeelding %}<img src="{{ p.afbeelding }}" alt="">{% endif %}
+			<h2>{{ p.titel }}</h2>
+			{% if p.samenvatting %}<p>{{ p.samenvatting }}</p>{% endif %}
+			<span>{{ tekst.meer }} →</span>
+		</a>
+		{% endfor %}
+	</section>
+	{% endif %}
+</main>
+<footer class="voet">
+	<div class="binnen">
+		<div><strong>{{ bedrijf.naam }}</strong>{% if bedrijf.contact %}<p class="contact">{{ bedrijf.contact }}</p>{% endif %}</div>
+		<div><a href="{{ portaal_url }}">{{ tekst.portaal }}</a><a href="{{ intranet_url }}">{{ tekst.intranet }}</a></div>
+	</div>
+</footer>
+</body>
+</html>

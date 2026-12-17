@@ -153,9 +153,9 @@
      ]
     },
     {"id": "huisstijl", "titel": "Huisstijl per bedrijf", "omschrijving": "Logo en kleur op het klantenportaal en het intranet.", "altijd": true, "open": "/desk/bedrijfsinstellingen"},
-    {"id": "website", "titel": "Website per bedrijf", "omschrijving": "Een voorpagina met de subpagina's eronder, op een eigen adres per bedrijf.", "gepland": "stap 2"},
-    {"id": "variant", "titel": "Eigen variant uit de Git-server", "omschrijving": "De sjablonen van website, portaal en intranet als repository; een push publiceert.", "gepland": "stap 3"},
-    {"id": "eigen-app", "titel": "Eigen app", "omschrijving": "Een eigen app op ERPNext, gebouwd in de code-omgeving; een push levert een nieuwe versie.", "gepland": "stap 4 en 5"}
+    {"id": "website", "titel": "Website per bedrijf", "menu": ["Websitepagina"], "omschrijving": "Een voorpagina met de subpagina's eronder in de huisstijl van het bedrijf, met het klantenportaal en het intranet in het menu. Het adres is /w/ met de naam van het bedrijf; een eigen domein wijst daarheen.", "altijd": true, "open": "/desk/websitepagina"},
+    {"id": "variant", "titel": "Eigen variant uit de Git-server", "menu": ["Websitevariant"], "omschrijving": "Het sjabloon en de stijl van de website als repository: een push publiceert, en een sjabloon met een fout wordt geweigerd. Voor de website; het portaal en het intranet volgen de huisstijl.", "altijd": true, "open": "/desk/websitevariant"},
+    {"id": "eigen-app", "titel": "Eigen app", "omschrijving": "Een eigen app op ERPNext, gebouwd in de code-omgeving; een push levert een nieuwe versie. Eigen Python vraagt een eigen bench per klant in de SuperCloud.", "gepland": ""}
    ]
   },
   {

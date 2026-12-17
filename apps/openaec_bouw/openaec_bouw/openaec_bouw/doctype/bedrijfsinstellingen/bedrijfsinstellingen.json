@@ -3,7 +3,7 @@
  "creation": "2026-11-27 12:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-12-17 14:00:00.000000",
+ "modified": "2026-12-17 16:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -128,6 +128,13 @@
   "handelsnaam",
   "groet",
   "linkedin",
+  "sectie_website",
+  "website_aan",
+  "website_code",
+  "website_domein",
+  "kolom_website",
+  "website_kop",
+  "website_contact",
   "sectie_intranet",
   "intranet_welkom",
   "intranet_koppelingen",
@@ -785,6 +792,45 @@
    "fieldtype": "Data",
    "options": "URL",
    "label": "LinkedIn"
+  },
+  {
+   "fieldname": "sectie_website",
+   "fieldtype": "Section Break",
+   "label": "Website"
+  },
+  {
+   "fieldname": "website_aan",
+   "fieldtype": "Check",
+   "label": "Website van het bedrijf tonen",
+   "description": "De gepubliceerde pagina's van dit bedrijf zijn voor iedereen te zien."
+  },
+  {
+   "fieldname": "website_code",
+   "fieldtype": "Data",
+   "label": "Adres van de website",
+   "description": "Het stukje in het adres: /w/ gevolgd door deze naam. Leeg: gemaakt van de naam van het bedrijf."
+  },
+  {
+   "fieldname": "website_domein",
+   "fieldtype": "Data",
+   "label": "Eigen domein",
+   "description": "Zoals www.voorbeeld.nl. Het domein moet in de SuperCloud naar deze omgeving wijzen; tot dan werkt het adres hierboven."
+  },
+  {
+   "fieldname": "kolom_website",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "website_kop",
+   "fieldtype": "Data",
+   "label": "Regel onder de naam",
+   "description": "Een korte zin over het bedrijf, bovenaan elke pagina."
+  },
+  {
+   "fieldname": "website_contact",
+   "fieldtype": "Small Text",
+   "label": "Contact onderaan",
+   "description": "Adres, telefoon en e-mail zoals ze onderaan elke pagina staan."
   },
   {
    "fieldname": "sectie_intranet",
