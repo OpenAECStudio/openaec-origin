@@ -4,6 +4,16 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.25 (17 december 2026): documenten in het klantenportaal
+
+- **Documenten** op de projectpagina van het portaal: de bestanden in de map *Voor de klant* van de projectmap in
+  Storage, en het consumentendossier van de Wkb zodra het er is (`portaal.documenten`). Het bedrijf zet daar zelf neer
+  wat de klant mag zien; de rest van de projectmap blijft intern.
+- **Downloaden** (`portaal.document`) alleen ingelogd, als klant met toegang of als medewerker, niet met een kijklink.
+  Een bestand uit Storage gaat via een kortlevende link van de opslag; het downloaden staat in het portaallogboek.
+- In het portaal ziet een medewerker waar de klant zijn documenten vandaan krijgt, of dat het project nog geen
+  projectmap heeft.
+
 ## 0.14.24 (17 december 2026): het functiehuis
 
 Logica in `functiehuis.py`; het overzicht is het rapport *Functiehuis*.
