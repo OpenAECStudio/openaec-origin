@@ -162,11 +162,11 @@ def maak(zaad: int = 2026) -> dict:
 			"ruimtes": [{"ruimte": r, "verdieping": v, "soort": s, "x": x, "y": y, "breedte": b, "diepte": d, "hoogte": h, "ramen": ramen, "optie_code": code} for r, v, s, x, y, b, d, h, ramen, code in RUIMTES],
 		}
 	).insert(ignore_permissions=True).name
-	_lagen(5.4, 9.6)
+	lagen = _lagen(5.4, 9.6)
 	lijst = {}
 	for code, titel, categorie, prijs, groep, dagen, zelf, laag, tekst in OPTIES:
 		lijst[code] = frappe.get_doc(
-			{"doctype": "Kopersoptie", "code": code, "titel": titel, "woningtype": type_, "categorie": categorie, "prijs": prijs, "keuzegroep": groep, "sluitingsdatum": add_days(today(), dagen), "koper_kiest": zelf, "model_pad": laag, "omschrijving": tekst}
+			{"doctype": "Kopersoptie", "code": code, "titel": titel, "woningtype": type_, "categorie": categorie, "prijs": prijs, "keuzegroep": groep, "sluitingsdatum": add_days(today(), dagen), "koper_kiest": zelf, "model_pad": laag, "model_laag": lagen.get(code), "omschrijving": tekst}
 		).insert(ignore_permissions=True).name
 	for naam, onderdeel, kleur, prijs, eenheid, tekst in AFWERKINGEN:
 		if not frappe.db.exists("Afwerking", {"titel": naam}):
@@ -225,4 +225,22 @@ def maak(zaad: int = 2026) -> dict:
 	frappe.get_doc({"doctype": "Woningdeling", "bouwnummer": bn1, "met": "Keukenstudio De Maat (verzonnen)", "soort": "Keuken", "geldig_tot": add_days(today(), 45), "toon_inrichting": 1, "toon_opties": 1, "sleutel_hash": woning._hash(sleutel), "gemaakt_door": bouwnummers["1"][2], "bezoeken": 3, "laatst_bezocht": add_to_date(now_datetime(), days=-2)}).insert(ignore_permissions=True)
 	frappe.db.commit()
 	frappe.clear_messages()
-	return {"project": project, "bouwnummers": {n: b[0] for n, b in bouwnummers.items()}, "opties_gekozen": gekozen, "contracten": contracten, "regelpunten_nieuw": regelpunten, "deling": f"/woning/d/{sleutel}", "regellijst_bn1": len(woning.regellijst(bn1))}
+	return {"project": project, "bouwnummers": {n: b[0] for n, b in bouwnummers.items()}, "opties_gekozen": gekozen, "contracten": contracten, "regelpunten_nieuw": regelpunten, "deling": f"/woning/d/{sleutel}", "regellijst_bn1": len(woning.regellijst(bn1)), "git": naar_git()}
+
+
+def naar_git() -> dict:
+	"""De repository van de rijwoning op de Git-server van de omgeving, met het moedermodel, de lagen van de opties en
+	het model van elk bouwnummer. Zonder Git-server: overgeslagen. Ook los te draaien."""
+	frappe.only_for("System Manager")
+	type_ = frappe.db.get_value("Woningtype", {"model_repo": REPO}, "name")
+	if not type_:
+		return {"overgeslagen": "de rijwoningen staan er nog niet"}
+	if not woning._git():
+		return {"overgeslagen": "deze omgeving heeft geen Git-server"}
+	try:
+		uit = woning.zorg_voor_repo(type_)
+	except Exception as fout:
+		frappe.clear_messages()
+		return {"fout": str(fout)[:200]}
+	uit["bouwnummers"] = {bn: woning.naar_git(bn) for bn in frappe.get_all("Bouwnummer", filters={"woningtype": type_}, pluck="name", order_by="nummer")}
+	return uit
