@@ -1,0 +1,239 @@
+{% extends "templates/web.html" %}
+{% from "openaec_bouw/templates/includes/woning_plattegrond.html" import plattegrond %}
+
+{% block page_content %}
+{% include "openaec_bouw/templates/includes/portaal_stijl.html" %}
+<div class="portaal breed"{% if bedrijf and bedrijf.kleur %} style="--primary: {{ bedrijf.kleur }}"{% endif %}>
+{% if geen_toegang %}
+	<h1>{{ _("Niet gevonden") }}</h1>
+	<p class="portaal-leeg">{{ _("Deze pagina bestaat niet of de link is verlopen. Vraag het bedrijf om een nieuwe link.") }}</p>
+{% else %}
+	{% if soort == "bedrijf" %}
+	<div class="portaal-melding">{{ _("Je ziet wat de koper ziet. Kiezen en inrichten doet de koper zelf; opties kies je voor hem in de kopersbegeleiding.") }}</div>
+	{% endif %}
+	<header class="portaal-kop">
+		{% if bedrijf and bedrijf.company_logo %}<img src="{{ bedrijf.company_logo }}" alt="{{ bedrijf.company_name }}">{% endif %}
+		<div>
+			<h1>{{ _("Uw woning: bouwnummer {0}").format(woning.nummer | e) }}</h1>
+			<small><a href="/portaal/p/{{ woning.project }}">{{ (project_naam or woning.project) | e }}</a> · {{ _("Type {0}").format((type.typenaam or "") | e) }}{% if woning.adres %} · {{ woning.adres | e }}{% endif %}</small>
+		</div>
+	</header>
+
+	<section>
+		<h2>{{ _("Opties") }}</h2>
+		{% if opties %}
+		<table class="woning-tabel">
+			{% for o in opties %}
+			<tr>
+				<td>
+					<strong>{{ o.titel | e }}</strong>
+					<small>{{ _(o.categorie) }}{% if o.omschrijving %} · {{ o.omschrijving | e }}{% endif %}</small>
+					{% if o.status %}<small><strong>{{ _("Definitief") if o.status == "Goedgekeurd" else _(o.status) }}</strong></small>
+					{% elif o.gesloten %}<small>{{ _("Niet meer te kiezen sinds {0}").format(frappe.format(o.sluitingsdatum, {"fieldtype": "Date"})) }}</small>
+					{% elif o.sluitingsdatum %}<small>{{ _("Te kiezen tot {0}").format(frappe.format(o.sluitingsdatum, {"fieldtype": "Date"})) }}</small>{% endif %}
+				</td>
+				<td class="r">{{ frappe.format(o.prijs, {"fieldtype": "Currency"}) }}</td>
+				<td class="r">
+					{% if o.te_kiezen %}<button class="portaal-knop klein" data-optie="{{ o.name }}" data-aan="1" data-titel="{{ o.titel | e }}">{{ _("Kiezen") }}</button>
+					{% elif o.weg_te_halen %}<button class="portaal-knop klein licht" data-optie="{{ o.name }}" data-aan="0" data-titel="{{ o.titel | e }}">{{ _("Weghalen") }}</button>{% endif %}
+				</td>
+			</tr>
+			{% endfor %}
+			<tr><td>{{ _("Koopsom") }}</td><td class="r">{{ frappe.format(woning.koopsom, {"fieldtype": "Currency"}) }}</td><td></td></tr>
+			<tr><td><strong>{{ _("Totaal, definitief") }}</strong></td><td class="r"><strong>{{ frappe.format(woning.totaal, {"fieldtype": "Currency"}) }}</strong></td><td></td></tr>
+			{% if woning.in_behandeling %}<tr><td>{{ _("Nog niet definitief") }}</td><td class="r">{{ frappe.format(woning.in_behandeling, {"fieldtype": "Currency"}) }}</td><td></td></tr>{% endif %}
+		</table>
+		{% if not mag.kiest %}<p class="portaal-leeg">{{ _("Opties kiest u samen met uw kopersbegeleider.") }}</p>{% endif %}
+		{% else %}
+		<p class="portaal-leeg">{{ _("Voor dit woningtype is er geen optielijst.") }}</p>
+		{% endif %}
+	</section>
+
+	{% if ruimtes %}
+	<section>
+		<h2>{{ _("Uw woning inrichten") if mag.richt_in else _("Plattegrond") }}</h2>
+		{% if mag.richt_in %}<p class="portaal-leeg">{{ _("Klik op een ruimte en kies een vloer, een wand en raambekleding. Het is uw eigen schets: u bestelt er niets mee. Uw keuzes blijven bewaard.") }}</p>{% endif %}
+		<div class="{{ 'woning-kiesbaar' if mag.richt_in and soort == 'klant' else '' }}" id="woning-plattegrond">
+			{{ plattegrond(ruimtes, inrichting) }}
+		</div>
+		{% if mag.richt_in %}
+		<div class="woning-paneel" id="woning-paneel" hidden>
+			<strong id="woning-paneel-titel"></strong> <small id="woning-paneel-maat" class="portaal-leeg"></small>
+			<div class="woning-rij">
+				{% for onderdeel in onderdelen %}
+				<label>{{ _(onderdeel) }}
+					<select data-onderdeel="{{ onderdeel }}">
+						<option value="">{{ _("Nog niet gekozen") }}</option>
+						{% for a in afwerkingen if a.onderdeel == onderdeel %}
+						<option value="{{ a.name }}" data-kleur="{{ a.kleur or '' }}">{{ a.titel | e }}{% if a.richtprijs %} ({{ frappe.format(a.richtprijs, {"fieldtype": "Currency"}) }} / {{ a.eenheid }}){% endif %}</option>
+						{% endfor %}
+					</select>
+				</label>
+				{% endfor %}
+			</div>
+			<label>{{ _("Notitie bij deze ruimte") }}<input type="text" id="woning-notitie" maxlength="140"></label>
+			<button class="portaal-knop" id="woning-bewaar">{{ _("Bewaren") }}</button>
+			<span id="woning-bewaard" class="portaal-leeg" hidden>{{ _("Bewaard.") }}</span>
+		</div>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if mag.regellijst %}
+	<section>
+		<h2>{{ _("Wat u nog moet regelen") }}</h2>
+		{% if regellijst %}
+		<p class="portaal-leeg">{{ _("De hoeveelheden komen uit de maten van uw woning, met de opties die u koos. Het zijn richtgetallen: laat inmeten voor u bestelt.") }}</p>
+		<table class="woning-tabel" id="woning-regellijst">
+			{% for r in regellijst %}
+			<tr class="{{ 'klaar' if r.klaar else '' }}">
+				<td style="width: 28px"><input type="checkbox" data-regelpunt="{{ r.regelpunt }}" data-ruimte="{{ r.ruimte | e }}"{{ " checked" if r.klaar else "" }}{{ "" if soort == "klant" else " disabled" }} aria-label="{{ _('Geregeld') }}"></td>
+				<td>
+					{{ r.titel | e }}{% if r.ruimte %}: {{ r.ruimte | e }}{% endif %}
+					<small>{{ _(r.categorie) }}{% if r.keuze %} · {{ _("u koos {0}").format(r.keuze | e) }}{% endif %}{% if r.toelichting %} · {{ r.toelichting | e }}{% endif %}</small>
+				</td>
+				<td class="r">{% if r.hoeveelheid %}{{ frappe.format(r.hoeveelheid, {"fieldtype": "Float", "precision": 0 if r.eenheid == "stuk" else 1}) }} {{ _(r.eenheid) }}{% endif %}{% if r.indicatie %}<small>{{ _("circa {0}").format(frappe.format(r.indicatie, {"fieldtype": "Currency"})) }}</small>{% endif %}</td>
+			</tr>
+			{% endfor %}
+		</table>
+		{% else %}
+		<p class="portaal-leeg">{{ _("Er staat nog niets op de lijst.") }}</p>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	{% if mag.deelt %}
+	<section>
+		<h2>{{ _("Delen met een leverancier") }}</h2>
+		<p class="portaal-leeg">{{ _("Geef uw keukenleverancier of stoffeerder een link naar de plattegrond en de maten van uw woning. Uw naam en de prijzen staan er niet op. De link verloopt vanzelf en u kunt hem intrekken.") }}</p>
+		{% if delingen %}
+		<table class="woning-tabel">
+			{% for d in delingen %}
+			<tr>
+				<td>{{ d.met | e }}<small>{{ _(d.soort) }} · {% if d.geldig %}{{ _("geldig tot {0}").format(frappe.format(d.geldig_tot, {"fieldtype": "Date"})) }}{% elif d.ingetrokken %}{{ _("ingetrokken") }}{% else %}{{ _("verlopen") }}{% endif %} · {{ _("{0} keer bekeken").format(d.bezoeken or 0) }}</small></td>
+				<td class="r">{% if d.geldig and soort == "klant" %}<button class="portaal-knop klein licht" data-deling="{{ d.name }}">{{ _("Intrekken") }}</button>{% endif %}</td>
+			</tr>
+			{% endfor %}
+		</table>
+		{% endif %}
+		{% if soort == "klant" %}
+		<form id="woning-deel" class="woning-paneel">
+			<div class="woning-rij">
+				<label>{{ _("Met wie") }}<input type="text" name="met" required maxlength="140" placeholder="{{ _('Naam van de leverancier') }}"></label>
+				<label>{{ _("Soort leverancier") }}
+					<select name="soort">{% for s in ["Keuken", "Vloeren", "Raambekleding", "Interieur", "Tuin", "Overig"] %}<option value="{{ s }}">{{ _(s) }}</option>{% endfor %}</select>
+				</label>
+			</div>
+			<label><input type="checkbox" name="toon_inrichting" checked> {{ _("Ook mijn inrichting laten zien") }}</label>
+			<label><input type="checkbox" name="toon_opties" checked> {{ _("Ook mijn gekozen opties laten zien (zonder prijzen)") }}</label>
+			<button class="portaal-knop" type="submit">{{ _("Link maken") }}</button>
+			<div id="woning-deel-uit" hidden>
+				<p>{{ _("Kopieer deze link nu: hij is hierna niet meer te zien.") }}</p>
+				<div class="woning-link"></div>
+			</div>
+		</form>
+		{% endif %}
+	</section>
+	{% endif %}
+
+	<script>
+	(() => {
+		const bouwnummer = {{ woning.name | tojson }};
+		const roep = (method, args, klaar, knop) => {
+			if (knop) knop.disabled = true;
+			frappe.call({ method: "openaec_bouw.woning." + method, args: { bouwnummer, ...args }, callback: (r) => klaar(r.message || {}), always: () => { if (knop) knop.disabled = false; } });
+		};
+
+		// Opties kiezen en weghalen.
+		document.querySelectorAll("button[data-optie]").forEach((knop) =>
+			knop.addEventListener("click", () => {
+				const aan = knop.dataset.aan === "1";
+				const vraag = aan ? {{ _("Wilt u de optie {0} kiezen? Uw keuze geldt als uw akkoord.") | tojson }} : {{ _("Wilt u de optie {0} weghalen?") | tojson }};
+				if (!window.confirm(vraag.replace("{0}", knop.dataset.titel))) return;
+				roep("portaal_kies", { optie: knop.dataset.optie, aan: aan ? 1 : 0 }, () => window.location.reload(), knop);
+			}),
+		);
+
+		// Inrichten: een ruimte aanwijzen, kiezen, bewaren.
+		const paneel = document.getElementById("woning-paneel");
+		const kiesbaar = document.querySelector("#woning-plattegrond.woning-kiesbaar");
+		if (paneel && kiesbaar) {
+			const ruimtes = {{ ruimtes | tojson }};
+			const keuzes = {{ inrichting | tojson }};
+			let huidig = null;
+			const kleur = (ruimte) => {
+				const optie = paneel.querySelector(`select[data-onderdeel="Vloer"] option[value="${(keuzes[ruimte]?.Vloer?.afwerking) || ""}"]`);
+				return optie?.dataset.kleur || null;
+			};
+			const neem_over = () => {
+				if (!huidig) return;
+				keuzes[huidig] = keuzes[huidig] || {};
+				paneel.querySelectorAll("select[data-onderdeel]").forEach((s) => {
+					keuzes[huidig][s.dataset.onderdeel] = { ...(keuzes[huidig][s.dataset.onderdeel] || {}), afwerking: s.value || null };
+				});
+				keuzes[huidig].Vloer.notitie = document.getElementById("woning-notitie").value || null;
+				const vlak = kiesbaar.querySelector(`[data-ruimte="${CSS.escape(huidig)}"] rect`);
+				if (vlak) vlak.setAttribute("fill", kleur(huidig) || "#f4f4f2");
+			};
+			const open = (g) => {
+				neem_over();
+				kiesbaar.querySelectorAll(".gekozen").forEach((x) => x.classList.remove("gekozen"));
+				g.classList.add("gekozen");
+				huidig = g.dataset.ruimte;
+				const r = ruimtes.find((x) => x.ruimte === huidig) || {};
+				document.getElementById("woning-paneel-titel").textContent = huidig;
+				document.getElementById("woning-paneel-maat").textContent = `${String(r.oppervlakte).replace(".", ",")} m² · ${String(r.breedte).replace(".", ",")} × ${String(r.diepte).replace(".", ",")} m`;
+				paneel.querySelectorAll("select[data-onderdeel]").forEach((s) => { s.value = keuzes[huidig]?.[s.dataset.onderdeel]?.afwerking || ""; });
+				document.getElementById("woning-notitie").value = keuzes[huidig]?.Vloer?.notitie || "";
+				document.getElementById("woning-bewaard").hidden = true;
+				paneel.hidden = false;
+			};
+			kiesbaar.querySelectorAll(".woning-ruimte").forEach((g) => {
+				g.addEventListener("click", () => open(g));
+				g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(g); } });
+			});
+			paneel.querySelectorAll("select, input").forEach((veld) => veld.addEventListener("change", neem_over));
+			document.getElementById("woning-bewaar").addEventListener("click", (e) => {
+				neem_over();
+				const lijst = [];
+				Object.entries(keuzes).forEach(([ruimte, per]) => Object.entries(per).forEach(([onderdeel, k]) => {
+					if (k && (k.afwerking || k.notitie)) lijst.push({ ruimte, onderdeel, afwerking: k.afwerking || null, notitie: k.notitie || null });
+				}));
+				roep("bewaar_inrichting", { keuzes: JSON.stringify(lijst) }, () => {
+					document.getElementById("woning-bewaard").hidden = false;
+					// De lijst met wat nog te regelen is, noemt de keuzes: opnieuw laden als zij op de pagina staat.
+					if (document.getElementById("woning-regellijst")) window.location.reload();
+				}, e.target);
+			});
+		}
+
+		// Afvinken wat geregeld is.
+		document.querySelectorAll("#woning-regellijst input[type=checkbox]").forEach((vink) =>
+			vink.addEventListener("change", () => {
+				roep("vink", { regelpunt: vink.dataset.regelpunt, ruimte: vink.dataset.ruimte, klaar: vink.checked ? 1 : 0 }, (r) => vink.closest("tr").classList.toggle("klaar", !!r.klaar));
+			}),
+		);
+
+		// Delen met een leverancier.
+		const deel = document.getElementById("woning-deel");
+		if (deel) {
+			deel.addEventListener("submit", (e) => {
+				e.preventDefault();
+				roep("deel", { met: deel.met.value, soort: deel.soort.value, toon_inrichting: deel.toon_inrichting.checked ? 1 : 0, toon_opties: deel.toon_opties.checked ? 1 : 0 }, (r) => {
+					const uit = document.getElementById("woning-deel-uit");
+					uit.querySelector(".woning-link").textContent = r.url;
+					uit.hidden = false;
+				}, deel.querySelector("button"));
+			});
+		}
+		document.querySelectorAll("button[data-deling]").forEach((knop) =>
+			knop.addEventListener("click", () => {
+				if (!window.confirm({{ _("Wilt u deze link intrekken? De leverancier kan de woning dan niet meer bekijken.") | tojson }})) return;
+				frappe.call({ method: "openaec_bouw.woning.trek_deling_in", args: { naam: knop.dataset.deling }, callback: () => window.location.reload() });
+			}),
+		);
+	})();
+	</script>
+{% endif %}
+</div>
+{% endblock %}

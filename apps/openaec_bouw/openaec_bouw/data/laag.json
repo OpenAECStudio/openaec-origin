@@ -1210,6 +1210,50 @@
    }
   ]
  },
+ "woning": {
+  "Project": [
+   {
+    "collapsible": 1,
+    "fieldname": "xyz_sectie_koper",
+    "fieldtype": "Section Break",
+    "insert_after": "xyz_locatie",
+    "label": "Wat de koper zelf mag in het portaal"
+   },
+   {
+    "description": "Uit de optielijst van zijn woningtype, tot de sluitingsdatum.",
+    "fieldname": "xyz_koper_kiest",
+    "fieldtype": "Check",
+    "insert_after": "xyz_sectie_koper",
+    "label": "Zelf opties kiezen"
+   },
+   {
+    "description": "Per ruimte een vloer, een wand en raambekleding kiezen op de plattegrond.",
+    "fieldname": "xyz_koper_richt_in",
+    "fieldtype": "Check",
+    "insert_after": "xyz_koper_kiest",
+    "label": "De woning inrichten"
+   },
+   {
+    "fieldname": "xyz_kolom_koper",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_koper_richt_in"
+   },
+   {
+    "description": "De regelpunten, met de hoeveelheden uit de maten van zijn woning.",
+    "fieldname": "xyz_koper_regellijst",
+    "fieldtype": "Check",
+    "insert_after": "xyz_kolom_koper",
+    "label": "De lijst met wat hij nog moet regelen"
+   },
+   {
+    "description": "Een link met de plattegrond en de maten, voor een keukenleverancier of een stoffeerder.",
+    "fieldname": "xyz_koper_deelt",
+    "fieldtype": "Check",
+    "insert_after": "xyz_koper_regellijst",
+    "label": "Delen met een leverancier"
+   }
+  ]
+ },
  "z": {
   "Customer": [
    {

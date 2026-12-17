@@ -96,7 +96,7 @@ VERVALT = [("Company", "custom_signature_section"), ("Company", "custom_signatur
 
 def per_onderdeel() -> dict:
 	"""De velden die XYZ op standaard-doctypes zet, per onderdeel en doctype."""
-	from openaec_bouw import boekhouding, handel, incasso, onderaanneming, peppol, personeel, portaal, scherm_y, uren, vastgoed, voorboeken, voorraad, z_naar_model
+	from openaec_bouw import boekhouding, handel, incasso, onderaanneming, peppol, personeel, portaal, scherm_y, uren, vastgoed, voorboeken, voorraad, woning, z_naar_model
 
 	return {
 		"boekhouding": boekhouding._velden(),
@@ -111,6 +111,7 @@ def per_onderdeel() -> dict:
 		"vastgoed": vastgoed.VELDEN,
 		"voorboeken": voorboeken.VELDEN,
 		"voorraad": voorraad.VELDEN,
+		"woning": woning.VELDEN,
 		"z": z_naar_model.velden(),
 	}
 

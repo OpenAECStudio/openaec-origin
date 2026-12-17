@@ -1,0 +1,151 @@
+{
+ "actions": [],
+ "creation": "2026-12-17 19:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-17 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Woninginrichting",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:bouwnummer",
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Kopersbegeleider",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "bouwnummer",
+  "project",
+  "kolom_1",
+  "bijgewerkt_door",
+  "bijgewerkt_op",
+  "sectie_keuzes",
+  "keuzes",
+  "sectie_geregeld",
+  "geregeld"
+ ],
+ "fields": [
+  {
+   "fieldname": "bouwnummer",
+   "fieldtype": "Link",
+   "label": "Bouwnummer",
+   "options": "Bouwnummer",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bijgewerkt_door",
+   "fieldtype": "Data",
+   "label": "Laatst bijgewerkt door",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bijgewerkt_op",
+   "fieldtype": "Datetime",
+   "label": "Laatst bijgewerkt op",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_keuzes",
+   "fieldtype": "Section Break",
+   "label": "Wat de koper koos",
+   "description": "De koper richt zijn woning in het portaal in. Dit is zijn eigen schets: er is niets mee besteld."
+  },
+  {
+   "fieldname": "keuzes",
+   "fieldtype": "Table",
+   "label": "Keuzes",
+   "options": "Woninginrichting Keuze"
+  },
+  {
+   "fieldname": "sectie_geregeld",
+   "fieldtype": "Section Break",
+   "label": "Wat de koper heeft geregeld"
+  },
+  {
+   "fieldname": "geregeld",
+   "fieldtype": "Table",
+   "label": "Geregeld",
+   "options": "Woninginrichting Geregeld"
+  }
+ ]
+}

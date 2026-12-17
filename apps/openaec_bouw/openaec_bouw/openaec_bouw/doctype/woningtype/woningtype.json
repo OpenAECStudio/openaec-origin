@@ -3,7 +3,7 @@
  "creation": "2026-12-16 14:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-12-16 14:00:00.000000",
+ "modified": "2026-12-17 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -86,6 +86,13 @@
   "kolom_1",
   "basisprijs",
   "model",
+  "sectie_ruimtes",
+  "ruimtes",
+  "sectie_git",
+  "model_repo",
+  "kolom_git",
+  "model_pad",
+  "model_tak",
   "sectie_omschrijving",
   "omschrijving"
  ],
@@ -131,6 +138,46 @@
    "fieldtype": "Attach",
    "label": "Model (IFC)",
    "description": "Het moedermodel van dit woningtype. Hierin wijst de kopersbegeleider aan wat de koper anders wil."
+  },
+  {
+   "fieldname": "sectie_ruimtes",
+   "fieldtype": "Section Break",
+   "label": "Ruimtes",
+   "description": "De ruimtes met hun maten. Hieruit komen de plattegrond waarop de koper zijn woning inricht en de hoeveelheden op zijn lijst."
+  },
+  {
+   "fieldname": "ruimtes",
+   "fieldtype": "Table",
+   "label": "Ruimtes",
+   "options": "Woningtype Ruimte"
+  },
+  {
+   "fieldname": "sectie_git",
+   "fieldtype": "Section Break",
+   "label": "Model op de Git-server",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "model_repo",
+   "fieldtype": "Data",
+   "label": "Repository",
+   "description": "Eigenaar en naam op de Git-server van de omgeving, zoals bouw/lindehof. Het model van elk bouwnummer komt hier als .ifcx te staan."
+  },
+  {
+   "fieldname": "kolom_git",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "model_pad",
+   "fieldtype": "Data",
+   "label": "Pad van het moedermodel",
+   "description": "Zoals modellen/rijwoning.ifc."
+  },
+  {
+   "fieldname": "model_tak",
+   "fieldtype": "Data",
+   "label": "Tak",
+   "default": "main"
   },
   {
    "fieldname": "sectie_omschrijving",

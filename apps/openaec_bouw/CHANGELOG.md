@@ -4,6 +4,41 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.22 (17 december 2026): de koper kiest zelf, richt in en deelt zijn woning
+
+Logica in `woning.py`; de pagina van de koper is `/portaal/w/<bouwnummer>`.
+
+- **Het bedrijf bepaalt wat mag**, per project (vier vinkjes op het project): zelf opties kiezen, de woning inrichten,
+  de lijst met wat de koper nog moet regelen, en delen met een leverancier. Alles staat uit tot het bedrijf het aanzet.
+- **Zelf kiezen**: de koper kiest in het portaal uit de optielijst van zijn woningtype. Zijn keuze is zijn akkoord. Per
+  optie zegt het bedrijf of de koper haar zelf mag kiezen; wat definitief is, haalt de koper niet meer weg.
+- **Ruimtes op het woningtype**, met maten en een plek op de plattegrond. Een ruimte kan bij een optie horen: met de
+  aanbouw is de woonkamer dieper en de tuin korter.
+- **Inrichten**: de koper klikt op de plattegrond een ruimte aan en kiest een vloer, een wand, een plafond en
+  raambekleding uit de **afwerkingen** van het bedrijf (met kleur en richtprijs). Het blijft bewaard.
+- **Wat u nog moet regelen**: de **regelpunten** van het bedrijf, uitgerekend voor deze woning: vloerbedekking per
+  ruimte in m² met snijverlies, plinten in meters, raambekleding per raam, met een richtbedrag bij de gekozen
+  afwerking. Een punt vervalt als de koper een betaalde optie koos waarmee het bedrijf het regelt. De koper vinkt af.
+  `woning.standaardlijst` zet een eerste lijst van tien punten neer.
+- **Delen met een leverancier**: een link (`/woning/d/<sleutel>`) met de plattegrond, de maten en naar keuze de
+  inrichting en de gekozen opties. Zonder de naam van de koper en zonder prijzen; de link verloopt en is in te trekken.
+- **Contract**: de knop Contract maken op het bouwnummer maakt een Contract van ERPNext met de koopsom en de
+  definitieve opties.
+- **Het gesprek is per klant**: een koper ziet in het portaal alleen zijn eigen gesprek en wat het bedrijf aan alle
+  klanten van het project schreef. Voorheen zagen alle klanten van één project elkaars berichten. Het bedrijf kiest
+  bij een bericht aan wie het gaat.
+- **Het model op de Git-server**: het woningtype wijst naar een repository en een moedermodel, een optie naar haar
+  laag. Het model van een bouwnummer (`woning.samenstelling`) is een `.ifcx` met het moedermodel, de lagen van de
+  definitieve opties en de inrichting (`oxyz::inrichting`); het wordt naar de Git-server van de omgeving geschreven
+  zodra een wijziging definitief is, en met de knop op het bouwnummer.
+- **Demonstratiebedrijf** (`demo_rijwoningen.maak`): vier rijwoningen met vier kopers (naam, adres, contactpersoon),
+  een aanbouw en een dakkapel als optie, contracten, een gesprek per koper, de inrichting van bouwnummer 1 en een link
+  voor de keukenleverancier.
+
+Nog niet: het schrijven naar de Git-server is alleen getest tegen een nagebootste server, en het BIM Platform leest de
+`.ifcx` van een bouwnummer nog niet; de koper ziet zijn woning als plattegrond, niet in 3D; een optie die de koper koos,
+geeft nog geen meerwerkfactuur.
+
 ## 0.14.21 (17 december 2026): de plek van een werk, en een groter demonstratiebedrijf
 
 - **Werk** is een nieuwe soort plek (`Location`): de plek van een project, met adres en ligging. Het project wijst
