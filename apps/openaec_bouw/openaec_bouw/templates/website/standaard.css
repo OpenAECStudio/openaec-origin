@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1c2430; background: #fff; }
+a { color: var(--kleur); }
+img { max-width: 100%; }
+.binnen { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.kop { border-bottom: 1px solid #e6e9ee; background: #fff; position: sticky; top: 0; z-index: 2; }
+.kop .binnen { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; flex-wrap: wrap; }
+.merk { font-weight: 700; font-size: 20px; color: #1c2430; text-decoration: none; display: flex; align-items: center; }
+.merk img { max-height: 44px; }
+nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+nav a { color: #1c2430; text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+nav a.actief, nav a:hover { border-bottom-color: var(--kleur); }
+nav a.knop { background: var(--kleur); color: var(--tekst-op-kleur); padding: 8px 16px; border-radius: 6px; border: 0; }
+.held { background: var(--kleur) center/cover; color: var(--tekst-op-kleur); padding: 72px 0; }
+.held h1 { margin: 0 0 8px; font-size: clamp(30px, 5vw, 46px); line-height: 1.15; }
+.held p { margin: 0; font-size: 20px; max-width: 720px; opacity: .92; }
+.tekst { padding-top: 40px; padding-bottom: 40px; max-width: 800px; }
+.tekst h2, .tekst h3 { line-height: 1.25; }
+.tegels { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; padding-top: 16px; padding-bottom: 56px; }
+.tegel { border: 1px solid #e6e9ee; border-radius: 10px; overflow: hidden; text-decoration: none; color: #1c2430; padding: 0 20px 18px; display: block; }
+.tegel img { display: block; width: calc(100% + 40px); margin: 0 -20px; height: 150px; object-fit: cover; }
+.tegel h2 { font-size: 20px; margin: 18px 0 6px; }
+.tegel p { margin: 0 0 10px; color: #4a5564; font-size: 15px; }
+.tegel span { color: var(--kleur); font-weight: 600; font-size: 15px; }
+.voet { background: #1c2430; color: #c9d1dc; padding: 36px 0; margin-top: 24px; }
+.voet .binnen { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.voet strong { color: #fff; }
+.voet .contact { white-space: pre-line; margin: 6px 0 0; font-size: 15px; }
+.voet a { color: #c9d1dc; display: block; font-size: 15px; }

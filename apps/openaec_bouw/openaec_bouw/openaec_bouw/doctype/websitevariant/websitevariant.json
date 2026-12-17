@@ -1,0 +1,131 @@
+{
+ "actions": [],
+ "creation": "2026-12-17 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-17 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Websitevariant",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:bedrijf",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "bedrijf",
+  "actief",
+  "kolom_1",
+  "versie",
+  "gepubliceerd_op",
+  "sleutel",
+  "sectie_sjabloon",
+  "sjabloon",
+  "stijl",
+  "sectie_fout",
+  "melding"
+ ],
+ "fields": [
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "actief",
+   "fieldtype": "Check",
+   "label": "Gebruik deze variant",
+   "default": "1",
+   "in_list_view": 1,
+   "description": "Uit: de website gebruikt het standaardsjabloon; de variant blijft bewaard."
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "versie",
+   "fieldtype": "Data",
+   "label": "Versie",
+   "in_list_view": 1,
+   "description": "Wat de publicatie meegaf, zoals de commit uit de Git-server.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "gepubliceerd_op",
+   "fieldtype": "Datetime",
+   "label": "Gepubliceerd op",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sleutel",
+   "fieldtype": "Data",
+   "label": "Sleutel om te publiceren",
+   "no_copy": 1,
+   "description": "Hiermee publiceert de Git-server na een push. Wie de sleutel heeft, kan alleen het sjabloon van dit bedrijf vervangen.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_sjabloon",
+   "fieldtype": "Section Break",
+   "label": "Sjabloon"
+  },
+  {
+   "fieldname": "sjabloon",
+   "fieldtype": "Code",
+   "label": "Pagina (HTML met Jinja)",
+   "options": "Jinja"
+  },
+  {
+   "fieldname": "stijl",
+   "fieldtype": "Code",
+   "label": "Stijl (CSS)",
+   "options": "CSS"
+  },
+  {
+   "fieldname": "sectie_fout",
+   "fieldtype": "Section Break",
+   "label": "Laatste melding"
+  },
+  {
+   "fieldname": "melding",
+   "fieldtype": "Small Text",
+   "label": "Melding",
+   "description": "Als een publicatie is geweigerd of het sjabloon bij het tonen een fout gaf.",
+   "read_only": 1
+  }
+ ]
+}

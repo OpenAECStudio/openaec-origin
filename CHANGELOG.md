@@ -8,6 +8,7 @@ dat gebeurt pas als de omgeving naar de nieuwe tag wijst.
 
 | Versie | Wat |
 |---|---|
+| 0.14.20 | **Website per bedrijf** met pagina's in de huisstijl; een **eigen variant** van het sjabloon die na een push wordt gepubliceerd |
 | 0.14.19 | **Meetpunten** (waarden van sensoren, grenzen bewaken); **loonkoppeling** (aanlevering en loonjournaalpost); **boekhoudpakket** (export met RGS); **Peppol** tot aan het toegangspunt |
 | 0.14.18 | **Eén lijst nog te doen** uit alle onderdelen; **de assistent boekt voor** (pdf-factuur lezen, project, rekening en btw-code voorstellen); **incasso** (SEPA, met machtiging, storno); **concern** (tegenfactuur, onderlinge posities, consolidatie) |
 | 0.14.17 | **Kopersbegeleiding**: woningtypen met een moedermodel en een optielijst, bouwnummers, eigen wensen aanwijzen in het model, akkoord van de koper in het portaal; **wijzigingen met goedkeuring** door meerdere partijen, ook voor het model van een leverancier |

@@ -115,7 +115,7 @@ gebouwd tot waar het zonder die partij kan, en zegt in het scherm wat er nog ont
 | 10 | **Eén lijst nog te doen** en **de assistent boekt voor** | klaar (0.14.18) |
 | 11 | **Incasso** (SEPA) en **Concern** (onderlinge facturen, consolidatie) | klaar (0.14.18) |
 | 12 | Met een partij van buiten: **meetpunten**, **loonkoppeling**, **boekhoudpakketten** en **Peppol** zijn gebouwd tot aan die partij (`docs/koppelingen.md`); **Digipoort** wacht op een PKIoverheid-certificaat en de proefomgeving | deels (0.14.19) |
-| 13 | **Website per bedrijf**, **eigen variant** en **eigen app**: hangt aan de Git-server en de code-omgeving van de SuperCloud | |
+| 13 | **Website per bedrijf** en **eigen variant** zijn gebouwd; het eigen domein en de haak in de Git-server zijn van de SuperCloud. **Eigen app** wacht op een eigen bench per klant | deels (0.14.20) |
 
 ## Koppelingen met boekhoudpakketten (0.10)
 
