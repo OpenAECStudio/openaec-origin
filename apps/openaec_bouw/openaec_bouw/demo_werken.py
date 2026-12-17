@@ -16,7 +16,8 @@ deel maakt er werken van waar je doorheen kunt lopen:
 - **de tekeningen in Storage** (`naar_storage`): dezelfde set in de projectmap, in het projectdossier onder de fase
   van het werk en de discipline van het blad (situatie en plattegrond bij Architectuur, fundering en sondering bij
   Constructie, installaties bij Installaties, de pdf-set bij Algemeen). Is de projectmap geen projectdossier, dan in
-  een map Tekeningen. Alleen op een omgeving met OpenAEC Storage en projectmappen.
+  een map Tekeningen. Daarbij een IFC-model van het gebouw (`model`) in de map van het 3D-model. Alleen op een
+  omgeving met OpenAEC Storage en projectmappen.
 
 Alles is verzonnen: de adressen bestaan niet, de ligging is een punt ergens in de plaats, en de tekeningen zijn geen
 ontwerp. Het script is herhaalbaar: wat een project al heeft, wordt overgeslagen.
@@ -261,6 +262,39 @@ def _tekeningen(project, plek: str, bedrijf, straat: str, plaats: str, vandaag: 
 	return len(bladen)
 
 
+# Een ruimte van een kantoorblok (de namen van de plattegrond) met de functie die vastgoed kent.
+FUNCTIE = {"Entree": "Entree", "Overleg": "Vergaderruimte", "Spreekkamer": "Vergaderruimte", "Pantry": "Pantry", "Toiletten": "Toiletruimte", "Techniek": "Technische ruimte"}
+
+
+def model(project) -> tuple[str, bytes] | None:
+	"""Een eenvoudig IFC-model van het gebouw van een werk: dezelfde maten als de tekeningen (`demo_tekeningen.gebouw`),
+	met de bouwlagen, de schil, de ruimtes en hun inrichting zoals vastgoed die schrijft. Geeft `(naam, inhoud)`."""
+	from openaec_bouw import demo_vastgoed
+
+	plek = frappe.db.get_value("Location", project.xyz_locatie, vastgoed.plekvelden("latitude", "longitude", "straat_huisnummer", "postcode", "plaats", "locatiecode"), as_dict=True)
+	if not plek or not plek.latitude:
+		return None
+	titel = CODE.sub("", project.project_name).strip()
+	g = demo_tekeningen.gebouw(titel, "school" if "school" in titel.lower() else "")
+	b = float(g["b"])
+	if g["soort"] == "rij":
+		rij, functie = [demo_vastgoed.R(f"Woning {i + 1}", "Woning", 5.4) for i in range(g["woningen"])], "Wonen"
+	elif g["soort"] == "hal":
+		rij, functie = [demo_vastgoed.R("Hal", "Werkplaats", b - 6.0), demo_vastgoed.R("Kantoor", "Kantoor", 6.0)], "Industrie"
+	else:
+		namen = demo_tekeningen.RUIMTEN_BLOK
+		rij = [demo_vastgoed.R(f"{namen[i % len(namen)]} {i + 1}", FUNCTIE.get(namen[i % len(namen)], "Kantoor"), 6.0) for i in range(round(b / 6.0))]
+		b, functie = 6.0 * len(rij), "Kantoor"
+	code = plek.locatiecode or project.name
+	gebouw = {
+		"sleutel": "gebouw", "naam": titel, "b": b, "d": float(g["d"]), "functie": functie,
+		"bouwjaar": getdate(project.expected_end_date or today()).year,
+		"lagen": [{"naam": f"{i:02d} {'Begane grond' if i == 0 else f'Verdieping {i}'}", "hoogte": float(g["laaghoogte"]), "voor": rij} for i in range(g["lagen"])],
+	}
+	locatie = {"sleutel": code, "naam": project.xyz_locatie, "breedte": float(plek.latitude), "lengte": float(plek.longitude), "adres": (plek.straat_huisnummer or "", plek.postcode or "", plek.plaats or "")}
+	return f"{code}-model.ifc", demo_vastgoed.schrijf_model(locatie, gebouw).encode()
+
+
 # De letter van het bladnummer (B-02, C-01) bepaalt de discipline in het projectdossier van Storage.
 DISCIPLINE = {"B": "AR", "C": "CO", "S": "CO", "I": "IN"}
 
@@ -291,7 +325,8 @@ def naar_storage(project: str | None = None) -> dict:
 	# Alle projecten van de groep met een plek: de tekeningen staan ook bij de projecten van `demo.maak`.
 	bedrijven = [b["naam"] for b in demo.BEDRIJVEN if frappe.db.exists("Company", b["naam"])]
 	filters = {"name": project} if project else {"company": ("in", bedrijven or [""]), "xyz_locatie": ("is", "set")}
-	for p in frappe.get_all("Project", filters=filters, fields=["name", "status", "expected_start_date", "xyz_locatie"], order_by="name"):
+	modelmap = dossier.mapnaam(instellingen["mappen"]["model"])
+	for p in frappe.get_all("Project", filters=filters, fields=["name", "project_name", "status", "expected_start_date", "expected_end_date", "xyz_locatie"], order_by="name"):
 		bestanden = frappe.get_all(
 			"File", filters={"attached_to_doctype": "Location", "attached_to_name": p.xyz_locatie, "file_name": ("like", "%.%")},
 			fields=["name", "file_name"], order_by="file_name",
@@ -318,6 +353,12 @@ def naar_storage(project: str | None = None) -> dict:
 				continue
 			inhoud = frappe.get_doc("File", b.name).get_content()
 			dossier.bewaar_bytes(ruimte, plek, b.file_name, inhoud if isinstance(inhoud, bytes) else inhoud.encode(), controleer_rechten=False, herkomst=MERK)
+			nieuw += 1
+		# Het model in de map van het 3D-model (of bij de tekeningen als de projectmap geen dossier is).
+		plek = dossier.map_op_pad(ruimte, [modelmap] if is_dossier else ["Tekeningen"])
+		uit = model(p)
+		if uit and not api._actief_bestand(ruimte, plek, uit[0]):
+			dossier.bewaar_bytes(ruimte, plek, uit[0], uit[1], controleer_rechten=False, herkomst=MERK)
 			nieuw += 1
 		tel["bestanden"] += nieuw
 		tel["projecten"] += bool(nieuw)

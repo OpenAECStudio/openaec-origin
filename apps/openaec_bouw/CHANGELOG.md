@@ -17,7 +17,9 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
   vloer of wand kleurt meteen mee. Er is geen model voor nodig: de maten komen van het woningtype.
 - **De tekeningen van de demo in Storage** (`demo_werken.naar_storage`, ook aan het eind van `demo_werken.maak`): de
   tekeningenset van elk werk in de projectmap, in het projectdossier onder de fase van het werk (ontwerp, uitvoering,
-  oplevering) en de discipline van het blad. Herhaalbaar: wat er al staat, blijft staan.
+  oplevering) en de discipline van het blad, en een **IFC-model per werk** (`demo_werken.model`: dezelfde maten als de
+  tekeningen, met bouwlagen, schil, ruimtes en inrichting zoals vastgoed ze schrijft) in de map van het 3D-model.
+  Herhaalbaar: wat er al staat, blijft staan.
 
 ## 0.14.22 (17 december 2026): de koper kiest zelf, richt in en deelt zijn woning
 
