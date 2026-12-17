@@ -666,7 +666,7 @@
     "in_standard_filter": 1,
     "insert_after": "is_group",
     "label": "Soort",
-    "options": "\nPortefeuille\nLocatie\nPerceel\nGebouw\nBouwlaag\nRuimte"
+    "options": "\nPortefeuille\nLocatie\nPerceel\nGebouw\nBouwlaag\nRuimte\nWerk"
    },
    {
     "description": "De naam zonder het gebouw ervoor, zoals op de deur of de tekening.",
@@ -707,7 +707,7 @@
    },
    {
     "collapsible": 1,
-    "depends_on": "eval:['Locatie','Perceel','Gebouw'].includes(doc.xyz_soort_locatie)",
+    "depends_on": "eval:['Locatie','Perceel','Gebouw','Werk'].includes(doc.xyz_soort_locatie)",
     "fieldname": "xyz_sectie_adres",
     "fieldtype": "Section Break",
     "insert_after": "xyz_kostenplaats",
@@ -1134,6 +1134,16 @@
     "label": "Eigenschappen",
     "options": "IFC Eigenschap",
     "read_only": 1
+   }
+  ],
+  "Project": [
+   {
+    "description": "Waar het werk is: een plek van de soort Werk, met adres en ligging. Lopende werken staan op de kaart.",
+    "fieldname": "xyz_locatie",
+    "fieldtype": "Link",
+    "insert_after": "xyz_adres",
+    "label": "Plek van het werk",
+    "options": "Location"
    }
   ]
  },

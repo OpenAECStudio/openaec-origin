@@ -8,6 +8,7 @@ dat gebeurt pas als de omgeving naar de nieuwe tag wijst.
 
 | Versie | Wat |
 |---|---|
+| 0.14.21 | **De plek van een werk** en de lopende werken op de kaart; het demonstratiebedrijf uitgebreid met projecten, plekken, planningen en tekeningen |
 | 0.14.20 | **Website per bedrijf** met pagina's in de huisstijl; een **eigen variant** van het sjabloon die na een push wordt gepubliceerd |
 | 0.14.19 | **Meetpunten** (waarden van sensoren, grenzen bewaken); **loonkoppeling** (aanlevering en loonjournaalpost); **boekhoudpakket** (export met RGS); **Peppol** tot aan het toegangspunt |
 | 0.14.18 | **Eén lijst nog te doen** uit alle onderdelen; **de assistent boekt voor** (pdf-factuur lezen, project, rekening en btw-code voorstellen); **incasso** (SEPA, met machtiging, storno); **concern** (tegenfactuur, onderlinge posities, consolidatie) |

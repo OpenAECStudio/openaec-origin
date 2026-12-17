@@ -96,7 +96,12 @@ class Vastgoed {
 				<option value="energielabel">${__("Kleur: energielabel")}</option>
 				<option value="conditie">${__("Kleur: conditie")}</option>
 				<option value="eigendom">${__("Kleur: eigendom of huur")}</option>
-			</select>`);
+			</select>
+			<label class="vg-werken" style="margin-left:8px;font-weight:400"><input type="checkbox" ${this.toon_werken === false ? "" : "checked"}> ${__("Lopende werken")} (${(this.gegevens.werken || []).length})</label>`);
+		this.$(".vg-werken input").on("change", (e) => {
+			this.toon_werken = e.target.checked;
+			this.teken_punten();
+		});
 		this.$(".vg-thema").val(this.thema).on("change", (e) => {
 			this.thema = e.target.value;
 			this.teken_punten();
@@ -135,6 +140,15 @@ class Vastgoed {
 				.bindTooltip(`<b>${esc(loc.name)}</b><br>${esc(loc.plaats || "")} · ${loc.gebouwen.length} ${loc.gebouwen.length === 1 ? __("gebouw") : __("gebouwen")}`)
 				.on("click", () => this.ga(loc.name))
 				.addTo(this.punten);
+		}
+		// De lopende werken: een ruit, klikken opent het project.
+		if (this.toon_werken !== false) {
+			for (const w of this.gegevens.werken || []) {
+				L.marker([w.latitude, w.longitude], { icon: L.divIcon({ className: "", html: '<div style="width:11px;height:11px;background:#e8590c;border:2px solid #fff;transform:rotate(45deg);box-shadow:0 0 2px rgba(0,0,0,.5)"></div>', iconSize: [11, 11], iconAnchor: [6, 6] }) })
+					.bindTooltip(`<b>${esc(w.titel)}</b><br>${esc([w.straat_huisnummer, w.plaats].filter(Boolean).join(", "))}<br>${esc(w.bedrijf)} · ${Math.round(w.voortgang)}%`)
+					.on("click", () => frappe.set_route("Form", "Project", w.project))
+					.addTo(this.punten);
+			}
 		}
 		if (this.eerste_keer && locaties.length) {
 			this.kaart.fitBounds(L.latLngBounds(locaties.map((l) => [l.latitude, l.longitude])).pad(0.3), { maxZoom: 13 });
