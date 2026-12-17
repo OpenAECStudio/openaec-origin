@@ -4,7 +4,7 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
-## 0.14.23 (17 december 2026): meerwerk factureren en de woning in 3D
+## 0.14.23 (17 december 2026): meerwerk factureren, de woning in 3D en tekeningen in Storage
 
 - **Meerwerk factureren**: op het bouwnummer zet de knop *Meerwerk factureren* het goedgekeurde meerwerk dat nog niet
   gefactureerd is op één conceptfactuur aan de koper, per wijziging een regel (`kopers.factureer_meerwerk`). De
@@ -15,6 +15,9 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
   vloer met wanden in de kleuren die de koper koos, per verdieping op elkaar, de ruimtes van een gekozen optie erbij.
   Draaien, zoomen, per verdieping kijken; een klik op een ruimte opent het paneel om haar in te richten, en een nieuwe
   vloer of wand kleurt meteen mee. Er is geen model voor nodig: de maten komen van het woningtype.
+- **De tekeningen van de demo in Storage** (`demo_werken.naar_storage`, ook aan het eind van `demo_werken.maak`): de
+  tekeningenset van elk werk in de projectmap, in het projectdossier onder de fase van het werk (ontwerp, uitvoering,
+  oplevering) en de discipline van het blad. Herhaalbaar: wat er al staat, blijft staan.
 
 ## 0.14.22 (17 december 2026): de koper kiest zelf, richt in en deelt zijn woning
 
