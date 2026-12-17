@@ -41,6 +41,14 @@
 .woning-ruimte text.maat { font-size: 9.5px; fill: #4b5563; }
 .woning-kiesbaar .woning-ruimte { cursor: pointer; }
 .woning-kiesbaar .woning-ruimte:hover rect, .woning-ruimte.gekozen rect { stroke: var(--primary, #2f6fde); stroke-width: 3.5; }
+.woning-3d-houder { margin-top: 16px; }
+.woning-3d-doek { height: 380px; border: 1px solid var(--border-color, #d1d5db); border-radius: 10px; overflow: hidden; touch-action: none; }
+.woning-3d-doek canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.woning-3d-knoppen { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.woning-3d-knoppen button { border: 1px solid var(--border-color, #d1d5db); background: #fff; border-radius: 999px; padding: 3px 12px; font-size: .85rem; cursor: pointer; }
+.woning-3d-knoppen button.aan { background: var(--primary, #2f6fde); border-color: var(--primary, #2f6fde); color: #fff; }
+.woning-3d-uitleg { font-size: .85rem; margin-top: 6px; }
+@media (max-width: 640px) { .woning-3d-doek { height: 300px; } }
 .woning-paneel { border: 1px solid var(--border-color, #d1d5db); border-radius: 10px; padding: 12px 14px; margin-top: 14px; }
 .woning-paneel label { display: block; font-size: .85rem; margin-top: 8px; }
 .woning-paneel select, .woning-paneel input[type=text], .woning-veld { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid var(--border-color, #d1d5db); background: #fff; }
