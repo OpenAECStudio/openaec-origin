@@ -3,7 +3,7 @@
  "creation": "2026-12-16 14:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-12-16 14:00:00.000000",
+ "modified": "2026-12-17 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -91,6 +91,8 @@
   "keuzegroep",
   "sluitingsdatum",
   "actief",
+  "koper_kiest",
+  "model_pad",
   "sectie_omschrijving",
   "omschrijving",
   "kolom_2",
@@ -166,6 +168,19 @@
    "fieldtype": "Check",
    "label": "Actief",
    "default": "1"
+  },
+  {
+   "fieldname": "koper_kiest",
+   "fieldtype": "Check",
+   "label": "De koper kan deze optie zelf kiezen",
+   "default": "1",
+   "description": "In het portaal, als het project dat toestaat. Uit: alleen de kopersbegeleider kiest haar."
+  },
+  {
+   "fieldname": "model_pad",
+   "fieldtype": "Data",
+   "label": "Laag in het model (pad)",
+   "description": "Het bestand op de Git-server met wat deze optie aan het moedermodel toevoegt, zoals opties/aanbouw.ifc."
   },
   {
    "fieldname": "sectie_omschrijving",

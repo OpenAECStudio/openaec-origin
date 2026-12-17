@@ -1,0 +1,193 @@
+{
+ "actions": [],
+ "creation": "2026-12-17 19:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-17 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Regelpunt",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:RP-{#####}",
+ "title_field": "titel",
+ "search_fields": "titel,categorie",
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Kopersbegeleider",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "titel",
+  "categorie",
+  "project",
+  "actief",
+  "volgorde",
+  "kolom_1",
+  "per",
+  "ruimtesoorten",
+  "hoeveelheid",
+  "toeslag",
+  "onderdeel",
+  "vervalt_bij",
+  "sectie_toelichting",
+  "toelichting"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Wat de koper moet regelen",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "categorie",
+   "fieldtype": "Select",
+   "label": "Categorie",
+   "options": "Afwerking\nInrichting\nAansluitingen\nGeld en papieren\nBuiten\nOverig",
+   "default": "Overig",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Alleen in project",
+   "options": "Project",
+   "in_standard_filter": 1,
+   "description": "Leeg: geldt in elk project dat de lijst aan heeft staan."
+  },
+  {
+   "fieldname": "actief",
+   "fieldtype": "Check",
+   "label": "Op de lijst",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "volgorde",
+   "fieldtype": "Int",
+   "label": "Volgorde",
+   "default": "50"
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "per",
+   "fieldtype": "Select",
+   "label": "Eén keer of per ruimte",
+   "options": "Woning\nRuimte",
+   "default": "Woning"
+  },
+  {
+   "fieldname": "ruimtesoorten",
+   "fieldtype": "Small Text",
+   "label": "Voor welke ruimtes",
+   "depends_on": "eval:doc.per=='Ruimte'",
+   "description": "De soorten, met komma's ertussen, zoals Woonkamer, Slaapkamer. Leeg: elke ruimte binnen."
+  },
+  {
+   "fieldname": "hoeveelheid",
+   "fieldtype": "Select",
+   "label": "Hoeveelheid",
+   "options": "Geen\nVloeroppervlak\nWandoppervlak\nOmtrek\nAantal ramen",
+   "default": "Geen",
+   "description": "Wat de koper nodig heeft, uitgerekend uit de maten van zijn woning."
+  },
+  {
+   "fieldname": "toeslag",
+   "fieldtype": "Percent",
+   "label": "Toeslag",
+   "depends_on": "eval:doc.hoeveelheid!='Geen'",
+   "description": "Extra bovenop de maat, zoals snijverlies."
+  },
+  {
+   "fieldname": "onderdeel",
+   "fieldtype": "Select",
+   "label": "Hoort bij de inrichting van",
+   "options": "\nVloer\nWand\nPlafond\nRaambekleding",
+   "description": "De keuze van de koper voor dit onderdeel staat dan bij het punt."
+  },
+  {
+   "fieldname": "vervalt_bij",
+   "fieldtype": "Select",
+   "label": "Vervalt met een optie uit",
+   "options": "\nUitbouw\nDak\nIndeling\nKeuken\nBadkamer\nElektra\nAfwerking\nBuiten\nOverig",
+   "description": "Koos de koper een betaalde optie uit deze categorie, dan regelt het bedrijf het en vervalt het punt."
+  },
+  {
+   "fieldname": "sectie_toelichting",
+   "fieldtype": "Section Break",
+   "label": "Toelichting"
+  },
+  {
+   "fieldname": "toelichting",
+   "fieldtype": "Small Text",
+   "label": "Toelichting voor de koper"
+  }
+ ]
+}
