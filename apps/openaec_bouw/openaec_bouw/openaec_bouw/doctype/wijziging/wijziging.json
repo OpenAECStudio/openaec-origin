@@ -1,0 +1,304 @@
+{
+ "actions": [],
+ "creation": "2026-12-16 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-16 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Wijziging",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:WZ-{#####}",
+ "title_field": "titel",
+ "search_fields": "titel,bouwnummer",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Kopersbegeleider",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "titel",
+  "soort",
+  "status",
+  "kolom_1",
+  "project",
+  "bouwnummer",
+  "kopersoptie",
+  "sectie_wat",
+  "omschrijving",
+  "model",
+  "doel",
+  "kolom_wat",
+  "element_globalid",
+  "element_naam",
+  "dx",
+  "dy",
+  "dz",
+  "sectie_prijs",
+  "prijs_nodig",
+  "prijs",
+  "kolom_prijs",
+  "geprijsd_door",
+  "geprijsd_op",
+  "sectie_goedkeuring",
+  "goedkeuringen",
+  "regel",
+  "definitief_op",
+  "linked_doctype",
+  "linked_name"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Wat",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Select",
+   "label": "Soort",
+   "options": "Kopersoptie\nKoperswens\nModelwijziging",
+   "reqd": 1,
+   "default": "Koperswens",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Concept\nWacht op prijs\nIn goedkeuring\nGoedgekeurd\nAfgewezen\nVervallen",
+   "default": "Concept",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bouwnummer",
+   "fieldtype": "Link",
+   "label": "Bouwnummer",
+   "options": "Bouwnummer",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kopersoptie",
+   "fieldtype": "Link",
+   "label": "Optie",
+   "options": "Kopersoptie",
+   "depends_on": "eval:doc.soort=='Kopersoptie'"
+  },
+  {
+   "fieldname": "sectie_wat",
+   "fieldtype": "Section Break",
+   "label": "De wijziging"
+  },
+  {
+   "fieldname": "omschrijving",
+   "fieldtype": "Small Text",
+   "label": "Omschrijving"
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Attach",
+   "label": "Model of bijlage",
+   "description": "Bij een modelwijziging: het model dat de partij aanlevert."
+  },
+  {
+   "fieldname": "doel",
+   "fieldtype": "Link",
+   "label": "Wordt het model van",
+   "options": "Location",
+   "depends_on": "eval:doc.soort=='Modelwijziging'",
+   "description": "Na goedkeuring is dit het model van dit gebouw in Vastgoed."
+  },
+  {
+   "fieldname": "kolom_wat",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "element_globalid",
+   "fieldtype": "Data",
+   "label": "Onderdeel in het model",
+   "description": "De GlobalId van het aangewezen onderdeel.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "element_naam",
+   "fieldtype": "Data",
+   "label": "Onderdeel",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dx",
+   "fieldtype": "Float",
+   "label": "Verplaatsen x (mm)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "dy",
+   "fieldtype": "Float",
+   "label": "Verplaatsen y (mm)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "dz",
+   "fieldtype": "Float",
+   "label": "Verplaatsen z (mm)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "sectie_prijs",
+   "fieldtype": "Section Break",
+   "label": "Prijs"
+  },
+  {
+   "fieldname": "prijs_nodig",
+   "fieldtype": "Check",
+   "label": "Eerst een prijs",
+   "read_only": 1
+  },
+  {
+   "fieldname": "prijs",
+   "fieldtype": "Currency",
+   "label": "Prijs",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "kolom_prijs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "geprijsd_door",
+   "fieldtype": "Link",
+   "label": "Prijs van",
+   "options": "User",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "geprijsd_op",
+   "fieldtype": "Datetime",
+   "label": "Prijs gegeven op",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_goedkeuring",
+   "fieldtype": "Section Break",
+   "label": "Goedkeuring"
+  },
+  {
+   "fieldname": "goedkeuringen",
+   "fieldtype": "Table",
+   "label": "Wie moet akkoord geven",
+   "options": "Wijziging Goedkeuring",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "regel",
+   "fieldtype": "Link",
+   "label": "Volgens regel",
+   "options": "Goedkeuringsregel",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "definitief_op",
+   "fieldtype": "Datetime",
+   "label": "Definitief sinds",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "linked_doctype",
+   "fieldtype": "Link",
+   "label": "Hoort bij (soort)",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "linked_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Hoort bij",
+   "options": "linked_doctype"
+  }
+ ]
+}
