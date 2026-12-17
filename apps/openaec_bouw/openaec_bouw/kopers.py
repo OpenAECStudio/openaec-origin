@@ -298,9 +298,79 @@ def _vervalt(naam: str, ook_definitief: bool) -> str:
 	doc = frappe.get_doc("Wijziging", naam)
 	if doc.status in ("Afgewezen", "Vervallen") or (doc.status == "Goedgekeurd" and not ook_definitief):
 		frappe.throw(_("Deze wijziging ligt vast; maak een nieuwe als er iets anders moet."))
+	if doc.factuur:
+		_factuur_terug(doc.factuur)
+		doc.factuur = None
 	doc.status = "Vervallen"
 	_sla_op(doc)
 	return doc.status
+
+
+# --- meerwerk factureren ---------------------------------------------------------------------------------------
+
+
+def _te_factureren(bouwnummer: str) -> list[frappe._dict]:
+	return frappe.get_all(
+		"Wijziging", filters={"bouwnummer": bouwnummer, "status": "Goedgekeurd", "prijs": ("!=", 0), "factuur": ("is", "not set")},
+		fields=["name", "titel", "soort", "prijs"], order_by="definitief_op, creation",
+	)
+
+
+@frappe.whitelist(methods=["POST"])
+def factureer_meerwerk(bouwnummer: str) -> str:
+	"""Het goedgekeurde meerwerk van een bouwnummer dat nog niet gefactureerd is, op één conceptfactuur aan de koper:
+	per wijziging een regel met haar prijs (een minderprijs wordt een negatieve regel). Wie factureert, kijkt de
+	factuur na en boekt haar; tot dan blijft zij concept en kan het meerwerk nog vervallen."""
+	_vereis(BEHEREN)
+	frappe.has_permission("Sales Invoice", "create", throw=True)
+	bn = frappe.db.get_value("Bouwnummer", bouwnummer, ["name", "nummer", "project", "bedrijf", "koper"], as_dict=True)
+	if not bn:
+		frappe.throw(_("Dit bouwnummer bestaat niet."))
+	if not bn.koper:
+		frappe.throw(_("Dit bouwnummer heeft nog geen koper."))
+	rijen = _te_factureren(bouwnummer)
+	if not rijen:
+		frappe.throw(_("Er is geen goedgekeurd meerwerk dat nog gefactureerd moet worden."))
+	bedrijf = bn.bedrijf or frappe.db.get_value("Project", bn.project, "company")
+	opbrengst = frappe.get_cached_value("Company", bedrijf, "default_income_account")
+	if not opbrengst:
+		frappe.throw(_("Het bedrijf heeft geen standaard opbrengstrekening."))
+	si = frappe.get_doc(
+		{
+			"doctype": "Sales Invoice", "company": bedrijf, "customer": bn.koper, "project": bn.project,
+			"items": [
+				{
+					"item_name": (_("Kopersoptie") if r.soort == "Kopersoptie" else _("Meerwerk"))[:140],
+					"description": _("Bouwnummer {0}: {1}").format(bn.nummer, r.titel),
+					"qty": 1, "rate": flt(r.prijs), "income_account": opbrengst, "project": bn.project,
+				}
+				for r in rijen
+			],
+		}
+	)
+	si.run_method("set_missing_values")
+	si.insert()
+	for r in rijen:
+		frappe.db.set_value("Wijziging", r.name, "factuur", si.name, update_modified=False)
+	return si.name
+
+
+def _factuur_terug(factuur: str) -> None:
+	"""Een wijziging van een factuur halen: een conceptfactuur gaat weg (het overige meerwerk staat dan weer open om te
+	factureren), een geboekte factuur moet eerst gecrediteerd worden."""
+	docstatus = frappe.db.get_value("Sales Invoice", factuur, "docstatus")
+	if docstatus is None:
+		return
+	if docstatus == 1:
+		frappe.throw(_("Dit meerwerk staat op de geboekte factuur {0}. Crediteer die eerst.").format(factuur))
+	if docstatus == 0:
+		frappe.delete_doc("Sales Invoice", factuur, ignore_permissions=True)
+
+
+def factuur_weg(doc, method=None) -> None:
+	"""Een verwijderde of geannuleerde factuur: het meerwerk erop staat weer open om te factureren."""
+	if frappe.db.table_exists("Wijziging"):
+		frappe.db.set_value("Wijziging", {"factuur": doc.name}, "factuur", None, update_modified=False)
 
 
 # --- opties en wensen -------------------------------------------------------------------------------------------
@@ -382,7 +452,7 @@ def _wijzigingen(bouwnummer: str) -> list[dict]:
 	uit = []
 	for w in frappe.get_all(
 		"Wijziging", filters={"bouwnummer": bouwnummer, "status": ("!=", "Vervallen")},
-		fields=["name", "titel", "soort", "status", "prijs", "prijs_nodig", "geprijsd_op", "omschrijving", "kopersoptie", "element_globalid", "element_naam", "dx", "dy", "dz", "definitief_op"], order_by="creation",
+		fields=["name", "titel", "soort", "status", "prijs", "prijs_nodig", "geprijsd_op", "omschrijving", "kopersoptie", "element_globalid", "element_naam", "dx", "dy", "dz", "definitief_op", "factuur"], order_by="creation",
 	):
 		w.goedkeuringen = frappe.get_all("Wijziging Goedkeuring", filters={"parent": w.name, "parenttype": "Wijziging"}, fields=["partij", "wie", "verplicht", "status", "door", "op", "opmerking"], order_by="idx")
 		uit.append(w)
@@ -403,6 +473,7 @@ def scherm(bouwnummer: str) -> dict:
 		"opties": opties(bouwnummer),
 		"wijzigingen": _wijzigingen(bouwnummer),
 		"mag_beheren": _beheert(),
+		"te_factureren": sum(flt(r.prijs) for r in _te_factureren(bouwnummer)),
 		"gebruiker": frappe.session.user,
 		"valuta": frappe.defaults.get_global_default("currency"),
 		"vorm": None,

@@ -3,7 +3,7 @@
  "creation": "2026-12-16 14:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-12-16 14:00:00.000000",
+ "modified": "2026-12-17 21:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -107,6 +107,7 @@
   "goedkeuringen",
   "regel",
   "definitief_op",
+  "factuur",
   "linked_doctype",
   "linked_name"
  ],
@@ -287,6 +288,15 @@
    "label": "Definitief sinds",
    "no_copy": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "factuur",
+   "fieldtype": "Link",
+   "options": "Sales Invoice",
+   "label": "Factuur",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "De verkoopfactuur waarop dit meerwerk staat"
   },
   {
    "fieldname": "linked_doctype",

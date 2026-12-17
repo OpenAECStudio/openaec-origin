@@ -8,6 +8,8 @@ dat gebeurt pas als de omgeving naar de nieuwe tag wijst.
 
 | Versie | Wat |
 |---|---|
+| 0.14.23 | **Meerwerk factureren**: goedgekeurd meerwerk van een koper met één knop op een conceptfactuur; **de woning in 3D** voor de koper en de leverancier |
+| 0.14.22 | **De koper kiest zelf en richt in**: opties kiezen in het portaal, de woning inrichten, een lijst met wat hij nog moet regelen, delen met een leverancier; een contract per koper en het model per bouwnummer als .ifcx op de Git-server |
 | 0.14.21 | **De plek van een werk** en de lopende werken op de kaart; het demonstratiebedrijf uitgebreid met projecten, plekken, planningen en tekeningen |
 | 0.14.20 | **Website per bedrijf** met pagina's in de huisstijl; een **eigen variant** van het sjabloon die na een push wordt gepubliceerd |
 | 0.14.19 | **Meetpunten** (waarden van sensoren, grenzen bewaken); **loonkoppeling** (aanlevering en loonjournaalpost); **boekhoudpakket** (export met RGS); **Peppol** tot aan het toegangspunt |

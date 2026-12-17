@@ -64,7 +64,7 @@ doc_events = {
 		"on_cancel": "openaec_bouw.personeel.aanvraag_geannuleerd",
 	},
 	"Purchase Invoice": {"validate": ["openaec_bouw.sepa.vul_g_bedrag", "openaec_bouw.onderaanneming.inkoopfactuur"]},
-	"Sales Invoice": {"validate": ["openaec_bouw.sepa.controleer_g_verkoop", "openaec_bouw.scherm_y.referentie_van_het_project"], "on_submit": ["openaec_bouw.concern.verkoopfactuur_geboekt", "openaec_bouw.peppol.verkoopfactuur_geboekt"], "on_trash": "openaec_bouw.uren.factuur_weg", "on_cancel": "openaec_bouw.uren.factuur_weg"},
+	"Sales Invoice": {"validate": ["openaec_bouw.sepa.controleer_g_verkoop", "openaec_bouw.scherm_y.referentie_van_het_project"], "on_submit": ["openaec_bouw.concern.verkoopfactuur_geboekt", "openaec_bouw.peppol.verkoopfactuur_geboekt"], "on_trash": ["openaec_bouw.uren.factuur_weg", "openaec_bouw.kopers.factuur_weg"], "on_cancel": ["openaec_bouw.uren.factuur_weg", "openaec_bouw.kopers.factuur_weg"]},
 	"Sales Order": {"before_validate": "openaec_bouw.handel.order"},
 	"Bedrijfsinstellingen": {"validate": "openaec_bouw.website.instellingen"},
 	"Customer": {"validate": ["openaec_bouw.incasso.klant", "openaec_bouw.peppol.klant"]},
