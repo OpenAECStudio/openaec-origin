@@ -4,6 +4,26 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.24 (17 december 2026): het functiehuis
+
+Logica in `functiehuis.py`; het overzicht is het rapport *Functiehuis*.
+
+- **Functie** is de `Designation` van ERPNext, met in de laag de cao, de functiegroep, de salarisschaal en het
+  functieprofiel: taken, verantwoordelijkheden en kwalificaties.
+- **Salarisschaal** is de `Employee Grade` van Frappe HR, met in de laag de cao, de functiegroep en de **treden**
+  (doctype `Salaristrede`): het maandloon bij voltijd, en het uurloon uit de normuren van de cao (maandloon / (normuren
+  × 13 / 3)). Treden op volgorde, elk nummer één keer, oplopend in loon.
+- **Het arbeidscontract** neemt de schaal van de functie als er geen staat. Met het nieuwe vinkje *Loon volgt de
+  schaal* komen het maandloon (naar rato van de contractfactor) en het uurloon uit de trede.
+- **Loonafspraak**: op de cao-periode zet *Loonafspraak toepassen op de schalen* een verhoging (percentage, bedrag of
+  beide) in één keer in alle schalen van die cao, en rekent daarna de lopende contracten die de schaal volgen opnieuw.
+  Elke afspraak één keer (`toegepast_op` op de loonafspraak).
+- **Het rapport Functiehuis**: per functie de sector, cao, functiegroep en schaal met het laagste en hoogste loon en
+  het aantal medewerkers; of per medewerker de schaal, trede en het loon, en of er nog een periodiek in de schaal zit.
+- **Demo** (`demo_functiehuis.maak`): functieprofielen voor de functies van de groep, schalen voor Bouw & Infra
+  (bouwplaats en UTA), het Technisch Installatiebedrijf, de Houthandel en de Architectenbureaus, en de lopende
+  contracten op schaal en trede. De bedragen zijn voorbeeldbedragen, geen loontabel uit een cao.
+
 ## 0.14.23 (17 december 2026): meerwerk factureren, de woning in 3D en tekeningen in Storage
 
 - **Meerwerk factureren**: op het bouwnummer zet de knop *Meerwerk factureren* het goedgekeurde meerwerk dat nog niet

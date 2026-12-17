@@ -93,6 +93,7 @@
    "onderdelen": [
     {"id": "loon", "land": "NL", "titel": "Personeel en loon", "omschrijving": "Looncomponenten, verlofsoorten, dienstverbanden en declaratiesoorten.", "module": "loon"},
     {"id": "cao", "land": "NL", "titel": "Cao's en arbeidscontract", "omschrijving": "Cao's met een looptijd, werknemersgroepen en het contract van de medewerker.", "altijd": true, "open": "/desk/cao"},
+    {"id": "functiehuis", "titel": "Functiehuis en salarisschalen", "menu": ["Functiehuis"], "omschrijving": "Per sector en cao de functies met hun taken, verantwoordelijkheden en functiegroep, en de salarisschalen met treden. Het contract haalt het loon uit schaal en trede, en een loonafspraak uit de cao gaat met één knop door alle schalen.", "altijd": true, "open": "/desk/query-report/Functiehuis"},
     {"id": "verlof", "land": "NL", "titel": "Verlof in uren", "omschrijving": "Opbouw, verval en aanvragen in uren in plaats van dagen.", "altijd": true},
     {"id": "kalender", "titel": "Bedrijfskalender", "omschrijving": "Feestdagen en collectieve dagen, een jaar vooruit.", "altijd": true, "open": "/desk/bedrijfskalender"},
     {"id": "uren", "titel": "Uren en weekstaat", "menu": ["Weekstaat"], "omschrijving": "Een week per medewerker met de uren per project naast het rooster, verlof en vrije dagen; indienen, goedkeuren door de leidinggevende, en doorbelasten aan de klant.", "altijd": true, "open": "/desk/weekstaat"},
