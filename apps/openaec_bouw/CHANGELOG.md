@@ -4,6 +4,28 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.17 (16 december 2026): kopersbegeleiding, en wijzigingen met goedkeuring
+
+Het ontwerp staat in `docs/kopersbegeleiding.md`. Logica in `kopers.py`.
+
+- **Woningtype**, **Kopersoptie** en **Bouwnummer**: een project heeft woningtypen met een moedermodel (IFC) en een
+  optielijst; een bouwnummer is een woning van één type met een koper. Opties hebben een prijs, een sluitingsdatum en
+  een keuzegroep (van de drie keukens kiest de koper er één).
+- **Werkscherm Kopersbegeleiding** (`/desk/kopers`): de bouwnummers van de wijk, en per bouwnummer de optielijst, de
+  eigen wensen en het model in 3D. In het model wijs je een onderdeel aan (of kies je het uit de lijst) en zeg je
+  hoeveel het verschuift; dat wordt een wens.
+- **Wijziging**: alles wat van het moedermodel afwijkt, is eerst een voorstel. Concept, wacht op prijs, in
+  goedkeuring, goedgekeurd; of afgewezen of vervallen. Onderweg verandert de inhoud niet meer.
+- **Goedkeuringsregel**: per soort wijziging (optie, eigen wens, model van een andere partij) en eventueel per
+  project: moet er eerst een prijs komen, en welke partijen geven akkoord. Zonder regel is een wijziging meteen
+  definitief.
+- **Akkoord**: elke partij tekent haar eigen regel, bij naam of namens; de koper in het klantenportaal. Verandert de
+  prijs, dan begint het akkoord opnieuw.
+- **Definitief**: het bedrag telt mee op het bouwnummer, en het model van het bouwnummer is het moedermodel met de
+  goedgekeurde wijzigingen erop. Een goedgekeurd model van een leverancier wordt het model van het gebouw in Vastgoed.
+- **Klantenportaal**: de koper ziet zijn woning, wat hij koos en wat het kost, en geeft akkoord.
+- Nieuwe rol **Kopersbegeleider**. Het demonstratiebedrijf: `demo_kopers.maak`.
+
 ## 0.14.16 (16 december 2026): service en onderhoud, installatietechniek
 
 Stap 9 van wat nog kwam. Logica in `service.py`.

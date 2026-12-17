@@ -1,0 +1,189 @@
+{
+ "actions": [],
+ "creation": "2026-12-16 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-16 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Kopersoptie",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:KO-{#####}",
+ "title_field": "titel",
+ "search_fields": "titel,code",
+ "image_field": "afbeelding",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Kopersbegeleider",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "titel",
+  "code",
+  "woningtype",
+  "project",
+  "kolom_1",
+  "categorie",
+  "prijs",
+  "keuzegroep",
+  "sluitingsdatum",
+  "actief",
+  "sectie_omschrijving",
+  "omschrijving",
+  "kolom_2",
+  "afbeelding"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Optie",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "code",
+   "fieldtype": "Data",
+   "label": "Code",
+   "in_list_view": 1,
+   "description": "Het nummer in de optielijst."
+  },
+  {
+   "fieldname": "woningtype",
+   "fieldtype": "Link",
+   "label": "Woningtype",
+   "options": "Woningtype",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "fetch_from": "woningtype.project",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "categorie",
+   "fieldtype": "Select",
+   "label": "Categorie",
+   "options": "Uitbouw\nDak\nIndeling\nKeuken\nBadkamer\nElektra\nAfwerking\nBuiten\nOverig",
+   "default": "Overig",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "prijs",
+   "fieldtype": "Currency",
+   "label": "Prijs",
+   "in_list_view": 1,
+   "description": "Negatief voor minderwerk."
+  },
+  {
+   "fieldname": "keuzegroep",
+   "fieldtype": "Data",
+   "label": "Keuzegroep",
+   "description": "Opties met dezelfde keuzegroep sluiten elkaar uit: de koper kiest er één, zoals één van de drie keukens."
+  },
+  {
+   "fieldname": "sluitingsdatum",
+   "fieldtype": "Date",
+   "label": "Te kiezen tot en met",
+   "description": "Daarna is de optie alleen nog te kiezen door wie de verkoop beheert."
+  },
+  {
+   "fieldname": "actief",
+   "fieldtype": "Check",
+   "label": "Actief",
+   "default": "1"
+  },
+  {
+   "fieldname": "sectie_omschrijving",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "omschrijving",
+   "fieldtype": "Small Text",
+   "label": "Omschrijving"
+  },
+  {
+   "fieldname": "kolom_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "afbeelding",
+   "fieldtype": "Attach Image",
+   "label": "Afbeelding"
+  }
+ ]
+}

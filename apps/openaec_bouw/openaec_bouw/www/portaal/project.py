@@ -23,6 +23,10 @@ def get_context(context):
 		return context
 	portaal.bezocht(t)
 	context.update(portaal.gegevens(t))
+	# De woning van de koper: zijn opties en wensen, met wat nog op zijn akkoord wacht.
+	from openaec_bouw import kopers
+
+	context.woningen = kopers.voor_portaal(t)
 	context.no_breadcrumbs = True
 	context.title = context.project.project_name or context.project.name
 	context.sleutel = sleutel

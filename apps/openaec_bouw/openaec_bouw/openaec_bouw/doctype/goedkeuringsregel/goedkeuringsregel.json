@@ -1,0 +1,126 @@
+{
+ "actions": [],
+ "creation": "2026-12-16 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-16 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Goedkeuringsregel",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:GR-{#####}",
+ "title_field": "titel",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Kopersbegeleider",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "titel",
+  "soort",
+  "kolom_1",
+  "project",
+  "prijs_nodig",
+  "actief",
+  "sectie_partijen",
+  "partijen"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Select",
+   "label": "Voor",
+   "options": "Kopersoptie\nKoperswens\nModelwijziging",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Kopersoptie: een keuze uit de optielijst. Koperswens: een eigen wens van de koper. Modelwijziging: een model of wijziging van een andere partij."
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_list_view": 1,
+   "description": "Leeg: de regel geldt voor elk project zonder eigen regel."
+  },
+  {
+   "fieldname": "prijs_nodig",
+   "fieldtype": "Check",
+   "label": "Eerst een prijs",
+   "description": "De wijziging gaat pas ter goedkeuring als er een prijs is gegeven."
+  },
+  {
+   "fieldname": "actief",
+   "fieldtype": "Check",
+   "label": "Actief",
+   "default": "1"
+  },
+  {
+   "fieldname": "sectie_partijen",
+   "fieldtype": "Section Break",
+   "label": "Wie moet akkoord geven"
+  },
+  {
+   "fieldname": "partijen",
+   "fieldtype": "Table",
+   "label": "Partijen",
+   "options": "Goedkeuringsregel Partij",
+   "description": "Zijn alle verplichte partijen akkoord, dan is de wijziging definitief. Zonder partijen is zij dat meteen."
+  }
+ ]
+}
