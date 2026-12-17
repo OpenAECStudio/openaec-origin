@@ -95,6 +95,24 @@ geeft akkoord in het portaal, en dan pas is het definitief ([`docs/kopersbegelei
 
 ![Wat de koper ziet in het portaal](docs/beelden/portaal-koper.png)
 
+### Nog te doen, en de assistent boekt voor
+
+Eén lijst met wat op je wacht, uit alle onderdelen bij elkaar: weekstaten en verlof om te beoordelen, wijzigingen die
+op akkoord wachten, actiepunten uit verslagen, werkbonnen, telrondes. De assistent leest een pdf-factuur tot een
+concept-inkoopfactuur en stelt bij elke inkoopfactuur het project, de rekening en de btw-code voor; overnemen en
+boeken doet de boekhouder.
+
+![Wat er op je wacht](docs/beelden/nog-te-doen.png)
+
+### Incasso en concern
+
+Klanten met een machtiging betalen per SEPA-incasso: een batch met de openstaande facturen, het bestand voor de bank,
+de betalingen boeken en een storno verwerken. In een groep staat de tegenfactuur van een onderlinge verkoopfactuur
+vanzelf klaar bij het andere bedrijf; het scherm Concern telt de bedrijven op met wat onderling is eruit, en laat zien
+wat niet op elkaar aansluit.
+
+![Een incassobatch](docs/beelden/incassobatch.png)
+
 ### Service en onderhoud
 
 Onderhoudscontracten met terugkerend onderhoud, storingen met een responstijd, en de werkbon die de monteur op zijn
@@ -170,7 +188,7 @@ gebouwd en niet bijgewerkt; werk aan Y en Z in hun eigen repo. De kopie van Z is
 
 ## Stand
 
-Versie **0.14.17** (10 december 2026) staat op `main`:
+Versie **0.14.18** (17 december 2026) is de laatste:
 
 - X, Y en Z delen één model. De doctypes van Y staan in X (`scherm_y.py`); de velden van Z zijn omgezet
   (`z_naar_model.py`).

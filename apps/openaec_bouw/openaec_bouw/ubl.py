@@ -57,7 +57,8 @@ def _land(naam: str | None) -> str:
 
 
 def _btw_nummer(nummer: str | None) -> str:
-	return "".join(str(nummer or "").split()).upper()
+	"""Zonder spaties, punten en streepjes: zo vinden twee schrijfwijzen van hetzelfde nummer elkaar."""
+	return "".join(c for c in str(nummer or "") if c.isalnum()).upper()
 
 
 def _partij(ouder, naam: str, btw: str, kvk: str, adres: frappe._dict | None):
@@ -279,9 +280,14 @@ def _inkoopsjabloon(bedrijf: str, categorie: str, tarief: float) -> str | None:
 def inlezen(inhoud: bytes | str, bedrijf: str | None = None, bestandsnaam: str | None = None) -> dict:
 	"""Maakt van een UBL-factuur een concept-inkoopfactuur. Geeft `{factuur, leverancier, totaal, verschil}`;
 	`verschil` is wat het totaal in ERPNext afwijkt van het totaal op de factuur (0 als het klopt)."""
+	return maak_factuur(lees(inhoud), inhoud, bedrijf, bestandsnaam)
+
+
+def maak_factuur(gegevens: dict, inhoud: bytes | str, bedrijf: str | None = None, bestandsnaam: str | None = None) -> dict:
+	"""De concept-inkoopfactuur bij gelezen `gegevens` (de vorm van `lees`), met het bestand zelf als bijlage. Ook voor
+	een factuur die op een andere manier gelezen is (`voorboeken.lees_pdf`)."""
 	from erpnext.controllers.accounts_controller import get_taxes_and_charges
 
-	gegevens = lees(inhoud)
 	if not gegevens["regels"]:
 		frappe.throw(_("De factuur heeft geen regels."))
 	bedrijf = bedrijf or frappe.defaults.get_user_default("Company") or frappe.get_all("Company", pluck="name", limit=1)[0]
@@ -325,7 +331,7 @@ def inlezen(inhoud: bytes | str, bedrijf: str | None = None, bestandsnaam: str |
 	factuur.insert()
 	verschil = flt(abs(flt(factuur.grand_total)) - abs(gegevens["totaal"]), 2) if gegevens["totaal"] else 0
 	if verschil:
-		factuur.add_comment("Comment", _("Het totaal wijkt {0} af van het totaal op de UBL-factuur ({1}). Loop de regels en de btw na.").format(verschil, gegevens["totaal"]))
+		factuur.add_comment("Comment", _("Het totaal wijkt {0} af van het totaal op de factuur ({1}). Loop de regels en de btw na.").format(verschil, gegevens["totaal"]))
 	if not sjabloon:
 		factuur.add_comment("Comment", _("Er is geen btw-sjabloon gevonden bij deze factuur; kies het zelf."))
 	frappe.get_doc(
