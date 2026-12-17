@@ -1,0 +1,159 @@
+{
+ "actions": [],
+ "creation": "2026-12-17 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-17 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Loonaanlevering",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:LOON-{YYYY}-{#####}",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "bedrijf",
+  "van",
+  "tot",
+  "kolom_1",
+  "status",
+  "medewerkers",
+  "regels",
+  "sectie_bestand",
+  "bestand",
+  "let_op",
+  "sectie_terug",
+  "journaalpost"
+ ],
+ "fields": [
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "van",
+   "fieldtype": "Date",
+   "label": "Van",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tot",
+   "fieldtype": "Date",
+   "label": "Tot en met",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Concept\nAangeleverd\nVerwerkt",
+   "default": "Concept",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "medewerkers",
+   "fieldtype": "Int",
+   "label": "Medewerkers",
+   "read_only": 1
+  },
+  {
+   "fieldname": "regels",
+   "fieldtype": "Int",
+   "label": "Regels",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_bestand",
+   "fieldtype": "Section Break",
+   "label": "Naar het loonpakket"
+  },
+  {
+   "fieldname": "bestand",
+   "fieldtype": "Attach",
+   "label": "Aanlevering",
+   "description": "Uren, verlof, vergoedingen en mutaties van de periode, als CSV.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "let_op",
+   "fieldtype": "Small Text",
+   "label": "Let op",
+   "description": "Wat er bij het maken opviel: weekstaten die nog niet zijn goedgekeurd, medewerkers zonder personeelsnummer.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_terug",
+   "fieldtype": "Section Break",
+   "label": "Terug van het loonpakket"
+  },
+  {
+   "fieldname": "journaalpost",
+   "fieldtype": "Link",
+   "label": "Loonjournaalpost",
+   "options": "Journal Entry",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ]
+}
