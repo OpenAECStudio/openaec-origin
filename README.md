@@ -132,6 +132,16 @@ het ziet alleen de gegevens van de pagina en kan geen scripts draaien.
 
 ![De website van een bedrijf](docs/beelden/website.png)
 
+### Werken op de kaart, en het demonstratiebedrijf
+
+Een project heeft een plek: een adres met een ligging. De lopende werken staan als ruit op de kaart van Vastgoed,
+naast de eigen panden. Het demonstratiebedrijf (een verzonnen bouwgroep met zeven bedrijven) heeft ruim 170 projecten,
+elk met een plek, een team, een planning in fasen en een tekeningenset als SVG, DXF en pdf.
+
+![De lopende werken van de groep op de kaart](docs/beelden/werken-kaart.png)
+
+![Een plattegrond uit de tekeningenset van een project](docs/beelden/tekening.png)
+
 ### Service en onderhoud
 
 Onderhoudscontracten met terugkerend onderhoud, storingen met een responstijd, en de werkbon die de monteur op zijn
@@ -207,7 +217,7 @@ gebouwd en niet bijgewerkt; werk aan Y en Z in hun eigen repo. De kopie van Z is
 
 ## Stand
 
-Versie **0.14.20** (17 december 2026) is de laatste:
+Versie **0.14.21** (17 december 2026) is de laatste:
 
 - X, Y en Z delen één model. De doctypes van Y staan in X (`scherm_y.py`); de velden van Z zijn omgezet
   (`z_naar_model.py`).

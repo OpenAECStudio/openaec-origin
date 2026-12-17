@@ -17,7 +17,8 @@ from frappe.utils import cint, flt, getdate, now_datetime, today
 from openaec_bouw import ifc
 from openaec_bouw.laag import VOORVOEGSEL
 
-SOORTEN = ["Portefeuille", "Locatie", "Perceel", "Gebouw", "Bouwlaag", "Ruimte"]
+# Een Werk is de plek van een project: geen vastgoed van het bedrijf zelf, wel een punt op de kaart zolang het loopt.
+SOORTEN = ["Portefeuille", "Locatie", "Perceel", "Gebouw", "Bouwlaag", "Ruimte", "Werk"]
 # Gebruiksfuncties van het Besluit bouwwerken leefomgeving.
 GEBRUIKSFUNCTIES = ["Wonen", "Bijeenkomst", "Cel", "Gezondheidszorg", "Industrie", "Kantoor", "Logies", "Onderwijs", "Sport", "Winkel", "Overige gebruiksfunctie"]
 CONDITIES = ["1 - Uitstekend", "2 - Goed", "3 - Redelijk", "4 - Matig", "5 - Slecht", "6 - Zeer slecht"]
@@ -26,7 +27,7 @@ NORM_OPPERVLAKTE = "NEN 2580:2007+C1:2008"
 GROOT = 5 * 1024 * 1024  # tekens; een groter model wordt op de achtergrond gelezen
 
 _gebouw = "eval:doc.xyz_soort_locatie=='Gebouw'"
-_plek = "eval:['Locatie','Perceel','Gebouw'].includes(doc.xyz_soort_locatie)"
+_plek = "eval:['Locatie','Perceel','Gebouw','Werk'].includes(doc.xyz_soort_locatie)"
 _binnen = "eval:['Gebouw','Bouwlaag','Ruimte'].includes(doc.xyz_soort_locatie)"
 
 
@@ -121,6 +122,7 @@ VELDEN = {
 }
 
 # De code werkt met de korte naam (`soort_locatie`), de database met het veld van de laag (`xyz_soort_locatie`).
+VELDEN["Project"] = [_v("locatie", "Link", "Plek van het werk", options="Location", insert_after="xyz_adres", description="Waar het werk is: een plek van de soort Werk, met adres en ligging. Lopende werken staan op de kaart.")]
 PLEK = {v["fieldname"][len(VOORVOEGSEL):]: v["fieldname"] for v in VELDEN["Location"]}
 
 

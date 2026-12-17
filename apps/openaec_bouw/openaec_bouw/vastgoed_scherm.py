@@ -51,7 +51,23 @@ def kaart() -> dict:
 		if loc.get("latitude") and loc.get("longitude") and not loc.get("rd_x"):
 			loc["rd_x"], loc["rd_y"] = ifc.wgs_naar_rd(flt(loc["latitude"]), flt(loc["longitude"]))
 		uit.append(loc)
-	return {"locaties": uit, "zonder_ligging": sum(1 for loc in uit if not loc.get("latitude"))}
+	return {"locaties": uit, "zonder_ligging": sum(1 for loc in uit if not loc.get("latitude")), "werken": werken()}
+
+
+def werken() -> list[dict]:
+	"""De lopende projecten met een plek die een ligging heeft; voor de laag Werken op de kaart."""
+	if not frappe.db.has_column("Project", "xyz_locatie") or not frappe.has_permission("Project", "read"):
+		return []
+	projecten = frappe.get_list("Project", filters={"status": "Open", "xyz_locatie": ("is", "set")}, fields=["name", "project_name", "company", "xyz_locatie", "percent_complete", "expected_end_date"], limit_page_length=0)
+	plekken = {
+		p.name: p
+		for p in frappe.get_all("Location", filters={"name": ("in", [p.xyz_locatie for p in projecten] or [""]), "latitude": ("is", "set")}, fields=vastgoed.plekvelden("name", "latitude", "longitude", "straat_huisnummer", "plaats"))
+	}
+	return [
+		{"project": p.name, "titel": p.project_name, "bedrijf": p.company, "voortgang": flt(p.percent_complete), "gereed": p.expected_end_date, **{k: plekken[p.xyz_locatie][k] for k in ("latitude", "longitude", "straat_huisnummer", "plaats")}}
+		for p in projecten
+		if p.xyz_locatie in plekken
+	]
 
 
 @frappe.whitelist()
