@@ -4,10 +4,11 @@ De app `openaec_bouw` begon op 20 november 2026. Dit is het overzicht per week; 
 [`apps/openaec_bouw/CHANGELOG.md`](apps/openaec_bouw/CHANGELOG.md). Een versie hier is nog geen versie bij een klant:
 dat gebeurt pas als de omgeving naar de nieuwe tag wijst.
 
-## Week 51 (14 tot en met 16 december)
+## Week 51 (14 tot en met 17 december)
 
 | Versie | Wat |
 |---|---|
+| 0.14.18 | **Eén lijst nog te doen** uit alle onderdelen; **de assistent boekt voor** (pdf-factuur lezen, project, rekening en btw-code voorstellen); **incasso** (SEPA, met machtiging, storno); **concern** (tegenfactuur, onderlinge posities, consolidatie) |
 | 0.14.17 | **Kopersbegeleiding**: woningtypen met een moedermodel en een optielijst, bouwnummers, eigen wensen aanwijzen in het model, akkoord van de koper in het portaal; **wijzigingen met goedkeuring** door meerdere partijen, ook voor het model van een leverancier |
 | 0.14.16 | **Service en onderhoud**: onderhoudscontracten met terugkerend onderhoud, storingen, de werkbon op de telefoon van de monteur; **Installatietechniek**: installaties bij een klant, met het product van de groothandel |
 

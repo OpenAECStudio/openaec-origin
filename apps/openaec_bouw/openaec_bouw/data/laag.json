@@ -235,6 +235,95 @@
    }
   ]
  },
+ "incasso": {
+  "Customer": [
+   {
+    "collapsible": 1,
+    "collapsible_depends_on": "xyz_incasso",
+    "fieldname": "xyz_sectie_incasso",
+    "fieldtype": "Section Break",
+    "insert_after": "payment_terms",
+    "label": "Incasso"
+   },
+   {
+    "description": "De klant heeft een machtiging getekend; zijn facturen komen in de incassobatch.",
+    "fieldname": "xyz_incasso",
+    "fieldtype": "Check",
+    "insert_after": "xyz_sectie_incasso",
+    "label": "Betaalt per incasso"
+   },
+   {
+    "depends_on": "xyz_incasso",
+    "fieldname": "xyz_incasso_iban",
+    "fieldtype": "Data",
+    "insert_after": "xyz_incasso",
+    "label": "IBAN voor de incasso",
+    "mandatory_depends_on": "xyz_incasso"
+   },
+   {
+    "default": "Particulier (CORE)",
+    "depends_on": "xyz_incasso",
+    "fieldname": "xyz_mandaat_type",
+    "fieldtype": "Select",
+    "insert_after": "xyz_incasso_iban",
+    "label": "Soort machtiging",
+    "options": "Particulier (CORE)\nZakelijk (B2B)"
+   },
+   {
+    "fieldname": "xyz_kolom_incasso",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_mandaat_type"
+   },
+   {
+    "depends_on": "xyz_incasso",
+    "description": "Het kenmerk op de getekende machtiging. Leeg laten geeft een nieuw kenmerk.",
+    "fieldname": "xyz_mandaat",
+    "fieldtype": "Data",
+    "insert_after": "xyz_kolom_incasso",
+    "label": "Machtigingskenmerk",
+    "no_copy": 1
+   },
+   {
+    "depends_on": "xyz_incasso",
+    "fieldname": "xyz_mandaat_datum",
+    "fieldtype": "Date",
+    "insert_after": "xyz_mandaat",
+    "label": "Machtiging getekend op",
+    "mandatory_depends_on": "xyz_incasso",
+    "no_copy": 1
+   },
+   {
+    "default": "Doorlopend",
+    "depends_on": "xyz_incasso",
+    "fieldname": "xyz_mandaat_soort",
+    "fieldtype": "Select",
+    "insert_after": "xyz_mandaat_datum",
+    "label": "Doorlopend of eenmalig",
+    "options": "Doorlopend\nEenmalig"
+   },
+   {
+    "depends_on": "xyz_incasso",
+    "fieldname": "xyz_mandaat_gebruikt",
+    "fieldtype": "Check",
+    "insert_after": "xyz_mandaat_soort",
+    "label": "Er is al eerder geïnd",
+    "no_copy": 1,
+    "read_only": 1
+   }
+  ],
+  "Sales Invoice": [
+   {
+    "allow_on_submit": 1,
+    "fieldname": "xyz_incassobatch",
+    "fieldtype": "Link",
+    "insert_after": "due_date",
+    "label": "Incassobatch",
+    "no_copy": 1,
+    "options": "Incassobatch",
+    "read_only": 1
+   }
+  ]
+ },
  "onderaanneming": {
   "Supplier": [
    {
@@ -1026,6 +1115,30 @@
     "insert_after": "xyz_sectie_eigenschappen",
     "label": "Eigenschappen",
     "options": "IFC Eigenschap",
+    "read_only": 1
+   }
+  ]
+ },
+ "voorboeken": {
+  "Purchase Invoice": [
+   {
+    "description": "Voorgesteld: de assistent heeft een boeking voorgesteld die nog niemand heeft nagekeken.",
+    "fieldname": "xyz_voorstel_status",
+    "fieldtype": "Select",
+    "in_standard_filter": 1,
+    "insert_after": "xyz_g_bedrag",
+    "label": "Boekingsvoorstel",
+    "no_copy": 1,
+    "options": "\nVoorgesteld\nOvergenomen\nAfgewezen",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_voorstel",
+    "fieldtype": "Long Text",
+    "hidden": 1,
+    "insert_after": "xyz_voorstel_status",
+    "label": "Voorstel van de assistent",
+    "no_copy": 1,
     "read_only": 1
    }
   ]
