@@ -1,0 +1,50 @@
+{
+ "actions": [],
+ "creation": "2026-12-17 19:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-17 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Woninginrichting Geregeld",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "permissions": [],
+ "field_order": [
+  "regelpunt",
+  "ruimte",
+  "klaar",
+  "notitie"
+ ],
+ "fields": [
+  {
+   "fieldname": "regelpunt",
+   "fieldtype": "Link",
+   "label": "Regelpunt",
+   "options": "Regelpunt",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ruimte",
+   "fieldtype": "Data",
+   "label": "Ruimte",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "klaar",
+   "fieldtype": "Check",
+   "label": "Geregeld",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "notitie",
+   "fieldtype": "Data",
+   "label": "Notitie",
+   "in_list_view": 1
+  }
+ ]
+}

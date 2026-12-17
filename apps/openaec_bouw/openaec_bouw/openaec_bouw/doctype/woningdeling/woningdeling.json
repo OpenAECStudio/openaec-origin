@@ -1,0 +1,182 @@
+{
+ "actions": [],
+ "creation": "2026-12-17 19:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-17 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Woningdeling",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "hash",
+ "title_field": "met",
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Kopersbegeleider",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "bouwnummer",
+  "project",
+  "met",
+  "soort",
+  "kolom_1",
+  "geldig_tot",
+  "ingetrokken",
+  "toon_inrichting",
+  "toon_opties",
+  "sectie_gebruik",
+  "gemaakt_door",
+  "bezoeken",
+  "kolom_2",
+  "laatst_bezocht",
+  "sleutel_hash"
+ ],
+ "fields": [
+  {
+   "fieldname": "bouwnummer",
+   "fieldtype": "Link",
+   "label": "Bouwnummer",
+   "options": "Bouwnummer",
+   "reqd": 1,
+   "in_list_view": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "met",
+   "fieldtype": "Data",
+   "label": "Gedeeld met",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Select",
+   "label": "Soort leverancier",
+   "options": "Keuken\nVloeren\nRaambekleding\nInterieur\nTuin\nOverig",
+   "default": "Overig",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "geldig_tot",
+   "fieldtype": "Date",
+   "label": "Geldig tot",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ingetrokken",
+   "fieldtype": "Check",
+   "label": "Ingetrokken",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "toon_inrichting",
+   "fieldtype": "Check",
+   "label": "Toont de inrichting",
+   "default": "1"
+  },
+  {
+   "fieldname": "toon_opties",
+   "fieldtype": "Check",
+   "label": "Toont de gekozen opties",
+   "default": "1",
+   "description": "Zonder prijzen."
+  },
+  {
+   "fieldname": "sectie_gebruik",
+   "fieldtype": "Section Break",
+   "label": "Gebruik"
+  },
+  {
+   "fieldname": "gemaakt_door",
+   "fieldtype": "Data",
+   "label": "Gemaakt door",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bezoeken",
+   "fieldtype": "Int",
+   "label": "Keer bekeken",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "laatst_bezocht",
+   "fieldtype": "Datetime",
+   "label": "Laatst bekeken",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sleutel_hash",
+   "fieldtype": "Data",
+   "label": "Sleutel (hash)",
+   "hidden": 1,
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ]
+}

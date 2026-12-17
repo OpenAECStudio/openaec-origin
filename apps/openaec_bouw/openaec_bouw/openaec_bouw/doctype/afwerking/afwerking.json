@@ -1,0 +1,165 @@
+{
+ "actions": [],
+ "creation": "2026-12-17 19:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-17 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Afwerking",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:AFW-{#####}",
+ "title_field": "titel",
+ "search_fields": "titel,onderdeel",
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Kopersbegeleider",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "titel",
+  "onderdeel",
+  "kleur",
+  "actief",
+  "kolom_1",
+  "richtprijs",
+  "eenheid",
+  "leverancier",
+  "project",
+  "sectie_omschrijving",
+  "omschrijving"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Naam",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "onderdeel",
+   "fieldtype": "Select",
+   "label": "Onderdeel",
+   "options": "Vloer\nWand\nPlafond\nRaambekleding",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kleur",
+   "fieldtype": "Color",
+   "label": "Kleur op de plattegrond",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "actief",
+   "fieldtype": "Check",
+   "label": "Te kiezen",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "richtprijs",
+   "fieldtype": "Currency",
+   "label": "Richtprijs per eenheid",
+   "description": "Een indicatie voor de koper; geen aanbieding."
+  },
+  {
+   "fieldname": "eenheid",
+   "fieldtype": "Select",
+   "label": "Eenheid",
+   "options": "m²\nm\nstuk",
+   "default": "m²"
+  },
+  {
+   "fieldname": "leverancier",
+   "fieldtype": "Link",
+   "label": "Leverancier",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Alleen in project",
+   "options": "Project",
+   "description": "Leeg: te kiezen in elk project."
+  },
+  {
+   "fieldname": "sectie_omschrijving",
+   "fieldtype": "Section Break",
+   "label": "Omschrijving"
+  },
+  {
+   "fieldname": "omschrijving",
+   "fieldtype": "Small Text",
+   "label": "Omschrijving"
+  }
+ ]
+}

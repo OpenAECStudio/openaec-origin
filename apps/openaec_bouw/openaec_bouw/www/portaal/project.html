@@ -38,6 +38,7 @@
 	<section>
 		<h2>{{ _("Uw woning: bouwnummer {0}").format(w.nummer | e) }}</h2>
 		<p>{{ _("Type {0}").format((w.type or "") | e) }}{% if w.adres %} · {{ w.adres | e }}{% endif %}</p>
+		<a class="portaal-knop" href="/portaal/w/{{ w.name }}" style="margin: 0 0 12px">{{ _("Naar uw woning: kiezen, inrichten en regelen") }}</a>
 		<table class="portaal-tabel" style="width: 100%; border-collapse: collapse">
 			<tr><td>{{ _("Koopsom") }}</td><td style="text-align: right">{{ frappe.format(w.koopsom, {"fieldtype": "Currency"}) }}</td></tr>
 			{% for x in w.wijzigingen %}
@@ -104,7 +105,7 @@
 		<div class="portaal-berichten">
 			{% for b in berichten %}
 			<div class="bericht {{ 'klant' if b.van_klant else 'bedrijf' }}">
-				<small>{{ b.van_naam | e }} · {{ frappe.format(b.creation, {"fieldtype": "Datetime"}) }}</small>
+				<small>{{ b.van_naam | e }}{% if toegang.soort == "bedrijf" and b.klant %} ({{ klantnamen.get(b.klant, b.klant) | e }}){% endif %} · {{ frappe.format(b.creation, {"fieldtype": "Datetime"}) }}</small>
 				<p>{{ b.tekst | e }}</p>
 			</div>
 			{% else %}
@@ -112,6 +113,12 @@
 			{% endfor %}
 		</div>
 		<form class="portaal-schrijf" id="portaal-schrijf">
+			{% if toegang.soort == "bedrijf" and klanten %}
+			<select name="klant" class="woning-veld">
+				<option value="">{{ _("Aan alle klanten van dit project") }}</option>
+				{% for k in klanten %}<option value="{{ k.name }}">{{ _("Alleen aan {0}").format(k.customer_name | e) }}</option>{% endfor %}
+			</select>
+			{% endif %}
 			<textarea name="tekst" rows="3" maxlength="5000" required placeholder="{{ _('Uw bericht') }}"></textarea>
 			<button class="portaal-knop" type="submit">{{ _("Versturen") }}</button>
 		</form>
@@ -122,7 +129,7 @@
 			knop.disabled = true;
 			frappe.call({
 				method: "openaec_bouw.portaal.bericht",
-				args: { project: {{ project.name | tojson }}, tekst: e.target.tekst.value },
+				args: { project: {{ project.name | tojson }}, tekst: e.target.tekst.value, klant: e.target.klant ? e.target.klant.value : null },
 				callback: () => window.location.reload(),
 				always: () => { knop.disabled = false; },
 			});

@@ -1,0 +1,119 @@
+{
+ "actions": [],
+ "creation": "2026-12-17 19:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-17 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Woningtype Ruimte",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": [],
+ "field_order": [
+  "ruimte",
+  "verdieping",
+  "soort",
+  "breedte",
+  "diepte",
+  "oppervlakte",
+  "kolom_1",
+  "x",
+  "y",
+  "hoogte",
+  "ramen",
+  "optie_code"
+ ],
+ "fields": [
+  {
+   "fieldname": "ruimte",
+   "fieldtype": "Data",
+   "label": "Ruimte",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "verdieping",
+   "fieldtype": "Select",
+   "label": "Verdieping",
+   "options": "Begane grond\nVerdieping\nZolder\nBuiten",
+   "default": "Begane grond",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Select",
+   "label": "Soort",
+   "options": "Woonkamer\nKeuken\nSlaapkamer\nBadkamer\nToilet\nHal\nZolder\nBerging\nTuin\nOverig",
+   "default": "Overig",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "breedte",
+   "fieldtype": "Float",
+   "label": "Breedte (m)",
+   "precision": "2",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "diepte",
+   "fieldtype": "Float",
+   "label": "Diepte (m)",
+   "precision": "2",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "oppervlakte",
+   "fieldtype": "Float",
+   "label": "Oppervlakte (m²)",
+   "precision": "1",
+   "in_list_view": 1,
+   "columns": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "x",
+   "fieldtype": "Float",
+   "label": "Plek x (m)",
+   "precision": "2",
+   "description": "De hoek linksvoor op de plattegrond van de verdieping, gemeten vanaf de hoek linksvoor van de woning."
+  },
+  {
+   "fieldname": "y",
+   "fieldtype": "Float",
+   "label": "Plek y (m)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "hoogte",
+   "fieldtype": "Float",
+   "label": "Hoogte (m)",
+   "precision": "2",
+   "default": "2.6"
+  },
+  {
+   "fieldname": "ramen",
+   "fieldtype": "Int",
+   "label": "Ramen"
+  },
+  {
+   "fieldname": "optie_code",
+   "fieldtype": "Data",
+   "label": "Alleen met optie (code)",
+   "description": "Deze ruimte is er alleen als de koper de optie met deze code kiest, zoals een aanbouw. Heeft de ruimte dezelfde naam als een andere, dan vervangt zij die."
+  }
+ ]
+}

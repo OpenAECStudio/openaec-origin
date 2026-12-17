@@ -170,14 +170,23 @@ def gegevens(t: frappe._dict) -> frappe._dict:
 		foto.url = foto_url(foto.name, t)
 	berichten = []
 	if t.soort != "link":
+		filters = {"project": t.project}
+		if t.soort == "klant":
+			# Een klant ziet zijn eigen gesprek en wat het bedrijf aan alle klanten van het project schreef, niet het
+			# gesprek van een andere koper in dezelfde wijk.
+			filters["klant"] = ("in", [*klanten_van(t.project), ""])
 		berichten = frappe.get_all(
 			"Portaalbericht",
-			filters={"project": t.project},
-			fields=["van_naam", "van_klant", "tekst", "creation"],
+			filters=filters,
+			fields=["van_naam", "van_klant", "klant", "tekst", "creation"],
 			order_by="creation asc",
 			limit=MAX_BERICHTEN,
 		)
-	return frappe._dict(project=p, bedrijf=bedrijf, mijlpalen=mijlpalen, fotos=fotos, berichten=berichten, toegang=t)
+	klanten = []
+	if t.soort == "bedrijf":
+		namen = sorted({n for n in frappe.get_all("Portaaltoegang", filters={"project": t.project, "actief": 1}, pluck="klant") if n})
+		klanten = frappe.get_all("Customer", filters={"name": ("in", namen or [""])}, fields=["name", "customer_name"], order_by="customer_name")
+	return frappe._dict(project=p, bedrijf=bedrijf, mijlpalen=mijlpalen, fotos=fotos, berichten=berichten, toegang=t, klanten=klanten, klantnamen={k.name: k.customer_name for k in klanten})
 
 
 def foto_url(naam: str, t: frappe._dict) -> str:
@@ -204,10 +213,24 @@ def foto(naam: str, sleutel: str | None = None):
 # --- berichten ----------------------------------------------------------------------------------------------------
 
 
+def klanten_van(project: str) -> list[str]:
+	"""De klanten waarvoor de ingelogde portaalgebruiker toegang heeft tot dit project."""
+	gebruiker = frappe.session.user
+	email = (frappe.db.get_value("User", gebruiker, "email") or gebruiker).lower()
+	namen = set(frappe.get_all("Portaaltoegang", filters={"project": project, "actief": 1, "email": email}, pluck="klant"))
+	namen |= set(frappe.get_all("Portaaltoegang", filters={"project": project, "actief": 1, "gebruiker": gebruiker}, pluck="klant"))
+	return sorted(n for n in namen if n)
+
+
 @frappe.whitelist(methods=["POST"])
-def bericht(project: str, tekst: str) -> dict:
-	"""Een bericht in het gesprek van dit project, van de klant of van het bedrijf. Niet via een link."""
+def bericht(project: str, tekst: str, klant: str | None = None) -> dict:
+	"""Een bericht in het gesprek van dit project, van de klant of van het bedrijf. Niet via een link. Een bericht van
+	een klant hoort bij die klant; het bedrijf schrijft aan één klant (`klant`) of aan alle klanten van het project."""
 	t = toegang(project)
+	if t.soort == "klant":
+		klant = next(iter(klanten_van(project)), None)
+	elif klant and not frappe.db.exists("Portaaltoegang", {"project": project, "klant": klant}):
+		frappe.throw(_("Deze klant heeft geen toegang tot dit project."))
 	tekst = (tekst or "").strip()
 	if not tekst:
 		frappe.throw(_("Het bericht is leeg."))
@@ -219,6 +242,7 @@ def bericht(project: str, tekst: str) -> dict:
 			"project": project,
 			"van": frappe.session.user,
 			"van_klant": t.soort == "klant",
+			"klant": klant,
 			"gelezen": t.soort == "bedrijf",
 			"tekst": tekst,
 		}
@@ -227,7 +251,11 @@ def bericht(project: str, tekst: str) -> dict:
 	if t.soort == "klant":
 		_meld_bedrijf(doc)
 	else:
-		_meld_klanten(doc)
+		try:
+			_meld_klanten(doc)
+		except frappe.OutgoingEmailError:
+			# Zonder uitgaande mail staat het bericht er wel; de klant ziet het als hij het portaal opent.
+			frappe.clear_messages()
 	return {"naam": doc.name}
 
 
@@ -253,7 +281,7 @@ def _meld_bedrijf(doc) -> None:
 def _meld_klanten(doc) -> None:
 	"""De klanten krijgen een mail dat er een nieuw bericht is, met een link naar het portaal; de tekst zelf staat
 	alleen in het portaal."""
-	adressen = frappe.get_all("Portaaltoegang", filters={"project": doc.project, "actief": 1}, pluck="email")
+	adressen = frappe.get_all("Portaaltoegang", filters={"project": doc.project, "actief": 1, **({"klant": doc.klant} if doc.klant else {})}, pluck="email")
 	if not adressen:
 		return
 	naam = frappe.db.get_value("Project", doc.project, "project_name") or doc.project

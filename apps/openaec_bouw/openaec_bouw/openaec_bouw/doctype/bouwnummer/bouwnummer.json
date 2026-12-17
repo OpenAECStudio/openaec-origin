@@ -3,7 +3,7 @@
  "creation": "2026-12-16 14:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-12-16 14:00:00.000000",
+ "modified": "2026-12-17 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -98,6 +98,12 @@
   "totaal",
   "in_behandeling",
   "open_wijzigingen",
+  "contract",
+  "sectie_model",
+  "model_versie",
+  "model_bijgewerkt",
+  "kolom_model",
+  "model_melding",
   "sectie_opmerking",
   "opmerking"
  ],
@@ -221,6 +227,41 @@
    "fieldname": "open_wijzigingen",
    "fieldtype": "Int",
    "label": "Open wijzigingen",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contract",
+   "fieldtype": "Link",
+   "label": "Contract",
+   "options": "Contract"
+  },
+  {
+   "fieldname": "sectie_model",
+   "fieldtype": "Section Break",
+   "label": "Model op de Git-server",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "model_versie",
+   "fieldtype": "Data",
+   "label": "Versie",
+   "description": "De commit van de laatste keer dat het model van dit bouwnummer naar de Git-server ging.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "model_bijgewerkt",
+   "fieldtype": "Datetime",
+   "label": "Bijgewerkt op",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_model",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "model_melding",
+   "fieldtype": "Small Text",
+   "label": "Melding",
    "read_only": 1
   },
   {

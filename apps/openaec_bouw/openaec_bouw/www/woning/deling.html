@@ -1,0 +1,58 @@
+{% extends "templates/web.html" %}
+{% from "openaec_bouw/templates/includes/woning_plattegrond.html" import plattegrond %}
+
+{% block page_content %}
+{% include "openaec_bouw/templates/includes/portaal_stijl.html" %}
+<div class="portaal breed"{% if bedrijf and bedrijf.kleur %} style="--primary: {{ bedrijf.kleur }}"{% endif %}>
+{% if geen_toegang %}
+	<h1>{{ _("Niet gevonden") }}</h1>
+	<p class="portaal-leeg">{{ _("Deze link bestaat niet, is verlopen of is ingetrokken. Vraag de koper om een nieuwe link.") }}</p>
+{% else %}
+	<header class="portaal-kop">
+		{% if bedrijf and bedrijf.logo %}<img src="{{ bedrijf.logo }}" alt="{{ bedrijf.naam }}">{% endif %}
+		<div>
+			<h1>{{ _("Bouwnummer {0}").format(nummer | e) }}</h1>
+			<small>{{ (project or "") | e }} · {{ _("Type {0}").format((type or "") | e) }}{% if bedrijf %} · {{ bedrijf.naam }}{% endif %}</small>
+		</div>
+	</header>
+	<div class="portaal-melding">{{ _("Gedeeld met {0} door de koper van deze woning, geldig tot {1}. De maten komen van de tekening: meet in het werk voor u bestelt.").format(deling.met | e, frappe.format(deling.geldig_tot, {"fieldtype": "Date"})) }}</div>
+
+	<section>
+		<h2>{{ _("Plattegrond") }}</h2>
+		{{ plattegrond(ruimtes, inrichting) }}
+	</section>
+
+	<section>
+		<h2>{{ _("Ruimtes en maten") }}</h2>
+		<table class="woning-tabel">
+			<tr><th>{{ _("Ruimte") }}</th><th class="r">{{ _("Breedte × diepte") }}</th><th class="r">{{ _("Vloer") }}</th><th class="r">{{ _("Omtrek") }}</th><th class="r">{{ _("Hoogte") }}</th><th class="r">{{ _("Ramen") }}</th></tr>
+			{% for r in ruimtes %}
+			<tr>
+				<td>{{ r.ruimte | e }}<small>{{ _(r.verdieping) }}</small>
+					{% for onderdeel in onderdelen %}{% set k = (inrichting.get(r.ruimte) or {}).get(onderdeel) %}{% if k and (k.titel or k.notitie) %}
+					<small>{% if k.kleur %}<span class="woning-staal" style="background: {{ k.kleur }}"></span>{% endif %}{{ _(onderdeel) }}: {{ (k.titel or "") | e }}{% if k.notitie %} ({{ k.notitie | e }}){% endif %}</small>
+					{% endif %}{% endfor %}
+				</td>
+				<td class="r">{{ "%.2f" | format(r.breedte) | replace(".", ",") }} × {{ "%.2f" | format(r.diepte) | replace(".", ",") }} m</td>
+				<td class="r">{{ "%.1f" | format(r.oppervlakte) | replace(".", ",") }} m²</td>
+				<td class="r">{{ "%.1f" | format(r.omtrek) | replace(".", ",") }} m</td>
+				<td class="r">{% if r.binnen %}{{ "%.2f" | format(r.hoogte or 2.6) | replace(".", ",") }} m{% endif %}</td>
+				<td class="r">{{ r.ramen or "" }}</td>
+			</tr>
+			{% endfor %}
+		</table>
+	</section>
+
+	{% if opties %}
+	<section>
+		<h2>{{ _("Gekozen opties") }}</h2>
+		<table class="woning-tabel">
+			{% for o in opties %}
+			<tr><td><strong>{{ o.titel | e }}</strong>{% if o.omschrijving %}<small>{{ o.omschrijving | e }}</small>{% endif %}</td><td class="r">{{ _("Definitief") if o.definitief else _("Nog niet definitief") }}</td></tr>
+			{% endfor %}
+		</table>
+	</section>
+	{% endif %}
+{% endif %}
+</div>
+{% endblock %}
