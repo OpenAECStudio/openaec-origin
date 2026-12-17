@@ -1,0 +1,157 @@
+{
+ "actions": [],
+ "creation": "2026-12-17 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-17 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Incassobatch",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:INC-{YYYY}-{#####}",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "bedrijf",
+  "bankrekening",
+  "soort",
+  "kolom_1",
+  "incassodatum",
+  "status",
+  "kenmerk",
+  "sectie_regels",
+  "regels",
+  "sectie_totaal",
+  "aantal",
+  "kolom_2",
+  "totaal"
+ ],
+ "fields": [
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "bankrekening",
+   "fieldtype": "Link",
+   "label": "Innen op",
+   "options": "Bank Account",
+   "reqd": 1,
+   "description": "De eigen bankrekening waar het geld op binnenkomt."
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Select",
+   "label": "Soort machtiging",
+   "options": "Particulier (CORE)\nZakelijk (B2B)",
+   "default": "Particulier (CORE)",
+   "reqd": 1,
+   "set_only_once": 1,
+   "description": "Een bestand bevat één soort; zakelijke machtigingen gaan in een eigen batch."
+  },
+  {
+   "fieldname": "kolom_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "incassodatum",
+   "fieldtype": "Date",
+   "label": "Incassodatum",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Concept\nAangeboden\nVerwerkt\nVervallen",
+   "default": "Concept",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "kenmerk",
+   "fieldtype": "Data",
+   "label": "Kenmerk van het bestand",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_regels",
+   "fieldtype": "Section Break",
+   "label": "Incasso's"
+  },
+  {
+   "fieldname": "regels",
+   "fieldtype": "Table",
+   "label": "Incasso's",
+   "options": "Incassobatch Regel"
+  },
+  {
+   "fieldname": "sectie_totaal",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "aantal",
+   "fieldtype": "Int",
+   "label": "Aantal",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "kolom_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "totaal",
+   "fieldtype": "Currency",
+   "label": "Totaal",
+   "in_list_view": 1,
+   "read_only": 1
+  }
+ ]
+}

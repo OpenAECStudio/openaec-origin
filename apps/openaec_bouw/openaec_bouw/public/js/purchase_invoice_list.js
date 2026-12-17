@@ -1,4 +1,4 @@
-// Op de lijst met inkoopfacturen: een ontvangen UBL-factuur inlezen en van de gekozen facturen een
+// Op de lijst met inkoopfacturen: een ontvangen UBL-factuur inlezen, een pdf-factuur laten lezen en van de gekozen facturen een
 // SEPA-betaalbestand maken. Bestaande instellingen van de lijst (van ERPNext) blijven staan.
 (() => {
 	const bestaand = frappe.listview_settings["Purchase Invoice"] || {};
@@ -69,6 +69,18 @@
 				on_success(bestand) {
 					frappe
 						.call({ method: "openaec_bouw.ubl.inlezen_bestand", args: { file_url: bestand.file_url }, freeze: true })
+						.then((r) => frappe.set_route("Form", "Purchase Invoice", r.message.factuur));
+				},
+			});
+		});
+		listview.page.add_inner_button(__("Pdf-factuur laten lezen"), () => {
+			new frappe.ui.FileUploader({
+				restrictions: { allowed_file_types: [".pdf"] },
+				allow_multiple: false,
+				make_attachments_public: false,
+				on_success(bestand) {
+					frappe
+						.call({ method: "openaec_bouw.voorboeken.lees_bestand", args: { file_url: bestand.file_url }, freeze: true, freeze_message: __("De assistent leest de factuur…") })
 						.then((r) => frappe.set_route("Form", "Purchase Invoice", r.message.factuur));
 				},
 			});

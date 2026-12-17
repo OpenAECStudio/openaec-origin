@@ -3,7 +3,7 @@
  "creation": "2026-11-27 12:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-12-16 10:00:00.000000",
+ "modified": "2026-12-17 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -28,6 +28,8 @@
   "g_rekening_tekst",
   "n_rekening_tekst",
   "g_percentage",
+  "incassant_id",
+  "concern_tegenfactuur",
   "kolom_facturen",
   "factuur_projectnummer",
   "factuur_projectnaam",
@@ -216,6 +218,19 @@
    "fieldname": "g_percentage",
    "fieldtype": "Percent",
    "label": "Deel naar de G-rekening"
+  },
+  {
+   "fieldname": "incassant_id",
+   "fieldtype": "Data",
+   "label": "Incassant-ID",
+   "description": "Het nummer waarmee het bedrijf mag incasseren (van de bank), zoals NL00ZZZ123456780000. Nodig voor een incassobestand."
+  },
+  {
+   "fieldname": "concern_tegenfactuur",
+   "fieldtype": "Check",
+   "label": "Tegenfactuur binnen het concern klaarzetten",
+   "default": "1",
+   "description": "Een geboekte verkoopfactuur aan een bedrijf uit de eigen groep zet daar de inkoopfactuur klaar als concept."
   },
   {
    "fieldname": "kolom_facturen",

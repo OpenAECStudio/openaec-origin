@@ -10,7 +10,7 @@
     {"id": "rust", "titel": "Rustig menu", "omschrijving": "Wat een bouwbedrijf niet gebruikt (productie, activa, kwaliteit, support) staat niet in de navigatie.", "module": "rust"},
     {"id": "bedrijfsinstellingen", "titel": "Bedrijfsinstellingen", "omschrijving": "Per bedrijf: facturen, inkoop, projecten, tarieven, werktijden en documenten.", "altijd": true, "open": "/desk/bedrijfsinstellingen"},
     {"id": "groep", "titel": "Groep met meerdere bedrijven", "omschrijving": "Dochters onder een holding, elk met een eigen administratie. Elk bedrijf zet voor zichzelf uit wat het niet gebruikt: kies hierboven het bedrijf.", "altijd": true},
-    {"id": "concern", "titel": "Concern", "omschrijving": "Onderlinge facturen en consolidatie.", "gepland": "0.16"}
+    {"id": "concern", "titel": "Concern", "menu": ["concern"], "omschrijving": "Onderlinge facturen tussen de bedrijven van de groep: de tegenfactuur staat vanzelf klaar bij het andere bedrijf. De cijfers van de groep als geheel, met wat onderling is eruit, en per paar bedrijven wat niet op elkaar aansluit.", "altijd": true, "open": "/desk/concern"}
    ]
   },
   {
@@ -72,7 +72,7 @@
       {"id": "bankafschriften", "titel": "Bankafschriften", "omschrijving": "CAMT.053 inlezen, met regels om af te letteren."},
       {"id": "sepa", "titel": "SEPA-betaalbestand", "omschrijving": "Inkoopfacturen in één bestand naar de bank."},
       {"id": "g-rekening", "land": "NL", "titel": "G-rekening", "omschrijving": "Het deel van een factuur dat naar de G-rekening gaat."},
-      {"id": "incasso", "titel": "Incasso", "omschrijving": "SEPA-incasso van klanten.", "gepland": ""}
+      {"id": "incasso", "titel": "Incasso", "menu": ["Incassobatch"], "omschrijving": "SEPA-incasso van klanten met een machtiging: een batch met de openstaande facturen, het bestand voor de bank, de betalingen boeken en een storno verwerken.", "open": "/desk/incassobatch"}
      ]
     },
     {
@@ -215,8 +215,8 @@
     {"id": "assistent", "titel": "Assistent", "omschrijving": "Vragen stellen over de eigen administratie en documenten.", "app": "openaec_beheer"},
     {"id": "ai-werkplek", "titel": "AI in de werkplek", "omschrijving": "AI-sessies in de tools van de werkplek.", "app": "openaec_werkplek"},
     {"id": "gespreksverslag", "titel": "Gespreksverslag inspreken met het taalmodel", "omschrijving": "Praten in plaats van typen: de opname wordt tekst, en het taalmodel maakt er een verslag van met samenvatting, afspraken, deelnemers en actiepunten.", "app": "openaec_sso", "open": "/desk/vergaderverslag"},
-    {"id": "voorboeken", "titel": "De assistent boekt voor", "omschrijving": "Een inkoopfactuur lezen en een boeking voorstellen: project, kostensoort en btw-code.", "gepland": ""},
-    {"id": "nog-te-doen", "titel": "Eén lijst nog te doen", "omschrijving": "Wat op iemand wacht, uit alle onderdelen bij elkaar.", "gepland": ""}
+    {"id": "voorboeken", "titel": "De assistent boekt voor", "omschrijving": "Een pdf-factuur laten lezen tot een concept-inkoopfactuur, en bij elke inkoopfactuur een voorstel voor het project, de rekening en de btw-code. Overnemen en boeken doet de boekhouder.", "altijd": true, "open": "/desk/purchase-invoice"},
+    {"id": "nog-te-doen", "titel": "Eén lijst nog te doen", "menu": ["nog-te-doen"], "omschrijving": "Wat op iemand wacht, uit alle onderdelen bij elkaar: weekstaten, verlof, wijzigingen, actiepunten, werkbonnen, telrondes en boekingsvoorstellen, met het dringendste bovenaan.", "altijd": true, "open": "/desk/nog-te-doen"}
    ]
   },
   {
