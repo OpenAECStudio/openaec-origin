@@ -228,3 +228,13 @@ Bronnen:
 - [FNV: nieuwe cao Afbouw](https://www.fnv.nl/nieuwsbericht/sectornieuws/bouwen-en-wonen/2026/01/het-is-nu-officieel-er-is-een-nieuwe-cao-afbouw)
 - [Cao Houthandel](https://www.salaris-informatie.nl/cao-sector/houthandel)
 - [FNV: cao Architectenbureaus 2026–2028](https://www.fnv.nl/nieuwsbericht/sectornieuws/bouwen-en-wonen/2026/08/cao-architectenbureaus-2026-2028)
+
+## Functiehuis (0.14.24)
+
+Van sector en cao naar functie en salarisschaal, zoveel mogelijk op wat ERPNext en Frappe HR al hebben: de functie is
+de `Designation` (met cao, functiegroep, schaal, taken, verantwoordelijkheden en kwalificaties in de laag), de schaal
+is de `Employee Grade` (met cao, functiegroep en treden). Het arbeidscontract had al functie, schaal en trede; met
+*Loon volgt de schaal* komen maandloon en uurloon uit de trede. Een loonafspraak uit de cao-periode gaat met één knop
+door alle schalen van die cao en daarna door de contracten die de schaal volgen. De sector staat op de cao, ook voor de
+metaal en de techniek. Wat het functiehuis niet doet: de loonberekening zelf (loonheffing, pensioen); die blijft bij
+het loonpakket (`docs/koppelingen.md`).

@@ -5,7 +5,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import add_months, add_years, date_diff, flt, getdate, today
 
-from openaec_bouw import bedrijfsinstellingen, personeel
+from openaec_bouw import bedrijfsinstellingen, functiehuis, personeel
 
 
 class Arbeidscontract(Document):
@@ -34,6 +34,7 @@ class Arbeidscontract(Document):
 		self._uren_kloppen()
 		periode = personeel.periode_op(self.cao, self.werknemersgroep, max(getdate(self.van), getdate(today()))) if self.cao else None
 		self.contractfactor = personeel.contractfactor(self, periode)
+		functiehuis.vul_contract(self)
 		vandaag = getdate(today())
 		self.status = "Toekomstig" if getdate(self.van) > vandaag else "Afgelopen" if self.tot and getdate(self.tot) < vandaag else "Lopend"
 		self._keten()
