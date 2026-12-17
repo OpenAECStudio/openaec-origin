@@ -4,6 +4,25 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.21 (17 december 2026): de plek van een werk, en een groter demonstratiebedrijf
+
+- **Werk** is een nieuwe soort plek (`Location`): de plek van een project, met adres en ligging. Het project wijst
+  ernaar met **Plek van het werk** (`xyz_locatie`). Een werk is geen vastgoed van het bedrijf: het staat niet tussen
+  de locaties.
+- **Lopende werken op de kaart**: de kaart van Vastgoed toont de plekken van de lopende projecten als ruit, aan en uit
+  te zetten; klikken opent het project (`vastgoed_scherm.werken`).
+- **Demonstratiebedrijf** (`demo_werken.maak`): 64 nieuwe projecten in de orderportefeuille van de zes
+  werkmaatschappijen; voor elk project een plek en een adres in de plaats uit de naam, een werkvoorbereider en een
+  uitvoerder, en de fasen van het vak als taken met een stand die past bij vandaag.
+- **Tekeningen** (`demo_tekeningen`): per project een set op schaal met kader en onderhoek: situatie, plattegrond,
+  gevels en doorsnede, en naar het vak een funderingsplan, een installatietekening of een sondeerplan. Elk blad als
+  SVG (om te bekijken) en als DXF op ware grootte met lagen (om in een CAD-programma te openen); bij lopend werk alle
+  bladen ook als één pdf. De bestanden hangen aan de plek van het werk, omdat ERPNext op een project maar vier
+  bijlagen toestaat.
+
+Nog niet: de tekeningen in de projectmap van Storage (dat is een andere app), een tekeningenlijst met wijzigingen, en
+een IFC-model per project. De tekeningen zijn verzonnen: ze lijken op een tekening, het is geen ontwerp.
+
 ## 0.14.20 (17 december 2026): website per bedrijf en een eigen variant
 
 Stap 13 van de routekaart. Logica in `website.py`.
