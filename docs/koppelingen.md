@@ -1,6 +1,6 @@
 # Koppelingen met partijen van buiten
 
-Stand 17 december 2026 (OpenAEC Bouw 0.14.19). Dit zijn de onderdelen die een partij van buiten vragen: een bank,
+Stand 17 december 2026 (OpenAEC Bouw 0.14.20). Dit zijn de onderdelen die een partij van buiten vragen: een bank,
 een toegangspunt, een pakket, de Belastingdienst, een sensor. Elk is gebouwd tot waar het zonder die partij kan; hier
 staat per onderdeel wat er werkt, wat er nog ontbreekt en wie dat moet leveren.
 
@@ -11,6 +11,8 @@ staat per onderdeel wat er werkt, wat er nog ontbreekt en wie dat moet leveren.
 | Boekhoudpakket | Relaties, rekeningschema met RGS en boekingen als bestanden; verder waar de vorige export ophield | Rechtstreeks boeken via de API, betalingen terug | Per pakket een ontwikkelaarsaccount en een geregistreerde app; bij Exact een toets door Exact |
 | Peppol | Peppol-ID's, klaarzetten, versturen naar en ontvangen van een toegangspunt in één vaste vorm | Een toegangspunt, en de vertaler van zijn API naar die vorm | Een gecertificeerd Peppol-toegangspunt (contract per bedrijf of één voor de SuperCloud) |
 | Digipoort | De btw-aangifte zelf, met de rubrieken | Het indienen: de aangifte in XBRL, getoetst tegen de taxonomie van het jaar, en de verbinding | Een PKIoverheid-certificaat per bedrijf, en toegang tot de proefomgeving van Digipoort |
+| Website | Pagina's per bedrijf op `/w/<naam>`, eigen sjabloon publiceren met een sleutel | Het eigen domein; de haak die na een push publiceert | De SuperCloud: de ingang en de Git-server van de omgeving |
+| Eigen app | Niets | Eigen Python van een klant draaien | De SuperCloud: een eigen bench per klant |
 | Incasso | Batch en bestand (pain.008) | Aanbieden gebeurt met de hand in het bankportaal | De bank: een incassocontract en de incassant-ID |
 
 ## Meetpunten
@@ -65,6 +67,20 @@ Ontvangen, van het toegangspunt naar de omgeving:
     {"ontvanger": "0106:12345678", "afzender": "0106:87654321", "document": "<UBL, base64>"}
 
 Het adres moet met `https://` beginnen. De sleutel staat versleuteld in de Bedrijfsinstellingen.
+
+## Eigen variant van de website
+
+De Git-server publiceert na een push het sjabloon en de stijl, met de sleutel van de variant van het bedrijf:
+
+    POST /api/method/openaec_bouw.website.publiceer
+    Content-Type: application/json
+
+    {"sleutel": "<sleutel>", "sjabloon": "<inhoud van pagina.html>", "stijl": "<inhoud van stijl.css>", "versie": "<commit>"}
+
+Een sjabloon dat op proef een fout geeft, wordt geweigerd (417 met de fout); de vorige versie blijft staan. Het
+sjabloon krijgt `bedrijf`, `menu`, `pagina`, `paginas`, `start`, `adres`, `portaal_url`, `intranet_url`, `tekst`,
+`taal` en `stijl`; het standaardsjabloon in `templates/website/` is het voorbeeld. De haak in de Git-server die dit
+verzoek stuurt, hoort bij de SuperCloud en is er nog niet.
 
 ## Digipoort
 
