@@ -8,6 +8,7 @@ dat gebeurt pas als de omgeving naar de nieuwe tag wijst.
 
 | Versie | Wat |
 |---|---|
+| 0.14.25 | **Documenten in het klantenportaal**: de map Voor de klant uit Storage en het consumentendossier, alleen voor wie ingelogd is |
 | 0.14.24 | **Functiehuis**: functieprofielen per sector en cao, salarisschalen met treden, het loon in het contract uit schaal en trede, een loonafspraak met één knop door alle schalen |
 | 0.14.23 | **Meerwerk factureren**: goedgekeurd meerwerk van een koper met één knop op een conceptfactuur; **de woning in 3D** voor de koper en de leverancier; de tekeningen van de demo in het projectdossier van Storage |
 | 0.14.22 | **De koper kiest zelf en richt in**: opties kiezen in het portaal, de woning inrichten, een lijst met wat hij nog moet regelen, delen met een leverancier; een contract per koper en het model per bouwnummer als .ifcx op de Git-server |

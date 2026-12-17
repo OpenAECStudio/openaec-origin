@@ -144,7 +144,7 @@
    "icoon": "globe",
    "omschrijving": "Eén website per bedrijf, met het klantenportaal en het intranet eronder.",
    "onderdelen": [
-    {"id": "portaal", "titel": "Klantenportaal", "omschrijving": "De klant volgt zijn woning of project: voortgang, mijlpalen, foto's en berichten.", "altijd": true, "open": "/desk/portaaltoegang"},
+    {"id": "portaal", "titel": "Klantenportaal", "omschrijving": "De klant volgt zijn woning of project: voortgang, mijlpalen, foto's, berichten en documenten (de map Voor de klant in Storage en het consumentendossier).", "altijd": true, "open": "/desk/portaaltoegang"},
     {
      "id": "intranet", "titel": "Intranet", "omschrijving": "Nieuws, collega's, kalender en snelkoppelingen voor de medewerkers van een bedrijf.", "altijd": true, "open": "/intranet",
      "onderdelen": [
