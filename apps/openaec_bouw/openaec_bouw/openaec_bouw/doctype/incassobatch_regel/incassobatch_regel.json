@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "creation": "2026-12-17 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-17 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Incassobatch Regel",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "permissions": [],
+ "field_order": [
+  "factuur",
+  "klant",
+  "klantnaam",
+  "bedrag",
+  "iban",
+  "mandaat",
+  "mandaat_datum",
+  "volgorde",
+  "status",
+  "betaling",
+  "reden"
+ ],
+ "fields": [
+  {
+   "fieldname": "factuur",
+   "fieldtype": "Link",
+   "label": "Verkoopfactuur",
+   "options": "Sales Invoice",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "klant",
+   "fieldtype": "Link",
+   "label": "Klant",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "klantnaam",
+   "fieldtype": "Data",
+   "label": "Naam",
+   "in_list_view": 1,
+   "columns": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "bedrag",
+   "fieldtype": "Currency",
+   "label": "Bedrag",
+   "in_list_view": 1,
+   "columns": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "iban",
+   "fieldtype": "Data",
+   "label": "IBAN",
+   "in_list_view": 1,
+   "columns": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "mandaat",
+   "fieldtype": "Data",
+   "label": "Machtiging",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mandaat_datum",
+   "fieldtype": "Date",
+   "label": "Getekend op",
+   "read_only": 1
+  },
+  {
+   "fieldname": "volgorde",
+   "fieldtype": "Select",
+   "label": "Soort incasso",
+   "options": "Eerste\nVervolg\nEenmalig",
+   "in_list_view": 1,
+   "columns": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nGeïnd\nGestorneerd",
+   "default": "Open",
+   "in_list_view": 1,
+   "columns": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "betaling",
+   "fieldtype": "Link",
+   "label": "Betaling",
+   "options": "Payment Entry",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "reden",
+   "fieldtype": "Data",
+   "label": "Reden van de storno",
+   "read_only": 1
+  }
+ ]
+}

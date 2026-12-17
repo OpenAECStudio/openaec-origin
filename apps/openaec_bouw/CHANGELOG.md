@@ -4,6 +4,42 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.18 (17 december 2026): nog te doen, voorboeken, incasso en concern
+
+Stap 10 en 11 van de routekaart.
+
+- **Eén lijst nog te doen** (`nogtedoen.py`, `/desk/nog-te-doen`): wat op iemand wacht, uit alle onderdelen: wat in
+  Frappe is toegewezen, weekstaten, verlof en declaraties om te beoordelen, de eigen weekstaat die nog open staat,
+  wijzigingen die op een prijs of op akkoord wachten, actiepunten uit verslagen, werkbonnen, afwijkingen, maatregelen
+  na een incident, voorwaarden bij een vergunning, telrondes, de bestellijst, boekingsvoorstellen, incassobatches,
+  eigen certificaten en materieel dat gekeurd moet worden. Er wordt niets bewaard: het is de stand van nu, met het
+  dringendste bovenaan. Een bron die een fout geeft, wordt overgeslagen.
+- **De assistent boekt voor** (`voorboeken.py`): op de lijst met inkoopfacturen **Pdf-factuur laten lezen**: het
+  taalmodel van de SuperCloud haalt leverancier, nummers, datums, regels en totalen uit de tekst van de pdf, en dat
+  wordt een concept-inkoopfactuur met de pdf als bijlage. Op elke concept-inkoopfactuur **Boeking voorstellen**: per
+  regel het project en de rekening, en de btw-code, uit de inkooporder, uit wat de leverancier eerder kreeg, en met
+  een taalmodel ook uit de tekst van de factuur. Het model kiest alleen uit de lopende projecten, kostenrekeningen en
+  btw-sjablonen die het krijgt aangereikt. Het voorstel staat boven de factuur tot iemand het overneemt of afwijst; de
+  factuur blijft een concept. Zonder taalmodel werkt het voorstel uit de geschiedenis; een pdf lezen kan dan niet, en
+  een scan zonder tekstlaag ook niet.
+- **Incasso** (`incasso.py`, doctype Incassobatch): de machtiging staat bij de klant (kenmerk, datum, doorlopend of
+  eenmalig, particulier of zakelijk, IBAN), de incassant-ID in de Bedrijfsinstellingen. Een batch verzamelt de
+  openstaande facturen van klanten met een machtiging; **Bestand voor de bank maken** geeft pain.008.001.02 met de
+  eerste, vervolg- en eenmalige incasso's in eigen blokken. Als de bank heeft geïnd, boekt de batch per factuur de
+  betaling; een storno trekt die ene betaling in en de factuur kan in een volgende batch.
+- **Concern** (`concern.py`, `/desk/concern`): **Concern inrichten** maakt voor elk bedrijf van de groep de interne
+  klant en leverancier. Een geboekte verkoopfactuur aan een bedrijf uit de groep zet daar de inkoopfactuur klaar als
+  concept (per bedrijf uit te zetten). Het scherm telt omzet, kosten, resultaat en balanstotalen van de bedrijven op,
+  haalt eruit wat onderling is, en laat per paar bedrijven zien wat het ene heeft gefactureerd en het andere nog niet
+  heeft geboekt. De jaarrekening van de groep blijft werk van de accountant, met het rapport van ERPNext.
+- Het btw-nummer van een leverancier wordt vergeleken zonder punten en streepjes, zodat twee schrijfwijzen van
+  hetzelfde nummer elkaar vinden.
+- Demo: `demo_financien.maak` (machtigingen en een conceptbatch bij de installateur, boekingsvoorstellen,
+  toewijzingen).
+
+Nog niet: tekstherkenning op gescande facturen; een afgewezen incasso uit het bankafschrift (pain.002 of camt) vanzelf
+verwerken; consolidatie met meerdere valuta's of minderheidsbelangen.
+
 ## 0.14.17 (16 december 2026): kopersbegeleiding, en wijzigingen met goedkeuring
 
 Het ontwerp staat in `docs/kopersbegeleiding.md`. Logica in `kopers.py`.
