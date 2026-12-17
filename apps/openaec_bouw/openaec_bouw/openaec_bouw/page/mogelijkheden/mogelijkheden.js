@@ -36,6 +36,21 @@ class Mogelijkheden {
 			this.bedrijf = $(e.currentTarget).val();
 			this.laad();
 		});
+		// Het soort bedrijf: in één keer uit wat zo'n bedrijf niet gebruikt. Overschrijft een eerdere keuze per onderdeel.
+		this.$body.on("change", "[data-soort]", (e) => {
+			const soort = $(e.currentTarget).val();
+			const bedrijf = this.d.doel;
+			if (!soort || !bedrijf) return;
+			frappe.confirm(
+				__("{0} instellen als {1}? Wat zo'n bedrijf niet gebruikt gaat uit, de rest gaat aan. Wat je eerder per onderdeel koos, wordt overschreven; er gaan geen gegevens weg.", [frappe.utils.escape_html(bedrijf), __(soort)]),
+				() =>
+					frappe.call({ method: "openaec_bouw.mogelijkheden.kies_bedrijfstype", args: { bedrijf, soort }, freeze: true }).then((r) => {
+						frappe.show_alert({ message: __("{0} staat nu ingesteld als {1}: {2} onderdelen uit", [bedrijf, __(soort), (r.message.uit || []).length]), indicator: "green" });
+						this.laad();
+					}),
+				() => this.laad(),
+			);
+		});
 		this.$body.on("click", "[data-pad]", (e) => {
 			const knop = $(e.currentTarget);
 			this.zet_bij_bedrijf(knop.attr("data-pad"), knop.attr("data-titel"), knop.attr("data-zet") === "1");
@@ -111,6 +126,14 @@ class Mogelijkheden {
 					${this.d.bedrijven.map((b) => `<option value="${esc(b)}"${b === this.d.bedrijf ? " selected" : ""}>${esc(b)}</option>`).join("")}
 				</select>`
 				: "";
+		// Het soort bedrijf: bij één gekozen bedrijf, of als de omgeving maar één bedrijf heeft.
+		const soort =
+			this.d.beheerder && this.d.doel
+				? `<select class="form-control mo-bedrijf" data-soort aria-label="${__("Soort bedrijf")}">
+					<option value="">${this.d.bedrijfstype ? "" : __("Soort bedrijf kiezen")}</option>
+					${this.d.bedrijfstypen.map((s) => `<option value="${esc(s)}"${s === this.d.bedrijfstype ? " selected" : ""}>${esc(__(s))}</option>`).join("")}
+				</select>`
+				: "";
 		const uitleg = this.d.bedrijf
 			? __("Wat {0} gebruikt. Zet uit wat dit bedrijf niet nodig heeft; de andere bedrijven houden het, en er gaat niets weg. Een module voor de hele groep aan- of uitzetten doe je bij Hele groep.", [esc(this.d.bedrijf)])
 			: __("Alles wat XYZ kan, per tak. Wat aan staat gebruik je; wat uit staat zet een beheerder aan; wat nog komt staat erbij, zodat je ziet waar het heen gaat.");
@@ -118,6 +141,7 @@ class Mogelijkheden {
 			<p class="mo-uitleg">${uitleg}</p>
 			<div class="mo-balk">
 				${kies}
+				${soort}
 				<input type="search" class="form-control mo-zoek" data-zoek placeholder="${__("Zoek een mogelijkheid")}">
 				<div class="mo-keuzes">
 					${keuze("alles", __("Alles"), aan + uit + (t.komt || 0))}

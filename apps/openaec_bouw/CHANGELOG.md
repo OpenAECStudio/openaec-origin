@@ -4,6 +4,15 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.26 (17 december 2026): soort bedrijf
+
+- **Soort bedrijf** in het scherm Mogelijkheden (naast het gekozen bedrijf, of meteen als de omgeving één bedrijf
+  heeft): aannemer, installateur, ingenieurs- of adviesbureau, architect, geotechniek, handel, materieelverhuur of
+  holding. Het zet in één keer uit wat zo'n bedrijf niet gebruikt en de rest aan, en zet de vinkjes die erbij horen
+  (een aannemer en een handel houden een magazijn bij). Daarna kiest het bedrijf per onderdeel zelf verder; er gaan
+  geen gegevens weg (`mogelijkheden.kies_bedrijfstype`, `BEDRIJFSTYPEN`).
+- Het soort staat in de Bedrijfsinstellingen (*Soort bedrijf*). De demo deelt de zeven bedrijven van de groep zo in.
+
 ## 0.14.25 (17 december 2026): documenten in het klantenportaal
 
 - **Documenten** op de projectpagina van het portaal: de bestanden in de map *Voor de klant* van de projectmap in
