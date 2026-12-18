@@ -1,0 +1,73 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 23:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-18 23:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "states": [],
+ "name": "Zitting",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "datum",
+  "soort",
+  "locatie",
+  "status",
+  "toelichting",
+  "agenda_item"
+ ],
+ "fields": [
+  {
+   "fieldname": "datum",
+   "fieldtype": "Datetime",
+   "label": "Datum en tijd",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Select",
+   "label": "Soort",
+   "options": "Mondelinge behandeling\nComparitie\nGetuigenverhoor\nKort geding\nPleidooi\nUitspraak\nMediationgesprek\nZitting arbiters\nSchikkingsoverleg",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "locatie",
+   "fieldtype": "Data",
+   "label": "Locatie",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Gepland\nGehouden\nUitgesteld\nVervallen",
+   "default": "Gepland",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "toelichting",
+   "fieldtype": "Small Text",
+   "label": "Toelichting",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "agenda_item",
+   "fieldtype": "Link",
+   "label": "Agenda-item",
+   "options": "Event",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "permissions": []
+}
