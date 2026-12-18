@@ -219,7 +219,7 @@ def _vertrokken(rng: random.Random, b: dict) -> list[str]:
 	# Al eens gedaan: er is iemand vertrokken met een van de redenen van de demo.
 	if frappe.db.exists("Employee", {"company": b["naam"], "status": "Left", "reason_for_leaving": ("in", REDENEN)}):
 		return []
-	afdelingen = frappe.get_all("Department", filters={"company": b["naam"], "is_group": 0}, pluck="name") or [None]
+	afdelingen = frappe.get_all("Department", filters={"company": b["naam"], "is_group": 0, "disabled": 0}, pluck="name") or [None]
 	nieuw = []
 	for _nr in range(max(1, b["mensen"] // 6)):
 		vrouw = rng.random() < 0.28

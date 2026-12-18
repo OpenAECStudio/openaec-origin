@@ -10,6 +10,7 @@
     {"id": "rust", "titel": "Rustig menu", "omschrijving": "Wat een bouwbedrijf niet gebruikt (productie, activa, kwaliteit, support) staat niet in de navigatie.", "module": "rust"},
     {"id": "bedrijfsinstellingen", "titel": "Bedrijfsinstellingen", "omschrijving": "Per bedrijf: facturen, inkoop, projecten, tarieven, werktijden en documenten.", "altijd": true, "open": "/desk/bedrijfsinstellingen"},
     {"id": "groep", "titel": "Groep met meerdere bedrijven", "omschrijving": "Dochters onder een holding, elk met een eigen administratie. Elk bedrijf zet voor zichzelf uit wat het niet gebruikt: kies hierboven het bedrijf.", "altijd": true},
+    {"id": "juridisch", "titel": "Juridische zaken", "menu": ["Juridische Zaak"], "omschrijving": "Geschillen en procedures: forum, zaaknummer, advocaat, vordering, kans en voorziening, de kosten uit de inkoopfacturen, en de zittingen in de agenda met een herinnering vooraf.", "altijd": true, "open": "/desk/juridische-zaak"},
     {"id": "concern", "titel": "Concern", "menu": ["concern"], "omschrijving": "Onderlinge facturen tussen de bedrijven van de groep: de tegenfactuur staat vanzelf klaar bij het andere bedrijf. De cijfers van de groep als geheel, met wat onderling is eruit, en per paar bedrijven wat niet op elkaar aansluit.", "altijd": true, "open": "/desk/concern"}
    ]
   },
@@ -148,6 +149,7 @@
    "omschrijving": "Van eerste contact tot nazorg.",
    "onderdelen": [
     {"id": "verkoop", "titel": "Verkoop", "menu": ["Customer", "Quotation", "Sales Order", "Sales Invoice"], "omschrijving": "Klanten, offertes, opdrachten en verkoopfacturen.", "altijd": true},
+    {"id": "trechter", "titel": "Leads en verkoopkansen", "menu": ["Lead", "Opportunity"], "omschrijving": "Aanvragen als lead met de bron, verkoopkansen met fase, kans en bedrag, en de offertes die eruit komen: gewonnen, verloren met reden of verlopen. Het dashboard van verkoop laat de trechter zien.", "altijd": true, "open": "/desk/opportunity"},
     {"id": "crm", "titel": "CRM", "omschrijving": "Leads en kansen (Frappe CRM).", "app": "crm", "open": "/crm"},
     {"id": "helpdesk", "titel": "Helpdesk", "omschrijving": "Meldingen van klanten (Frappe Helpdesk).", "app": "helpdesk", "open": "/helpdesk"},
     {"id": "kopers", "titel": "Kopersbegeleiding", "menu": ["kopers", "Bouwnummer", "Woningtype", "Kopersoptie"], "omschrijving": "Woningtypen met een moedermodel en een optielijst, bouwnummers met een koper, opties kiezen en eigen wensen aanwijzen in het model; de koper ziet het in het portaal en geeft daar akkoord.", "altijd": true, "open": "/desk/kopers"},
@@ -258,6 +260,7 @@
    "icoon": "chart-column",
    "omschrijving": "Cijfers over projecten, geld en mensen.",
    "onderdelen": [
+    {"id": "afdelingen", "titel": "Dashboard per afdeling", "menu": ["afdeling", "Department"], "omschrijving": "Elke afdeling met een soort en een hoofd. Het hoofd ziet de cijfers waarop hij stuurt, met vorig jaar ernaast: verkoop de omzet, leads, de pijplijn en de scoringskans; uitvoering de lopende werken en de uren; financiën de debiteuren en DSO; personeelszaken het verloop en aflopende contracten; de directie het geheel van de groep.", "altijd": true, "open": "/desk/afdeling"},
     {"id": "insights", "titel": "Eigen overzichten", "omschrijving": "Zelf grafieken en tabellen maken op de eigen gegevens (Frappe Insights).", "app": "insights", "open": "/insights"}
    ]
   }

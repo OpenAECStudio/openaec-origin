@@ -1,4 +1,34 @@
 {
+ "afdelingen": {
+  "Department": [
+   {
+    "description": "Bepaalt wat het dashboard van de afdeling laat zien.",
+    "fieldname": "xyz_soort",
+    "fieldtype": "Select",
+    "in_list_view": 1,
+    "in_standard_filter": 1,
+    "insert_after": "company",
+    "label": "Soort afdeling",
+    "options": "\nDirectie\nVerkoop\nMarketing en communicatie\nCalculatie\nWerkvoorbereiding\nUitvoering\nEngineering\nService\nInkoop\nMagazijn en logistiek\nProductie\nFinanciën en administratie\nPersoneelszaken\nKAM\nICT\nJuridische zaken\nFacilitair"
+   },
+   {
+    "fieldname": "xyz_hoofd",
+    "fieldtype": "Link",
+    "in_list_view": 1,
+    "insert_after": "xyz_soort",
+    "label": "Afdelingshoofd",
+    "options": "Employee"
+   },
+   {
+    "fetch_from": "xyz_hoofd.employee_name",
+    "fieldname": "xyz_hoofd_naam",
+    "fieldtype": "Data",
+    "insert_after": "xyz_hoofd",
+    "label": "Naam afdelingshoofd",
+    "read_only": 1
+   }
+  ]
+ },
  "boekhouding": {
   "Account": [
    {
@@ -530,6 +560,18 @@
     "fieldtype": "Data",
     "insert_after": "xyz_doelstelling",
     "label": "Paragrafen van de norm"
+   }
+  ]
+ },
+ "juridisch": {
+  "Purchase Invoice": [
+   {
+    "description": "Advocaat-, deurwaarders- of griffiekosten van deze zaak.",
+    "fieldname": "xyz_juridische_zaak",
+    "fieldtype": "Link",
+    "insert_after": "project",
+    "label": "Juridische zaak",
+    "options": "Juridische Zaak"
    }
   ]
  },
