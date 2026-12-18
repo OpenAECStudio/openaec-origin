@@ -13,12 +13,18 @@ deel maakt er werken van waar je doorheen kunt lopen:
 - **tekeningen** (`demo_tekeningen`): per project een set als SVG en DXF, en alle bladen samen als pdf, als bijlagen
   bij de plek van het werk (ERPNext staat op een project maar vier bijlagen toe). De aannemer krijgt situatie, plattegrond, gevels en doorsnede; het adviesbureau daarbij een
   funderingsplan; de installateur een installatietekening; het sondeerbedrijf een sondeerplan.
+- **de tekeningen in Storage** (`naar_storage`): dezelfde set in de projectmap, in het projectdossier onder de fase
+  van het werk en de discipline van het blad (situatie en plattegrond bij Architectuur, fundering en sondering bij
+  Constructie, installaties bij Installaties, de pdf-set bij Algemeen). Is de projectmap geen projectdossier, dan in
+  een map Tekeningen. Daarbij een IFC-model van het gebouw (`model`) in de map van het 3D-model. Alleen op een
+  omgeving met OpenAEC Storage en projectmappen.
 
 Alles is verzonnen: de adressen bestaan niet, de ligging is een punt ergens in de plaats, en de tekeningen zijn geen
 ontwerp. Het script is herhaalbaar: wat een project al heeft, wordt overgeslagen.
 
     bench --site <site> execute openaec_bouw.demo_werken.maak
     bench --site <site> execute openaec_bouw.demo_werken.maak --kwargs "{'tekeningen': 0}"
+    bench --site <site> execute openaec_bouw.demo_werken.naar_storage
 """
 
 import datetime
@@ -256,6 +262,111 @@ def _tekeningen(project, plek: str, bedrijf, straat: str, plaats: str, vandaag: 
 	return len(bladen)
 
 
+# Een ruimte van een kantoorblok (de namen van de plattegrond) met de functie die vastgoed kent.
+FUNCTIE = {"Entree": "Entree", "Overleg": "Vergaderruimte", "Spreekkamer": "Vergaderruimte", "Pantry": "Pantry", "Toiletten": "Toiletruimte", "Techniek": "Technische ruimte"}
+
+
+def model(project) -> tuple[str, bytes] | None:
+	"""Een eenvoudig IFC-model van het gebouw van een werk: dezelfde maten als de tekeningen (`demo_tekeningen.gebouw`),
+	met de bouwlagen, de schil, de ruimtes en hun inrichting zoals vastgoed die schrijft. Geeft `(naam, inhoud)`."""
+	from openaec_bouw import demo_vastgoed
+
+	plek = frappe.db.get_value("Location", project.xyz_locatie, vastgoed.plekvelden("latitude", "longitude", "straat_huisnummer", "postcode", "plaats", "locatiecode"), as_dict=True)
+	if not plek or not plek.latitude:
+		return None
+	titel = CODE.sub("", project.project_name).strip()
+	g = demo_tekeningen.gebouw(titel, "school" if "school" in titel.lower() else "")
+	b = float(g["b"])
+	if g["soort"] == "rij":
+		rij, functie = [demo_vastgoed.R(f"Woning {i + 1}", "Woning", 5.4) for i in range(g["woningen"])], "Wonen"
+	elif g["soort"] == "hal":
+		rij, functie = [demo_vastgoed.R("Hal", "Werkplaats", b - 6.0), demo_vastgoed.R("Kantoor", "Kantoor", 6.0)], "Industrie"
+	else:
+		namen = demo_tekeningen.RUIMTEN_BLOK
+		rij = [demo_vastgoed.R(f"{namen[i % len(namen)]} {i + 1}", FUNCTIE.get(namen[i % len(namen)], "Kantoor"), 6.0) for i in range(round(b / 6.0))]
+		b, functie = 6.0 * len(rij), "Kantoor"
+	code = plek.locatiecode or project.name
+	gebouw = {
+		"sleutel": "gebouw", "naam": titel, "b": b, "d": float(g["d"]), "functie": functie,
+		"bouwjaar": getdate(project.expected_end_date or today()).year,
+		"lagen": [{"naam": f"{i:02d} {'Begane grond' if i == 0 else f'Verdieping {i}'}", "hoogte": float(g["laaghoogte"]), "voor": rij} for i in range(g["lagen"])],
+	}
+	locatie = {"sleutel": code, "naam": project.xyz_locatie, "breedte": float(plek.latitude), "lengte": float(plek.longitude), "adres": (plek.straat_huisnummer or "", plek.postcode or "", plek.plaats or "")}
+	return f"{code}-model.ifc", demo_vastgoed.schrijf_model(locatie, gebouw).encode()
+
+
+# De letter van het bladnummer (B-02, C-01) bepaalt de discipline in het projectdossier van Storage.
+DISCIPLINE = {"B": "AR", "C": "CO", "S": "CO", "I": "IN"}
+
+
+def _fase(project) -> str:
+	"""De fase van het projectdossier waar de tekeningen van dit werk staan: oplevering, uitvoering of nog ontwerp."""
+	if project.status == "Completed":
+		return "OPL"
+	start = getdate(project.expected_start_date) if project.expected_start_date else None
+	return "UO" if start and start <= getdate(today()) else "DO"
+
+
+def naar_storage(project: str | None = None) -> dict:
+	"""De tekeningen van de werken ook in de projectmap van Storage. Wat er op die plek al staat, blijft staan; zo is
+	dit herhaalbaar. Geeft het aantal bestanden en projecten terug, of waarom het niet kan."""
+	frappe.only_for("System Manager")
+	try:
+		from openaec_storage import api, dossier
+	except ImportError:
+		return {"overgeslagen": "OpenAEC Storage staat niet op deze omgeving"}
+	if not frappe.db.table_exists("Ruimtetoewijzing"):
+		return {"overgeslagen": "deze omgeving heeft geen projectmappen"}
+	instellingen = dossier.instellingen()
+	fasen_map = dossier.mapnaam(instellingen["mappen"]["fases"])
+	fasen = {f["code"]: dossier.mapnaam(f["naam"]) for f in instellingen["fasen"]}
+	disciplines = {d["code"]: dossier.mapnaam(d["naam"]) for d in instellingen["disciplines"]}
+	tel = {"bestanden": 0, "projecten": 0, "zonder_map": 0}
+	# Alle projecten van de groep met een plek: de tekeningen staan ook bij de projecten van `demo.maak`.
+	bedrijven = [b["naam"] for b in demo.BEDRIJVEN if frappe.db.exists("Company", b["naam"])]
+	filters = {"name": project} if project else {"company": ("in", bedrijven or [""]), "xyz_locatie": ("is", "set")}
+	modelmap = dossier.mapnaam(instellingen["mappen"]["model"])
+	for p in frappe.get_all("Project", filters=filters, fields=["name", "project_name", "status", "expected_start_date", "expected_end_date", "xyz_locatie"], order_by="name"):
+		bestanden = frappe.get_all(
+			"File", filters={"attached_to_doctype": "Location", "attached_to_name": p.xyz_locatie, "file_name": ("like", "%.%")},
+			fields=["name", "file_name"], order_by="file_name",
+		)
+		bestanden = [b for b in bestanden if b.file_name.rsplit(".", 1)[-1].lower() in ("svg", "dxf", "pdf")]
+		if not bestanden:
+			continue
+		ruimte = frappe.db.get_value("Ruimtetoewijzing", {"soort": "Project", "project": p.name}, "ruimte")
+		if not ruimte:
+			tel["zonder_map"] += 1
+			continue
+		# Een projectdossier heeft de map Fases; anders gaat alles in een eigen map Tekeningen.
+		is_dossier = bool(dossier.map_op_pad(ruimte, [fasen_map], maak=False))
+		nieuw = 0
+		for b in bestanden:
+			blad = re.search(r"-([A-Z])-\d{2}-", b.file_name)
+			if is_dossier:
+				code = "AL" if b.file_name.endswith(".pdf") else DISCIPLINE.get(blad.group(1) if blad else "", "AL")
+				pad = [fasen_map, fasen.get(_fase(p)) or next(iter(fasen.values())), disciplines.get(code) or next(iter(disciplines.values()))]
+			else:
+				pad = ["Tekeningen"]
+			plek = dossier.map_op_pad(ruimte, pad)
+			if api._actief_bestand(ruimte, plek, b.file_name):
+				continue
+			inhoud = frappe.get_doc("File", b.name).get_content()
+			dossier.bewaar_bytes(ruimte, plek, b.file_name, inhoud if isinstance(inhoud, bytes) else inhoud.encode(), controleer_rechten=False, herkomst=MERK)
+			nieuw += 1
+		# Het model in de map van het 3D-model (of bij de tekeningen als de projectmap geen dossier is).
+		plek = dossier.map_op_pad(ruimte, [modelmap] if is_dossier else ["Tekeningen"])
+		uit = model(p)
+		if uit and not api._actief_bestand(ruimte, plek, uit[0]):
+			dossier.bewaar_bytes(ruimte, plek, uit[0], uit[1], controleer_rechten=False, herkomst=MERK)
+			nieuw += 1
+		tel["bestanden"] += nieuw
+		tel["projecten"] += bool(nieuw)
+		# Na elk project vastleggen: de bytes staan al in de opslag, die gaan niet mee terug bij een fout later.
+		frappe.db.commit()
+	return tel
+
+
 def maak(zaad: int = 2026, tekeningen: int | str = 1, alleen: str | None = None) -> dict:
 	"""Breidt het demonstratiebedrijf uit. `tekeningen=0` slaat de tekeningen over; `alleen` beperkt tot één bedrijf
 	(de sleutel, zoals `bouw`). Opnieuw draaien vult aan wat ontbreekt."""
@@ -290,4 +401,6 @@ def maak(zaad: int = 2026, tekeningen: int | str = 1, alleen: str | None = None)
 				# De pdf alleen bij lopend werk: dat is waar iemand de set opent.
 				tel["bladen"] += _tekeningen(project, plek, bedrijf, straat, plaats, vandaag, pdf=project.status == "Open")
 		frappe.db.commit()
+	if int(tekeningen):
+		tel["storage"] = naar_storage()
 	return tel

@@ -20,6 +20,7 @@
 	<section>
 		<h2>{{ _("Plattegrond") }}</h2>
 		{{ plattegrond(ruimtes, inrichting) }}
+		<div id="woning-3d" class="woning-3d-houder" aria-label="{{ _('De woning in 3D') }}"></div>
 	</section>
 
 	<section>
@@ -55,4 +56,12 @@
 	{% endif %}
 {% endif %}
 </div>
+{% if not geen_toegang and ruimtes %}
+<script type="module">
+	import { toon } from "/assets/openaec_bouw/js/woning_3d.js";
+	const namen = {{ {"Begane grond": _("Begane grond"), "Verdieping": _("Verdieping"), "Zolder": _("Zolder")} | tojson }};
+	toon(document.getElementById("woning-3d"), {{ ruimtes | tojson }}, {{ inrichting | tojson }}, { alles: {{ _("Alles") | tojson }}, vertaal: (v) => namen[v] || v })
+		.catch(() => { document.getElementById("woning-3d").hidden = true; });
+</script>
+{% endif %}
 {% endblock %}
