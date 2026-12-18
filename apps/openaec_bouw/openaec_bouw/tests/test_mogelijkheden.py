@@ -157,6 +157,24 @@ class TestMogelijkhedenPerBedrijf(IntegrationTestCase):
 			self.assertEqual(_vind(mogelijkheden.overzicht(self.bedrijf), "projecten/projecten")["stand"], "aan")
 			self.assertEqual(mogelijkheden.uit_bij(self.bedrijf), set())
 
+	def test_soort_bedrijf_zet_in_een_keer(self):
+		mogelijkheden.kies_bedrijfstype(self.bedrijf, "Handel")
+		self.assertEqual(mogelijkheden.uit_bij(self.bedrijf), set(mogelijkheden.uit_voor_type("Handel")))
+		self.assertIn("projecten/uitvoering", mogelijkheden.uit_bij(self.bedrijf))
+		self.assertEqual(frappe.db.get_value("Bedrijfsinstellingen", self.bedrijf, ["bedrijfstype", "voorraadbeheer"]), ("Handel", 1))
+		self.assertEqual(mogelijkheden.overzicht(self.bedrijf)["bedrijfstype"], "Handel")
+		# Een ander soort overschrijft wat eerder per onderdeel gekozen was.
+		mogelijkheden.zet_bij_bedrijf(self.bedrijf, "projecten/uitvoering", 1)
+		mogelijkheden.kies_bedrijfstype(self.bedrijf, "Aannemer")
+		self.assertEqual(mogelijkheden.uit_bij(self.bedrijf), {"projecten/ontwerp"})
+		with self.assertRaises(frappe.ValidationError):
+			mogelijkheden.kies_bedrijfstype(self.bedrijf, "Bakker")
+
+	def test_elk_soort_noemt_alleen_bestaande_onderdelen(self):
+		paden = {"/".join(pad) for tak in mogelijkheden.boom() for pad, _ in mogelijkheden.loop(tak["onderdelen"], (tak["id"],))}
+		for soort, regels in mogelijkheden.BEDRIJFSTYPEN.items():
+			self.assertLessEqual(set(regels["uit"]), paden, soort)
+
 	def test_ook_wat_altijd_aan_staat(self):
 		mogelijkheden.zet_bij_bedrijf(self.bedrijf, "projecten/onderhanden-werk", 0)
 		bij = _vind(mogelijkheden.overzicht(self.bedrijf), "projecten/onderhanden-werk")

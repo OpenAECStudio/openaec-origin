@@ -4,6 +4,55 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.27 (17 december 2026): de repository van het woningtype op de Git-server
+
+- **Repository op de Git-server** op het woningtype (`woning.zorg_voor_repo`): maakt wat ontbreekt (de organisatie,
+  de repository) en zet het moedermodel en de lagen van de opties op hun pad; wat anders is, wordt een nieuwe versie,
+  wat gelijk is blijft staan. Daarna verwijst het model van elk bouwnummer (`bouwnummers/<nr>.ifcx`) naar bestanden die
+  er echt zijn. Voorheen moest de repository al bestaan.
+- Een optie kreeg **Laag als bestand**: het IFC-bestand met wat de optie aan het moedermodel toevoegt.
+- De demo van de rijwoningen zet aan het eind de repository, de lagen en de vier bouwnummers op de Git-server van de
+  omgeving (`demo_rijwoningen.naar_git`, ook los te draaien); zonder Git-server slaat zij dat over.
+
+## 0.14.26 (17 december 2026): soort bedrijf
+
+- **Soort bedrijf** in het scherm Mogelijkheden (naast het gekozen bedrijf, of meteen als de omgeving één bedrijf
+  heeft): aannemer, installateur, ingenieurs- of adviesbureau, architect, geotechniek, handel, materieelverhuur of
+  holding. Het zet in één keer uit wat zo'n bedrijf niet gebruikt en de rest aan, en zet de vinkjes die erbij horen
+  (een aannemer en een handel houden een magazijn bij). Daarna kiest het bedrijf per onderdeel zelf verder; er gaan
+  geen gegevens weg (`mogelijkheden.kies_bedrijfstype`, `BEDRIJFSTYPEN`).
+- Het soort staat in de Bedrijfsinstellingen (*Soort bedrijf*). De demo deelt de zeven bedrijven van de groep zo in.
+
+## 0.14.25 (17 december 2026): documenten in het klantenportaal
+
+- **Documenten** op de projectpagina van het portaal: de bestanden in de map *Voor de klant* van de projectmap in
+  Storage, en het consumentendossier van de Wkb zodra het er is (`portaal.documenten`). Het bedrijf zet daar zelf neer
+  wat de klant mag zien; de rest van de projectmap blijft intern.
+- **Downloaden** (`portaal.document`) alleen ingelogd, als klant met toegang of als medewerker, niet met een kijklink.
+  Een bestand uit Storage gaat via een kortlevende link van de opslag; het downloaden staat in het portaallogboek.
+- In het portaal ziet een medewerker waar de klant zijn documenten vandaan krijgt, of dat het project nog geen
+  projectmap heeft.
+
+## 0.14.24 (17 december 2026): het functiehuis
+
+Logica in `functiehuis.py`; het overzicht is het rapport *Functiehuis*.
+
+- **Functie** is de `Designation` van ERPNext, met in de laag de cao, de functiegroep, de salarisschaal en het
+  functieprofiel: taken, verantwoordelijkheden en kwalificaties.
+- **Salarisschaal** is de `Employee Grade` van Frappe HR, met in de laag de cao, de functiegroep en de **treden**
+  (doctype `Salaristrede`): het maandloon bij voltijd, en het uurloon uit de normuren van de cao (maandloon / (normuren
+  × 13 / 3)). Treden op volgorde, elk nummer één keer, oplopend in loon.
+- **Het arbeidscontract** neemt de schaal van de functie als er geen staat. Met het nieuwe vinkje *Loon volgt de
+  schaal* komen het maandloon (naar rato van de contractfactor) en het uurloon uit de trede.
+- **Loonafspraak**: op de cao-periode zet *Loonafspraak toepassen op de schalen* een verhoging (percentage, bedrag of
+  beide) in één keer in alle schalen van die cao, en rekent daarna de lopende contracten die de schaal volgen opnieuw.
+  Elke afspraak één keer (`toegepast_op` op de loonafspraak).
+- **Het rapport Functiehuis**: per functie de sector, cao, functiegroep en schaal met het laagste en hoogste loon en
+  het aantal medewerkers; of per medewerker de schaal, trede en het loon, en of er nog een periodiek in de schaal zit.
+- **Demo** (`demo_functiehuis.maak`): functieprofielen voor de functies van de groep, schalen voor Bouw & Infra
+  (bouwplaats en UTA), het Technisch Installatiebedrijf, de Houthandel en de Architectenbureaus, en de lopende
+  contracten op schaal en trede. De bedragen zijn voorbeeldbedragen, geen loontabel uit een cao.
+
 ## 0.14.23 (17 december 2026): meerwerk factureren, de woning in 3D en tekeningen in Storage
 
 - **Meerwerk factureren**: op het bouwnummer zet de knop *Meerwerk factureren* het goedgekeurde meerwerk dat nog niet

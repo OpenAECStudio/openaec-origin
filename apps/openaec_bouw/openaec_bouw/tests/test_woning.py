@@ -221,3 +221,47 @@ class TestWoning(IntegrationTestCase):
 		self.assertEqual((contract.party_name, contract.document_name), (self.klant, self.project))
 		self.assertIn("Aanbouw", contract.contract_terms)
 		self.assertEqual(woning.maak_contract(self.bn), naam)
+
+	def test_repository_van_het_type_op_de_git_server(self):
+		"""Ontbreekt de repository, dan komen de organisatie, de repository, het moedermodel en de lagen erbij; een tweede
+		keer verandert er niets."""
+		import base64
+
+		moeder = frappe.get_doc({"doctype": "File", "file_name": "proef-rij.ifc", "content": b"ISO-10303-21; moeder", "is_private": 1}).insert().file_url
+		laag = frappe.get_doc({"doctype": "File", "file_name": "proef-aanbouw.ifc", "content": b"ISO-10303-21; aanbouw", "is_private": 1}).insert().file_url
+		frappe.db.set_value("Woningtype", self.type, "model", moeder)
+		frappe.db.set_value("Kopersoptie", self.aanbouw, "model_laag", laag)
+		server = {"orgs": set(), "repos": set(), "bestanden": {}}
+		basis = "http://git:3000/api/v1/"
+
+		def get(url, **kw):
+			pad = url[len(basis):]
+			if pad.startswith("orgs/"):
+				return _Antwoord(200 if pad[5:] in server["orgs"] else 404)
+			if pad.startswith("users/"):
+				return _Antwoord(404)
+			if "/contents/" in pad:
+				inhoud = server["bestanden"].get(pad)
+				return _Antwoord(200, {"content": base64.b64encode(inhoud).decode(), "sha": "s1"}) if inhoud is not None else _Antwoord(404)
+			return _Antwoord(200 if pad[6:] in server["repos"] else 404)
+
+		def post(url, **kw):
+			pad, lichaam = url[len(basis):], kw["json"]
+			if pad == "orgs":
+				server["orgs"].add(lichaam["username"])
+				return _Antwoord(201)
+			if pad.endswith("/repos"):
+				server["repos"].add(f"{pad.split('/')[1]}/{lichaam['name']}")
+				return _Antwoord(201)
+			server["bestanden"][pad] = base64.b64decode(lichaam["content"])
+			return _Antwoord(201, {"commit": {"sha": "c1"}})
+
+		k = {"intern": "http://git:3000", "sleutel": "geheim"}
+		with patch.object(woning, "_git", return_value=k), patch("requests.get", side_effect=get), patch("requests.post", side_effect=post), patch("requests.put", side_effect=post):
+			uit = woning.zorg_voor_repo(self.type)
+			self.assertEqual((uit["repo"], uit["aangemaakt"], uit["bestanden"]), ("bouw/proefrij", True, {"modellen/rij.ifc": "nieuw", "opties/aanbouw.ifc": "nieuw"}))
+			self.assertEqual(server["bestanden"]["repos/bouw/proefrij/contents/opties/aanbouw.ifc"], b"ISO-10303-21; aanbouw")
+			opnieuw = woning.zorg_voor_repo(self.type)
+			self.assertEqual((opnieuw["aangemaakt"], set(opnieuw["bestanden"].values())), (False, {"gelijk"}))
+		with patch.object(woning, "_git", return_value=None):
+			self.assertIn("overgeslagen", woning.zorg_voor_repo(self.type))

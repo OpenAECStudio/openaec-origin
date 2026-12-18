@@ -149,6 +149,112 @@
    }
   ]
  },
+ "functiehuis": {
+  "Designation": [
+   {
+    "fieldname": "xyz_sectie_functiehuis",
+    "fieldtype": "Section Break",
+    "insert_after": "description",
+    "label": "Functiehuis"
+   },
+   {
+    "fieldname": "xyz_cao",
+    "fieldtype": "Link",
+    "insert_after": "xyz_sectie_functiehuis",
+    "label": "Cao",
+    "options": "Cao"
+   },
+   {
+    "description": "Zoals de cao de functie indeelt, bijvoorbeeld C of 5.",
+    "fieldname": "xyz_functiegroep",
+    "fieldtype": "Data",
+    "insert_after": "xyz_cao",
+    "label": "Functiegroep"
+   },
+   {
+    "fieldname": "xyz_salarisschaal",
+    "fieldtype": "Link",
+    "insert_after": "xyz_functiegroep",
+    "label": "Salarisschaal",
+    "options": "Employee Grade"
+   },
+   {
+    "fieldname": "xyz_kolom_functiehuis",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_salarisschaal"
+   },
+   {
+    "description": "Opleiding, diploma's en certificaten die bij de functie horen.",
+    "fieldname": "xyz_kwalificaties",
+    "fieldtype": "Small Text",
+    "insert_after": "xyz_kolom_functiehuis",
+    "label": "Kwalificaties"
+   },
+   {
+    "fieldname": "xyz_sectie_profiel",
+    "fieldtype": "Section Break",
+    "insert_after": "xyz_kwalificaties",
+    "label": "Functieprofiel"
+   },
+   {
+    "fieldname": "xyz_taken",
+    "fieldtype": "Text",
+    "insert_after": "xyz_sectie_profiel",
+    "label": "Taken"
+   },
+   {
+    "fieldname": "xyz_kolom_profiel",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_taken"
+   },
+   {
+    "fieldname": "xyz_verantwoordelijkheden",
+    "fieldtype": "Text",
+    "insert_after": "xyz_kolom_profiel",
+    "label": "Verantwoordelijkheden"
+   }
+  ],
+  "Employee Grade": [
+   {
+    "fieldname": "xyz_sectie_schaal",
+    "fieldtype": "Section Break",
+    "insert_after": "currency",
+    "label": "Salarisschaal"
+   },
+   {
+    "fieldname": "xyz_cao",
+    "fieldtype": "Link",
+    "insert_after": "xyz_sectie_schaal",
+    "label": "Cao",
+    "options": "Cao"
+   },
+   {
+    "fieldname": "xyz_kolom_schaal",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_cao"
+   },
+   {
+    "fieldname": "xyz_functiegroep",
+    "fieldtype": "Data",
+    "insert_after": "xyz_kolom_schaal",
+    "label": "Functiegroep"
+   },
+   {
+    "description": "Het maandloon bij voltijd per trede. Het uurloon volgt uit de normuren van de cao.",
+    "fieldname": "xyz_sectie_treden",
+    "fieldtype": "Section Break",
+    "insert_after": "xyz_functiegroep",
+    "label": "Treden"
+   },
+   {
+    "fieldname": "xyz_treden",
+    "fieldtype": "Table",
+    "insert_after": "xyz_sectie_treden",
+    "label": "Treden",
+    "options": "Salaristrede"
+   }
+  ]
+ },
  "handel": {
   "Sales Order": [
    {

@@ -3,7 +3,7 @@
  "creation": "2026-11-27 12:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-11-27 12:00:00.000000",
+ "modified": "2026-12-17 22:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -40,6 +40,7 @@
   "schaal",
   "trede",
   "kolom_functie",
+  "loon_volgt_schaal",
   "loon_per_maand",
   "uurloon",
   "proeftijd_tot",
@@ -219,7 +220,8 @@
   {
    "fieldname": "schaal",
    "fieldtype": "Data",
-   "label": "Schaal"
+   "label": "Schaal",
+   "description": "De salarisschaal uit het functiehuis (Employee Grade); leeg: die van de functie."
   },
   {
    "fieldname": "trede",
@@ -231,14 +233,22 @@
    "fieldtype": "Column Break"
   },
   {
+   "fieldname": "loon_volgt_schaal",
+   "fieldtype": "Check",
+   "label": "Loon volgt de schaal",
+   "description": "Maandloon en uurloon komen uit de trede van de salarisschaal, het maandloon naar rato van de contractfactor. Een loonafspraak uit de cao werkt dan vanzelf door."
+  },
+  {
    "fieldname": "loon_per_maand",
    "fieldtype": "Currency",
-   "label": "Loon per maand"
+   "label": "Loon per maand",
+   "read_only_depends_on": "eval:doc.loon_volgt_schaal"
   },
   {
    "fieldname": "uurloon",
    "fieldtype": "Currency",
-   "label": "Uurloon"
+   "label": "Uurloon",
+   "read_only_depends_on": "eval:doc.loon_volgt_schaal"
   },
   {
    "fieldname": "proeftijd_tot",

@@ -5,8 +5,7 @@ de aannemer gebruikt bijna alles, het adviesbureau ontwerpt en vraagt vergunning
 bouwplaats, de houthandel en de verhuurder hebben niets met de Wkb. In het scherm Mogelijkheden kies je bovenaan het
 bedrijf; het menu Bouwbedrijf volgt het bedrijf van de gebruiker.
 
-`UIT` zegt per bedrijf wat het uitzet; al het andere blijft aan. Het magazijn werkt andersom (een vinkje per bedrijf)
-en is van `demo_magazijn`.
+`SOORT` zegt per bedrijf wat voor bedrijf het is; het soort bepaalt wat uit gaat (`mogelijkheden.BEDRIJFSTYPEN`).
 
     bench --site <site> execute openaec_bouw.demo_mogelijkheden.maak
 
@@ -17,24 +16,17 @@ import frappe
 
 from openaec_bouw import bedrijfsinstellingen, demo, mogelijkheden
 
-_BOUWPLAATS = ["projecten/uitvoering", "projecten/aannemerij", "projecten/vergunningen", "projecten/kwaliteitsborging"]
-
-UIT = {
-	# Bestuurt en rekent door: geen projecten, geen bouwplaats, geen klantenportaal. Wel de panden van de groep.
-	"holding": ["projecten/projecten", "projecten/ontwerp", *_BOUWPLAATS, "projecten/veiligheid", "projecten/onderhanden-werk", "website/portaal"],
-	# Bouwt: bijna alles, behalve het ontwerpwerk van een bureau.
-	"bouw": ["projecten/ontwerp"],
-	# Installeert in de werken van anderen: uitvoering en onderhanden werk, zonder eigen vergunningen of borging.
-	"installatie": ["projecten/ontwerp", "projecten/aannemerij", "projecten/vergunningen", "projecten/kwaliteitsborging", "vastgoed/vastgoed"],
-	# Ontwerpt en vraagt vergunningen aan; staat niet op de bouwplaats.
-	"advies": ["projecten/uitvoering", "projecten/aannemerij", "projecten/kwaliteitsborging", "projecten/veiligheid", "vastgoed/vastgoed"],
-	# Veldwerk per opdracht.
-	"sonderingen": ["projecten/ontwerp", "projecten/aannemerij", "projecten/vergunningen", "projecten/kwaliteitsborging", "vastgoed/vastgoed", "website/portaal"],
-	# Handel: verkoop, inkoop en het magazijn; geen bouwprojecten.
-	"hout": ["projecten/ontwerp", *_BOUWPLAATS, "projecten/onderhanden-werk", "vastgoed/vastgoed"],
-	# Verhuur: geen bouwplaats, geen portaal.
-	"materieel": ["projecten/ontwerp", *_BOUWPLAATS, "projecten/onderhanden-werk", "vastgoed/vastgoed", "website/portaal"],
+# Het soort bedrijf van elk bedrijf van de groep; `mogelijkheden.BEDRIJFSTYPEN` zegt wat daarbij uit gaat.
+SOORT = {
+	"holding": "Holding",
+	"bouw": "Aannemer",
+	"installatie": "Installateur",
+	"advies": "Ingenieurs- of adviesbureau",
+	"sonderingen": "Geotechniek en sonderingen",
+	"hout": "Handel",
+	"materieel": "Materieelverhuur",
 }
+UIT = {sleutel: mogelijkheden.BEDRIJFSTYPEN[soort]["uit"] for sleutel, soort in SOORT.items()}
 
 
 def maak(opnieuw: int | str = 0) -> dict:
@@ -50,8 +42,6 @@ def maak(opnieuw: int | str = 0) -> dict:
 		if mogelijkheden.uit_bij(naam) and not frappe.utils.cint(opnieuw):
 			uit[sleutel] = "bestond al"
 			continue
-		paden = sorted(UIT[sleutel])
-		frappe.db.set_value("Bedrijfsinstellingen", naam, mogelijkheden.VELD_UIT, "\n".join(paden))
-		uit[sleutel] = len(paden)
+		uit[sleutel] = len(mogelijkheden.kies_bedrijfstype(naam, SOORT[sleutel])["uit"])
 	frappe.db.commit()
 	return uit
