@@ -8,6 +8,7 @@ dat gebeurt pas als de omgeving naar de nieuwe tag wijst.
 
 | Versie | Wat |
 |---|---|
+| 0.14.30 | **Btw verlegd volgens de Nederlandse regels**: het vinkje op klant, leverancier en factuur werkt, de vermelding met het btw-nummer van de afnemer, verlegde inkoop tegen 9%, goederen en diensten in de opgaaf ICP |
 | 0.14.29 | **KAM, de rest van het managementsysteem**: CO2-footprint, V&G-plan, TRA en LMRA, auditplanning, directiebeoordeling, leveranciersbeoordeling, klanttevredenheid en klachten, de registers van eisen, milieuaspecten en gevaarlijke stoffen, het noodplan |
 | 0.14.28 | **KAM: kwaliteit, arbo en milieu**: toolboxen, de RI&E met plan van aanpak, afvalafvoer, doelstellingen die zichzelf meten, afwijkingen en verbeteracties, en een KAM-overzicht per bedrijf |
 | 0.14.27 | **Repository van het woningtype op de Git-server**: organisatie, repository, moedermodel en lagen van de opties worden aangemaakt waar ze ontbreken |

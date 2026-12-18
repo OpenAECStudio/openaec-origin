@@ -4,6 +4,22 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.30 (18 december 2026): btw verlegd volgens de Nederlandse regels
+
+Btw verlegd zat er deels in (het sjabloon, de rubrieken 1e en 2a, de e-factuur); nu ook de rest (`btw_verlegd`).
+
+- **Het vinkje BTW verlegd werkt.** Op de klant en de leverancier zet het een nieuwe factuur op het verlegde
+  btw-sjabloon (`VVERL`, `IVERL`); het vinkje op de factuur doet hetzelfde, en een factuur met dat sjabloon krijgt het
+  vinkje. Het vinkje bestond alleen op omgevingen die van Z kwamen en deed daar niets; nu staat het overal.
+- **Wat er op de verkoopfactuur moet staan.** Bij btw verlegd de vermelding "Btw verlegd", bij een levering binnen de
+  EU "Intracommunautaire levering", beide met het btw-nummer van de afnemer, vooraan in de voorwaarden (een btw-regel
+  van nul wordt standaard niet afgedrukt). Zonder btw-nummer van de afnemer boekt zo'n factuur niet.
+- **Verlegde inkoop tegen 9%.** De inkoopfactuur heeft het tarief van de verlegde btw (`xyz_verlegd_tarief`, 21 of 9);
+  de aangifte rekent rubriek 2a en de aftrek in 5b daarmee, in plaats van altijd 21%.
+- **Opgaaf ICP**: per afnemer de leveringen van goederen en de diensten apart, zoals de opgaaf ze vraagt.
+- Nog niet: de verlegde btw boeken op de rekeningen 1540 en 1580 (de aangifte rekent hem uit, de boekhouding houdt
+  hem niet bij); een eigen afdrukformaat voor de factuur.
+
 ## 0.14.29 (18 december 2026): KAM, de rest van het managementsysteem
 
 Wat een certificaat (ISO 9001, ISO 14001, VCA, de CO2-Prestatieladder) naast de RI&E, de toolboxen en de doelen nog

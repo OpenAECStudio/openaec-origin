@@ -38,6 +38,9 @@ class TestBtwAangifte(IntegrationTestCase):
 		if not frappe.db.exists(doctype, naam):
 			veld = "customer_name" if doctype == "Customer" else "supplier_name"
 			frappe.get_doc({"doctype": doctype, veld: naam}).insert()
+		# Btw verlegd en leveringen binnen de EU vragen het btw-nummer van de afnemer op de factuur.
+		if doctype == "Customer" and not frappe.db.get_value(doctype, naam, "tax_id"):
+			frappe.db.set_value(doctype, naam, "tax_id", "DE123456789")
 		return naam
 
 	def _factuur(self, doctype: str, bedrag: float, sjabloon: str):
