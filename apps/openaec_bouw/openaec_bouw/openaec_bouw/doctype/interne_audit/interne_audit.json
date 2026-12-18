@@ -1,0 +1,169 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Interne Audit",
+ "sort_field": "datum",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:AUD-{#####}",
+ "title_field": "titel",
+ "show_title_field_in_link": 1,
+ "search_fields": "onderwerp,bedrijf",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "field_order": [
+  "titel",
+  "onderwerp",
+  "bedrijf",
+  "datum",
+  "status",
+  "kolom_wat",
+  "bedrijfscertificaat",
+  "procedure",
+  "auditor",
+  "afwijkingen",
+  "op_certificaat",
+  "sectie_bevindingen",
+  "bevindingen"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "read_only": 1
+  },
+  {
+   "fieldname": "onderwerp",
+   "fieldtype": "Data",
+   "label": "Onderwerp",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "in_standard_filter": 1,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "datum",
+   "fieldtype": "Date",
+   "label": "Datum",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Gepland\nUitgevoerd\nVervallen",
+   "default": "Gepland",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_wat",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bedrijfscertificaat",
+   "fieldtype": "Link",
+   "label": "Bedrijfscertificaat",
+   "options": "Bedrijfscertificaat",
+   "description": "Een uitgevoerde audit komt bij de audits van dit certificaat te staan."
+  },
+  {
+   "fieldname": "procedure",
+   "fieldtype": "Link",
+   "label": "Procedure",
+   "options": "Quality Procedure"
+  },
+  {
+   "fieldname": "auditor",
+   "fieldtype": "Data",
+   "label": "Auditor"
+  },
+  {
+   "fieldname": "afwijkingen",
+   "fieldtype": "Int",
+   "label": "Afwijkingen",
+   "read_only": 1
+  },
+  {
+   "fieldname": "op_certificaat",
+   "fieldtype": "Check",
+   "label": "Staat op het certificaat",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "sectie_bevindingen",
+   "fieldtype": "Section Break",
+   "label": "Bevindingen"
+  },
+  {
+   "fieldname": "bevindingen",
+   "fieldtype": "Text Editor",
+   "label": "Bevindingen"
+  }
+ ]
+}

@@ -50,8 +50,8 @@ VELD_UIT = "mogelijkheden_uit"
 # bedrijf die erbij horen. Daarna kiest het bedrijf per onderdeel zelf verder; er gaat nooit iets weg.
 _BOUWPLAATS = ["projecten/uitvoering", "projecten/aannemerij", "projecten/vergunningen", "projecten/kwaliteitsborging"]
 # KAM hoort bij elk bedrijf met personeel (de RI&E is verplicht, ISO 9001 kan overal); een kantoor heeft alleen geen
-# bouwplaats: daar gaan de inspecties, de toolboxen en het afval uit.
-_KANTOOR = ["projecten/veiligheid/inspecties", "projecten/veiligheid/toolbox", "projecten/veiligheid/afval"]
+# bouwplaats: daar gaan de inspecties, de toolboxen, het afval, het V&G-plan en de TRA uit.
+_KANTOOR = ["projecten/veiligheid/inspecties", "projecten/veiligheid/toolbox", "projecten/veiligheid/afval", "projecten/veiligheid/vg-plan", "projecten/veiligheid/tra"]
 BEDRIJFSTYPEN = {
 	# Bouwt: bijna alles, behalve het ontwerpwerk van een bureau; houdt een magazijn bij.
 	"Aannemer": {"uit": ["projecten/ontwerp"], "aan": ["voorraadbeheer"]},

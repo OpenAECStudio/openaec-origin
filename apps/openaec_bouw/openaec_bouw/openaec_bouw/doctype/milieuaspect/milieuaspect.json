@@ -1,0 +1,159 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Milieuaspect",
+ "sort_field": "score",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:MIL-{#####}",
+ "title_field": "aspect",
+ "show_title_field_in_link": 1,
+ "search_fields": "activiteit,aspect",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "field_order": [
+  "activiteit",
+  "aspect",
+  "effect",
+  "bedrijf",
+  "kolom_score",
+  "ernst",
+  "frequentie",
+  "score",
+  "significant",
+  "beheersmaatregel",
+  "wettelijke_eis"
+ ],
+ "fields": [
+  {
+   "fieldname": "activiteit",
+   "fieldtype": "Data",
+   "label": "Activiteit",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Wat het bedrijf doet, bijvoorbeeld zagen of transport."
+  },
+  {
+   "fieldname": "aspect",
+   "fieldtype": "Data",
+   "label": "Milieuaspect",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Wat daarbij vrijkomt of verbruikt wordt."
+  },
+  {
+   "fieldname": "effect",
+   "fieldtype": "Small Text",
+   "label": "Effect op het milieu"
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "in_standard_filter": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "kolom_score",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ernst",
+   "fieldtype": "Select",
+   "label": "Ernst",
+   "options": "1\n2\n3\n4\n5",
+   "default": "1",
+   "description": "1 verwaarloosbaar … 5 blijvende schade."
+  },
+  {
+   "fieldname": "frequentie",
+   "fieldtype": "Select",
+   "label": "Hoe vaak",
+   "options": "1\n2\n3\n4\n5",
+   "default": "1",
+   "description": "1 zelden … 5 voortdurend."
+  },
+  {
+   "fieldname": "score",
+   "fieldtype": "Int",
+   "label": "Score",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "significant",
+   "fieldtype": "Check",
+   "label": "Significant",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "beheersmaatregel",
+   "fieldtype": "Small Text",
+   "label": "Beheersmaatregel"
+  },
+  {
+   "fieldname": "wettelijke_eis",
+   "fieldtype": "Link",
+   "label": "Wettelijke eis",
+   "options": "Wettelijke Eis"
+  }
+ ]
+}
