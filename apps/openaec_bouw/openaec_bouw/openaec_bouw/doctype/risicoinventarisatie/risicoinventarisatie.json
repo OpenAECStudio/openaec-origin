@@ -1,0 +1,208 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-18 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Risicoinventarisatie",
+ "sort_field": "datum",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:RIE-{#####}",
+ "title_field": "titel",
+ "show_title_field_in_link": 1,
+ "search_fields": "bedrijf,datum",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "field_order": [
+  "titel",
+  "bedrijf",
+  "datum",
+  "status",
+  "herzien_op",
+  "kolom_toets",
+  "opgesteld_door",
+  "medewerkers",
+  "erkend_instrument",
+  "toetsing_nodig",
+  "getoetst_door",
+  "sectie_risicos",
+  "risicos",
+  "sectie_plan",
+  "plan_van_aanpak",
+  "open_maatregelen",
+  "toelichting"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "options": "Company",
+   "label": "Bedrijf",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "datum",
+   "fieldtype": "Date",
+   "label": "Datum",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "options": "Concept\nVastgesteld\nVervallen",
+   "default": "Concept",
+   "label": "Status",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "herzien_op",
+   "fieldtype": "Date",
+   "label": "Herzien uiterlijk",
+   "description": "De Arbowet noemt geen termijn: de RI&E moet actueel zijn. Herzie bij een nieuwe werkwijze, een nieuw soort werk of na een ernstig ongeval; standaard na een jaar."
+  },
+  {
+   "fieldname": "kolom_toets",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "opgesteld_door",
+   "fieldtype": "Link",
+   "options": "User",
+   "label": "Opgesteld door"
+  },
+  {
+   "fieldname": "medewerkers",
+   "fieldtype": "Int",
+   "label": "Medewerkers",
+   "read_only": 1
+  },
+  {
+   "fieldname": "erkend_instrument",
+   "fieldtype": "Data",
+   "label": "Erkend branche-instrument",
+   "description": "Met een erkend instrument hoeft een bedrijf met ten hoogste 25 medewerkers de RI&E niet te laten toetsen."
+  },
+  {
+   "fieldname": "toetsing_nodig",
+   "fieldtype": "Check",
+   "label": "Toetsing nodig",
+   "read_only": 1
+  },
+  {
+   "fieldname": "getoetst_door",
+   "fieldtype": "Data",
+   "label": "Getoetst door (kerndeskundige)",
+   "depends_on": "toetsing_nodig"
+  },
+  {
+   "fieldname": "sectie_risicos",
+   "fieldtype": "Section Break",
+   "label": "Risico's"
+  },
+  {
+   "fieldname": "risicos",
+   "fieldtype": "Table",
+   "options": "Risicoinventarisatie Risico",
+   "label": "Risico's"
+  },
+  {
+   "fieldname": "sectie_plan",
+   "fieldtype": "Section Break",
+   "label": "Plan van aanpak"
+  },
+  {
+   "fieldname": "plan_van_aanpak",
+   "fieldtype": "Link",
+   "options": "Quality Action",
+   "label": "Plan van aanpak",
+   "read_only": 1,
+   "description": "De maatregelen bij de risico's boven Aanvaardbaar, als verbeteractie."
+  },
+  {
+   "fieldname": "open_maatregelen",
+   "fieldtype": "Int",
+   "label": "Open maatregelen",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "toelichting",
+   "fieldtype": "Small Text",
+   "label": "Toelichting"
+  }
+ ]
+}

@@ -37,11 +37,18 @@
     {"id": "verslag-koppelen", "titel": "Verslag bij elk document", "omschrijving": "Elk verslag hangt aan een project of aan een ander document: een lead, een kans, een klant, een leverancier. Op het formulier staan de verslagen die erbij horen, en in de tijdlijn dat er een is gemaakt.", "altijd": true, "open": "/desk/vergaderverslag"},
     {"id": "kwaliteitsborging", "land": "NL", "titel": "Kwaliteitsborging (Wkb)", "menu": ["Borgingsplan"], "omschrijving": "Borgingsplan, borgingsmomenten met bewijs, afwijkingen, de dossiers voor het bevoegd gezag en de consument, een leeslink voor de borger en de stand in het IFCX-model.", "module": "kwaliteitsborging", "open": "/desk/borgingsplan"},
     {
-     "id": "veiligheid", "titel": "Kwaliteit en veiligheid", "omschrijving": "Werkplekinspecties, incidenten en de certificaten van mensen.", "module": "veiligheid", "open": "/desk/werkplekinspectie", "menu": ["Werkplekinspectie", "Incident", "Certificaat"],
+     "id": "veiligheid", "titel": "KAM: kwaliteit, arbo en milieu", "omschrijving": "Werkplekinspecties, incidenten, toolboxen, de RI&E, afval, de certificaten van mensen, en doelstellingen met verbeteracties; alles bij elkaar in het KAM-overzicht.", "module": "veiligheid", "open": "/desk/kam", "menu": ["Werkplekinspectie", "Incident", "Certificaat", "Bedrijfscertificaat", "Toolbox", "Risicoinventarisatie", "Afvalafvoer"],
      "onderdelen": [
       {"id": "inspecties", "titel": "Werkplekinspecties", "omschrijving": "Een ronde langs vaste punten; wat niet in orde is, wordt een taak in het project.", "open": "/desk/werkplekinspectie"},
       {"id": "incidenten", "titel": "Incidenten", "omschrijving": "Ongevallen, bijna-ongevallen en gevaarlijke situaties melden, onderzoeken en afhandelen.", "open": "/desk/incident"},
-      {"id": "certificaten", "titel": "Certificaten", "omschrijving": "Wat iemand mag (VCA, BHV, heftruck), met een melding voordat het verloopt.", "open": "/desk/certificaat"}
+      {"id": "certificaten", "titel": "Certificaten", "omschrijving": "Wat iemand mag (VCA, BHV, heftruck), met een melding voordat het verloopt.", "open": "/desk/certificaat"},
+      {"id": "bedrijfscertificaten", "titel": "Bedrijfscertificaten en procedures", "omschrijving": "Wat het bedrijf als geheel heeft (ISO 9001, VCA**, CO2-Prestatieladder, een BRL, FSC) met de audits en een melding voor het verloopt; het handboek als procedures (Quality Procedure) per bedrijf.", "open": "/desk/bedrijfscertificaat"},
+      {"id": "toolbox", "titel": "Toolboxen", "omschrijving": "Toolboxmeetings met de deelnemers uit de weekstaten van het project, een norm per jaar en wie achterloopt.", "open": "/desk/toolbox"},
+      {"id": "rie", "land": "NL", "titel": "RI&E en plan van aanpak", "omschrijving": "Risico's met Fine en Kinney, de toets door een kerndeskundige als die nodig is, en het plan van aanpak als verbeteractie.", "open": "/desk/risicoinventarisatie"},
+      {"id": "afval", "titel": "Afval", "omschrijving": "Afvoer per project en afvalstroom met euralcode, gewicht, verwerker en begeleidingsbrief; hoeveel er gescheiden is.", "open": "/desk/afvalafvoer"},
+      {"id": "kam-doelen", "titel": "Doelstellingen en beoordeling", "omschrijving": "KAM-doelen per bedrijf en jaar (Quality Goal) die zichzelf meten: LTIF, toolboxdeelname, certificaten, afval. De beoordeling zet ze op gehaald of niet.", "open": "/desk/quality-goal"},
+      {"id": "verbeteracties", "titel": "Afwijkingen en verbeteracties", "omschrijving": "Afwijkingen (Non Conformance) en corrigerende of preventieve acties (Quality Action) met bedrijf, project en bron.", "open": "/desk/quality-action"},
+      {"id": "kam-overzicht", "titel": "KAM-overzicht", "omschrijving": "Per bedrijf en periode: ongevallen en LTIF, inspecties, toolboxen, certificaten, open maatregelen uit elke bron, afval, de RI&E en de doelen.", "open": "/desk/kam"}
      ]
     },
     {"id": "onderhanden-werk", "titel": "Onderhanden werk", "omschrijving": "De stand van het onderhanden werk per periode als document.", "altijd": true, "open": "/desk/onderhanden-werk"},
