@@ -80,7 +80,7 @@ def _rang(m) -> tuple:
 def _afdeling(b: dict, naam: str, soort: str) -> str:
 	bestaand = frappe.db.get_value("Department", {"company": b["naam"], "department_name": naam}, "name")
 	if bestaand:
-		frappe.db.set_value("Department", bestaand, {"xyz_soort": soort, "disabled": 0}, update_modified=False)
+		frappe.db.set_value("Department", bestaand, {"department_name": naam, "xyz_soort": soort, "disabled": 0}, update_modified=False)
 		return bestaand
 	return frappe.get_doc({"doctype": "Department", "department_name": naam, "company": b["naam"], "parent_department": "All Departments", "xyz_soort": soort}).insert(ignore_permissions=True).name
 
@@ -104,7 +104,8 @@ def _nieuw_hoofd(rng: random.Random, b: dict, afdeling: str, functie: str) -> st
 			"status": "Active",
 		}
 	).insert(ignore_permissions=True)
-	if frappe.db.exists("DocType", "Arbeidscontract"):
+	# Een contract alleen waar het personeelsdeel aan staat (de velden op de medewerker bestaan).
+	if frappe.db.exists("DocType", "Arbeidscontract") and frappe.get_meta("Employee").has_field("xyz_huidig_contract"):
 		frappe.get_doc(
 			{"doctype": "Arbeidscontract", "medewerker": doc.name, "soort": "Onbepaalde tijd", "van": begin, "uren_per_week": 40, "functie": functie, "opmerking": demo.MERK}
 		).insert(ignore_permissions=True)
