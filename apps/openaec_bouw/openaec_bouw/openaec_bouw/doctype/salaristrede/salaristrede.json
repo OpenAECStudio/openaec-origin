@@ -1,0 +1,57 @@
+{
+ "actions": [],
+ "creation": "2026-12-17 22:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-17 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Salaristrede",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": [],
+ "field_order": [
+  "trede",
+  "maandloon",
+  "uurloon",
+  "opmerking"
+ ],
+ "fields": [
+  {
+   "fieldname": "trede",
+   "fieldtype": "Int",
+   "label": "Trede",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "maandloon",
+   "fieldtype": "Currency",
+   "label": "Maandloon (voltijd)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "uurloon",
+   "fieldtype": "Currency",
+   "label": "Uurloon",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Het maandloon bij de normuren van de cao: maandloon / (normuren per week × 13 / 3)."
+  },
+  {
+   "fieldname": "opmerking",
+   "fieldtype": "Data",
+   "label": "Opmerking",
+   "in_list_view": 1,
+   "columns": 3
+  }
+ ]
+}

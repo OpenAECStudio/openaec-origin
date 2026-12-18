@@ -462,6 +462,73 @@ def _git() -> dict | None:
 	return k if k.get("intern") and k.get("sleutel") else None
 
 
+def _api(k: dict, pad: str, methode: str = "get", **kwargs):
+	import requests
+
+	kop = {"Authorization": f"token {k['sleutel']}", "Accept": "application/json"}
+	return getattr(requests, methode)(f"{k['intern'].rstrip('/')}/api/v1/{pad}", headers=kop, timeout=TIMEOUT, **kwargs)
+
+
+def _inhoud(file_url: str) -> bytes:
+	inhoud = frappe.get_doc("File", {"file_url": file_url}).get_content()
+	return inhoud if isinstance(inhoud, bytes) else inhoud.encode()
+
+
+def _zet_bestand(k: dict, repo: str, pad: str, inhoud: bytes, tak: str, bericht: str) -> str:
+	"""Eén bestand in de repository: nieuw, of een nieuwe versie als het anders is. Geeft `nieuw`, `bijgewerkt` of
+	`gelijk`."""
+	adres = f"repos/{repo}/contents/{pad}"
+	oud = _api(k, adres, params={"ref": tak})
+	lichaam = {"content": base64.b64encode(inhoud).decode(), "branch": tak, "message": bericht}
+	if oud.status_code == 200:
+		if base64.b64decode(oud.json().get("content") or "") == inhoud:
+			return "gelijk"
+		lichaam["sha"] = oud.json().get("sha")
+	elif oud.status_code != 404:
+		raise RuntimeError(f"HTTP {oud.status_code} bij het lezen van {pad}")
+	antwoord = _api(k, adres, "put" if oud.status_code == 200 else "post", json=lichaam)
+	if antwoord.status_code not in (200, 201):
+		raise RuntimeError(f"HTTP {antwoord.status_code} bij het schrijven van {pad}")
+	return "bijgewerkt" if oud.status_code == 200 else "nieuw"
+
+
+@frappe.whitelist(methods=["POST"])
+def zorg_voor_repo(woningtype: str) -> dict:
+	"""De repository van het woningtype op de Git-server, met het moedermodel en de lagen van de opties op hun pad:
+	wat ontbreekt wordt aangemaakt (de organisatie, de repository, de bestanden), wat anders is bijgewerkt. Zo kan het
+	model van elk bouwnummer er daarna naar verwijzen."""
+	kopers._vereis(kopers.BEHEREN)
+	type_ = frappe.db.get_value("Woningtype", woningtype, ["name", "model", "model_repo", "model_pad", "model_tak"], as_dict=True)
+	k = _git()
+	if not type_ or not type_.model_repo:
+		return {"overgeslagen": "het woningtype heeft geen repository"}
+	if not k:
+		return {"overgeslagen": "deze omgeving heeft geen Git-server"}
+	eigenaar, naam = type_.model_repo.split("/", 1)
+	tak = type_.model_tak or "main"
+	aangemaakt = False
+	r = _api(k, f"repos/{type_.model_repo}")
+	if r.status_code == 404:
+		# Eerst de organisatie (bestaat zij al of is de eigenaar een gebruiker, dan geeft dat 422), dan de repository.
+		if _api(k, f"orgs/{eigenaar}").status_code == 404 and _api(k, f"users/{eigenaar}").status_code == 404:
+			o = _api(k, "orgs", "post", json={"username": eigenaar, "visibility": "private"})
+			if o.status_code not in (201, 422):
+				raise RuntimeError(f"HTTP {o.status_code} bij het maken van de organisatie {eigenaar}")
+		r = _api(k, f"orgs/{eigenaar}/repos", "post", json={"name": naam, "private": True, "auto_init": True, "default_branch": tak, "description": _("Modellen van woningtype {0}").format(woningtype)})
+		if r.status_code not in (200, 201):
+			raise RuntimeError(f"HTTP {r.status_code} bij het maken van de repository {type_.model_repo}")
+		aangemaakt = True
+	elif r.status_code != 200:
+		raise RuntimeError(f"HTTP {r.status_code} bij het lezen van de repository {type_.model_repo}")
+	bestanden = {}
+	if type_.model and type_.model_pad:
+		bestanden[type_.model_pad] = type_.model
+	for o in frappe.get_all("Kopersoptie", filters={"woningtype": woningtype, "model_pad": ("is", "set"), "model_laag": ("is", "set")}, fields=["model_pad", "model_laag"]):
+		bestanden[o.model_pad] = o.model_laag
+	uit = {pad: _zet_bestand(k, type_.model_repo, pad, _inhoud(url), tak, _("{0} bijgewerkt").format(pad)) for pad, url in sorted(bestanden.items())}
+	return {"repo": type_.model_repo, "aangemaakt": aangemaakt, "bestanden": uit}
+
+
 def naar_git(bouwnummer: str) -> dict:
 	"""Schrijf het model van dit bouwnummer als `.ifcx` in de repository van het woningtype. Geeft `{versie}` of
 	`{overgeslagen: reden}`; een fout van de Git-server komt als melding op het bouwnummer te staan."""

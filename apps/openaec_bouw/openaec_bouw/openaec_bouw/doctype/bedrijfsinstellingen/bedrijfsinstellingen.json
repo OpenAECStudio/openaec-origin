@@ -3,7 +3,7 @@
  "creation": "2026-11-27 12:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-12-17 16:00:00.000000",
+ "modified": "2026-12-17 22:30:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -14,6 +14,7 @@
  "field_order": [
   "tab_algemeen",
   "bedrijf",
+  "bedrijfstype",
   "filiaalnaam",
   "code",
   "gln",
@@ -158,6 +159,14 @@
    "unique": 1,
    "in_list_view": 1,
    "set_only_once": 1
+  },
+  {
+   "fieldname": "bedrijfstype",
+   "fieldtype": "Select",
+   "label": "Soort bedrijf",
+   "options": "\nAannemer\nInstallateur\nIngenieurs- of adviesbureau\nArchitect\nGeotechniek en sonderingen\nHandel\nMaterieelverhuur\nHolding",
+   "read_only": 1,
+   "description": "Kies het in het scherm Mogelijkheden: het zet in één keer uit wat zo'n bedrijf niet gebruikt."
   },
   {
    "fieldname": "filiaalnaam",

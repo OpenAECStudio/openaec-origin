@@ -186,7 +186,11 @@ def gegevens(t: frappe._dict) -> frappe._dict:
 	if t.soort == "bedrijf":
 		namen = sorted({n for n in frappe.get_all("Portaaltoegang", filters={"project": t.project, "actief": 1}, pluck="klant") if n})
 		klanten = frappe.get_all("Customer", filters={"name": ("in", namen or [""])}, fields=["name", "customer_name"], order_by="customer_name")
-	return frappe._dict(project=p, bedrijf=bedrijf, mijlpalen=mijlpalen, fotos=fotos, berichten=berichten, toegang=t, klanten=klanten, klantnamen={k.name: k.customer_name for k in klanten})
+	stukken = documenten(t.project) if t.soort != "link" else []
+	return frappe._dict(
+		project=p, bedrijf=bedrijf, mijlpalen=mijlpalen, fotos=fotos, berichten=berichten, toegang=t, klanten=klanten, klantnamen={k.name: k.customer_name for k in klanten},
+		documenten=stukken, klantmap=MAP_KLANT, heeft_projectmap=bool(_projectruimte(t.project)),
+	)
 
 
 def foto_url(naam: str, t: frappe._dict) -> str:
@@ -208,6 +212,80 @@ def foto(naam: str, sleutel: str | None = None):
 	frappe.local.response.filecontent = bestand.get_content()
 	frappe.local.response.type = "download"
 	frappe.local.response.display_content_as = "inline"
+
+
+# --- documenten ---------------------------------------------------------------------------------------------------
+
+# De map in de projectmap van Storage met wat de klant mag zien. Wat het bedrijf daarin zet, staat in het portaal.
+MAP_KLANT = "Voor de klant"
+
+
+def _projectruimte(project: str) -> str | None:
+	if not frappe.db.table_exists("Ruimtetoewijzing"):
+		return None
+	return frappe.db.get_value("Ruimtetoewijzing", {"soort": "Project", "project": project}, "ruimte")
+
+
+def _klantmap(ruimte: str | None) -> str | None:
+	if not ruimte or not frappe.db.table_exists("Opslagmap"):
+		return None
+	rij = frappe.db.sql(
+		"""select name from `tabOpslagmap` where ruimte = %s and ifnull(bovenliggende, '') = '' and lower(naam) = lower(%s)
+		and verwijderd_op is null limit 1""",
+		(ruimte, MAP_KLANT),
+	)
+	return rij[0][0] if rij else None
+
+
+def documenten(project: str) -> list[frappe._dict]:
+	"""Wat de klant kan downloaden: de bestanden in de map *Voor de klant* van de projectmap (Storage), en het
+	consumentendossier van de Wkb zodra het er is."""
+	uit = []
+	ruimte = _projectruimte(project)
+	map_ = _klantmap(ruimte)
+	if map_:
+		for b in frappe.get_all(
+			"Opslagbestand", filters={"ruimte": ruimte, "map": map_, "verwijderd_op": ("is", "not set")}, fields=["name", "naam", "grootte", "modified"], order_by="naam",
+		):
+			uit.append(frappe._dict(soort="bestand", id=b.name, naam=b.naam, grootte=b.grootte, datum=b.modified))
+	if frappe.db.has_column("Borgingsplan", "consumentendossier"):
+		for plan in frappe.get_all("Borgingsplan", filters={"project": project, "consumentendossier": ("is", "set")}, fields=["name", "modified"], order_by="modified desc"):
+			uit.append(frappe._dict(soort="dossier", id=plan.name, naam=_("Consumentendossier (Wkb)"), grootte=None, datum=plan.modified))
+	for d in uit:
+		d.url = f"/api/method/openaec_bouw.portaal.document?project={project}&soort={d.soort}&id={d.id}"
+	return uit
+
+
+@frappe.whitelist(methods=["GET"])
+def document(project: str, id: str, soort: str = "bestand"):
+	"""Een document uit het portaal downloaden: alleen ingelogd (klant of bedrijf), niet met een kijklink, en alleen
+	wat in `documenten` van dit project staat. Een bestand uit Storage gaat via een kortlevende link van de opslag."""
+	t = toegang(project)
+	if t.soort == "link":
+		raise frappe.PermissionError
+	if soort == "dossier":
+		url = frappe.db.get_value("Borgingsplan", {"name": id, "project": project}, "consumentendossier")
+		bestand = frappe.get_doc("File", {"file_url": url}) if url else None
+		if not bestand:
+			raise frappe.PermissionError
+		log("document", project, details=bestand.file_name)
+		frappe.local.response.filename = bestand.file_name
+		frappe.local.response.filecontent = bestand.get_content()
+		frappe.local.response.type = "download"
+		return
+	ruimte = _projectruimte(project)
+	map_ = _klantmap(ruimte)
+	rij = frappe.db.get_value("Opslagbestand", id, ["ruimte", "map", "naam", "huidige_versie", "verwijderd_op"], as_dict=True) if map_ else None
+	if not rij or rij.ruimte != ruimte or rij.map != map_ or rij.verwijderd_op:
+		raise frappe.PermissionError
+	sleutel = frappe.db.get_value("Bestandsversie", {"bestand": id, "volgnummer": rij.huidige_versie}, "s3_sleutel")
+	if not sleutel:
+		raise frappe.DoesNotExistError
+	from openaec_storage import s3
+
+	log("document", project, details=rij.naam)
+	frappe.local.response["type"] = "redirect"
+	frappe.local.response["location"] = s3.download_url(sleutel, rij.naam)
 
 
 # --- berichten ----------------------------------------------------------------------------------------------------

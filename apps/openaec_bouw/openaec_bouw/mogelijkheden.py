@@ -46,6 +46,27 @@ AAN, UIT, ALTIJD, ONTBREEKT, KOMT, LAND = "aan", "uit", "altijd", "ontbreekt", "
 # Het veld in de Bedrijfsinstellingen met wat een bedrijf uitzette: één pad per regel.
 VELD_UIT = "mogelijkheden_uit"
 
+# Een soort bedrijf zet in één keer uit wat zo'n bedrijf niet gebruikt (de rest blijft aan), en zet de vinkjes per
+# bedrijf die erbij horen. Daarna kiest het bedrijf per onderdeel zelf verder; er gaat nooit iets weg.
+_BOUWPLAATS = ["projecten/uitvoering", "projecten/aannemerij", "projecten/vergunningen", "projecten/kwaliteitsborging"]
+BEDRIJFSTYPEN = {
+	# Bouwt: bijna alles, behalve het ontwerpwerk van een bureau; houdt een magazijn bij.
+	"Aannemer": {"uit": ["projecten/ontwerp"], "aan": ["voorraadbeheer"]},
+	# Installeert in de werken van anderen: uitvoering en onderhanden werk, zonder eigen vergunningen of borging.
+	"Installateur": {"uit": ["projecten/ontwerp", "projecten/aannemerij", "projecten/vergunningen", "projecten/kwaliteitsborging", "vastgoed/vastgoed"]},
+	# Ontwerpt en vraagt vergunningen aan; staat niet op de bouwplaats.
+	"Ingenieurs- of adviesbureau": {"uit": ["projecten/uitvoering", "projecten/aannemerij", "projecten/kwaliteitsborging", "projecten/veiligheid", "vastgoed/vastgoed"]},
+	"Architect": {"uit": ["projecten/uitvoering", "projecten/aannemerij", "projecten/kwaliteitsborging", "projecten/veiligheid", "projecten/onderhanden-werk", "vastgoed/vastgoed"]},
+	# Veldwerk per opdracht.
+	"Geotechniek en sonderingen": {"uit": ["projecten/ontwerp", "projecten/aannemerij", "projecten/vergunningen", "projecten/kwaliteitsborging", "vastgoed/vastgoed", "website/portaal"]},
+	# Verkoop, inkoop en het magazijn; geen bouwprojecten.
+	"Handel": {"uit": ["projecten/ontwerp", *_BOUWPLAATS, "projecten/onderhanden-werk", "vastgoed/vastgoed"], "aan": ["voorraadbeheer"]},
+	# Verhuur: geen bouwplaats, geen portaal.
+	"Materieelverhuur": {"uit": ["projecten/ontwerp", *_BOUWPLAATS, "projecten/onderhanden-werk", "vastgoed/vastgoed", "website/portaal"]},
+	# Bestuurt en rekent door: geen projecten, geen bouwplaats, geen klantenportaal. Wel de panden van de groep.
+	"Holding": {"uit": ["projecten/projecten", "projecten/ontwerp", *_BOUWPLAATS, "projecten/veiligheid", "projecten/onderhanden-werk", "website/portaal"]},
+}
+
 
 def boom() -> list[dict]:
 	"""De takken zoals ze in het bestand staan."""
@@ -202,7 +223,13 @@ def overzicht(bedrijf: str | None = None) -> dict:
 	for tak in takken:
 		for stand, aantal in tak["telling"].items():
 			telling[stand] = telling.get(stand, 0) + aantal
-	return {"takken": takken, "telling": telling, "beheerder": o.beheerder, "bedrijven": o.bedrijven, "bedrijf": o.bedrijf, "land": o.landen.get(o.bedrijf) if o.bedrijf else None}
+	# Het soort bedrijf van het gekozen bedrijf, of van het enige bedrijf van de omgeving.
+	doel = o.bedrijf or (o.bedrijven[0] if len(o.bedrijven) == 1 else None)
+	soort = frappe.db.get_value("Bedrijfsinstellingen", doel, "bedrijfstype") if doel and frappe.db.has_column("Bedrijfsinstellingen", "bedrijfstype") else None
+	return {
+		"takken": takken, "telling": telling, "beheerder": o.beheerder, "bedrijven": o.bedrijven, "bedrijf": o.bedrijf, "land": o.landen.get(o.bedrijf) if o.bedrijf else None,
+		"bedrijfstypen": list(BEDRIJFSTYPEN), "bedrijfstype": soort, "doel": doel,
+	}
 
 
 def _volg(pad: str):
@@ -266,6 +293,31 @@ def zet_bij_bedrijf(bedrijf: str, pad: str, aan: int | str | bool = 1) -> dict:
 		paden.discard(pad) if wil_aan else paden.add(pad)
 		frappe.db.set_value("Bedrijfsinstellingen", bedrijf, VELD_UIT, "\n".join(sorted(paden)))
 	return {"bedrijf": bedrijf, "pad": pad, "aan": wil_aan}
+
+
+def uit_voor_type(soort: str) -> list[str]:
+	"""De onderdelen die bij dit soort bedrijf uit gaan, voor zover de boom ze kent."""
+	bekend = {"/".join(pad) for tak in boom() for pad, _ in loop(tak["onderdelen"], (tak["id"],))}
+	return sorted(p for p in BEDRIJFSTYPEN[soort]["uit"] if p in bekend)
+
+
+@frappe.whitelist(methods=["POST"])
+def kies_bedrijfstype(bedrijf: str, soort: str) -> dict:
+	"""Zet het soort bedrijf en daarmee in één keer wat het bedrijf gebruikt: wat zo'n bedrijf niet nodig heeft gaat
+	uit, de rest aan, en de vinkjes die erbij horen gaan aan. Een eerdere keuze per onderdeel wordt overschreven."""
+	frappe.only_for("System Manager")
+	if not frappe.db.exists("Company", bedrijf):
+		frappe.throw(_("Bedrijf {0} bestaat niet").format(bedrijf))
+	if soort not in BEDRIJFSTYPEN:
+		frappe.throw(_("Onbekend soort bedrijf: {0}").format(soort))
+	from openaec_bouw import bedrijfsinstellingen
+
+	bedrijfsinstellingen.voor(bedrijf)
+	paden = uit_voor_type(soort)
+	waarden = {VELD_UIT: "\n".join(paden), "bedrijfstype": soort}
+	waarden.update({veld: 1 for veld in BEDRIJFSTYPEN[soort].get("aan", []) if frappe.db.has_column("Bedrijfsinstellingen", veld)})
+	frappe.db.set_value("Bedrijfsinstellingen", bedrijf, waarden)
+	return {"bedrijf": bedrijf, "soort": soort, "uit": paden}
 
 
 # --- het menu en het overzicht volgen het bedrijf ------------------------------------------------------------------

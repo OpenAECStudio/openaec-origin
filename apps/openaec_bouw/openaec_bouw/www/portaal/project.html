@@ -96,6 +96,26 @@
 		{% endif %}
 	</section>
 
+	{% if toegang.soort != "link" and (documenten or toegang.soort == "bedrijf") %}
+	<section>
+		<h2>{{ _("Documenten") }}</h2>
+		{% if documenten %}
+		<table class="woning-tabel portaal-documenten">
+			{% for d in documenten %}
+			<tr>
+				<td><a href="{{ d.url }}" target="_blank" rel="noopener">{{ d.naam | e }}</a></td>
+				<td class="r">{% if d.grootte %}{{ (d.grootte / 1024) | round(0) | int }} kB{% endif %}</td>
+				<td class="r">{{ frappe.format(d.datum, {"fieldtype": "Date"}) }}</td>
+			</tr>
+			{% endfor %}
+		</table>
+		{% endif %}
+		{% if toegang.soort == "bedrijf" %}
+		<p class="portaal-leeg">{% if heeft_projectmap %}{{ _("De klant ziet hier de bestanden in de map {0} van de projectmap in Storage, en het consumentendossier van de Wkb zodra het er is.").format(klantmap) }}{% else %}{{ _("Dit project heeft nog geen projectmap in Storage. Met een projectmap ziet de klant hier de bestanden in de map {0}.").format(klantmap) }}{% endif %}</p>
+		{% endif %}
+	</section>
+	{% endif %}
+
 	<section>
 		<h2>{{ _("Berichten") }}</h2>
 		{% if toegang.soort == "link" %}
