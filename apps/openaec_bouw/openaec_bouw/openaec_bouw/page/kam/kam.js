@@ -36,6 +36,11 @@ class Kam {
 				.call({ method: "openaec_bouw.kam_systeem.directiebeoordeling", args: { bedrijf: this.bedrijf.get_value(), jaar: (this.tot.get_value() || frappe.datetime.get_today()).slice(0, 4) }, freeze: true })
 				.then((r) => frappe.set_route("Form", "Quality Meeting", r.message)),
 		);
+		page.add_inner_button(__("Contextanalyse"), () => nieuw("Contextanalyse", { jaar: Number(frappe.datetime.get_today().slice(0, 4)) }), __("Nieuw"));
+		page.add_inner_button(__("Risico of kans"), () => nieuw("Kwaliteitsrisico"), __("Nieuw"));
+		page.add_inner_button(__("Kwaliteitshandboek"), () =>
+			window.open(`/api/method/openaec_bouw.iso9001.kwaliteitshandboek_pdf?bedrijf=${encodeURIComponent(this.bedrijf.get_value())}`),
+		);
 		page.add_inner_button(__("Bedrijfscertificaten"), () => frappe.set_route("List", "Bedrijfscertificaat", { bedrijf: this.bedrijf.get_value() }), __("Openen"));
 		page.add_inner_button(__("Procedures"), () => frappe.set_route("Tree", "Quality Procedure"), __("Openen"));
 		page.add_inner_button(__("RI&E"), () => frappe.set_route("List", "Risicoinventarisatie", { bedrijf: this.bedrijf.get_value() }), __("Openen"));
@@ -43,6 +48,9 @@ class Kam {
 		page.add_inner_button(__("Beoordelingen"), () => frappe.set_route("List", "Quality Review", { xyz_bedrijf: this.bedrijf.get_value() }), __("Openen"));
 		page.add_inner_button(__("Verbeteracties"), () => frappe.set_route("List", "Quality Action", { xyz_bedrijf: this.bedrijf.get_value() }), __("Openen"));
 		const lijst = (label, doctype) => page.add_inner_button(label, () => frappe.set_route("List", doctype, { bedrijf: this.bedrijf.get_value() }), __("Openen"));
+		lijst(__("Processen"), "Quality Procedure");
+		lijst(__("Contextanalyses"), "Contextanalyse");
+		lijst(__("Risico's en kansen"), "Kwaliteitsrisico");
 		lijst(__("Auditplanning"), "Interne Audit");
 		lijst(__("V&G-plannen"), "VG Plan");
 		lijst(__("TRA en LMRA"), "Taakrisicoanalyse");
@@ -61,8 +69,26 @@ class Kam {
 		this.bezig = true;
 		return frappe
 			.call({ method: "openaec_bouw.kam.overzicht", args: { bedrijf: this.bedrijf.get_value() || null, van: this.van.get_value() || null, tot: this.tot.get_value() || null } })
-			.then((r) => this.teken(r.message))
+			.then((r) => {
+				this.teken(r.message);
+				return this.tekenDekking(r.message.bedrijf);
+			})
 			.always(() => (this.bezig = false)); // jQuery kent geen finally
+	}
+
+	tekenDekking(bedrijf) {
+		if (!bedrijf) return;
+		return frappe.call({ method: "openaec_bouw.iso9001.dekking", args: { bedrijf } }).then((r) => {
+			const esc = (t) => frappe.utils.escape_html(t == null ? "" : String(t));
+			const kleur = { Geregeld: "green", Deels: "orange", Open: "red" };
+			const rijen = (r.message || []).map(
+				(d) => `<tr><td>${esc(d.paragraaf)}</td><td><a href="${esc(d.route)}">${esc(d.titel)}</a></td><td><span class="indicator-pill ${kleur[d.status]}">${esc(__(d.status))}</span></td><td class="text-muted">${esc(d.toelichting)}</td></tr>`,
+			);
+			const geregeld = (r.message || []).filter((d) => d.status === "Geregeld").length;
+			this.$body.append(
+				`<div class="frappe-card" style="padding:0;overflow:auto"><h4 style="margin:0;padding:12px 16px;border-bottom:1px solid var(--border-color)">${__("ISO 9001: {0} van {1} paragrafen geregeld", [geregeld, rijen.length])}</h4><table class="table" style="margin:0"><thead><tr><th>§</th><th>${__("Eis")}</th><th>${__("Status")}</th><th>${__("Waar")}</th></tr></thead><tbody>${rijen.join("")}</tbody></table></div>`,
+			);
+		});
 	}
 
 	teken(d) {

@@ -1,0 +1,201 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-18 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "states": [],
+ "name": "Kwaliteitsrisico",
+ "sort_field": "score",
+ "sort_order": "DESC",
+ "autoname": "format:KRS-{#####}",
+ "search_fields": "omschrijving,proces",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "field_order": [
+  "soort",
+  "omschrijving",
+  "oorzaak",
+  "bedrijf",
+  "proces",
+  "kolom_score",
+  "kans",
+  "impact",
+  "score",
+  "niveau",
+  "status",
+  "sectie_maatregel",
+  "maatregel",
+  "kolom_wie",
+  "eigenaar",
+  "uiterlijk",
+  "verbeteractie"
+ ],
+ "fields": [
+  {
+   "fieldname": "soort",
+   "fieldtype": "Select",
+   "label": "Soort",
+   "options": "Risico\nKans",
+   "default": "Risico",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "omschrijving",
+   "fieldtype": "Small Text",
+   "label": "Omschrijving",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "oorzaak",
+   "fieldtype": "Small Text",
+   "label": "Oorzaak of aanleiding"
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "proces",
+   "fieldtype": "Link",
+   "label": "Proces",
+   "options": "Quality Procedure",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_score",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "kans",
+   "fieldtype": "Select",
+   "label": "Kans",
+   "options": "1\n2\n3\n4\n5",
+   "default": "3",
+   "description": "1 zelden … 5 bijna zeker."
+  },
+  {
+   "fieldname": "impact",
+   "fieldtype": "Select",
+   "label": "Impact",
+   "options": "1\n2\n3\n4\n5",
+   "default": "3",
+   "description": "1 gering … 5 zeer groot."
+  },
+  {
+   "fieldname": "score",
+   "fieldtype": "Int",
+   "label": "Score",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "niveau",
+   "fieldtype": "Select",
+   "label": "Niveau",
+   "options": "\nLaag\nMiddel\nHoog",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nBeheerst\nAfgesloten",
+   "default": "Open",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sectie_maatregel",
+   "fieldtype": "Section Break",
+   "label": "Maatregel"
+  },
+  {
+   "fieldname": "maatregel",
+   "fieldtype": "Small Text",
+   "label": "Maatregel"
+  },
+  {
+   "fieldname": "kolom_wie",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "eigenaar",
+   "fieldtype": "Link",
+   "label": "Eigenaar",
+   "options": "User"
+  },
+  {
+   "fieldname": "uiterlijk",
+   "fieldtype": "Date",
+   "label": "Uiterlijk"
+  },
+  {
+   "fieldname": "verbeteractie",
+   "fieldtype": "Link",
+   "label": "Verbeteractie",
+   "options": "Quality Action",
+   "read_only": 1
+  }
+ ]
+}

@@ -482,6 +482,57 @@
    }
   ]
  },
+ "iso9001": {
+  "Quality Procedure": [
+   {
+    "fieldname": "xyz_soort",
+    "fieldtype": "Select",
+    "in_list_view": 1,
+    "in_standard_filter": 1,
+    "insert_after": "xyz_bedrijf",
+    "label": "Soort proces",
+    "options": "\nBesturend\nPrimair\nOndersteunend"
+   },
+   {
+    "fieldname": "xyz_doel",
+    "fieldtype": "Small Text",
+    "insert_after": "xyz_soort",
+    "label": "Doel van het proces"
+   },
+   {
+    "fieldname": "xyz_input",
+    "fieldtype": "Small Text",
+    "insert_after": "xyz_doel",
+    "label": "Input"
+   },
+   {
+    "fieldname": "xyz_output",
+    "fieldtype": "Small Text",
+    "insert_after": "xyz_input",
+    "label": "Output"
+   },
+   {
+    "fieldname": "xyz_afnemer",
+    "fieldtype": "Data",
+    "insert_after": "xyz_output",
+    "label": "Afnemer van het proces"
+   },
+   {
+    "fieldname": "xyz_doelstelling",
+    "fieldtype": "Link",
+    "insert_after": "xyz_afnemer",
+    "label": "Doelstelling die het proces meet",
+    "options": "Quality Goal"
+   },
+   {
+    "description": "Bijvoorbeeld 8.2, 8.5.",
+    "fieldname": "xyz_normparagrafen",
+    "fieldtype": "Data",
+    "insert_after": "xyz_doelstelling",
+    "label": "Paragrafen van de norm"
+   }
+  ]
+ },
  "kam": {
   "Non Conformance": [
    {
