@@ -2,7 +2,7 @@
 
 Leest de geboekte verkoop- en inkoopfacturen van het bedrijf. De rubriek volgt uit de btw-code van het btw-sjabloon
 op de factuur (`openaec_bouw.boekhouding.BTW_CODES`); een factuur met een sjabloon zonder code valt terug op het tarief
-van de btw-regels en op het woord "verlegd". Rubrieken: 1a, 1b, 1c, 1e, 2a, 3a, 3b, 4a, 4b en 5a tot en met 5c.
+van de btw-regels en op het woord "verlegd". Naar ons verlegde btw rekent met het tarief op de inkoopfactuur (21% of 9%). Rubrieken: 1a, 1b, 1c, 1e, 2a, 3a, 3b, 4a, 4b en 5a tot en met 5c.
 Niet: 1d (privégebruik), 3c (afstandsverkopen) en suppletie. Een hulpmiddel bij de aangifte, geen aangifte:
 controleer de cijfers voor het indienen.
 """
@@ -12,6 +12,7 @@ from frappe import _
 from frappe.utils import flt, getdate
 
 from openaec_bouw.boekhouding import BTW_CODES
+from openaec_bouw.btw_verlegd import verlegd_tarief
 
 HOOG, LAAG = 21.0, 9.0
 VERLEGD = "verlegd"
@@ -44,7 +45,7 @@ def _facturen(doctype: str, bedrijf: str, van, tot, concepten: bool = False) -> 
 	facturen = frappe.get_all(
 		doctype,
 		filters={"docstatus": ("in", [0, 1]) if concepten else 1, "company": bedrijf, "posting_date": ("between", [van, tot])},
-		fields=["name", "base_net_total", "taxes_and_charges"],
+		fields=["name", "base_net_total", "taxes_and_charges", *(["xyz_verlegd_tarief"] if doctype == "Purchase Invoice" and frappe.db.has_column(doctype, "xyz_verlegd_tarief") else [])],
 	)
 	if not facturen:
 		return []
@@ -117,7 +118,9 @@ def bereken(bedrijf: str, van, tot, concepten: bool = False) -> dict:
 		if rubriek:
 			# De btw is naar ons verlegd (binnenland 2a, buiten de EU 4a, binnen de EU 4b): aangeven en als
 			# voorbelasting aftrekken (5b).
-			btw = flt(factuur.base_net_total) * HOOG / 100
+			# Het tarief staat op de factuur (21% of 9%, `btw_verlegd.verlegd_tarief`); van buiten Nederland is het 21%
+			# tenzij de factuur anders zegt.
+			btw = flt(factuur.base_net_total) * verlegd_tarief(factuur) / 100
 			uit[rubriek]["omzet"] += flt(factuur.base_net_total)
 			uit[rubriek]["btw"] += btw
 			uit["5b"]["btw"] += btw
