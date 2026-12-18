@@ -382,7 +382,7 @@ def schrijf_model(locatie: dict, gebouw: dict, zonder: tuple[str, ...] = ()) -> 
 						fy, fz = ruimte["y"] + 0.1, peil + (0.15 if klasse == "IfcSpaceHeater" else 1.4)
 					else:
 						fy, fz = ruimte["y"] + ruimte["dy"] - ey - 0.2, peil + (h - 1.5 if product == "luchtverhitter" else 0.0)
-					in_gebruik = datetime.date(max(bouwjaar, 2026 - rng.randint(1, min(levensduur, 2026 - bouwjaar))), rng.randint(1, 12), rng.randint(1, 28))
+					in_gebruik = datetime.date(max(bouwjaar, 2026 - rng.randint(1, max(1, min(levensduur, 2026 - bouwjaar)))), rng.randint(1, 12), rng.randint(1, 28))
 					naam = f"{pnaam} {code}" + (f"-{i + 1}" if aantal > 1 else "")
 					ding = m.r(klasse, m.gid(esleutel), None, naam, None, soort if eigen else None, m.plaatsing, m.blok(fx, fy, fz, ex, ey, ez, _tint(klasse)), f"{code}-{product[:3].upper()}{i + 1:02d}", Keuze("USERDEFINED" if eigen else soort))
 					m.soort(product)
