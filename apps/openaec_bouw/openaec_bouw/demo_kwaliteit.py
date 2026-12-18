@@ -142,7 +142,12 @@ def _soorten() -> int:
 
 def _personen(rng: random.Random, bedrijf: str, aandelen: dict) -> int:
 	gemaakt = 0
-	for medewerker in frappe.get_all("Employee", filters={"company": bedrijf, "status": "Active"}, pluck="name", order_by="name"):
+	mensen = frappe.get_all("Employee", filters={"company": bedrijf, "status": "Active"}, pluck="name", order_by="name")
+	# Al eens gedaan bij dit bedrijf: niet nog een keer loten, anders komen er bij elke ronde mensen bij.
+	extra = [s for s in aandelen if s in {n for n, *_ in SOORTEN}]
+	if frappe.db.exists("Certificaat", {"medewerker": ("in", mensen or [""]), "soort": ("in", extra or [""]), "opmerking": demo.MERK}):
+		return 0
+	for medewerker in mensen:
 		for soort, aandeel in aandelen.items():
 			if rng.random() > aandeel or frappe.db.exists("Certificaat", {"medewerker": medewerker, "soort": soort}):
 				continue

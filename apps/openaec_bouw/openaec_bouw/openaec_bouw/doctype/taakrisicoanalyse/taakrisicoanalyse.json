@@ -1,0 +1,213 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Taakrisicoanalyse",
+ "sort_field": "datum",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:TRA-{#####}",
+ "title_field": "titel",
+ "show_title_field_in_link": 1,
+ "search_fields": "werkzaamheid,project",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "field_order": [
+  "titel",
+  "soort",
+  "werkzaamheid",
+  "project",
+  "bedrijf",
+  "kolom_wie",
+  "datum",
+  "opgesteld_door",
+  "status",
+  "sectie_lmra",
+  "lmra_begrepen",
+  "lmra_risicos",
+  "lmra_maatregelen",
+  "lmra_pbm",
+  "lmra_veilig",
+  "sectie_risicos",
+  "risicos",
+  "sectie_opmerking",
+  "opmerking"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "read_only": 1
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Select",
+   "label": "Soort",
+   "options": "TRA\nLMRA",
+   "default": "TRA",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "TRA: vooraf voor werk met een hoog risico. LMRA: vijf vragen vlak voor het werk."
+  },
+  {
+   "fieldname": "werkzaamheid",
+   "fieldtype": "Data",
+   "label": "Werkzaamheid",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_wie",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "datum",
+   "fieldtype": "Date",
+   "label": "Datum",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "opgesteld_door",
+   "fieldtype": "Link",
+   "label": "Opgesteld door",
+   "options": "User"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Concept\nAkkoord\nNiet starten\nVervallen",
+   "default": "Concept",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sectie_lmra",
+   "fieldtype": "Section Break",
+   "label": "Laatste-minuut-risicoanalyse",
+   "depends_on": "eval:doc.soort=='LMRA'"
+  },
+  {
+   "fieldname": "lmra_begrepen",
+   "fieldtype": "Check",
+   "label": "Ik weet wat ik ga doen en hoe"
+  },
+  {
+   "fieldname": "lmra_risicos",
+   "fieldtype": "Check",
+   "label": "Ik ken de risico's van dit werk en deze plek"
+  },
+  {
+   "fieldname": "lmra_maatregelen",
+   "fieldtype": "Check",
+   "label": "De maatregelen zijn genomen"
+  },
+  {
+   "fieldname": "lmra_pbm",
+   "fieldtype": "Check",
+   "label": "Ik heb de juiste beschermingsmiddelen en gereedschap"
+  },
+  {
+   "fieldname": "lmra_veilig",
+   "fieldtype": "Check",
+   "label": "Ik kan veilig beginnen"
+  },
+  {
+   "fieldname": "sectie_risicos",
+   "fieldtype": "Section Break",
+   "label": "Risico's",
+   "depends_on": "eval:doc.soort=='TRA'"
+  },
+  {
+   "fieldname": "risicos",
+   "fieldtype": "Table",
+   "label": "Risico's",
+   "options": "Risicoinventarisatie Risico"
+  },
+  {
+   "fieldname": "sectie_opmerking",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "opmerking",
+   "fieldtype": "Small Text",
+   "label": "Opmerking"
+  }
+ ]
+}

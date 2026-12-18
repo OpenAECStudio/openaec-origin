@@ -1,0 +1,162 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "CO2 Emissie",
+ "sort_field": "datum",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:CO2-{#####}",
+ "search_fields": "bedrijf,bron,datum",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "field_order": [
+  "datum",
+  "bedrijf",
+  "project",
+  "bron",
+  "scope",
+  "kolom_hoeveel",
+  "hoeveelheid",
+  "eenheid",
+  "factor",
+  "kg_co2",
+  "toelichting"
+ ],
+ "fields": [
+  {
+   "fieldname": "datum",
+   "fieldtype": "Date",
+   "label": "Datum",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1,
+   "description": "De laatste dag van de periode waarover het verbruik gaat."
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "in_standard_filter": 1,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bron",
+   "fieldtype": "Select",
+   "label": "Bron",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "Diesel\nBenzine\nLPG\nAardgas\nElektriciteit (grijs)\nElektriciteit (groen, Nederlands)\nStadswarmte\nZakelijke kilometers privéauto\nWoon-werkverkeer\nOpenbaar vervoer\nVliegreizen\nOverig"
+  },
+  {
+   "fieldname": "scope",
+   "fieldtype": "Select",
+   "label": "Scope",
+   "options": "1\n2\n3",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "description": "1 eigen brandstof, 2 ingekochte energie, 3 de keten en zakelijk reizen."
+  },
+  {
+   "fieldname": "kolom_hoeveel",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hoeveelheid",
+   "fieldtype": "Float",
+   "label": "Hoeveelheid",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "eenheid",
+   "fieldtype": "Data",
+   "label": "Eenheid",
+   "read_only": 1
+  },
+  {
+   "fieldname": "factor",
+   "fieldtype": "Float",
+   "label": "Emissiefactor (kg CO2 per eenheid)",
+   "precision": "4",
+   "description": "Standaard uit de bron; pas hem aan naar het rapportagejaar."
+  },
+  {
+   "fieldname": "kg_co2",
+   "fieldtype": "Float",
+   "label": "CO2 (kg)",
+   "read_only": 1,
+   "in_list_view": 1,
+   "precision": "1"
+  },
+  {
+   "fieldname": "toelichting",
+   "fieldtype": "Small Text",
+   "label": "Toelichting"
+  }
+ ]
+}

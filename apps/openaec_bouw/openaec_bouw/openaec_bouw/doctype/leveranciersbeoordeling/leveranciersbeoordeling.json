@@ -1,0 +1,184 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Leveranciersbeoordeling",
+ "sort_field": "datum",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:LVB-{#####}",
+ "search_fields": "leverancier,datum",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "field_order": [
+  "leverancier",
+  "bedrijf",
+  "project",
+  "datum",
+  "beoordelaar",
+  "kolom_cijfers",
+  "kwaliteit",
+  "levertijd",
+  "veiligheid",
+  "afspraken",
+  "milieu",
+  "cijfer",
+  "oordeel",
+  "sectie_toelichting",
+  "toelichting"
+ ],
+ "fields": [
+  {
+   "fieldname": "leverancier",
+   "fieldtype": "Link",
+   "label": "Leverancier",
+   "options": "Supplier",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "in_standard_filter": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "datum",
+   "fieldtype": "Date",
+   "label": "Datum",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "beoordelaar",
+   "fieldtype": "Link",
+   "label": "Beoordelaar",
+   "options": "User",
+   "default": "__user"
+  },
+  {
+   "fieldname": "kolom_cijfers",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "kwaliteit",
+   "fieldtype": "Select",
+   "label": "Kwaliteit van het werk",
+   "options": "\n1\n2\n3\n4\n5",
+   "description": "1 slecht … 5 uitstekend."
+  },
+  {
+   "fieldname": "levertijd",
+   "fieldtype": "Select",
+   "label": "Op tijd",
+   "options": "\n1\n2\n3\n4\n5"
+  },
+  {
+   "fieldname": "veiligheid",
+   "fieldtype": "Select",
+   "label": "Veilig werken",
+   "options": "\n1\n2\n3\n4\n5"
+  },
+  {
+   "fieldname": "afspraken",
+   "fieldtype": "Select",
+   "label": "Afspraken nakomen",
+   "options": "\n1\n2\n3\n4\n5"
+  },
+  {
+   "fieldname": "milieu",
+   "fieldtype": "Select",
+   "label": "Milieu en afval",
+   "options": "\n1\n2\n3\n4\n5"
+  },
+  {
+   "fieldname": "cijfer",
+   "fieldtype": "Float",
+   "label": "Cijfer",
+   "read_only": 1,
+   "precision": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "oordeel",
+   "fieldtype": "Select",
+   "label": "Oordeel",
+   "options": "\nGoedgekeurd\nVoorwaardelijk\nAfgekeurd",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sectie_toelichting",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "toelichting",
+   "fieldtype": "Small Text",
+   "label": "Toelichting"
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Gevaarlijke Stof",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:STF-{#####}",
+ "title_field": "stof",
+ "show_title_field_in_link": 1,
+ "search_fields": "stof,leverancier,cas",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "field_order": [
+  "stof",
+  "bedrijf",
+  "artikel",
+  "leverancier",
+  "cas",
+  "status",
+  "kolom_gevaar",
+  "signaalwoord",
+  "gevaren",
+  "cmr",
+  "pbm",
+  "sectie_vib",
+  "vib",
+  "vib_datum",
+  "vib_verouderd",
+  "kolom_opslag",
+  "opslag",
+  "hoeveelheid"
+ ],
+ "fields": [
+  {
+   "fieldname": "stof",
+   "fieldtype": "Data",
+   "label": "Stof of product",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "in_standard_filter": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "artikel",
+   "fieldtype": "Link",
+   "label": "Artikel",
+   "options": "Item"
+  },
+  {
+   "fieldname": "leverancier",
+   "fieldtype": "Link",
+   "label": "Leverancier",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "cas",
+   "fieldtype": "Data",
+   "label": "CAS-nummer"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "In gebruik\nUitgefaseerd",
+   "default": "In gebruik",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_gevaar",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "signaalwoord",
+   "fieldtype": "Select",
+   "label": "Signaalwoord",
+   "options": "\nWaarschuwing\nGevaar",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gevaren",
+   "fieldtype": "Small Text",
+   "label": "Gevarenaanduidingen",
+   "description": "De H-zinnen van het etiket, bijvoorbeeld H225 en H319."
+  },
+  {
+   "fieldname": "cmr",
+   "fieldtype": "Check",
+   "label": "Kankerverwekkend, mutageen of reprotoxisch",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "pbm",
+   "fieldtype": "Small Text",
+   "label": "Beschermingsmiddelen en maatregelen"
+  },
+  {
+   "fieldname": "sectie_vib",
+   "fieldtype": "Section Break",
+   "label": "Veiligheidsinformatieblad"
+  },
+  {
+   "fieldname": "vib",
+   "fieldtype": "Attach",
+   "label": "Veiligheidsinformatieblad"
+  },
+  {
+   "fieldname": "vib_datum",
+   "fieldtype": "Date",
+   "label": "Datum van het blad"
+  },
+  {
+   "fieldname": "vib_verouderd",
+   "fieldtype": "Check",
+   "label": "Blad ontbreekt of is verouderd",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_opslag",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "opslag",
+   "fieldtype": "Data",
+   "label": "Opslagplaats"
+  },
+  {
+   "fieldname": "hoeveelheid",
+   "fieldtype": "Data",
+   "label": "Hoeveelheid op voorraad"
+  }
+ ]
+}
