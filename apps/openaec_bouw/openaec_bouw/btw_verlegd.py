@@ -115,8 +115,39 @@ def factuur(doc, method=None) -> None:
 	if not verkoop and doc.meta.has_field("xyz_verlegd_tarief"):
 		if code == INKOOP and doc.xyz_verlegd_tarief not in TARIEVEN:
 			doc.xyz_verlegd_tarief = STANDAARD_TARIEF
+	if not verkoop and code == INKOOP:
+		_verlegde_regels(doc)
 	if verkoop and code in (VERKOOP, EU):
 		_vermelding(doc, code)
+
+
+# De naar ons verlegde btw: te vorderen en af te dragen tegen hetzelfde tarief, samen nul op de factuur.
+VERLEGD_REKENINGEN = (("1580", "Add"), ("1540", "Deduct"))
+
+
+def _verlegde_regels(doc) -> None:
+	"""Inkoopfactuur met btw naar ons verlegd: boek de btw op 1580 (te vorderen) en 1540 (af te dragen) tegen het
+	tarief van de factuur. Het factuurtotaal verandert niet; de aangifte telt de regels samen als nul en rekent de
+	verlegde btw zelf (2a en 5b)."""
+	rekeningen = {nummer: frappe.db.get_value("Account", {"company": doc.company, "account_number": nummer, "is_group": 0}, "name") for nummer, _r in VERLEGD_REKENINGEN}
+	if not all(rekeningen.values()):
+		return
+	tarief = verlegd_tarief(doc)
+	eigen = set(rekeningen.values())
+	bestaand = {r.account_head: r for r in doc.get("taxes") or [] if r.account_head in eigen}
+	if len(bestaand) == 2 and all(flt(r.rate) == tarief and r.charge_type == "On Net Total" for r in bestaand.values()):
+		return
+	doc.set("taxes", [r for r in doc.get("taxes") or [] if r.account_head not in eigen])
+	for nummer, richting in VERLEGD_REKENINGEN:
+		doc.append("taxes", {
+			"category": "Total",
+			"add_deduct_tax": richting,
+			"charge_type": "On Net Total",
+			"account_head": rekeningen[nummer],
+			"rate": tarief,
+			"description": _("Btw verlegd {0}%").format(int(tarief)),
+		})
+	doc.calculate_taxes_and_totals()
 
 
 def _regels(code: str, btw_nummer: str | None) -> tuple[str, str]:
