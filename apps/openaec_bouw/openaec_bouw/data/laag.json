@@ -149,6 +149,58 @@
    }
   ]
  },
+ "btw_verlegd": {
+  "Customer": [
+   {
+    "default": "0",
+    "description": "Facturen aan deze klant zijn verlegd: de klant geeft de btw aan.",
+    "fieldname": "xyz_btw_verlegd",
+    "fieldtype": "Check",
+    "insert_after": "tax_id",
+    "label": "BTW verlegd"
+   }
+  ],
+  "Purchase Invoice": [
+   {
+    "default": "0",
+    "description": "Zet het btw-sjabloon op btw verlegd.",
+    "fieldname": "xyz_btw_verlegd",
+    "fieldtype": "Check",
+    "insert_after": "taxes_and_charges",
+    "label": "BTW verlegd"
+   },
+   {
+    "default": "21",
+    "depends_on": "eval:doc.xyz_btw_verlegd",
+    "description": "Het tarief waartegen je de naar jou verlegde btw aangeeft (rubriek 2a): 21%, of 9% bij werk tegen het lage tarief.",
+    "fieldname": "xyz_verlegd_tarief",
+    "fieldtype": "Select",
+    "insert_after": "xyz_btw_verlegd",
+    "label": "Tarief van de verlegde btw (%)",
+    "options": "21\n9"
+   }
+  ],
+  "Sales Invoice": [
+   {
+    "default": "0",
+    "description": "Zet het btw-sjabloon op btw verlegd.",
+    "fieldname": "xyz_btw_verlegd",
+    "fieldtype": "Check",
+    "insert_after": "taxes_and_charges",
+    "label": "BTW verlegd"
+   }
+  ],
+  "Supplier": [
+   {
+    "default": "0",
+    "description": "Facturen van deze leverancier zijn verlegd: wij geven de btw aan.",
+    "fieldname": "xyz_btw_verlegd",
+    "fieldtype": "Check",
+    "insert_after": "tax_id",
+    "label": "BTW verlegd"
+   }
+  ]
+ },
  "functiehuis": {
   "Designation": [
    {

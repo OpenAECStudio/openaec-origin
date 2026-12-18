@@ -156,3 +156,58 @@ def schrijf(nieuw: dict[str, str] | None = None) -> int:
 		for bron, engels in rijen:
 			schrijver.writerow([bron, engels, ""])
 	return len(rijen)
+
+
+# --- de Nederlandse vertaling van ERPNext ---------------------------------------------------------------------------
+#
+# Frappe, ERPNext en Frappe HR zijn in het Engels geschreven; hun Nederlandse vertaling is onvolledig en wisselend
+# ("Asset" is daar "aanwinst", "Timesheet" "Rooster"). `translations/nl.csv` vult dat aan en verbetert het: Frappe
+# laadt de vertalingen van de apps in de volgorde waarin ze zijn geïnstalleerd, dus die van XYZ gaan voor die van
+# ERPNext. Het bestand heeft Engelse bronteksten; de eigen teksten van XYZ zijn al Nederlands en staan er niet in.
+
+NL_CSV = APP / "translations" / "nl.csv"
+NL_APPS = ("frappe", "erpnext", "hrms")
+
+
+def nl_vertaald() -> dict[str, str]:
+	"""Engelse brontekst van ERPNext → Nederlands, uit `translations/nl.csv`."""
+	if not NL_CSV.exists():
+		return {}
+	with NL_CSV.open(encoding="utf-8", newline="") as f:
+		return {rij[0].replace("\\n", "\n"): rij[1].replace("\\n", "\n") for rij in csv.reader(f) if len(rij) >= 2}
+
+
+def nl_schrijf(nieuw: dict[str, str]) -> int:
+	"""Schrijf `nl.csv` opnieuw: wat er stond plus `nieuw`, op volgorde. Een regeleinde wordt `\\n`, zoals Frappe
+	het leest."""
+	alle = {**nl_vertaald(), **nieuw}
+	with NL_CSV.open("w", encoding="utf-8", newline="") as f:
+		schrijver = csv.writer(f, quoting=csv.QUOTE_ALL, lineterminator="\n")
+		for bron in sorted(alle):
+			schrijver.writerow([bron.replace("\n", "\\n"), alle[bron].replace("\n", "\\n"), ""])
+	return len(alle)
+
+
+def nl_ontbreekt() -> list[str]:
+	"""De teksten van frappe, erpnext en hrms die op deze site nog geen Nederlandse vertaling hebben (ook niet in
+	`nl.csv`). Na een update van ERPNext: vertalen en met `nl_schrijf` toevoegen.
+
+	    bench --site <site> execute openaec_bouw.vertaling.nl_ontbreekt
+	"""
+	import frappe
+	from frappe.translate import get_all_translations, get_messages_for_app
+
+	nl = get_all_translations("nl")
+	uit, gezien = [], set()
+	for app in NL_APPS:
+		if app not in frappe.get_installed_apps():
+			continue
+		for bericht in get_messages_for_app(app):
+			tekst = bericht[1]
+			context = bericht[2] if len(bericht) > 2 else None
+			if not isinstance(tekst, str) or not tekst.strip() or tekst in gezien:
+				continue
+			gezien.add(tekst)
+			if tekst not in nl and (not context or f"{tekst}:{context}" not in nl):
+				uit.append(tekst)
+	return uit
