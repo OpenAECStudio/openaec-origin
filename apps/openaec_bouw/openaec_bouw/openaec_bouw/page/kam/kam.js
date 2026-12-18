@@ -24,12 +24,35 @@ class Kam {
 		page.add_inner_button(__("Werkplekinspectie"), () => nieuw("Werkplekinspectie"), __("Nieuw"));
 		page.add_inner_button(__("Afvalafvoer"), () => nieuw("Afvalafvoer"), __("Nieuw"));
 		page.add_inner_button(__("Afwijking"), () => frappe.new_doc("Non Conformance", { xyz_bedrijf: this.bedrijf.get_value() }), __("Nieuw"));
+		page.add_inner_button(__("Klacht"), () => frappe.new_doc("Non Conformance", { xyz_bedrijf: this.bedrijf.get_value(), xyz_soort: "Klacht" }), __("Nieuw"));
+		page.add_inner_button(__("Interne audit"), () => nieuw("Interne Audit"), __("Nieuw"));
+		page.add_inner_button(__("TRA of LMRA"), () => nieuw("Taakrisicoanalyse"), __("Nieuw"));
+		page.add_inner_button(__("V&G-plan"), () => nieuw("VG Plan"), __("Nieuw"));
+		page.add_inner_button(__("CO2-emissie"), () => nieuw("CO2 Emissie"), __("Nieuw"));
+		page.add_inner_button(__("Leveranciersbeoordeling"), () => nieuw("Leveranciersbeoordeling"), __("Nieuw"));
+		page.add_inner_button(__("Noodoefening"), () => nieuw("Noodoefening"), __("Nieuw"));
+		page.add_inner_button(__("Directiebeoordeling"), () =>
+			frappe
+				.call({ method: "openaec_bouw.kam_systeem.directiebeoordeling", args: { bedrijf: this.bedrijf.get_value(), jaar: (this.tot.get_value() || frappe.datetime.get_today()).slice(0, 4) }, freeze: true })
+				.then((r) => frappe.set_route("Form", "Quality Meeting", r.message)),
+		);
 		page.add_inner_button(__("Bedrijfscertificaten"), () => frappe.set_route("List", "Bedrijfscertificaat", { bedrijf: this.bedrijf.get_value() }), __("Openen"));
 		page.add_inner_button(__("Procedures"), () => frappe.set_route("Tree", "Quality Procedure"), __("Openen"));
 		page.add_inner_button(__("RI&E"), () => frappe.set_route("List", "Risicoinventarisatie", { bedrijf: this.bedrijf.get_value() }), __("Openen"));
 		page.add_inner_button(__("Doelstellingen"), () => frappe.set_route("List", "Quality Goal", { xyz_bedrijf: this.bedrijf.get_value() }), __("Openen"));
 		page.add_inner_button(__("Beoordelingen"), () => frappe.set_route("List", "Quality Review", { xyz_bedrijf: this.bedrijf.get_value() }), __("Openen"));
 		page.add_inner_button(__("Verbeteracties"), () => frappe.set_route("List", "Quality Action", { xyz_bedrijf: this.bedrijf.get_value() }), __("Openen"));
+		const lijst = (label, doctype) => page.add_inner_button(label, () => frappe.set_route("List", doctype, { bedrijf: this.bedrijf.get_value() }), __("Openen"));
+		lijst(__("Auditplanning"), "Interne Audit");
+		lijst(__("V&G-plannen"), "VG Plan");
+		lijst(__("TRA en LMRA"), "Taakrisicoanalyse");
+		lijst(__("CO2-footprint"), "CO2 Emissie");
+		lijst(__("Leveranciersbeoordelingen"), "Leveranciersbeoordeling");
+		lijst(__("Wettelijke eisen"), "Wettelijke Eis");
+		lijst(__("Milieuaspecten"), "Milieuaspect");
+		lijst(__("Gevaarlijke stoffen"), "Gevaarlijke Stof");
+		lijst(__("Noodplannen"), "Noodplan");
+		page.add_inner_button(__("Klanttevredenheid"), () => frappe.set_route("List", "Quality Feedback", { xyz_bedrijf: this.bedrijf.get_value() }), __("Openen"));
 		this.$body = $('<div class="kam" style="display:grid;gap:16px;padding-top:12px"></div>').appendTo(page.body);
 	}
 
@@ -39,7 +62,7 @@ class Kam {
 		return frappe
 			.call({ method: "openaec_bouw.kam.overzicht", args: { bedrijf: this.bedrijf.get_value() || null, van: this.van.get_value() || null, tot: this.tot.get_value() || null } })
 			.then((r) => this.teken(r.message))
-			.finally(() => (this.bezig = false));
+			.always(() => (this.bezig = false)); // jQuery kent geen finally
 	}
 
 	teken(d) {
@@ -69,6 +92,16 @@ class Kam {
 				d.rie ? __("{0} · {1} open maatregelen", [frappe.datetime.str_to_user(d.rie.datum), d.rie.open_maatregelen]) : __("Een werkgever met personeel moet een RI&E hebben"),
 				d.rie && d.rie.actueel ? "green" : "red",
 			),
+			kaart(__("CO2-footprint"), w["CO2-uitstoot (ton)"] == null ? "–" : __("{0} ton", [getal(w["CO2-uitstoot (ton)"])]), __("Scope 1: {0} · scope 2: {1} · scope 3: {2}", [getal(d.co2.scope["1"]), getal(d.co2.scope["2"]), getal(d.co2.scope["3"])])),
+			kaart(__("Interne audits"), w["Interne audits"], __("{0} gepland · {1} te laat", [d.audits.filter((a) => a.status === "Gepland").length, d.audits.filter((a) => a.te_laat).length]), d.audits.some((a) => a.te_laat) ? "orange" : null),
+			kaart(__("Klanten"), w["Klanttevredenheid (1-5)"] == null ? "–" : getal(w["Klanttevredenheid (1-5)"]), __("{0} beoordelingen · {1} klachten", [d.feedback, w.Klachten]), w.Klachten ? "orange" : null),
+			kaart(
+				__("Noodplan"),
+				d.noodplan ? __("Vastgesteld") : __("Ontbreekt"),
+				__("{0} oefeningen · {1} BHV'ers", [w.Noodoefeningen, d.bhvers]),
+				d.noodplan ? "green" : "red",
+			),
+			kaart(__("Gevaarlijke stoffen"), d.stoffen.aantal, __("{0} CMR · {1} zonder actueel blad", [d.stoffen.cmr, d.stoffen.verouderd.length]), d.stoffen.verouderd.length ? "orange" : null),
 		];
 		const tabel = (titel, kop, rijen, leeg) =>
 			`<div class="frappe-card" style="padding:0;overflow:auto"><h4 style="margin:0;padding:12px 16px;border-bottom:1px solid var(--border-color)">${titel}</h4>${
@@ -93,6 +126,18 @@ class Kam {
 			(c) => `<tr><td><a href="/desk/bedrijfscertificaat/${encodeURIComponent(c.name)}">${esc(c.norm)}</a><br><small class="text-muted">${esc(c.certificatie_instelling || "")}</small></td><td>${esc(__(c.status))}</td><td>${c.geldig_tot ? frappe.datetime.str_to_user(c.geldig_tot) : ""}</td><td>${c.volgende_audit ? frappe.datetime.str_to_user(c.volgende_audit) : ""}</td></tr>`,
 		);
 		const afval = d.afval.map((a) => `<tr><td>${esc(__(a.stroom))}</td><td class="text-right">${format_number(a.kg, null, 0)}</td><td>${a.gescheiden ? __("Ja") : __("Nee")}</td></tr>`);
+		const audits = d.audits.map(
+			(a) => `<tr><td><a href="/desk/interne-audit/${encodeURIComponent(a.name)}">${esc(a.onderwerp)}</a></td><td class="${a.te_laat ? "text-danger" : ""}">${frappe.datetime.str_to_user(a.datum)}</td><td>${esc(__(a.status))}</td><td class="text-right">${a.afwijkingen || 0}</td></tr>`,
+		);
+		const eisen = d.eisen.map(
+			(e) => `<tr><td><a href="/desk/wettelijke-eis/${encodeURIComponent(e.name)}">${esc(e.onderwerp)}</a></td><td>${esc(__(e.thema))}</td><td>${esc(__(e.status))}</td><td>${e.volgende_toets ? frappe.datetime.str_to_user(e.volgende_toets) : ""}</td></tr>`,
+		);
+		const leveranciers = d.leveranciers.map(
+			(l) => `<tr><td><a href="/desk/supplier/${encodeURIComponent(l.leverancier)}">${esc(l.supplier_name)}</a></td><td>${esc(__(l.oordeel))}</td><td class="text-right">${getal(l.cijfer)}</td><td>${frappe.datetime.str_to_user(l.datum)}</td></tr>`,
+		);
+		const stoffen = d.stoffen.verouderd.map(
+			(s) => `<tr><td><a href="/desk/gevaarlijke-stof/${encodeURIComponent(s.name)}">${esc(s.stof)}</a></td><td>${s.vib_datum ? frappe.datetime.str_to_user(s.vib_datum) : __("Geen blad")}</td></tr>`,
+		);
 		this.$body.html(`
 			${d.aan ? "" : `<div class="frappe-card text-muted" style="padding:12px 16px">${__("Kwaliteit en veiligheid staat op deze omgeving uit (Mogelijkheden).")}</div>`}
 			<div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">${tegels.join("")}</div>
@@ -102,6 +147,10 @@ class Kam {
 			<div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
 				${tabel(__("Achter met toolboxen"), [__("Medewerker"), __("Bijgewoond")], achter, __("Iedereen op de bouwplaats haalt de norm."))}
 				${tabel(__("Certificaten"), [__("Medewerker"), __("Soort"), __("Geldig tot"), __("Status")], verlopen, __("Alle certificaten zijn geldig."))}
+				${tabel(__("Auditplanning"), [__("Onderwerp"), __("Datum"), __("Status"), __("Afwijkingen")], audits, __("Nog geen interne audits gepland dit jaar."))}
+				${tabel(__("Wettelijke eisen die aandacht vragen"), [__("Onderwerp"), __("Thema"), __("Status"), __("Volgende toets")], eisen, __("Alle eisen in het register zijn getoetst en in orde."))}
+				${tabel(__("Leveranciers niet zonder meer goedgekeurd"), [__("Leverancier"), __("Oordeel"), __("Cijfer"), __("Beoordeeld op")], leveranciers, __("Geen leverancier met een voorwaardelijk of afkeurend oordeel."))}
+				${tabel(__("Stoffen zonder actueel veiligheidsinformatieblad"), [__("Stof of product"), __("Datum van het blad")], stoffen, __("Van elke stof in gebruik is er een actueel blad."))}
 				${tabel(__("Afval"), [__("Afvalstroom"), __("Kg"), __("Gescheiden")], afval, __("Nog geen afvoer in deze periode."))}
 			</div>`);
 	}

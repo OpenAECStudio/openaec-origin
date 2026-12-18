@@ -1,0 +1,156 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Noodoefening",
+ "sort_field": "datum",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:OEF-{#####}",
+ "search_fields": "soort,datum",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "field_order": [
+  "soort",
+  "datum",
+  "status",
+  "bedrijf",
+  "noodplan",
+  "project",
+  "kolom_hoe",
+  "deelnemers",
+  "minuten",
+  "bevindingen",
+  "verbeterpunten"
+ ],
+ "fields": [
+  {
+   "fieldname": "soort",
+   "fieldtype": "Select",
+   "label": "Soort",
+   "options": "Ontruiming\nBrand\nEerste hulp\nLekkage gevaarlijke stof\nOverig",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "datum",
+   "fieldtype": "Date",
+   "label": "Datum",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Gepland\nGehouden",
+   "default": "Gepland",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "noodplan",
+   "fieldtype": "Link",
+   "label": "Noodplan",
+   "options": "Noodplan"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_hoe",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "deelnemers",
+   "fieldtype": "Int",
+   "label": "Deelnemers"
+  },
+  {
+   "fieldname": "minuten",
+   "fieldtype": "Float",
+   "label": "Duur tot iedereen buiten was (minuten)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "bevindingen",
+   "fieldtype": "Small Text",
+   "label": "Hoe het ging"
+  },
+  {
+   "fieldname": "verbeterpunten",
+   "fieldtype": "Small Text",
+   "label": "Verbeterpunten"
+  }
+ ]
+}

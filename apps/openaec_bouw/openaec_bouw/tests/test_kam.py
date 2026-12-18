@@ -89,6 +89,38 @@ class TestKam(IntegrationTestCase):
 		self.assertGreaterEqual(cijfers["waarden"]["Toolboxen"], 1)
 		self.assertIsNotNone(cijfers["waarden"]["Toolboxdeelname (%)"])
 
+	def test_deelnemers_uit_de_weekstaten(self):
+		project, a, b = self._project(), self._medewerker(), self._medewerker()
+		activiteit = frappe.db.get_value("Activity Type", {}, "name") or frappe.get_doc({"doctype": "Activity Type", "activity_type": "Proefwerk"}).insert().name
+		frappe.get_doc({"doctype": "Weekstaat", "medewerker": a.name, "week_van": today(), "regels": [{"activiteit": activiteit, "project": project.name, "ma": 8}]}).insert()
+		t = frappe.get_doc({"doctype": "Toolbox", "onderwerp": "Hijsen", "project": project.name, "deelnemers": [{"medewerker": b.name}]}).insert()
+		self.assertEqual(kam.deelnemers_van_project(t.name), {"toegevoegd": 1})
+		t.reload()
+		self.assertEqual([r.medewerker for r in t.deelnemers], [b.name, a.name])  # wie er al stond, blijft staan
+		self.assertEqual(kam.deelnemers_van_project(t.name), {"toegevoegd": 0})
+		zonder = frappe.get_doc({"doctype": "Toolbox", "onderwerp": "Orde en netheid", "bedrijf": self.bedrijf}).insert()
+		self.assertRaises(frappe.ValidationError, kam.deelnemers_van_project, zonder.name)
+
+	def test_afwijking_en_procedure_per_bedrijf(self):
+		handboek = frappe.get_doc({"doctype": "Quality Procedure", "quality_procedure_name": "Proefhandboek " + frappe.generate_hash(length=5), "xyz_bedrijf": self.bedrijf, "is_group": 1}).insert()
+		procedure = frappe.get_doc(
+			{"doctype": "Quality Procedure", "quality_procedure_name": "Proefinkoop " + frappe.generate_hash(length=5), "xyz_bedrijf": self.bedrijf, "parent_quality_procedure": handboek.name}
+		).insert()
+		self.assertEqual(frappe.get_all("Quality Procedure", filters={"xyz_bedrijf": self.bedrijf, "parent_quality_procedure": handboek.name}, pluck="name"), [procedure.name])
+		project = self._project()
+		nc = frappe.get_doc(
+			{"doctype": "Non Conformance", "subject": "Keuring ontbreekt", "procedure": procedure.name, "status": "Open", "xyz_bedrijf": self.bedrijf, "xyz_project": project.name, "xyz_bron_type": "Project", "xyz_bron": project.name}
+		).insert()
+		voor = kam.meet(self.bedrijf)
+		regel = next(m for m in voor["maatregelen"] if m["naam"] == nc.name)
+		self.assertEqual((regel["bron"], regel["wat"]), ("Non Conformance", "Keuring ontbreekt"))
+		# Opgelost: niet meer bij de open maatregelen, en de teller zakt.
+		nc.status = "Resolved"
+		nc.save()
+		na = kam.meet(self.bedrijf)
+		self.assertNotIn(nc.name, [m["naam"] for m in na["maatregelen"]])
+		self.assertEqual(na["waarden"]["Open maatregelen"], voor["waarden"]["Open maatregelen"] - 1)
+
 	def test_afval_euralcode_en_gescheiden(self):
 		project = self._project()
 		puin = frappe.get_doc({"doctype": "Afvalafvoer", "project": project.name, "afvalstroom": "Puin (steen en beton)", "gewicht_kg": 3000}).insert()

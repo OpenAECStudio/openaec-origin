@@ -1,6 +1,7 @@
 """Het demonstratiebedrijf, deel KAM: eerst het kwaliteitssysteem van elk bedrijf (`demo_kwaliteit`: handboek,
 bedrijfscertificaten met audits en afwijkingen, persoonscertificaten), dan een RI&E met plan van aanpak per bedrijf,
 toolboxen op de lopende projecten en in de werkplaats, afvoer van afval, en KAM-doelstellingen met een beoordeling.
+Daarna de rest van het systeem (`demo_kam_systeem`): CO2, V&G-plannen, audits, leveranciers, klanten en de registers.
 
 Alles is verzonnen, net als de bedrijven. Draai eerst `demo_veiligheid.maak` (certificaten, inspecties, incidenten):
 de doelstellingen meten ook die.
@@ -242,4 +243,7 @@ def maak(zaad: int = 2026) -> dict:
 			uit["afvoer"] += _afval(rng, bedrijf)
 		uit["doelen"].append(_doelen(bedrijf, bedrijven[sleutel]["afkorting"], sleutel))
 	frappe.db.commit()
+	from openaec_bouw import demo_kam_systeem
+
+	uit["systeem"] = demo_kam_systeem.maak(zaad)
 	return uit

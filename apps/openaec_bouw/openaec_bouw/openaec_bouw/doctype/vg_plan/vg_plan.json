@@ -1,0 +1,206 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "VG Plan",
+ "sort_field": "datum",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:VGP-{#####}",
+ "title_field": "titel",
+ "show_title_field_in_link": 1,
+ "search_fields": "project,fase",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "field_order": [
+  "titel",
+  "project",
+  "bedrijf",
+  "fase",
+  "status",
+  "datum",
+  "kolom_wie",
+  "coordinator",
+  "mandagen",
+  "werkdagen",
+  "max_personen",
+  "kennisgeving_nodig",
+  "kennisgeving_op",
+  "sectie_risicos",
+  "risicos",
+  "sectie_afspraken",
+  "afspraken",
+  "bestand"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "read_only": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_standard_filter": 1,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "fase",
+   "fieldtype": "Select",
+   "label": "Fase",
+   "options": "Ontwerp\nUitvoering",
+   "default": "Uitvoering",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Concept\nVastgesteld\nVervallen",
+   "default": "Concept",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "datum",
+   "fieldtype": "Date",
+   "label": "Datum",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "kolom_wie",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "coordinator",
+   "fieldtype": "Link",
+   "label": "V&G-coördinator",
+   "options": "User"
+  },
+  {
+   "fieldname": "mandagen",
+   "fieldtype": "Int",
+   "label": "Mandagen (verwacht)"
+  },
+  {
+   "fieldname": "werkdagen",
+   "fieldtype": "Int",
+   "label": "Werkdagen (verwacht)"
+  },
+  {
+   "fieldname": "max_personen",
+   "fieldtype": "Int",
+   "label": "Meeste mensen tegelijk"
+  },
+  {
+   "fieldname": "kennisgeving_nodig",
+   "fieldtype": "Check",
+   "label": "Kennisgeving nodig",
+   "read_only": 1,
+   "description": "Meer dan 500 mandagen, of langer dan 30 werkdagen met meer dan 20 mensen tegelijk."
+  },
+  {
+   "fieldname": "kennisgeving_op",
+   "fieldtype": "Date",
+   "label": "Kennisgeving gedaan op"
+  },
+  {
+   "fieldname": "sectie_risicos",
+   "fieldtype": "Section Break",
+   "label": "Risico's"
+  },
+  {
+   "fieldname": "risicos",
+   "fieldtype": "Table",
+   "label": "Risico's",
+   "options": "Risicoinventarisatie Risico"
+  },
+  {
+   "fieldname": "sectie_afspraken",
+   "fieldtype": "Section Break",
+   "label": "Afspraken"
+  },
+  {
+   "fieldname": "afspraken",
+   "fieldtype": "Text Editor",
+   "label": "Afspraken op de bouwplaats",
+   "description": "Bouwplaatsinrichting, verkeer, afstemming met nevenaannemers, wat te doen bij een ongeval."
+  },
+  {
+   "fieldname": "bestand",
+   "fieldtype": "Attach",
+   "label": "Bestand"
+  }
+ ]
+}

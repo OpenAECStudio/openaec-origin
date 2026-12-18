@@ -4,6 +4,35 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.29 (18 december 2026): KAM, de rest van het managementsysteem
+
+Wat een certificaat (ISO 9001, ISO 14001, VCA, de CO2-Prestatieladder) naast de RI&E, de toolboxen en de doelen nog
+vraagt. Code in `kam_systeem`; het hoort bij het onderdeel KAM.
+
+- **CO2-footprint** (`CO2 Emissie`): verbruik per bron met de emissiefactor, de uitstoot per scope. De factoren zijn
+  standaardwaarden (`kam_systeem.EMISSIES`); per regel aan te passen naar het rapportagejaar.
+- **V&G-plan** (`VG Plan`) per project: coördinator, risico's met Fine en Kinney, en of het werk gemeld moet worden
+  (meer dan 500 mandagen, of langer dan 30 werkdagen met meer dan 20 mensen).
+- **Taakrisicoanalyse** (`Taakrisicoanalyse`): een TRA, of een LMRA met vijf vragen; één nee en de status is Niet starten.
+- **Auditplanning** (`Interne Audit`): een uitgevoerde audit komt op het bedrijfscertificaat; de knop *Afwijking*
+  maakt een `Non Conformance` met de audit als bron.
+- **Directiebeoordeling**: een `Quality Meeting` met de vaste agendapunten en de KAM-cijfers van dat jaar, vanaf het
+  KAM-overzicht.
+- **Leveranciersbeoordeling**: vijf cijfers en een oordeel dat ook op de leverancier staat (`xyz_oordeel`).
+- **Klanttevredenheid en klachten**: `Quality Feedback` met bedrijf, project en het gemiddelde cijfer; een klacht is
+  een `Non Conformance` met de soort Klacht en de klant.
+- **Registers**: `Wettelijke Eis` (hoe het bedrijf voldoet, wanneer getoetst), `Milieuaspect` (ernst × frequentie)
+  en `Gevaarlijke Stof` (veiligheidsinformatieblad, met een signaal als het ontbreekt of ouder is dan vijf jaar).
+- **Noodplan en oefeningen** (`Noodplan`, `Noodoefening`), met het aantal BHV'ers met een geldig certificaat.
+- Vijf metingen erbij voor de doelstellingen: CO2-uitstoot, interne audits, klachten, klanttevredenheid en
+  noodoefeningen. Het KAM-overzicht toont ze, met de auditplanning, de eisen die aandacht vragen, leveranciers die
+  niet zonder meer zijn goedgekeurd en stoffen zonder actueel blad.
+- Een kantoor (adviesbureau, architect, holding) heeft het V&G-plan en de TRA niet in het menu.
+- Hersteld: het KAM-overzicht en het concernscherm laadden na de eerste keer niet opnieuw bij een ander bedrijf of
+  een andere periode; *Deelnemers van het project* op de toolbox miste de lopende week als de week op de omgeving
+  niet op maandag begint; de demo gaf bij opnieuw draaien steeds meer persoonscertificaten.
+- Demo: `demo_kam_systeem.maak` (ook via `demo_kam.maak`).
+
 ## 0.14.28 (18 december 2026): KAM, kwaliteit, arbo en milieu
 
 Kwaliteit en veiligheid heet nu **KAM: kwaliteit, arbo en milieu** en is uitgebreid. Waar ERPNext het al heeft, komt

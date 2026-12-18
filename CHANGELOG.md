@@ -8,6 +8,7 @@ dat gebeurt pas als de omgeving naar de nieuwe tag wijst.
 
 | Versie | Wat |
 |---|---|
+| 0.14.29 | **KAM, de rest van het managementsysteem**: CO2-footprint, V&G-plan, TRA en LMRA, auditplanning, directiebeoordeling, leveranciersbeoordeling, klanttevredenheid en klachten, de registers van eisen, milieuaspecten en gevaarlijke stoffen, het noodplan |
 | 0.14.28 | **KAM: kwaliteit, arbo en milieu**: toolboxen, de RI&E met plan van aanpak, afvalafvoer, doelstellingen die zichzelf meten, afwijkingen en verbeteracties, en een KAM-overzicht per bedrijf |
 | 0.14.27 | **Repository van het woningtype op de Git-server**: organisatie, repository, moedermodel en lagen van de opties worden aangemaakt waar ze ontbreken |
 | 0.14.26 | **Soort bedrijf**: aannemer, installateur, adviesbureau, handel en meer zet in één keer de passende onderdelen aan en uit |

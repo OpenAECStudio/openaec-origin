@@ -519,7 +519,7 @@
     "in_list_view": 1,
     "insert_after": "objective",
     "label": "Meting",
-    "options": "\nLTIF\nOngevallen met verzuim\nIncidenten\nWerkplekinspecties\nToolboxen\nToolboxdeelname (%)\nCertificaten geldig (%)\nOpen maatregelen\nAfval gescheiden (%)"
+    "options": "\nLTIF\nOngevallen met verzuim\nIncidenten\nWerkplekinspecties\nToolboxen\nToolboxdeelname (%)\nCertificaten geldig (%)\nOpen maatregelen\nAfval gescheiden (%)\nCO2-uitstoot (ton)\nInterne audits\nKlachten\nKlanttevredenheid (1-5)\nNoodoefeningen"
    }
   ],
   "Quality Procedure": [
@@ -562,7 +562,7 @@
     "in_list_view": 1,
     "insert_after": "objective",
     "label": "Meting",
-    "options": "\nLTIF\nOngevallen met verzuim\nIncidenten\nWerkplekinspecties\nToolboxen\nToolboxdeelname (%)\nCertificaten geldig (%)\nOpen maatregelen\nAfval gescheiden (%)"
+    "options": "\nLTIF\nOngevallen met verzuim\nIncidenten\nWerkplekinspecties\nToolboxen\nToolboxdeelname (%)\nCertificaten geldig (%)\nOpen maatregelen\nAfval gescheiden (%)\nCO2-uitstoot (ton)\nInterne audits\nKlachten\nKlanttevredenheid (1-5)\nNoodoefeningen"
    },
    {
     "columns": 1,
@@ -571,6 +571,116 @@
     "in_list_view": 1,
     "insert_after": "target",
     "label": "Gemeten",
+    "read_only": 1
+   }
+  ]
+ },
+ "kam_systeem": {
+  "Non Conformance": [
+   {
+    "default": "Afwijking",
+    "fieldname": "xyz_soort",
+    "fieldtype": "Select",
+    "in_list_view": 1,
+    "in_standard_filter": 1,
+    "insert_after": "subject",
+    "label": "Soort",
+    "options": "Afwijking\nKlacht\nVerbetervoorstel"
+   },
+   {
+    "depends_on": "eval:doc.xyz_soort=='Klacht'",
+    "fieldname": "xyz_klant",
+    "fieldtype": "Link",
+    "insert_after": "xyz_soort",
+    "label": "Klant",
+    "options": "Customer"
+   }
+  ],
+  "Quality Feedback": [
+   {
+    "fieldname": "xyz_bedrijf",
+    "fieldtype": "Link",
+    "in_standard_filter": 1,
+    "insert_after": "document_name",
+    "label": "Bedrijf",
+    "options": "Company"
+   },
+   {
+    "fieldname": "xyz_project",
+    "fieldtype": "Link",
+    "insert_after": "xyz_bedrijf",
+    "label": "Project",
+    "options": "Project"
+   },
+   {
+    "fieldname": "xyz_cijfer",
+    "fieldtype": "Float",
+    "in_list_view": 1,
+    "insert_after": "xyz_project",
+    "label": "Gemiddeld cijfer",
+    "precision": "1",
+    "read_only": 1
+   }
+  ],
+  "Quality Meeting": [
+   {
+    "fieldname": "xyz_bedrijf",
+    "fieldtype": "Link",
+    "in_standard_filter": 1,
+    "insert_after": "status",
+    "label": "Bedrijf",
+    "options": "Company"
+   },
+   {
+    "fieldname": "xyz_soort",
+    "fieldtype": "Select",
+    "in_list_view": 1,
+    "insert_after": "xyz_bedrijf",
+    "label": "Soort",
+    "options": "\nDirectiebeoordeling\nKAM-overleg"
+   },
+   {
+    "fieldname": "xyz_jaar",
+    "fieldtype": "Int",
+    "insert_after": "xyz_soort",
+    "label": "Jaar"
+   },
+   {
+    "fieldname": "xyz_datum",
+    "fieldtype": "Date",
+    "insert_after": "xyz_jaar",
+    "label": "Datum"
+   },
+   {
+    "description": "Vastgelegd toen de beoordeling werd voorbereid.",
+    "fieldname": "xyz_cijfers",
+    "fieldtype": "Small Text",
+    "insert_after": "xyz_datum",
+    "label": "KAM-cijfers",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_besluiten",
+    "fieldtype": "Text Editor",
+    "insert_after": "minutes",
+    "label": "Besluiten"
+   }
+  ],
+  "Supplier": [
+   {
+    "description": "Uit de laatste leveranciersbeoordeling.",
+    "fieldname": "xyz_oordeel",
+    "fieldtype": "Select",
+    "insert_after": "supplier_group",
+    "label": "Oordeel",
+    "options": "\nGoedgekeurd\nVoorwaardelijk\nAfgekeurd",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_beoordeeld_op",
+    "fieldtype": "Date",
+    "insert_after": "xyz_oordeel",
+    "label": "Beoordeeld op",
     "read_only": 1
    }
   ]
