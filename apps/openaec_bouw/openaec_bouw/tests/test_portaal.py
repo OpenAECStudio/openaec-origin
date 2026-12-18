@@ -104,3 +104,23 @@ class TestPortaal(IntegrationTestCase):
 	def test_dubbele_toegang_geweigerd(self):
 		with self.assertRaises(frappe.ValidationError):
 			frappe.get_doc({"doctype": "Portaaltoegang", "project": self.project, "email": KLANT}).insert()
+
+	def test_documenten_alleen_ingelogd_en_van_dit_project(self):
+		# Het consumentendossier van de Wkb staat bij de documenten zodra het er is.
+		self.assertEqual(portaal.gegevens(frappe._dict(soort="bedrijf", project=self.project)).documenten, [])
+		bestand = frappe.get_doc({"doctype": "File", "file_name": "consumentendossier-proef.html", "content": b"<h1>Dossier</h1>", "is_private": 1}).insert()
+		plan = frappe.get_doc({"doctype": "Borgingsplan", "titel": "Proefplan", "project": self.project, "consumentendossier": bestand.file_url}).insert()
+		frappe.set_user(KLANT)
+		lijst = portaal.gegevens(portaal.toegang(self.project)).documenten
+		self.assertEqual([(d.soort, d.id) for d in lijst], [("dossier", plan.name)])
+		portaal.document(self.project, plan.name, "dossier")
+		self.assertEqual(frappe.safe_decode(frappe.local.response.filecontent), "<h1>Dossier</h1>")
+		# Niet met het plan van een ander project, en niet via een kijklink.
+		with self.assertRaises(frappe.PermissionError):
+			portaal.document(self.ander_project, plan.name, "dossier")
+		frappe.set_user("Administrator")
+		sleutel = portaal.link_maken(self.project, "kijker")["url"].rsplit("/", 1)[1]
+		frappe.set_user("Guest")
+		self.assertEqual(portaal.gegevens(portaal.toegang(None, sleutel)).documenten, [])
+		with self.assertRaises(frappe.PermissionError):
+			portaal.document(self.project, plan.name, "dossier")
