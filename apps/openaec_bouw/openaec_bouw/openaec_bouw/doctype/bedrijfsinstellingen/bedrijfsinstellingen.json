@@ -3,7 +3,7 @@
  "creation": "2026-11-27 12:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-12-17 22:30:00.000000",
+ "modified": "2026-12-18 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -74,6 +74,8 @@
   "standopname",
   "urenprognose_uit_planning",
   "prognose_direct_bijwerken",
+  "sectie_kam",
+  "toolbox_per_jaar",
   "tab_tarieven",
   "uurtarief",
   "verkoop_uurtarief",
@@ -493,6 +495,18 @@
    "fieldtype": "Check",
    "label": "Prognose bedragen realtime bijwerken a.d.h.v. urenprognose",
    "default": "1"
+  },
+  {
+   "fieldname": "sectie_kam",
+   "fieldtype": "Section Break",
+   "label": "KAM"
+  },
+  {
+   "fieldname": "toolbox_per_jaar",
+   "fieldtype": "Int",
+   "label": "Toolboxen per medewerker per jaar",
+   "default": "10",
+   "description": "Hoeveel toolboxen iemand op de bouwplaats per jaar bijwoont. Het KAM-overzicht toont wie achterloopt."
   },
   {
    "fieldname": "tab_tarieven",
