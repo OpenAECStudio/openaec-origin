@@ -11,6 +11,7 @@ Wat dit laat zien, per medewerker:
   samenwerking, klantgerichtheid en betrouwbaarheid, met een cijfer en een toelichting; de een presteert goed, de ander
   niet.
 - **Vaardigheden** (`Employee Skill Map`), voor ISO 9001 § 7.2.
+- **Een logische verdeling**: een bouwer heeft vooral timmerlieden, een installateur vooral monteurs (`VERDELING`).
 - **Groei**: de groep werd in vijf jaar groter. Een deel van de mensen kwam in die jaren in dienst, en er gingen
   mensen weg (met reden), zodat het verloop zichtbaar is.
 
@@ -126,6 +127,61 @@ def _vroegste_gebruik(medewerker: str):
 	return min(data) if data else getdate(today())
 
 
+# --- verdeling van de functies ------------------------------------------------------------------------------------
+
+# Per soort bedrijf hoe de mensen over de functies verdeeld zijn (aandeel), en in welke afdeling die functie zit. Een
+# bouwer heeft vooral timmerlieden, een installateur vooral monteurs. Wie in de administratie zit en de vaste gezichten
+# blijven wat ze zijn.
+VERDELING = {
+	"bouw": [("Timmerman", 0.5, "Uitvoering"), ("Metselaar", 0.1, "Uitvoering"), ("Uitvoerder", 0.12, "Uitvoering"), ("Werkvoorbereider", 0.1, "Werkvoorbereiding"), ("Projectleider", 0.08, "Werkvoorbereiding"), ("Calculator", 0.05, "Calculatie"), ("Timmerman", 0.05, "Timmerwerkplaats")],
+	"installatie": [("Monteur", 0.6, "Projecten"), ("Monteur", 0.12, "Service en onderhoud"), ("Werkvoorbereider", 0.1, "Werkvoorbereiding"), ("Projectleider", 0.1, "Projecten"), ("Magazijnmedewerker", 0.08, "Magazijn")],
+	"advies": [("Constructeur", 0.4, "Constructies"), ("Modelleur", 0.35, "BIM en tekenwerk"), ("Projectleider", 0.15, "Projectleiding"), ("Adviseur bouwfysica", 0.1, "Bouwfysica")],
+	"sonderingen": [("Sondeermeester", 0.6, "Veldwerk"), ("Laborant", 0.15, "Laboratorium"), ("Geotechnicus", 0.25, "Geotechnisch advies")],
+	"hout": [("Magazijnmedewerker", 0.35, "Magazijn en expeditie"), ("Zager", 0.25, "Zagerij"), ("Verkoper", 0.2, "Verkoop"), ("Chauffeur", 0.15, "Magazijn en expeditie"), ("Inkoper", 0.05, "Inkoop")],
+	"materieel": [("Monteur", 0.4, "Werkplaats en keuringen"), ("Chauffeur", 0.3, "Transport"), ("Verkoper", 0.2, "Verhuur"), ("Magazijnmedewerker", 0.1, "Verhuur")],
+}
+LOOPBANEN.update({"Metselaar": ["Leerling-metselaar", "Metselaar"], "Zager": ["Magazijnmedewerker", "Zager"], "Geotechnicus": ["Sondeermeester", "Geotechnicus"]})
+
+
+def _verdeel(rng: random.Random, b: dict, gezichten: set) -> int:
+	"""Zet de functies van de medewerkers (niet de vaste gezichten, niet de administratie) volgens `VERDELING`, met de
+	afdeling en het lopende contract (functie, cao en schaal uit het functiehuis) erbij."""
+	verdeling = VERDELING.get(b["sleutel"])
+	if not verdeling:
+		return 0
+	administratie = {d for d in frappe.get_all("Department", filters={"company": b["naam"], "department_name": ("in", ["Administratie", "Financiën", "Personeelszaken", "ICT", "Directie"])}, pluck="name")}
+	mensen = [
+		m for m in frappe.get_all("Employee", filters={"company": b["naam"], "status": "Active"}, fields=["name", "employee_name", "department", "designation"], order_by="date_of_joining, name")
+		if m.employee_name not in gezichten and m.department not in administratie
+	]
+	if not mensen:
+		return 0
+	# De functies in de verhouding; de langst zittenden krijgen de hogere functies.
+	plekken = []
+	for functie, aandeel, afdeling in verdeling:
+		plekken += [(functie, afdeling)] * max(1, round(aandeel * len(mensen)))
+	rangorde = ("Projectleider", "Geotechnicus", "Uitvoerder", "Calculator", "Constructeur", "Adviseur bouwfysica", "Werkvoorbereider", "Inkoper", "Verkoper")
+	plekken.sort(key=lambda p: rangorde.index(p[0]) if p[0] in rangorde else len(rangorde))
+	plekken = plekken[: len(mensen)] + [plekken[-1]] * max(0, len(mensen) - len(plekken))
+	gewijzigd = 0
+	for m, (functie, afdeling) in zip(mensen, plekken, strict=False):
+		if m.designation == functie:
+			continue
+		afdeling_naam = frappe.db.get_value("Department", {"company": b["naam"], "department_name": afdeling}, "name") or m.department
+		frappe.db.set_value("Employee", m.name, {"designation": _functie(functie), "department": afdeling_naam}, update_modified=False)
+		contract = frappe.db.get_value("Arbeidscontract", {"medewerker": m.name, "status": "Lopend"}, "name")
+		if contract:
+			doc = frappe.get_doc("Arbeidscontract", contract)
+			doc.functie = functie
+			gegevens = demo_functiehuis.FUNCTIES.get(functie)
+			if gegevens and doc.loon_volgt_schaal:
+				schaal = gegevens[0]
+				doc.update({"cao": demo_functiehuis.SCHALEN[schaal][0], "werknemersgroep": gegevens[1], "schaal": schaal, "trede": str(min(int(doc.trede or 0), demo_functiehuis.SCHALEN[schaal][3]))})
+			doc.save(ignore_permissions=True)
+		gewijzigd += 1
+	return gewijzigd
+
+
 # --- groei ------------------------------------------------------------------------------------------------------
 
 
@@ -135,14 +191,16 @@ def _groei(rng: random.Random, b: dict, gezichten: set) -> int:
 	gewijzigd = 0
 	begin = _begin()
 	for m in frappe.get_all("Employee", filters={"company": b["naam"], "status": "Active"}, fields=["name", "employee_name", "date_of_joining", "date_of_birth"], order_by="name"):
-		if m.employee_name in gezichten or rng.random() > 0.55:
+		# Alleen wie van voor de vijf jaar is, kan verschuiven; zo verandert een tweede keer draaien niets.
+		eigen = random.Random(f"groei-{m.name}")  # per medewerker vast, wat er verder ook gebeurt
+		if m.employee_name in gezichten or getdate(m.date_of_joining) >= begin or eigen.random() > 0.55:
 			continue
 		uiterlijk = min(_vroegste_gebruik(m.name), getdate(add_days(today(), -60)))
 		if uiterlijk <= begin:
 			continue
 		# Meer mensen in de latere jaren: de groep groeit.
 		dagen = date_diff(uiterlijk, begin)
-		nieuw = getdate(add_days(begin, int(dagen * (rng.random() ** 0.6))))
+		nieuw = getdate(add_days(begin, int(dagen * (eigen.random() ** 0.6))))
 		nieuw = getdate(nieuw).replace(day=1)
 		if m.date_of_birth and date_diff(nieuw, m.date_of_birth) < 18 * 365:
 			continue
@@ -158,7 +216,8 @@ def _groei(rng: random.Random, b: dict, gezichten: set) -> int:
 def _vertrokken(rng: random.Random, b: dict) -> list[str]:
 	"""Mensen die in de afgelopen jaren kwamen en weer gingen. Ze worden als actief gemaakt (de beoordelingen vragen
 	dat) en aan het eind op Vertrokken gezet; `_vertrek` doet dat."""
-	if frappe.db.exists("Employee", {"company": b["naam"], "status": "Left", "notes": ("like", f"%{demo.MERK}%")}):
+	# Al eens gedaan: er is iemand vertrokken met een van de redenen van de demo.
+	if frappe.db.exists("Employee", {"company": b["naam"], "status": "Left", "reason_for_leaving": ("in", REDENEN)}):
 		return []
 	afdelingen = frappe.get_all("Department", filters={"company": b["naam"], "is_group": 0}, pluck="name") or [None]
 	nieuw = []
@@ -179,7 +238,6 @@ def _vertrokken(rng: random.Random, b: dict) -> list[str]:
 				"department": afdeling,
 				"designation": _functie(functie),
 				"status": "Active",
-				"notes": demo.MERK,
 			}
 		).insert(ignore_permissions=True)
 		frappe.get_doc(
@@ -447,13 +505,14 @@ def maak(zaad: int = 2026) -> dict:
 
 	rng = random.Random(f"{zaad}-loopbaan")
 	sjabloon = _sjabloon()
-	uit = {k: 0 for k in ("groei", "vertrokken", "cv", "beoordelingen", "contracten", "verhogingen", "promoties", "vaardigheden", "fouten")}
+	uit = {k: 0 for k in ("functies", "groei", "vertrokken", "cv", "beoordelingen", "contracten", "verhogingen", "promoties", "vaardigheden", "fouten")}
 	jaar_nu = getdate(today()).year
 	for b in demo.BEDRIJVEN:
 		if not frappe.db.exists("Company", b["naam"]):
 			continue
 		gezichten = {f"{g[0]} {g[1]}" for g in GEZICHTEN.get(b["sleutel"], [])}
 		uit["groei"] += _groei(rng, b, gezichten)
+		uit["functies"] += _verdeel(rng, b, gezichten)
 		weg = _vertrokken(rng, b)
 		cycli = {jaar: _cyclus(b, jaar) for jaar in range(jaar_nu - JAREN, jaar_nu)} if sjabloon else {}
 		mensen = frappe.get_all(
