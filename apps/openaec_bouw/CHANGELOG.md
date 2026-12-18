@@ -4,6 +4,16 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.27 (17 december 2026): de repository van het woningtype op de Git-server
+
+- **Repository op de Git-server** op het woningtype (`woning.zorg_voor_repo`): maakt wat ontbreekt (de organisatie,
+  de repository) en zet het moedermodel en de lagen van de opties op hun pad; wat anders is, wordt een nieuwe versie,
+  wat gelijk is blijft staan. Daarna verwijst het model van elk bouwnummer (`bouwnummers/<nr>.ifcx`) naar bestanden die
+  er echt zijn. Voorheen moest de repository al bestaan.
+- Een optie kreeg **Laag als bestand**: het IFC-bestand met wat de optie aan het moedermodel toevoegt.
+- De demo van de rijwoningen zet aan het eind de repository, de lagen en de vier bouwnummers op de Git-server van de
+  omgeving (`demo_rijwoningen.naar_git`, ook los te draaien); zonder Git-server slaat zij dat over.
+
 ## 0.14.26 (17 december 2026): soort bedrijf
 
 - **Soort bedrijf** in het scherm Mogelijkheden (naast het gekozen bedrijf, of meteen als de omgeving één bedrijf
