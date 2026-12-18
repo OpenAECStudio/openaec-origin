@@ -49,14 +49,17 @@ VELD_UIT = "mogelijkheden_uit"
 # Een soort bedrijf zet in één keer uit wat zo'n bedrijf niet gebruikt (de rest blijft aan), en zet de vinkjes per
 # bedrijf die erbij horen. Daarna kiest het bedrijf per onderdeel zelf verder; er gaat nooit iets weg.
 _BOUWPLAATS = ["projecten/uitvoering", "projecten/aannemerij", "projecten/vergunningen", "projecten/kwaliteitsborging"]
+# KAM hoort bij elk bedrijf met personeel (de RI&E is verplicht, ISO 9001 kan overal); een kantoor heeft alleen geen
+# bouwplaats: daar gaan de inspecties, de toolboxen en het afval uit.
+_KANTOOR = ["projecten/veiligheid/inspecties", "projecten/veiligheid/toolbox", "projecten/veiligheid/afval"]
 BEDRIJFSTYPEN = {
 	# Bouwt: bijna alles, behalve het ontwerpwerk van een bureau; houdt een magazijn bij.
 	"Aannemer": {"uit": ["projecten/ontwerp"], "aan": ["voorraadbeheer"]},
 	# Installeert in de werken van anderen: uitvoering en onderhanden werk, zonder eigen vergunningen of borging.
 	"Installateur": {"uit": ["projecten/ontwerp", "projecten/aannemerij", "projecten/vergunningen", "projecten/kwaliteitsborging", "vastgoed/vastgoed"]},
 	# Ontwerpt en vraagt vergunningen aan; staat niet op de bouwplaats.
-	"Ingenieurs- of adviesbureau": {"uit": ["projecten/uitvoering", "projecten/aannemerij", "projecten/kwaliteitsborging", "projecten/veiligheid", "vastgoed/vastgoed"]},
-	"Architect": {"uit": ["projecten/uitvoering", "projecten/aannemerij", "projecten/kwaliteitsborging", "projecten/veiligheid", "projecten/onderhanden-werk", "vastgoed/vastgoed"]},
+	"Ingenieurs- of adviesbureau": {"uit": ["projecten/uitvoering", "projecten/aannemerij", "projecten/kwaliteitsborging", *_KANTOOR, "vastgoed/vastgoed"]},
+	"Architect": {"uit": ["projecten/uitvoering", "projecten/aannemerij", "projecten/kwaliteitsborging", *_KANTOOR, "projecten/onderhanden-werk", "vastgoed/vastgoed"]},
 	# Veldwerk per opdracht.
 	"Geotechniek en sonderingen": {"uit": ["projecten/ontwerp", "projecten/aannemerij", "projecten/vergunningen", "projecten/kwaliteitsborging", "vastgoed/vastgoed", "website/portaal"]},
 	# Verkoop, inkoop en het magazijn; geen bouwprojecten.
@@ -64,7 +67,7 @@ BEDRIJFSTYPEN = {
 	# Verhuur: geen bouwplaats, geen portaal.
 	"Materieelverhuur": {"uit": ["projecten/ontwerp", *_BOUWPLAATS, "projecten/onderhanden-werk", "vastgoed/vastgoed", "website/portaal"]},
 	# Bestuurt en rekent door: geen projecten, geen bouwplaats, geen klantenportaal. Wel de panden van de groep.
-	"Holding": {"uit": ["projecten/projecten", "projecten/ontwerp", *_BOUWPLAATS, "projecten/veiligheid", "projecten/onderhanden-werk", "website/portaal"]},
+	"Holding": {"uit": ["projecten/projecten", "projecten/ontwerp", *_BOUWPLAATS, *_KANTOOR, "projecten/onderhanden-werk", "website/portaal"]},
 }
 
 

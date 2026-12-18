@@ -4,6 +4,29 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.28 (18 december 2026): KAM, kwaliteit, arbo en milieu
+
+Kwaliteit en veiligheid heet nu **KAM: kwaliteit, arbo en milieu** en is uitgebreid. Waar ERPNext het al heeft, komt
+het uit de Quality-module; de laag zet er het bedrijf, het project en de bron bij (`kam.VELDEN`).
+
+- **Toolboxen** (`Toolbox`): onderwerp, project, de inhoud (ook uit het handboek) en de deelnemers met wie er was. De
+  knop *Deelnemers van het project* haalt ze uit de weekstaten. In de Bedrijfsinstellingen staat hoeveel toolboxen
+  iemand per jaar bijwoont (standaard 10).
+- **RI&E** (`Risicoinventarisatie`): risico's met Fine en Kinney (waarschijnlijkheid × blootstelling × effect) en de
+  klasse; vaststellen vraagt een maatregel bij elk risico boven Aanvaardbaar, en de toets door een kerndeskundige als
+  het bedrijf meer dan 25 medewerkers heeft of geen erkend branche-instrument gebruikt. Het **plan van aanpak** is een
+  preventieve verbeteractie (`Quality Action`) met een regel per maatregel; een afgeronde regel rondt de maatregel af.
+- **Afvalafvoer**: per project en afvalstroom, met de euralcode, het gewicht, de verwerker en de begeleidingsbrief
+  (verplicht bij gevaarlijk afval). Daaruit volgt hoeveel er gescheiden is.
+- **Doelstellingen die zichzelf meten**: een `Quality Goal` met bedrijf en jaar, en per doel een meting (LTIF,
+  ongevallen, incidenten, inspecties, toolboxen, toolboxdeelname, certificaten geldig, open maatregelen, afval
+  gescheiden). Een beoordeling (`Quality Review`, ook de periodieke die ERPNext zelf maakt) vult de gemeten waarden in
+  en zet elk doel op gehaald of niet.
+- **Afwijkingen en verbeteracties** (`Non Conformance`, `Quality Action`) met bedrijf, project en bron.
+- **KAM-overzicht** (`/desk/kam`): per bedrijf en periode de LTIF, incidenten, inspecties, toolboxen en wie achterloopt,
+  certificaten, open maatregelen uit elke bron, afval, de RI&E en de stand van de doelen.
+- Demo: `demo_kam.maak` (RI&E met plan van aanpak, toolboxen, afval, doelen met een beoordeling, een interne audit).
+
 ## 0.14.27 (17 december 2026): de repository van het woningtype op de Git-server
 
 - **Repository op de Git-server** op het woningtype (`woning.zorg_voor_repo`): maakt wat ontbreekt (de organisatie,

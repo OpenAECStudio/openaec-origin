@@ -1,0 +1,204 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-18 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Bedrijfscertificaat",
+ "sort_field": "geldig_tot",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:BCT-{#####}",
+ "title_field": "titel",
+ "show_title_field_in_link": 1,
+ "search_fields": "bedrijf,norm",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "field_order": [
+  "titel",
+  "bedrijf",
+  "norm",
+  "soort",
+  "status",
+  "kolom_wie",
+  "certificatie_instelling",
+  "nummer",
+  "afgegeven_op",
+  "geldig_tot",
+  "volgende_audit",
+  "sectie_scope",
+  "scope",
+  "procedure",
+  "bestand",
+  "sectie_audits",
+  "audits"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "options": "Company",
+   "label": "Bedrijf",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "norm",
+   "fieldtype": "Data",
+   "label": "Norm of schema",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Bijvoorbeeld ISO 9001, VCA**, CO2-Prestatieladder niveau 3, BRL 6000-21, FSC Chain of Custody."
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Select",
+   "options": "Kwaliteit\nArbo en veiligheid\nMilieu\nDuurzaamheid\nProduct en proces\nErkenning\nInformatiebeveiliging",
+   "label": "Soort",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "options": "Geldig\nVerloopt binnenkort\nVerlopen\nIngetrokken",
+   "default": "Geldig",
+   "label": "Status",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_wie",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "certificatie_instelling",
+   "fieldtype": "Data",
+   "label": "Certificatie-instelling"
+  },
+  {
+   "fieldname": "nummer",
+   "fieldtype": "Data",
+   "label": "Certificaatnummer"
+  },
+  {
+   "fieldname": "afgegeven_op",
+   "fieldtype": "Date",
+   "label": "Afgegeven op"
+  },
+  {
+   "fieldname": "geldig_tot",
+   "fieldtype": "Date",
+   "label": "Geldig tot",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "volgende_audit",
+   "fieldtype": "Date",
+   "label": "Volgende audit",
+   "in_list_view": 1,
+   "description": "Leeg: een jaar na de laatste externe audit."
+  },
+  {
+   "fieldname": "sectie_scope",
+   "fieldtype": "Section Break",
+   "label": "Reikwijdte"
+  },
+  {
+   "fieldname": "scope",
+   "fieldtype": "Small Text",
+   "label": "Scope"
+  },
+  {
+   "fieldname": "procedure",
+   "fieldtype": "Link",
+   "options": "Quality Procedure",
+   "label": "Handboek of procedure"
+  },
+  {
+   "fieldname": "bestand",
+   "fieldtype": "Attach",
+   "label": "Certificaat"
+  },
+  {
+   "fieldname": "sectie_audits",
+   "fieldtype": "Section Break",
+   "label": "Audits"
+  },
+  {
+   "fieldname": "audits",
+   "fieldtype": "Table",
+   "options": "Certificatie Audit",
+   "label": "Audits"
+  }
+ ]
+}

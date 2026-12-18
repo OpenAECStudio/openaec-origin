@@ -430,6 +430,151 @@
    }
   ]
  },
+ "kam": {
+  "Non Conformance": [
+   {
+    "fieldname": "xyz_bedrijf",
+    "fieldtype": "Link",
+    "in_standard_filter": 1,
+    "insert_after": "status",
+    "label": "Bedrijf",
+    "options": "Company"
+   },
+   {
+    "fieldname": "xyz_project",
+    "fieldtype": "Link",
+    "insert_after": "xyz_bedrijf",
+    "label": "Project",
+    "options": "Project"
+   },
+   {
+    "fieldname": "xyz_bron_type",
+    "fieldtype": "Link",
+    "insert_after": "xyz_project",
+    "label": "Bron (soort)",
+    "options": "DocType"
+   },
+   {
+    "fieldname": "xyz_bron",
+    "fieldtype": "Dynamic Link",
+    "insert_after": "xyz_bron_type",
+    "label": "Bron",
+    "options": "xyz_bron_type"
+   }
+  ],
+  "Quality Action": [
+   {
+    "fieldname": "xyz_bedrijf",
+    "fieldtype": "Link",
+    "in_standard_filter": 1,
+    "insert_after": "corrective_preventive",
+    "label": "Bedrijf",
+    "options": "Company"
+   },
+   {
+    "fieldname": "xyz_project",
+    "fieldtype": "Link",
+    "insert_after": "xyz_bedrijf",
+    "label": "Project",
+    "options": "Project"
+   },
+   {
+    "fieldname": "xyz_bron_type",
+    "fieldtype": "Link",
+    "insert_after": "xyz_project",
+    "label": "Bron (soort)",
+    "options": "DocType"
+   },
+   {
+    "fieldname": "xyz_bron",
+    "fieldtype": "Dynamic Link",
+    "insert_after": "xyz_bron_type",
+    "label": "Bron",
+    "options": "xyz_bron_type"
+   }
+  ],
+  "Quality Goal": [
+   {
+    "fieldname": "xyz_bedrijf",
+    "fieldtype": "Link",
+    "in_standard_filter": 1,
+    "insert_after": "goal",
+    "label": "Bedrijf",
+    "options": "Company"
+   },
+   {
+    "fieldname": "xyz_jaar",
+    "fieldtype": "Int",
+    "in_list_view": 1,
+    "insert_after": "xyz_bedrijf",
+    "label": "Jaar"
+   }
+  ],
+  "Quality Goal Objective": [
+   {
+    "columns": 2,
+    "description": "Een doel met een meting rekent zichzelf uit in de beoordeling.",
+    "fieldname": "xyz_meting",
+    "fieldtype": "Select",
+    "in_list_view": 1,
+    "insert_after": "objective",
+    "label": "Meting",
+    "options": "\nLTIF\nOngevallen met verzuim\nIncidenten\nWerkplekinspecties\nToolboxen\nToolboxdeelname (%)\nCertificaten geldig (%)\nOpen maatregelen\nAfval gescheiden (%)"
+   }
+  ],
+  "Quality Procedure": [
+   {
+    "fieldname": "xyz_bedrijf",
+    "fieldtype": "Link",
+    "in_standard_filter": 1,
+    "insert_after": "quality_procedure_name",
+    "label": "Bedrijf",
+    "options": "Company"
+   }
+  ],
+  "Quality Review": [
+   {
+    "fieldname": "xyz_bedrijf",
+    "fieldtype": "Link",
+    "in_standard_filter": 1,
+    "insert_after": "goal",
+    "label": "Bedrijf",
+    "options": "Company"
+   },
+   {
+    "fieldname": "xyz_van",
+    "fieldtype": "Date",
+    "insert_after": "xyz_bedrijf",
+    "label": "Gemeten van"
+   },
+   {
+    "fieldname": "xyz_tot",
+    "fieldtype": "Date",
+    "insert_after": "xyz_van",
+    "label": "Gemeten tot en met"
+   }
+  ],
+  "Quality Review Objective": [
+   {
+    "columns": 2,
+    "fieldname": "xyz_meting",
+    "fieldtype": "Select",
+    "in_list_view": 1,
+    "insert_after": "objective",
+    "label": "Meting",
+    "options": "\nLTIF\nOngevallen met verzuim\nIncidenten\nWerkplekinspecties\nToolboxen\nToolboxdeelname (%)\nCertificaten geldig (%)\nOpen maatregelen\nAfval gescheiden (%)"
+   },
+   {
+    "columns": 1,
+    "fieldname": "xyz_gemeten",
+    "fieldtype": "Float",
+    "in_list_view": 1,
+    "insert_after": "target",
+    "label": "Gemeten",
+    "read_only": 1
+   }
+  ]
+ },
  "onderaanneming": {
   "Supplier": [
    {

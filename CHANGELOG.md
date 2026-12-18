@@ -4,10 +4,11 @@ De app `openaec_bouw` begon op 20 november 2026. Dit is het overzicht per week; 
 [`apps/openaec_bouw/CHANGELOG.md`](apps/openaec_bouw/CHANGELOG.md). Een versie hier is nog geen versie bij een klant:
 dat gebeurt pas als de omgeving naar de nieuwe tag wijst.
 
-## Week 51 (14 tot en met 17 december)
+## Week 51 (14 tot en met 18 december)
 
 | Versie | Wat |
 |---|---|
+| 0.14.28 | **KAM: kwaliteit, arbo en milieu**: toolboxen, de RI&E met plan van aanpak, afvalafvoer, doelstellingen die zichzelf meten, afwijkingen en verbeteracties, en een KAM-overzicht per bedrijf |
 | 0.14.27 | **Repository van het woningtype op de Git-server**: organisatie, repository, moedermodel en lagen van de opties worden aangemaakt waar ze ontbreken |
 | 0.14.26 | **Soort bedrijf**: aannemer, installateur, adviesbureau, handel en meer zet in één keer de passende onderdelen aan en uit |
 | 0.14.25 | **Documenten in het klantenportaal**: de map Voor de klant uit Storage en het consumentendossier, alleen voor wie ingelogd is |

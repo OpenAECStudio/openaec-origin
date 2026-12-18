@@ -1,0 +1,57 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-18 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Toolbox Deelnemer",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": [],
+ "field_order": [
+  "medewerker",
+  "naam",
+  "aanwezig",
+  "opmerking"
+ ],
+ "fields": [
+  {
+   "fieldname": "medewerker",
+   "fieldtype": "Link",
+   "options": "Employee",
+   "label": "Medewerker",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "naam",
+   "fieldtype": "Data",
+   "label": "Naam",
+   "in_list_view": 1,
+   "columns": 3,
+   "fetch_from": "medewerker.employee_name",
+   "fetch_if_empty": 1,
+   "description": "Ook voor wie geen medewerker is: een onderaannemer of een uitzendkracht."
+  },
+  {
+   "fieldname": "aanwezig",
+   "fieldtype": "Check",
+   "label": "Aanwezig",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "opmerking",
+   "fieldtype": "Data",
+   "label": "Opmerking",
+   "in_list_view": 1,
+   "columns": 3
+  }
+ ]
+}

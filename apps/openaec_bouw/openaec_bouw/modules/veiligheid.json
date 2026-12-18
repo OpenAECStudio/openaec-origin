@@ -1,7 +1,7 @@
 {
  "id": "veiligheid",
- "titel": "Kwaliteit en veiligheid",
- "omschrijving": "Werkplekinspecties langs vaste punten met taken voor wat niet in orde is, incidenten en bijna-ongevallen met onderzoek en maatregelen, en de certificaten van mensen (VCA, BHV, heftruck) met een melding voordat ze verlopen. Zet de soorten certificaten als stamgegevens.",
+ "titel": "KAM: kwaliteit, arbo en milieu",
+ "omschrijving": "Werkplekinspecties langs vaste punten met taken voor wat niet in orde is, incidenten en bijna-ongevallen met onderzoek en maatregelen, toolboxen met deelnemers, de RI&E met plan van aanpak, afvoer van afval per stroom, de certificaten van mensen (VCA, BHV, heftruck) met een melding voordat ze verlopen, en KAM-doelstellingen die zichzelf meten. Zet de soorten certificaten als stamgegevens.",
  "standaard": true,
  "versie": 1,
  "records": [
