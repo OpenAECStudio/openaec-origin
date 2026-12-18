@@ -32,6 +32,9 @@ NAAM_SOORT = {
 	"administratie": "Financiën en administratie", "financiën": "Financiën en administratie", "accounts": "Financiën en administratie",
 	"personeelszaken": "Personeelszaken", "human resources": "Personeelszaken", "kam": "KAM", "kwaliteit": "KAM",
 	"quality": "KAM", "ict": "ICT", "juridisch": "Juridische zaken", "legal": "Juridische zaken", "facilitair": "Facilitair",
+	# De standaardafdelingen van ERPNext zoals ze in het Nederlands worden aangemaakt.
+	"rekeningen": "Financiën en administratie", "inkopen": "Inkoop", "bewerkingen": "Uitvoering", "verzenden": "Magazijn en logistiek",
+	"productie": "Productie", "beheer": "Directie", "onderzoek": "Engineering", "wettelijk": "Juridische zaken",
 }
 
 VELDEN = {
