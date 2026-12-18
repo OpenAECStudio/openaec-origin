@@ -165,3 +165,30 @@ class TestKopers(IntegrationTestCase):
 		self.assertIsNone(s["vorm"])
 		rij = next(r for r in kopers.wijk(self.project)["bouwnummers"] if r.name == self.bn.name)
 		self.assertEqual((rij.type, rij.totaal, rij.open_wijzigingen), ("C", 428500, 1))
+
+	def test_meerwerk_op_een_conceptfactuur(self):
+		if not frappe.get_cached_value("Company", self.bedrijf, "default_income_account"):
+			self.skipTest("Het bedrijf heeft geen opbrengstrekening")
+		with self.assertRaises(frappe.ValidationError):
+			kopers.factureer_meerwerk(self.bn.name)  # nog niets goedgekeurd
+		uitbouw = kopers.kies_optie(self.bn.name, self.uitbouw)["wijziging"]
+		keuken = kopers.kies_optie(self.bn.name, self.keuken_b)["wijziging"]
+		self.assertEqual(kopers.scherm(self.bn.name)["te_factureren"], 38300)
+		factuur = kopers.factureer_meerwerk(self.bn.name)
+		si = frappe.get_doc("Sales Invoice", factuur)
+		self.assertEqual((si.customer, si.project, si.docstatus, sorted(r.rate for r in si.items)), (self.koper, self.project, 0, [9800, 28500]))
+		self.assertTrue(all(r.description.startswith("Bouwnummer 102:") for r in si.items))
+		self.assertEqual({frappe.db.get_value("Wijziging", w, "factuur") for w in (uitbouw, keuken)}, {factuur})
+		# Wat al op een factuur staat, komt er niet nog een keer op.
+		self.assertEqual(kopers.scherm(self.bn.name)["te_factureren"], 0)
+		with self.assertRaises(frappe.ValidationError):
+			kopers.factureer_meerwerk(self.bn.name)
+		# Vervalt meerwerk van een conceptfactuur, dan gaat die factuur weg en staat de rest weer open.
+		kopers.trek_in(keuken)
+		self.assertFalse(frappe.db.exists("Sales Invoice", factuur))
+		self.assertIsNone(frappe.db.get_value("Wijziging", uitbouw, "factuur"))
+		self.assertEqual(kopers.scherm(self.bn.name)["te_factureren"], 28500)
+		# Een verwijderde factuur geeft het meerwerk ook weer vrij.
+		tweede = kopers.factureer_meerwerk(self.bn.name)
+		frappe.delete_doc("Sales Invoice", tweede)
+		self.assertIsNone(frappe.db.get_value("Wijziging", uitbouw, "factuur"))

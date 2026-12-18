@@ -56,6 +56,8 @@
 		<div class="{{ 'woning-kiesbaar' if mag.richt_in and soort == 'klant' else '' }}" id="woning-plattegrond">
 			{{ plattegrond(ruimtes, inrichting) }}
 		</div>
+		<div id="woning-3d" class="woning-3d-houder" aria-label="{{ _('Uw woning in 3D') }}"></div>
+		<p class="portaal-leeg woning-3d-uitleg">{{ _("Draai de woning met de muis of een vinger, zoom met het wiel of twee vingers.") }}{% if mag.richt_in and soort == 'klant' %} {{ _("Klik op een ruimte om haar in te richten.") }}{% endif %}</p>
 		{% if mag.richt_in %}
 		<div class="woning-paneel" id="woning-paneel" hidden>
 			<strong id="woning-paneel-titel"></strong> <small id="woning-paneel-maat" class="portaal-leeg"></small>
@@ -174,6 +176,8 @@
 				keuzes[huidig].Vloer.notitie = document.getElementById("woning-notitie").value || null;
 				const vlak = kiesbaar.querySelector(`[data-ruimte="${CSS.escape(huidig)}"] rect`);
 				if (vlak) vlak.setAttribute("fill", kleur(huidig) || "#f4f4f2");
+				const wand = paneel.querySelector(`select[data-onderdeel="Wand"] option[value="${keuzes[huidig].Wand?.afwerking || ""}"]`);
+				document.dispatchEvent(new CustomEvent("woning:kleur", { detail: { ruimte: huidig, vloer: kleur(huidig), wand: wand?.dataset.kleur || null } }));
 			};
 			const open = (g) => {
 				neem_over();
@@ -188,6 +192,11 @@
 				document.getElementById("woning-bewaard").hidden = true;
 				paneel.hidden = false;
 			};
+			// Een klik op een ruimte in 3D opent hetzelfde paneel.
+			document.addEventListener("woning:ruimte", (e) => {
+				const g = kiesbaar.querySelector(`[data-ruimte="${CSS.escape(e.detail)}"]`);
+				if (g) { open(g); paneel.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+			});
 			kiesbaar.querySelectorAll(".woning-ruimte").forEach((g) => {
 				g.addEventListener("click", () => open(g));
 				g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(g); } });
@@ -234,6 +243,23 @@
 		);
 	})();
 	</script>
+	{% if ruimtes %}
+	<script type="module">
+		import { toon } from "/assets/openaec_bouw/js/woning_3d.js";
+		const houder = document.getElementById("woning-3d");
+		const namen = {{ {"Begane grond": _("Begane grond"), "Verdieping": _("Verdieping"), "Zolder": _("Zolder")} | tojson }};
+		toon(houder, {{ ruimtes | tojson }}, {{ inrichting | tojson }}, {
+			alles: {{ _("Alles") | tojson }},
+			vertaal: (v) => namen[v] || v,
+			kies: (ruimte) => document.dispatchEvent(new CustomEvent("woning:ruimte", { detail: ruimte })),
+		}).then((beeld) => {
+			document.addEventListener("woning:kleur", (e) => {
+				beeld.kleur(e.detail.ruimte, "Vloer", e.detail.vloer);
+				beeld.kleur(e.detail.ruimte, "Wand", e.detail.wand);
+			});
+		}).catch(() => { houder.hidden = true; document.querySelector(".woning-3d-uitleg")?.remove(); });
+	</script>
+	{% endif %}
 {% endif %}
 </div>
 {% endblock %}
