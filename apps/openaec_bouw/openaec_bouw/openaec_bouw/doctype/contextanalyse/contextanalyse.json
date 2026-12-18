@@ -1,0 +1,153 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-18 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "states": [],
+ "name": "Contextanalyse",
+ "sort_field": "jaar",
+ "sort_order": "DESC",
+ "autoname": "format:CTX-{#####}",
+ "title_field": "titel",
+ "show_title_field_in_link": 1,
+ "search_fields": "bedrijf,jaar",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "field_order": [
+  "titel",
+  "bedrijf",
+  "jaar",
+  "status",
+  "kolom_scope",
+  "toepassingsgebied",
+  "uitsluitingen",
+  "sectie_factoren",
+  "factoren",
+  "sectie_belanghebbenden",
+  "belanghebbenden"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "in_standard_filter": 1,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "jaar",
+   "fieldtype": "Int",
+   "label": "Jaar",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Concept\nVastgesteld",
+   "default": "Concept",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_scope",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "toepassingsgebied",
+   "fieldtype": "Small Text",
+   "label": "Toepassingsgebied",
+   "description": "Wat het kwaliteitsmanagementsysteem omvat: activiteiten, vestigingen, producten en diensten (4.3)."
+  },
+  {
+   "fieldname": "uitsluitingen",
+   "fieldtype": "Small Text",
+   "label": "Niet van toepassing",
+   "description": "Eisen van de norm die niet gelden, met de reden; bijvoorbeeld 8.3 als het bedrijf niet ontwerpt."
+  },
+  {
+   "fieldname": "sectie_factoren",
+   "fieldtype": "Section Break",
+   "label": "Interne en externe factoren"
+  },
+  {
+   "fieldname": "factoren",
+   "fieldtype": "Table",
+   "label": "Factoren",
+   "options": "Contextfactor"
+  },
+  {
+   "fieldname": "sectie_belanghebbenden",
+   "fieldtype": "Section Break",
+   "label": "Belanghebbenden"
+  },
+  {
+   "fieldname": "belanghebbenden",
+   "fieldtype": "Table",
+   "label": "Belanghebbenden",
+   "options": "Belanghebbende"
+  }
+ ]
+}

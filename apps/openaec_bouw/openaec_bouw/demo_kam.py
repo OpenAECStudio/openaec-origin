@@ -246,4 +246,7 @@ def maak(zaad: int = 2026) -> dict:
 	from openaec_bouw import demo_kam_systeem
 
 	uit["systeem"] = demo_kam_systeem.maak(zaad)
+	from openaec_bouw import demo_iso
+
+	uit["iso"] = demo_iso.maak(zaad)
 	return uit

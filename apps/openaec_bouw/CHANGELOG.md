@@ -4,6 +4,27 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.31 (18 december 2026): ISO 9001 en het kwaliteitshandboek
+
+Wat ISO 9001 verder vraagt, op KAM (`iso9001`):
+
+- **Processen** (4.4): de procedures van ERPNext krijgen de soort (besturend, primair, ondersteunend), het doel, de
+  input en output, de afnemer, de doelstelling die het proces meet en de paragrafen van de norm. De eigenaar en de
+  stappen staan al in de procedure.
+- **Contextanalyse** (4.1–4.3): per bedrijf en jaar de sterkten, zwakten, kansen en bedreigingen, de belanghebbenden
+  met hun verwachtingen, en het toepassingsgebied met wat niet van toepassing is. Vaststellen vraagt van elk iets.
+- **Risico's en kansen** (6.1): het register `Kwaliteitsrisico` per proces, kans maal impact; een hoog risico heeft een
+  maatregel, die met één knop een verbeteractie wordt.
+- **Dekking van de norm**: per paragraaf (4.1 tot en met 10.3) of het bedrijf het geregeld heeft en waar, uit wat er in
+  het systeem staat. Op het KAM-overzicht.
+- **Kwaliteitshandboek**: alles van één bedrijf in één document in de volgorde van de norm, met het beleid en de
+  hoofdstukken uit het handboek op het intranet; als PDF vanaf het KAM-overzicht.
+- Demo: `demo_iso.maak` (ook via `demo_kam.maak`): per bedrijf de context, de proceskaarten, risico's en kansen en het
+  kwaliteitshandboek; de vaste gezichten krijgen een uitgeschakeld account om proceseigenaar te zijn.
+- Demo: `demo_loopbaan.maak`: vijf jaar personeelsgeschiedenis. Per medewerker een cv (opleiding, eerdere werkgevers),
+  een loopbaan met promoties, een keten van contracten met periodieken (niet na een onvoldoende beoordeling),
+  jaarlijkse functioneringsgesprekken met wisselende uitkomsten en vaardigheden; de groep groeit en er gaan mensen weg.
+
 ## 0.14.30 (18 december 2026): btw verlegd volgens de Nederlandse regels, en ERPNext in goed Nederlands
 
 **ERPNext in het Nederlands.** Frappe, ERPNext en Frappe HR hadden ruim 4.000 teksten zonder Nederlandse vertaling,
