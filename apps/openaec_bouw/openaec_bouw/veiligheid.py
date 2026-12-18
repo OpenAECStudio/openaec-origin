@@ -215,7 +215,7 @@ def project_dashboard(data: dict) -> dict:
 	"""Inspecties en incidenten bij de verbindingen van een project."""
 	data = frappe._dict(data or {})
 	data.setdefault("transactions", [])
-	data["transactions"].append({"label": _("Kwaliteit en veiligheid"), "items": ["Werkplekinspectie", "Incident"]})
+	data["transactions"].append({"label": _("Kwaliteit en veiligheid"), "items": ["Werkplekinspectie", "Incident", "Toolbox", "Afvalafvoer"]})
 	return data
 
 
