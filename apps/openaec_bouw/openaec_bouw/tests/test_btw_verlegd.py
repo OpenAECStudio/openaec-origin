@@ -102,7 +102,17 @@ class TestBtwVerlegd(IntegrationTestCase):
 		self.assertIn("Intracommunautaire levering", eu.terms)
 		self.assertRaises(frappe.ValidationError, eu.submit)
 
+	def _verlegd_rekeningen(self) -> dict:
+		uit = {}
+		for nummer, naam in (("1580", "Te vorderen Btw-verlegd"), ("1540", "Af te dragen Btw-verlegd")):
+			uit[nummer] = frappe.db.get_value("Account", {"company": self.bedrijf.name, "account_number": nummer, "is_group": 0}, "name")
+			if not uit[nummer]:
+				ouder = frappe.get_all("Account", filters={"company": self.bedrijf.name, "root_type": "Liability", "is_group": 1}, pluck="name", order_by="lft desc", limit=1)[0]
+				uit[nummer] = frappe.get_doc({"doctype": "Account", "account_name": naam, "account_number": nummer, "company": self.bedrijf.name, "parent_account": ouder, "account_type": "Tax"}).insert().name
+		return uit
+
 	def test_verlegde_inkoop_tegen_negen_procent(self):
+		rekeningen = self._verlegd_rekeningen()
 		voor = bereken(self.bedrijf.name, today(), today())
 		leverancier = self._partij("Supplier")
 		hoog = self._factuur("Purchase Invoice", leverancier, 1000)
@@ -115,6 +125,11 @@ class TestBtwVerlegd(IntegrationTestCase):
 		self.assertEqual(round(na["2a"]["btw"] - voor["2a"]["btw"], 2), 210 + 180)
 		self.assertEqual(round(na["5b"]["btw"] - voor["5b"]["btw"], 2), 210 + 180)
 		self.assertEqual(round(na["5c"]["btw"] - voor["5c"]["btw"], 2), 0)
+		# Geboekt op 1580 (te vorderen) en 1540 (af te dragen) tegen het tarief; de factuur blijft 2000.
+		self.assertEqual(laag.grand_total, 2000)
+		boeking = {r.account: (r.debit, r.credit) for r in frappe.get_all("GL Entry", filters={"voucher_no": laag.name, "is_cancelled": 0}, fields=["account", "debit", "credit"])}
+		self.assertEqual(boeking[rekeningen["1580"]], (180, 0))
+		self.assertEqual(boeking[rekeningen["1540"]], (0, 180))
 
 	def test_icp_goederen_en_diensten(self):
 		klant = self._partij("Customer", verlegd=False, btw_nummer="DE987654321")
