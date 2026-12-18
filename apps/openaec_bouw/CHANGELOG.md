@@ -4,7 +4,15 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
-## 0.14.30 (18 december 2026): btw verlegd volgens de Nederlandse regels
+## 0.14.30 (18 december 2026): btw verlegd volgens de Nederlandse regels, en ERPNext in goed Nederlands
+
+**ERPNext in het Nederlands.** Frappe, ERPNext en Frappe HR hadden ruim 4.000 teksten zonder Nederlandse vertaling,
+en de bestaande vertaling was wisselend ("Asset" werd "aanwinst", "Timesheet" "Rooster", "Quotation" "Citaat").
+`translations/nl.csv` vult dat aan (3.766 teksten) en zet 371 namen van doctypes recht, met vaste termen
+(Grootboekrekening, Memoriaalboeking, Activum, Urenstaat, Offerte, Medewerker, Declaratie). Frappe laadt de vertaling
+van XYZ na die van ERPNext, dus deze gaat voor. Na een update van ERPNext zegt `vertaling.nl_ontbreekt` wat er nog
+mist; `vertaling.nl_schrijf` voegt vertalingen toe.
+
 
 Btw verlegd zat er deels in (het sjabloon, de rubrieken 1e en 2a, de e-factuur); nu ook de rest (`btw_verlegd`).
 
