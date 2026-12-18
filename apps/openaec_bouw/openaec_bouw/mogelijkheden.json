@@ -260,7 +260,7 @@
    "icoon": "chart-column",
    "omschrijving": "Cijfers over projecten, geld en mensen.",
    "onderdelen": [
-    {"id": "afdelingen", "titel": "Dashboard per afdeling", "menu": ["afdeling", "Department"], "omschrijving": "Elke afdeling met een soort en een hoofd. Het hoofd ziet de cijfers waarop hij stuurt, met vorig jaar ernaast: verkoop de omzet, leads, de pijplijn en de scoringskans; uitvoering de lopende werken en de uren; financiën de debiteuren en DSO; personeelszaken het verloop en aflopende contracten; de directie het geheel van de groep.", "altijd": true, "open": "/desk/afdeling"},
+    {"id": "afdelingen", "titel": "Dashboard per afdeling", "menu": ["afdeling"], "omschrijving": "Elke afdeling met een soort en een hoofd. Het hoofd ziet de cijfers waarop hij stuurt, met vorig jaar ernaast: verkoop de omzet, leads, de pijplijn en de scoringskans; uitvoering de lopende werken en de uren; financiën de debiteuren en DSO; personeelszaken het verloop en aflopende contracten; de directie het geheel van de groep.", "altijd": true, "open": "/desk/afdeling"},
     {"id": "insights", "titel": "Eigen overzichten", "omschrijving": "Zelf grafieken en tabellen maken op de eigen gegevens (Frappe Insights).", "app": "insights", "open": "/insights"}
    ]
   }
