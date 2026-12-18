@@ -31,7 +31,7 @@ inspecties, toolboxen, certificaten, open maatregelen uit elke bron, afval, de R
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, add_years, cint, date_diff, flt, get_first_day_of_week, getdate, today
+from frappe.utils import add_days, add_years, cint, date_diff, flt, getdate, today
 
 from openaec_bouw import veiligheid
 
@@ -50,6 +50,11 @@ METINGEN = {
 	"Certificaten geldig (%)": False,
 	"Open maatregelen": True,
 	"Afval gescheiden (%)": False,
+	"CO2-uitstoot (ton)": True,
+	"Interne audits": False,
+	"Klachten": True,
+	"Klanttevredenheid (1-5)": False,
+	"Noodoefeningen": False,
 }
 _METING = {"fieldname": "xyz_meting", "fieldtype": "Select", "label": "Meting", "options": "\n" + "\n".join(METINGEN), "in_list_view": 1, "columns": 2}
 _BRON = [
@@ -142,7 +147,8 @@ def reken_toolbox(doc) -> None:
 
 def _op_het_project(project: str, datum) -> list[str]:
 	"""Wie in de week van `datum` of de week ervoor uren op het project schreef."""
-	maandag = get_first_day_of_week(datum)
+	# De weekstaat begint op maandag, wat de omgeving ook als eerste dag van de week heeft.
+	maandag = add_days(getdate(datum), -getdate(datum).weekday())
 	return frappe.db.sql_list(
 		"""select distinct w.medewerker from `tabWeekstaat` w join `tabWeekstaat Regel` r on r.parent = w.name and r.parenttype = 'Weekstaat'
 		where r.project = %s and w.week_van between %s and %s order by w.medewerker""",
@@ -285,6 +291,9 @@ def bedrijfscertificaten_bijwerken(op=None) -> dict:
 def dagelijks() -> None:
 	if veiligheid.aan():
 		bedrijfscertificaten_bijwerken()
+		from openaec_bouw import kam_systeem
+
+		kam_systeem.dagelijks()
 
 
 # --- afval ------------------------------------------------------------------------------------------------------
@@ -425,7 +434,12 @@ def meet(bedrijf: str, van=None, tot=None) -> dict:
 		"Open maatregelen": len(maatregelen),
 		"Afval gescheiden (%)": round(100 * afval_gescheiden / afval_totaal, 1) if afval_totaal else None,
 	}
+	from openaec_bouw import kam_systeem
+
+	systeem = kam_systeem.meet(bedrijf, van, tot)
+	waarden.update(systeem.pop("waarden"))
 	return {
+		**systeem,
 		"bedrijf": bedrijf,
 		"van": str(van),
 		"tot": str(tot),

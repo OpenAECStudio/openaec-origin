@@ -38,7 +38,7 @@ class Concern {
 		return frappe
 			.call({ method: "openaec_bouw.concern.scherm", args: { bedrijf: this.bedrijf.get_value() || null, van: this.van.get_value() || null, tot: this.tot.get_value() || null } })
 			.then((r) => this.teken(r.message))
-			.finally(() => (this.bezig = false));
+			.always(() => (this.bezig = false)); // jQuery kent geen finally
 	}
 
 	teken(d) {

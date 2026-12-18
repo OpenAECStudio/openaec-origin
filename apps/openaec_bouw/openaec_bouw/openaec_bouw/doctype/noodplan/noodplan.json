@@ -1,0 +1,176 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "name": "Noodplan",
+ "sort_field": "datum",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:NPL-{#####}",
+ "title_field": "titel",
+ "show_title_field_in_link": 1,
+ "search_fields": "plek,bedrijf",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "field_order": [
+  "titel",
+  "bedrijf",
+  "project",
+  "plek",
+  "status",
+  "datum",
+  "herzien_op",
+  "kolom_nood",
+  "verzamelplaats",
+  "noodnummers",
+  "bhvers",
+  "bestand",
+  "sectie_tekst",
+  "tekst"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "in_standard_filter": 1,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "plek",
+   "fieldtype": "Data",
+   "label": "Plek",
+   "in_list_view": 1,
+   "description": "Het kantoor, de werkplaats of de bouwplaats waarvoor het plan geldt."
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Concept\nVastgesteld\nVervallen",
+   "default": "Concept",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "datum",
+   "fieldtype": "Date",
+   "label": "Datum",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "herzien_op",
+   "fieldtype": "Date",
+   "label": "Herzien op"
+  },
+  {
+   "fieldname": "kolom_nood",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "verzamelplaats",
+   "fieldtype": "Data",
+   "label": "Verzamelplaats"
+  },
+  {
+   "fieldname": "noodnummers",
+   "fieldtype": "Small Text",
+   "label": "Noodnummers",
+   "description": "Naast 112: de BHV, de arbodienst, de huisartsenpost."
+  },
+  {
+   "fieldname": "bhvers",
+   "fieldtype": "Int",
+   "label": "BHV'ers met een geldig certificaat",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bestand",
+   "fieldtype": "Attach",
+   "label": "Bestand"
+  },
+  {
+   "fieldname": "sectie_tekst",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "tekst",
+   "fieldtype": "Text Editor",
+   "label": "Wat te doen bij brand, een ongeval of een lekkage"
+  }
+ ]
+}
