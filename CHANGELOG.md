@@ -8,6 +8,7 @@ dat gebeurt pas als de omgeving naar de nieuwe tag wijst.
 
 | Versie | Wat |
 |---|---|
+| 0.14.31 | **ISO 9001 en het kwaliteitshandboek**: processen, contextanalyse met belanghebbenden, risico's en kansen, de dekking per paragraaf en het handboek als PDF; **juridische zaken** met zittingen in de agenda; **afdelingen met een hoofd en een dashboard** per afdeling (omzet, leads, pijplijn, debiteuren, verloop …); verlegde btw geboekt op 1540/1580; ERPNext-teksten met vaste termen en je; demo met vijf jaar personeelsgeschiedenis, een verkooptrechter en lopende rechtszaken |
 | 0.14.30 | **ERPNext in goed Nederlands** (ruim 3.700 ontbrekende teksten vertaald, 371 doctypenamen rechtgezet) en **btw verlegd volgens de Nederlandse regels**: het vinkje op klant, leverancier en factuur werkt, de vermelding met het btw-nummer van de afnemer, verlegde inkoop tegen 9%, goederen en diensten in de opgaaf ICP |
 | 0.14.29 | **KAM, de rest van het managementsysteem**: CO2-footprint, V&G-plan, TRA en LMRA, auditplanning, directiebeoordeling, leveranciersbeoordeling, klanttevredenheid en klachten, de registers van eisen, milieuaspecten en gevaarlijke stoffen, het noodplan |
 | 0.14.28 | **KAM: kwaliteit, arbo en milieu**: toolboxen, de RI&E met plan van aanpak, afvalafvoer, doelstellingen die zichzelf meten, afwijkingen en verbeteracties, en een KAM-overzicht per bedrijf |

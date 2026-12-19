@@ -10,6 +10,7 @@
     {"id": "rust", "titel": "Rustig menu", "omschrijving": "Wat een bouwbedrijf niet gebruikt (productie, activa, kwaliteit, support) staat niet in de navigatie.", "module": "rust"},
     {"id": "bedrijfsinstellingen", "titel": "Bedrijfsinstellingen", "omschrijving": "Per bedrijf: facturen, inkoop, projecten, tarieven, werktijden en documenten.", "altijd": true, "open": "/desk/bedrijfsinstellingen"},
     {"id": "groep", "titel": "Groep met meerdere bedrijven", "omschrijving": "Dochters onder een holding, elk met een eigen administratie. Elk bedrijf zet voor zichzelf uit wat het niet gebruikt: kies hierboven het bedrijf.", "altijd": true},
+    {"id": "juridisch", "titel": "Juridische zaken", "menu": ["Juridische Zaak"], "omschrijving": "Geschillen en procedures: forum, zaaknummer, advocaat, vordering, kans en voorziening, de kosten uit de inkoopfacturen, en de zittingen in de agenda met een herinnering vooraf.", "altijd": true, "open": "/desk/juridische-zaak"},
     {"id": "concern", "titel": "Concern", "menu": ["concern"], "omschrijving": "Onderlinge facturen tussen de bedrijven van de groep: de tegenfactuur staat vanzelf klaar bij het andere bedrijf. De cijfers van de groep als geheel, met wat onderling is eruit, en per paar bedrijven wat niet op elkaar aansluit.", "altijd": true, "open": "/desk/concern"}
    ]
   },
@@ -37,7 +38,7 @@
     {"id": "verslag-koppelen", "titel": "Verslag bij elk document", "omschrijving": "Elk verslag hangt aan een project of aan een ander document: een lead, een kans, een klant, een leverancier. Op het formulier staan de verslagen die erbij horen, en in de tijdlijn dat er een is gemaakt.", "altijd": true, "open": "/desk/vergaderverslag"},
     {"id": "kwaliteitsborging", "land": "NL", "titel": "Kwaliteitsborging (Wkb)", "menu": ["Borgingsplan"], "omschrijving": "Borgingsplan, borgingsmomenten met bewijs, afwijkingen, de dossiers voor het bevoegd gezag en de consument, een leeslink voor de borger en de stand in het IFCX-model.", "module": "kwaliteitsborging", "open": "/desk/borgingsplan"},
     {
-     "id": "veiligheid", "titel": "KAM: kwaliteit, arbo en milieu", "omschrijving": "Werkplekinspecties, incidenten, toolboxen, de RI&E, het V&G-plan, afval en CO2, de certificaten van mensen en van het bedrijf, audits, leveranciers, klanten en de registers; met doelstellingen, verbeteracties en de directiebeoordeling, alles bij elkaar in het KAM-overzicht.", "module": "veiligheid", "open": "/desk/kam", "menu": ["Werkplekinspectie", "Incident", "Certificaat", "Bedrijfscertificaat", "Toolbox", "Risicoinventarisatie", "Afvalafvoer", "VG Plan", "Taakrisicoanalyse", "Interne Audit", "Leveranciersbeoordeling", "Wettelijke Eis", "Milieuaspect", "Gevaarlijke Stof", "Noodplan", "Noodoefening", "CO2 Emissie"],
+     "id": "veiligheid", "titel": "KAM: kwaliteit, arbo en milieu", "omschrijving": "Werkplekinspecties, incidenten, toolboxen, de RI&E, het V&G-plan, afval en CO2, de certificaten van mensen en van het bedrijf, audits, leveranciers, klanten en de registers; met doelstellingen, verbeteracties en de directiebeoordeling, alles bij elkaar in het KAM-overzicht.", "module": "veiligheid", "open": "/desk/kam", "menu": ["Werkplekinspectie", "Incident", "Certificaat", "Bedrijfscertificaat", "Toolbox", "Risicoinventarisatie", "Afvalafvoer", "VG Plan", "Taakrisicoanalyse", "Interne Audit", "Leveranciersbeoordeling", "Wettelijke Eis", "Milieuaspect", "Gevaarlijke Stof", "Noodplan", "Noodoefening", "CO2 Emissie", "Contextanalyse", "Kwaliteitsrisico"],
      "onderdelen": [
       {"id": "inspecties", "titel": "Werkplekinspecties", "omschrijving": "Een ronde langs vaste punten; wat niet in orde is, wordt een taak in het project.", "open": "/desk/werkplekinspectie"},
       {"id": "incidenten", "titel": "Incidenten", "omschrijving": "Ongevallen, bijna-ongevallen en gevaarlijke situaties melden, onderzoeken en afhandelen.", "open": "/desk/incident"},
@@ -58,6 +59,7 @@
       {"id": "stoffen", "titel": "Gevaarlijke stoffen", "omschrijving": "Het register van gevaarlijke stoffen met het veiligheidsinformatieblad, de beschermingsmiddelen en een signaal als het blad ontbreekt of verouderd is.", "open": "/desk/gevaarlijke-stof"},
       {"id": "noodplan", "titel": "Noodplan en oefeningen", "omschrijving": "Het noodplan per plek met verzamelplaats, noodnummers en het aantal BHV'ers, en de oefeningen met wat ervan geleerd is.", "open": "/desk/noodplan"},
       {"id": "co2", "titel": "CO2-footprint", "omschrijving": "Verbruik van brandstof, gas, stroom en kilometers met de emissiefactor; de uitstoot per scope en als doelstelling.", "open": "/desk/co2-emissie"},
+      {"id": "iso9001", "titel": "ISO 9001 en het kwaliteitshandboek", "omschrijving": "De processen met eigenaar, input, output en meting, de contextanalyse met belanghebbenden, het register van risico's en kansen, per paragraaf van de norm of het geregeld is, en het kwaliteitshandboek als document.", "open": "/desk/kam"},
       {"id": "kam-overzicht", "titel": "KAM-overzicht", "omschrijving": "Per bedrijf en periode: ongevallen en LTIF, inspecties, toolboxen, certificaten, open maatregelen uit elke bron, afval en CO2, audits, klanten, leveranciers, de registers, de RI&E en de doelen.", "open": "/desk/kam"}
      ]
     },
@@ -147,6 +149,7 @@
    "omschrijving": "Van eerste contact tot nazorg.",
    "onderdelen": [
     {"id": "verkoop", "titel": "Verkoop", "menu": ["Customer", "Quotation", "Sales Order", "Sales Invoice"], "omschrijving": "Klanten, offertes, opdrachten en verkoopfacturen.", "altijd": true},
+    {"id": "trechter", "titel": "Leads en verkoopkansen", "menu": ["Lead", "Opportunity"], "omschrijving": "Aanvragen als lead met de bron, verkoopkansen met fase, kans en bedrag, en de offertes die eruit komen: gewonnen, verloren met reden of verlopen. Het dashboard van verkoop laat de trechter zien.", "altijd": true, "open": "/desk/opportunity"},
     {"id": "crm", "titel": "CRM", "omschrijving": "Leads en kansen (Frappe CRM).", "app": "crm", "open": "/crm"},
     {"id": "helpdesk", "titel": "Helpdesk", "omschrijving": "Meldingen van klanten (Frappe Helpdesk).", "app": "helpdesk", "open": "/helpdesk"},
     {"id": "kopers", "titel": "Kopersbegeleiding", "menu": ["kopers", "Bouwnummer", "Woningtype", "Kopersoptie"], "omschrijving": "Woningtypen met een moedermodel en een optielijst, bouwnummers met een koper, opties kiezen en eigen wensen aanwijzen in het model; de koper ziet het in het portaal en geeft daar akkoord.", "altijd": true, "open": "/desk/kopers"},
@@ -257,6 +260,7 @@
    "icoon": "chart-column",
    "omschrijving": "Cijfers over projecten, geld en mensen.",
    "onderdelen": [
+    {"id": "afdelingen", "titel": "Dashboard per afdeling", "menu": ["afdeling"], "omschrijving": "Elke afdeling met een soort en een hoofd. Het hoofd ziet de cijfers waarop hij stuurt, met vorig jaar ernaast: verkoop de omzet, leads, de pijplijn en de scoringskans; uitvoering de lopende werken en de uren; financiën de debiteuren en DSO; personeelszaken het verloop en aflopende contracten; de directie het geheel van de groep.", "altijd": true, "open": "/desk/afdeling"},
     {"id": "insights", "titel": "Eigen overzichten", "omschrijving": "Zelf grafieken en tabellen maken op de eigen gegevens (Frappe Insights).", "app": "insights", "open": "/insights"}
    ]
   }

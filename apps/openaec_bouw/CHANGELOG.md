@@ -4,6 +4,55 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.31 (18 december 2026): ISO 9001, juridische zaken en een dashboard per afdeling
+
+Wat ISO 9001 verder vraagt, op KAM (`iso9001`):
+
+- **Processen** (4.4): de procedures van ERPNext krijgen de soort (besturend, primair, ondersteunend), het doel, de
+  input en output, de afnemer, de doelstelling die het proces meet en de paragrafen van de norm. De eigenaar en de
+  stappen staan al in de procedure.
+- **Contextanalyse** (4.1–4.3): per bedrijf en jaar de sterkten, zwakten, kansen en bedreigingen, de belanghebbenden
+  met hun verwachtingen, en het toepassingsgebied met wat niet van toepassing is. Vaststellen vraagt van elk iets.
+- **Risico's en kansen** (6.1): het register `Kwaliteitsrisico` per proces, kans maal impact; een hoog risico heeft een
+  maatregel, die met één knop een verbeteractie wordt.
+- **Dekking van de norm**: per paragraaf (4.1 tot en met 10.3) of het bedrijf het geregeld heeft en waar, uit wat er in
+  het systeem staat. Op het KAM-overzicht.
+- **Kwaliteitshandboek**: alles van één bedrijf in één document in de volgorde van de norm, met het beleid en de
+  hoofdstukken uit het handboek op het intranet; als PDF vanaf het KAM-overzicht.
+- Demo: `demo_iso.maak` (ook via `demo_kam.maak`): per bedrijf de context, de proceskaarten, risico's en kansen en het
+  kwaliteitshandboek; de vaste gezichten krijgen een uitgeschakeld account om proceseigenaar te zijn.
+- Demo: `demo_loopbaan.maak`: vijf jaar personeelsgeschiedenis. Per medewerker een cv (opleiding, eerdere werkgevers),
+  een loopbaan met promoties, een keten van contracten met periodieken (niet na een onvoldoende beoordeling),
+  jaarlijkse functioneringsgesprekken met wisselende uitkomsten en vaardigheden; de groep groeit en er gaan mensen weg.
+
+**Juridische zaken** (`juridisch`): een geschil of procedure met de wederpartij (klant, leverancier, medewerker of
+overheid), onze rol, het forum (Raad van Arbitrage voor de Bouw, kantonrechter, rechtbank, kort geding …), zaaknummer,
+advocaat, vordering, kans en voorziening. De zittingen staan in de zaak; een geplande zitting komt in de agenda en de
+behandelaar en het hoofd juridische zaken krijgen zeven dagen en één dag ervoor een melding. De kosten zijn de
+inkoopfacturen met `xyz_juridische_zaak`. Een geschikte of afgehandelde zaak laat geplande zittingen vervallen.
+
+**Afdelingen en een dashboard per afdeling** (`afdelingen`, pagina `/desk/afdeling`): een afdeling (`Department`)
+krijgt een soort (`xyz_soort`) en een hoofd (`xyz_hoofd`). Het dashboard rekent per soort: verkoop de omzet, nieuwe
+leads, open verkoopkansen, de pijplijn (gewogen en totaal), uitstaande offertes, de scoringskans en de
+orderportefeuille; calculatie de uitgebrachte offertes; uitvoering de lopende werken, wat over de einddatum is, de uren en
+de incidenten; inkoop het volume, open en te late orders en het oordeel over leveranciers; financiën de debiteuren, wat
+meer dan 30 dagen over tijd is, de crediteuren en DSO; personeelszaken de bezetting, in- en uitstroom, het verloop,
+aflopende contracten en de gemiddelde beoordeling; KAM de cijfers van het KAM-overzicht; juridische zaken de lopende
+zaken, zittingen, vorderingen en voorzieningen; de directie het geheel. Met dezelfde periode vorig jaar ernaast en
+grafieken per maand. Een afdeling van de holding kijkt naar de hele groep; wie hoofd is, krijgt zonder keuze zijn eigen
+afdeling.
+
+**Btw verlegd geboekt.** Een inkoopfactuur met btw naar ons verlegd boekt de btw op 1580 (te vorderen) en 1540 (af te
+dragen) tegen het tarief van de factuur; samen nul, de aangifte telt hem één keer.
+
+**ERPNext-teksten, tweede ronde.** 2.341 bestaande vertalingen van Frappe, ERPNext en Frappe HR met de vaste termen
+(Memoriaalboeking, Activum, Artikel, Relatie, Werkbon, Productieorder …) en overal je in plaats van u.
+
+- Demo: `demo_organisatie.maak` draait in volgorde `demo_loopbaan`, `demo_afdelingen` (per bedrijf een volledige
+  indeling met hoofden en wie aan wie rapporteert; de Engelse standaardafdelingen gaan uit), `demo_verkoop` (twee jaar
+  leads, verkoopkansen en offertes; gewonnen, verloren met reden of verlopen) en `demo_juridisch` (acht verzonnen zaken
+  met zittingen, waarvan de eerste in januari, en de advocaatkosten).
+
 ## 0.14.30 (18 december 2026): btw verlegd volgens de Nederlandse regels, en ERPNext in goed Nederlands
 
 **ERPNext in het Nederlands.** Frappe, ERPNext en Frappe HR hadden ruim 4.000 teksten zonder Nederlandse vertaling,

@@ -1,0 +1,45 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-18 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "states": [],
+ "name": "Belanghebbende",
+ "istable": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "permissions": [],
+ "field_order": [
+  "partij",
+  "verwachtingen",
+  "bewaking"
+ ],
+ "fields": [
+  {
+   "fieldname": "partij",
+   "fieldtype": "Data",
+   "label": "Partij",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "verwachtingen",
+   "fieldtype": "Small Text",
+   "label": "Behoeften en verwachtingen",
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "bewaking",
+   "fieldtype": "Small Text",
+   "label": "Hoe we het bewaken",
+   "in_list_view": 1,
+   "columns": 4
+  }
+ ]
+}

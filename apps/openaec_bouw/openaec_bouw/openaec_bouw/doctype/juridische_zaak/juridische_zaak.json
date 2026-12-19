@@ -1,0 +1,310 @@
+{
+ "actions": [],
+ "creation": "2026-12-18 23:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-18 23:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "states": [],
+ "name": "Juridische Zaak",
+ "sort_field": "volgende_zitting",
+ "sort_order": "DESC",
+ "field_order": [
+  "titel",
+  "bedrijf",
+  "soort",
+  "rol",
+  "project",
+  "kolom_partij",
+  "wederpartij_soort",
+  "wederpartij",
+  "wederpartij_naam",
+  "status",
+  "datum_begin",
+  "sectie_procedure",
+  "forum",
+  "instantie",
+  "zaaknummer",
+  "kolom_advocaat",
+  "advocaat",
+  "advocaat_naam",
+  "behandelaar",
+  "behandelaar_naam",
+  "sectie_geld",
+  "vordering",
+  "tegenvordering",
+  "kans",
+  "kolom_geld",
+  "voorziening",
+  "kosten",
+  "volgende_zitting",
+  "sectie_inhoud",
+  "samenvatting",
+  "standpunt",
+  "afloop",
+  "sectie_zittingen",
+  "zittingen"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Select",
+   "label": "Soort zaak",
+   "options": "Bouwgeschil\nContractgeschil\nIncasso\nAansprakelijkheid\nArbeidszaak\nBestuursrecht\nLetselschade",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "rol",
+   "fieldtype": "Select",
+   "label": "Onze rol",
+   "options": "Eiser\nGedaagde\nVerzoeker\nVerweerder",
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_partij",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "wederpartij_soort",
+   "fieldtype": "Link",
+   "label": "Soort wederpartij",
+   "options": "DocType",
+   "description": "Klant, leverancier of medewerker."
+  },
+  {
+   "fieldname": "wederpartij",
+   "fieldtype": "Dynamic Link",
+   "label": "Wederpartij",
+   "options": "wederpartij_soort"
+  },
+  {
+   "fieldname": "wederpartij_naam",
+   "fieldtype": "Data",
+   "label": "Naam wederpartij",
+   "in_list_view": 1,
+   "description": "Ook voor een partij die geen klant of leverancier is, zoals een gemeente."
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Aangekondigd\nOnderhandeling\nMediation\nDagvaarding\nProcedure loopt\nUitspraak\nHoger beroep\nGeschikt\nAfgehandeld",
+   "default": "Aangekondigd",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "datum_begin",
+   "fieldtype": "Date",
+   "label": "Begonnen op",
+   "default": "Today"
+  },
+  {
+   "fieldname": "sectie_procedure",
+   "fieldtype": "Section Break",
+   "label": "Procedure"
+  },
+  {
+   "fieldname": "forum",
+   "fieldtype": "Select",
+   "label": "Forum",
+   "options": "Onderhandeling\nMediation\nRaad van Arbitrage voor de Bouw\nKantonrechter\nRechtbank\nVoorzieningenrechter (kort geding)\nGerechtshof\nHoge Raad\nRaad van State",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "instantie",
+   "fieldtype": "Data",
+   "label": "Instantie",
+   "description": "Bijvoorbeeld de rechtbank en de locatie."
+  },
+  {
+   "fieldname": "zaaknummer",
+   "fieldtype": "Data",
+   "label": "Zaaknummer"
+  },
+  {
+   "fieldname": "kolom_advocaat",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "advocaat",
+   "fieldtype": "Link",
+   "label": "Advocatenkantoor",
+   "options": "Supplier",
+   "description": "De kosten komen van inkoopfacturen die naar deze zaak verwijzen."
+  },
+  {
+   "fieldname": "advocaat_naam",
+   "fieldtype": "Data",
+   "label": "Advocaat"
+  },
+  {
+   "fieldname": "behandelaar",
+   "fieldtype": "Link",
+   "label": "Behandelaar",
+   "options": "Employee",
+   "description": "Wie de zaak intern bewaakt; krijgt een herinnering voor elke zitting."
+  },
+  {
+   "fieldname": "behandelaar_naam",
+   "fieldtype": "Data",
+   "label": "Naam behandelaar",
+   "read_only": 1,
+   "fetch_from": "behandelaar.employee_name"
+  },
+  {
+   "fieldname": "sectie_geld",
+   "fieldtype": "Section Break",
+   "label": "Bedragen en kans"
+  },
+  {
+   "fieldname": "vordering",
+   "fieldtype": "Currency",
+   "label": "Vordering",
+   "description": "Wat er in totaal gevorderd wordt (door ons of door de wederpartij)."
+  },
+  {
+   "fieldname": "tegenvordering",
+   "fieldtype": "Currency",
+   "label": "Tegenvordering"
+  },
+  {
+   "fieldname": "kans",
+   "fieldtype": "Select",
+   "label": "Kans van slagen",
+   "options": "\nKlein\nRedelijk\nGroot"
+  },
+  {
+   "fieldname": "kolom_geld",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "voorziening",
+   "fieldtype": "Currency",
+   "label": "Voorziening",
+   "description": "Het bedrag dat in de jaarrekening voor deze zaak opzij is gezet."
+  },
+  {
+   "fieldname": "kosten",
+   "fieldtype": "Currency",
+   "label": "Kosten tot nu toe",
+   "read_only": 1,
+   "description": "Uit de inkoopfacturen bij deze zaak."
+  },
+  {
+   "fieldname": "volgende_zitting",
+   "fieldtype": "Datetime",
+   "label": "Volgende zitting",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sectie_inhoud",
+   "fieldtype": "Section Break",
+   "label": "Inhoud"
+  },
+  {
+   "fieldname": "samenvatting",
+   "fieldtype": "Text Editor",
+   "label": "Waar het om gaat"
+  },
+  {
+   "fieldname": "standpunt",
+   "fieldtype": "Small Text",
+   "label": "Ons standpunt"
+  },
+  {
+   "fieldname": "afloop",
+   "fieldtype": "Small Text",
+   "label": "Afloop",
+   "depends_on": "eval:['Uitspraak','Geschikt','Afgehandeld','Hoger beroep'].includes(doc.status)"
+  },
+  {
+   "fieldname": "sectie_zittingen",
+   "fieldtype": "Section Break",
+   "label": "Zittingen"
+  },
+  {
+   "fieldname": "zittingen",
+   "fieldtype": "Table",
+   "label": "Zittingen",
+   "options": "Zitting"
+  }
+ ],
+ "autoname": "format:JUR-{YYYY}-{###}",
+ "title_field": "titel",
+ "show_title_field_in_link": 1,
+ "search_fields": "titel,wederpartij_naam,zaaknummer",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ]
+}

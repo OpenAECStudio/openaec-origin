@@ -209,6 +209,7 @@ KOSTEN = {
 	"auto": ("4300", ["Lease bedrijfsauto's", "Brandstof"]),
 	"verzekering": ("4620", ["Verzekeringspremie CAR en aansprakelijkheid"]),
 	"accountant": ("4610", ["Samenstellen jaarrekening en advies"]),
+	"juridisch": ("4610", ["Juridische bijstand en procesvoering", "Griffierecht en deurwaarderskosten", "Advies en correspondentie advocaat"]),
 	"automatisering": ("4510", ["Licenties en beheer"]),
 	"beheer": ("4600", ["Beheervergoeding holding: directie, financiën, personeelszaken en ICT"]),
 }
