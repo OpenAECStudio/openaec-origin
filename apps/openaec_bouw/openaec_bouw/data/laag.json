@@ -629,6 +629,150 @@
    }
   ]
  },
+ "inkoopgoedkeuring": {
+  "Purchase Invoice": [
+   {
+    "collapsible": 1,
+    "depends_on": "xyz_akkoord_status",
+    "fieldname": "xyz_sectie_akkoord",
+    "fieldtype": "Section Break",
+    "insert_after": "xyz_inhouding_vrijgegeven_op",
+    "label": "Goedkeuring"
+   },
+   {
+    "description": "Volgt uit de grenzen in de Bedrijfsinstellingen; boven de grens kan het document niet ingediend worden zonder akkoord.",
+    "fieldname": "xyz_akkoord_status",
+    "fieldtype": "Select",
+    "in_standard_filter": 1,
+    "insert_after": "xyz_sectie_akkoord",
+    "label": "Goedkeuring",
+    "no_copy": 1,
+    "options": "\nNiet nodig\nAkkoord nodig\nWacht op akkoord\nGoedgekeurd\nAfgekeurd",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_van",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_akkoord_status",
+    "label": "Akkoord van",
+    "no_copy": 1,
+    "options": "User",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_opmerking",
+    "fieldtype": "Small Text",
+    "insert_after": "xyz_akkoord_van",
+    "label": "Opmerking bij de goedkeuring",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_kolom_akkoord",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_akkoord_opmerking"
+   },
+   {
+    "fieldname": "xyz_akkoord_door",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_kolom_akkoord",
+    "label": "Beoordeeld door",
+    "no_copy": 1,
+    "options": "User",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_op",
+    "fieldtype": "Datetime",
+    "insert_after": "xyz_akkoord_door",
+    "label": "Beoordeeld op",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_bedrag",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_akkoord_op",
+    "label": "Akkoord voor (zonder btw)",
+    "no_copy": 1,
+    "options": "Company:company:default_currency",
+    "read_only": 1
+   }
+  ],
+  "Purchase Order": [
+   {
+    "collapsible": 1,
+    "depends_on": "xyz_akkoord_status",
+    "fieldname": "xyz_sectie_akkoord",
+    "fieldtype": "Section Break",
+    "insert_after": "base_rounded_total",
+    "label": "Goedkeuring"
+   },
+   {
+    "description": "Volgt uit de grenzen in de Bedrijfsinstellingen; boven de grens kan het document niet ingediend worden zonder akkoord.",
+    "fieldname": "xyz_akkoord_status",
+    "fieldtype": "Select",
+    "in_standard_filter": 1,
+    "insert_after": "xyz_sectie_akkoord",
+    "label": "Goedkeuring",
+    "no_copy": 1,
+    "options": "\nNiet nodig\nAkkoord nodig\nWacht op akkoord\nGoedgekeurd\nAfgekeurd",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_van",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_akkoord_status",
+    "label": "Akkoord van",
+    "no_copy": 1,
+    "options": "User",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_opmerking",
+    "fieldtype": "Small Text",
+    "insert_after": "xyz_akkoord_van",
+    "label": "Opmerking bij de goedkeuring",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_kolom_akkoord",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_akkoord_opmerking"
+   },
+   {
+    "fieldname": "xyz_akkoord_door",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_kolom_akkoord",
+    "label": "Beoordeeld door",
+    "no_copy": 1,
+    "options": "User",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_op",
+    "fieldtype": "Datetime",
+    "insert_after": "xyz_akkoord_door",
+    "label": "Beoordeeld op",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_bedrag",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_akkoord_op",
+    "label": "Akkoord voor (zonder btw)",
+    "no_copy": 1,
+    "options": "Company:company:default_currency",
+    "read_only": 1
+   }
+  ]
+ },
  "iso9001": {
   "Quality Procedure": [
    {
@@ -944,6 +1088,87 @@
     "insert_after": "xyz_oordeel",
     "label": "Beoordeeld op",
     "read_only": 1
+   }
+  ]
+ },
+ "nazorg": {
+  "Issue": [
+   {
+    "collapsible": 1,
+    "collapsible_depends_on": "xyz_bouwnummer",
+    "fieldname": "xyz_sectie_nazorg",
+    "fieldtype": "Section Break",
+    "insert_after": "issue_type",
+    "label": "Garantie en nazorg"
+   },
+   {
+    "fieldname": "xyz_bouwnummer",
+    "fieldtype": "Link",
+    "in_standard_filter": 1,
+    "insert_after": "xyz_sectie_nazorg",
+    "label": "Bouwnummer",
+    "options": "Bouwnummer",
+    "search_index": 1
+   },
+   {
+    "fieldname": "xyz_ruimte",
+    "fieldtype": "Data",
+    "insert_after": "xyz_bouwnummer",
+    "label": "Plek in de woning"
+   },
+   {
+    "description": "Uit de datum van de oplevering en de termijnen van het project, op de dag van de melding.",
+    "fieldname": "xyz_termijn",
+    "fieldtype": "Select",
+    "insert_after": "xyz_ruimte",
+    "label": "Valt onder",
+    "options": "\nOnderhoudstermijn\nGarantietermijn\nBuiten de termijnen\nNog niet opgeleverd",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_melder",
+    "fieldtype": "Data",
+    "insert_after": "xyz_termijn",
+    "label": "Naam van de melder"
+   },
+   {
+    "fieldname": "xyz_melder_telefoon",
+    "fieldtype": "Data",
+    "insert_after": "xyz_melder",
+    "label": "Telefoon van de melder"
+   },
+   {
+    "fieldname": "xyz_kolom_nazorg",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_melder_telefoon"
+   },
+   {
+    "fieldname": "xyz_bron",
+    "fieldtype": "Select",
+    "insert_after": "xyz_kolom_nazorg",
+    "label": "Gemeld via",
+    "options": "\nBedrijf\nPortaal\nMeldlink",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_onderaannemer",
+    "fieldtype": "Link",
+    "insert_after": "xyz_bron",
+    "label": "Doorgezet naar",
+    "options": "Supplier"
+   },
+   {
+    "fieldname": "xyz_doorgezet_op",
+    "fieldtype": "Date",
+    "insert_after": "xyz_onderaannemer",
+    "label": "Doorgezet op",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_herstel_voor",
+    "fieldtype": "Date",
+    "insert_after": "xyz_doorgezet_op",
+    "label": "Herstel vóór"
    }
   ]
  },

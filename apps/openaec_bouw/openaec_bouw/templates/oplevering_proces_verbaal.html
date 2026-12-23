@@ -1,0 +1,69 @@
+<div style="font-family: sans-serif; font-size: 10.5pt; color: #222">
+	<h1 style="font-size: 17pt; margin: 0 0 2px">{{ kop }}{% if concept %} <span style="color:#b45309">({{ _("concept, niet getekend") }})</span>{% endif %}</h1>
+	<p style="margin: 0 0 14px; color: #555">{{ bedrijf | e }} · {{ doc.name }}</p>
+	<table style="width:100%; border-collapse: collapse; margin-bottom: 12px">
+		<tr><td style="width:32%; padding:2px 0"><b>{{ _("Project") }}</b></td><td>{{ project | e }}</td></tr>
+		{% if nummer %}<tr><td style="padding:2px 0"><b>{{ _("Bouwnummer") }}</b></td><td>{{ nummer | e }}</td></tr>{% endif %}
+		{% if doc.adres %}<tr><td style="padding:2px 0"><b>{{ _("Adres") }}</b></td><td>{{ doc.adres | e }}</td></tr>{% endif %}
+		<tr><td style="padding:2px 0"><b>{{ _("Datum") }}</b></td><td>{{ datum(doc.datum) }}</td></tr>
+		{% if doc.klant_naam %}<tr><td style="padding:2px 0"><b>{{ _("Koper of opdrachtgever") }}</b></td><td>{{ doc.klant_naam | e }}</td></tr>{% endif %}
+		{% if doc.aanwezig %}<tr><td style="padding:2px 0; vertical-align: top"><b>{{ _("Aanwezig") }}</b></td><td>{{ doc.aanwezig | e }}</td></tr>{% endif %}
+	</table>
+
+	{% if doc.stap == "Oplevering" and doc.uitkomst %}
+	<h2 style="font-size: 12.5pt; margin: 14px 0 4px">{{ _("Uitkomst") }}</h2>
+	<p style="margin:0"><b>{{ _(doc.uitkomst) }}</b>{% if doc.herstel_voor and doc.open_punten %} · {{ _("de punten worden hersteld vóór {0}").format(datum(doc.herstel_voor)) }}{% endif %}</p>
+	{% if doc.onderhoudstermijn_tot %}
+	<p style="margin:4px 0 0">{{ _("De onderhoudstermijn van {0} maanden begint op {1} en loopt tot en met {2}.").format(doc.onderhoudstermijn_maanden, datum(doc.datum), datum(doc.onderhoudstermijn_tot)) }}</p>
+	{% endif %}
+	{% endif %}
+	{% if doc.opmerking %}<p style="margin:6px 0 0">{{ doc.opmerking | e }}</p>{% endif %}
+
+	<h2 style="font-size: 12.5pt; margin: 14px 0 4px">{{ _("Punten") }}</h2>
+	{% if doc.punten %}
+	<table style="width:100%; border-collapse: collapse" border="1" cellpadding="4">
+		<tr style="background:#f2f2f2"><th style="width:5%">#</th><th>{{ _("Omschrijving") }}</th><th style="width:16%">{{ _("Plek") }}</th><th style="width:15%">{{ _("Soort") }}</th><th style="width:20%">{{ _("Onderaannemer") }}</th><th style="width:14%">{{ _("Status") }}</th></tr>
+		{% for p in doc.punten %}
+		<tr><td>{{ p.idx }}</td><td>{{ p.omschrijving | e }}</td><td>{{ (p.ruimte or "") | e }}</td><td>{{ _(p.soort) }}</td><td>{{ (onderaannemers.get(p.onderaannemer) or "") | e }}</td>
+			<td>{% if p.soort == "Opmerking" %}{% elif p.status == "Hersteld" %}{{ _("Hersteld op {0}").format(datum(p.hersteld_op)) }}{% else %}{{ _(p.status) }}{% endif %}</td></tr>
+		{% endfor %}
+	</table>
+	{% else %}
+	<p style="margin:0">{{ _("Er zijn geen punten vastgelegd.") }}</p>
+	{% endif %}
+
+	{% if doc.meterstanden %}
+	<h2 style="font-size: 12.5pt; margin: 14px 0 4px">{{ _("Meterstanden") }}</h2>
+	<table style="width:70%; border-collapse: collapse" border="1" cellpadding="4">
+		<tr style="background:#f2f2f2"><th>{{ _("Meter") }}</th><th>{{ _("Meternummer") }}</th><th>{{ _("Meterstand") }}</th></tr>
+		{% for m in doc.meterstanden %}<tr><td>{{ _(m.meter) }}</td><td>{{ (m.meternummer or "") | e }}</td><td style="text-align:right">{{ frappe.format(m.stand, {"fieldtype": "Float"}) }} {{ (m.eenheid or "") | e }}</td></tr>{% endfor %}
+	</table>
+	{% endif %}
+
+	{% if doc.sleutels %}
+	<h2 style="font-size: 12.5pt; margin: 14px 0 4px">{{ _("Sleutels") }}</h2>
+	<table style="width:70%; border-collapse: collapse" border="1" cellpadding="4">
+		<tr style="background:#f2f2f2"><th>{{ _("Omschrijving") }}</th><th>{{ _("Aantal") }}</th><th>{{ _("Sleutelnummer") }}</th></tr>
+		{% for s in doc.sleutels %}<tr><td>{{ s.omschrijving | e }}</td><td style="text-align:right">{{ s.aantal }}</td><td>{{ (s.nummer or "") | e }}</td></tr>{% endfor %}
+	</table>
+	{% endif %}
+
+	<div style="page-break-inside: avoid">
+	<h2 style="font-size: 12.5pt; margin: 18px 0 4px">{{ _("Ondertekening") }}</h2>
+	<table style="width:100%; border-collapse: collapse">
+		<tr>
+			{% if doc.stap != "Vooroplevering" %}
+			<td style="width:50%; vertical-align: top; padding-right: 12px">
+				<b>{{ _("Koper of opdrachtgever") }}</b><br>{{ (doc.ondertekenaar_klant or "") | e }}<br>
+				{% if doc.handtekening_klant and not concept %}<img src="{{ doc.handtekening_klant | e }}" style="max-width: 240px; max-height: 90px">{% else %}<div style="height: 70px; border-bottom: 1px solid #999"></div>{% endif %}
+			</td>
+			{% endif %}
+			<td style="width:50%; vertical-align: top">
+				<b>{{ bedrijf | e }}</b><br>{{ (doc.ondertekenaar_bedrijf or "") | e }}<br>
+				{% if doc.handtekening_bedrijf and not concept %}<img src="{{ doc.handtekening_bedrijf | e }}" style="max-width: 240px; max-height: 90px">{% else %}<div style="height: 70px; border-bottom: 1px solid #999"></div>{% endif %}
+			</td>
+		</tr>
+	</table>
+	{% if doc.getekend_op and not concept %}<p style="margin: 8px 0 0; color: #555">{{ _("Getekend op {0}").format(frappe.format(doc.getekend_op, {"fieldtype": "Datetime"})) }}</p>{% endif %}
+	</div>
+</div>

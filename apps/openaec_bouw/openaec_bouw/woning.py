@@ -405,6 +405,8 @@ def bekeken(deling: str) -> None:
 
 def scherm(bouwnummer: str) -> frappe._dict:
 	"""Alles voor de pagina van de woning in het portaal."""
+	from openaec_bouw import nazorg
+
 	w = _wie(bouwnummer)
 	bn = frappe.db.get_value("Bouwnummer", bouwnummer, ["name", "nummer", "project", "woningtype", "adres", "koopsom", "opties_bedrag", "wensen_bedrag", "totaal", "in_behandeling"], as_dict=True)
 	return frappe._dict(
@@ -418,6 +420,8 @@ def scherm(bouwnummer: str) -> frappe._dict:
 		inrichting=inrichting(bouwnummer),
 		regellijst=regellijst(bouwnummer) if w.mag.regellijst else [],
 		delingen=delingen(bouwnummer) if w.mag.deelt else [],
+		# Na de oplevering: de termijnen en de meldingen van de koper (`nazorg.py`).
+		nazorg=nazorg.voor_portaal(bouwnummer),
 	)
 
 

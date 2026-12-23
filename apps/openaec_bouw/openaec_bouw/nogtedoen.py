@@ -207,6 +207,42 @@ def _garanties(w: _Wie) -> list[dict]:
 	return uit
 
 
+def _inkoopakkoord(w: _Wie) -> list[dict]:
+	"""Inkooporders en inkoopfacturen die op het akkoord van de gebruiker wachten, en zijn eigen afgekeurde concepten."""
+	from openaec_bouw import inkoopgoedkeuring
+
+	uit = []
+	for r in inkoopgoedkeuring.wacht_op(w.gebruiker):
+		uit.append(_punt(_("Akkoord geven: {0} van {1}").format(_(r.doctype), r.supplier_name or "?"), _("{0}, {1} zonder btw").format(r.name, frappe.utils.fmt_money(r.base_net_total, currency="EUR")), _route(r.doctype, r.name), r.datum))
+	for r in inkoopgoedkeuring.afgekeurd_van(w.gebruiker):
+		uit.append(_punt(_("Afgekeurd: {0} van {1}").format(_(r.doctype), r.supplier_name or "?"), r.opmerking or r.name, _route(r.doctype, r.name)))
+	return uit
+
+
+def _opleveringen(w: _Wie) -> list[dict]:
+	"""Getekende opnames waarvan de punten binnen een week hersteld moeten zijn of al te laat zijn."""
+	from openaec_bouw import oplevering
+
+	return [
+		_punt(r.titel, _("{0} punten open, hersteld vóór {1}").format(r.open_punten, formatdate(r.herstel_voor)), _route("Oplevering", r.name), r.herstel_voor)
+		for r in oplevering.te_herstellen(w.gebruiker, w.heeft("Projects Manager"))
+	]
+
+
+def _nazorg(w: _Wie) -> list[dict]:
+	"""Open meldingen bij een woning: nog door te zetten (zonder datum: er is geen termijn afgesproken), of doorgezet
+	met de datum waarop het hersteld moet zijn."""
+	from openaec_bouw import nazorg
+
+	uit = []
+	for r in nazorg.open_voor(w.gebruiker, w.rollen):
+		if r.xyz_onderaannemer:
+			uit.append(_punt(r.subject, _("Bouwnummer {0}: doorgezet, volgen tot het hersteld is").format(r.nummer), _route("Issue", r.name), r.xyz_herstel_voor))
+		else:
+			uit.append(_punt(r.subject, _("Bouwnummer {0}: nieuwe melding, nog beoordelen en doorzetten").format(r.nummer), _route("Issue", r.name)))
+	return uit
+
+
 # (sleutel, de doctypes die er moeten zijn, de functie); de kop staat in `_koppen`
 BRONNEN = (
 	("toegewezen", ("ToDo",), _toegewezen),
@@ -223,6 +259,9 @@ BRONNEN = (
 	("bestellijst", ("Bestelregel",), _bestellijst),
 	("voorstellen", ("Purchase Invoice",), _voorstellen),
 	("incasso", ("Incassobatch",), _incasso),
+	("inkoopakkoord", ("Purchase Order", "Purchase Invoice"), _inkoopakkoord),
+	("opleveringen", ("Oplevering",), _opleveringen),
+	("nazorg", ("Issue", "Bouwnummer"), _nazorg),
 	("garanties", ("Bankgarantie",), _garanties),
 	("projectvragen", ("Projectvraag",), _projectvragen),
 	("certificaten", ("Certificaat",), _certificaten),
@@ -245,6 +284,9 @@ def _koppen() -> dict:
 		"bestellijst": _("Bestellen"),
 		"voorstellen": _("Boekingsvoorstellen nakijken"),
 		"incasso": _("Incasso"),
+		"inkoopakkoord": _("Inkoop goedkeuren"),
+		"opleveringen": _("Opleverpunten"),
+		"nazorg": _("Garantie en nazorg"),
 		"garanties": _("Garanties en inhoudingen"),
 		"projectvragen": _("Vragen aan de ontwerpende partij"),
 		"certificaten": _("Je certificaten"),

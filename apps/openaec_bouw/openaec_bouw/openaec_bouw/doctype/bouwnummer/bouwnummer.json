@@ -3,7 +3,7 @@
  "creation": "2026-12-16 14:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-12-17 19:00:00.000000",
+ "modified": "2026-12-23 16:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -99,6 +99,13 @@
   "in_behandeling",
   "open_wijzigingen",
   "contract",
+  "sectie_nazorg",
+  "opgeleverd_op",
+  "onderhoudstermijn_tot",
+  "kolom_nazorg",
+  "nazorg_link_op",
+  "nazorg_sleutel_hash",
+  "nazorg_html",
   "sectie_model",
   "model_versie",
   "model_bijgewerkt",
@@ -234,6 +241,50 @@
    "fieldtype": "Link",
    "label": "Contract",
    "options": "Contract"
+  },
+  {
+   "fieldname": "sectie_nazorg",
+   "fieldtype": "Section Break",
+   "label": "Oplevering en nazorg"
+  },
+  {
+   "fieldname": "opgeleverd_op",
+   "fieldtype": "Date",
+   "label": "Opgeleverd op",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Volgt uit de getekende oplevering; hier begint de onderhoudstermijn en elke garantietermijn."
+  },
+  {
+   "fieldname": "onderhoudstermijn_tot",
+   "fieldtype": "Date",
+   "label": "Onderhoudstermijn tot en met",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "kolom_nazorg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "nazorg_link_op",
+   "fieldtype": "Datetime",
+   "label": "Meldlink gemaakt op",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "nazorg_sleutel_hash",
+   "fieldtype": "Data",
+   "label": "Meldlink (hash)",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "nazorg_html",
+   "fieldtype": "HTML",
+   "label": "Garanties en meldingen"
   },
   {
    "fieldname": "sectie_model",

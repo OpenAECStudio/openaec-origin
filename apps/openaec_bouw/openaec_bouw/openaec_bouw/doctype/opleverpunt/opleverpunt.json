@@ -1,0 +1,81 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-23 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "states": [],
+ "name": "Opleverpunt",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "omschrijving",
+  "ruimte",
+  "soort",
+  "onderaannemer",
+  "status",
+  "hersteld_op",
+  "foto"
+ ],
+ "fields": [
+  {
+   "fieldname": "omschrijving",
+   "fieldtype": "Data",
+   "label": "Omschrijving",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "ruimte",
+   "fieldtype": "Data",
+   "label": "Plek",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Select",
+   "label": "Soort",
+   "options": "Gebrek\nNog uit te voeren\nOpmerking",
+   "default": "Gebrek",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "onderaannemer",
+   "fieldtype": "Link",
+   "label": "Onderaannemer",
+   "options": "Supplier",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nHersteld",
+   "default": "Open",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "hersteld_op",
+   "fieldtype": "Date",
+   "label": "Hersteld op"
+  },
+  {
+   "fieldname": "foto",
+   "fieldtype": "Attach Image",
+   "label": "Foto"
+  }
+ ],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}
