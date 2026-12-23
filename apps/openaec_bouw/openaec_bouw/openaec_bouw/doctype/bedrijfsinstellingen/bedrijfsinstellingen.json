@@ -3,7 +3,7 @@
  "creation": "2026-11-27 12:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-12-23 16:00:00.000000",
+ "modified": "2026-12-24 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -402,7 +402,8 @@
   {
    "fieldname": "sectie_inkoopakkoord",
    "fieldtype": "Section Break",
-   "label": "Goedkeuring van inkoop"
+   "label": "Goedkeuring van inkoop",
+   "description": "Eén goedkeurder met twee grenzen, voor wie geen goedkeuringsstroom instelt. Meer stappen, andere documenten, vier ogen of een vervanger: maak een Goedkeuringsstroom; die gaat dan voor."
   },
   {
    "fieldname": "inkoop_akkoord_order",
@@ -443,7 +444,7 @@
    "fieldtype": "Link",
    "label": "Budgethouder",
    "options": "User",
-   "description": "Keurt boven de tweede grens, en alles waar geen projectleider met een account bij hoort."
+   "description": "Keurt boven de tweede grens, en alles waar geen projectleider met een account bij hoort. Ook de budgethouder in een goedkeuringsstroom."
   },
   {
    "fieldname": "sectie_offertes",

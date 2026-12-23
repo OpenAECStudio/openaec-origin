@@ -96,13 +96,14 @@ VERVALT = [("Company", "custom_signature_section"), ("Company", "custom_signatur
 
 def per_onderdeel() -> dict:
 	"""De velden die Origin op standaard-doctypes zet, per onderdeel en doctype."""
-	from openaec_bouw import afdelingen, boekhouding, btw_verlegd, functiehuis, handel, incasso, inhoudingen, inkoopgoedkeuring, iso9001, juridisch, kam, kam_systeem, nazorg, onderaanneming, peppol, personeel, portaal, scherm_y, uren, vastgoed, voorboeken, voorraad, woning, z_naar_model
+	from openaec_bouw import afdelingen, boekhouding, btw_verlegd, functiehuis, goedkeuring, handel, incasso, inhoudingen, inkoopgoedkeuring, iso9001, juridisch, kam, kam_systeem, nazorg, onderaanneming, peppol, personeel, portaal, scherm_y, uren, vastgoed, voorboeken, voorraad, woning, z_naar_model
 
 	return {
 		"afdelingen": afdelingen.VELDEN,
 		"boekhouding": boekhouding._velden(),
 		"btw_verlegd": btw_verlegd.VELDEN,
 		"functiehuis": functiehuis.VELDEN,
+		"goedkeuring": goedkeuring.VELDEN,
 		"handel": handel.VELDEN,
 		"incasso": incasso.VELDEN,
 		"inhoudingen": inhoudingen.VELDEN,

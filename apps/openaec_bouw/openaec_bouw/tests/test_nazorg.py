@@ -227,3 +227,50 @@ class TestNazorg(IntegrationTestCase):
 		frappe.db.set_value("Bouwnummer", self.bn, "kopersbegeleider", self.koper)
 		self.assertEqual(len(nazorg.open_voor(self.koper, {"Kopersbegeleider"})), 2)
 		self.assertEqual(nazorg.open_voor("iemand-anders@noorderkade.example", {"Kopersbegeleider"}), [])
+
+	def test_overzicht_zonder_rechten_op_issues(self):
+		"""Wie de woningen mag zien (de kopersbegeleider), werkt in het rapport Nazorgmeldingen; de Issues van ERPNext
+		blijven dicht."""
+		from frappe.desk.query_report import run
+
+		begeleider = f"begeleider-{frappe.generate_hash(length=6)}@noorderkade.example"
+		frappe.get_doc({"doctype": "User", "email": begeleider, "first_name": "Begeleider", "send_welcome_email": 0, "roles": [{"role": kopers.ROL}]}).insert(ignore_permissions=True)
+		nieuw = nazorg.meld_bij_woning(self.bn, "De ventilatie maakt lawaai.", ruimte="Badkamer", melder="Een bewoner")
+		door = nazorg.meld_bij_woning(self.bn, "De voordeur sluit niet goed.")
+		nazorg.zet_door(door, self.onderaannemer, add_days(today(), 2))
+		frappe.db.set_value("Issue", door, "xyz_herstel_voor", add_days(today(), -2))
+		klaar = nazorg.meld_bij_woning(self.bn, "Het stopcontact in de hal werkt niet.")
+		nazorg.los_op(klaar, "Draad vastgezet.")
+		frappe.db.set_value("Bouwnummer", self.bn, "kopersbegeleider", begeleider)
+		frappe.set_user(begeleider)
+		self.assertFalse(frappe.has_permission("Issue", "read"))
+		self.assertFalse(nazorg.mag_issue())
+
+		def namen(**filters):
+			return {r.name for r in nazorg.overzicht({"bouwnummer": self.bn, **filters})}
+
+		self.assertEqual(namen(), {nieuw, door})
+		self.assertEqual(namen(stand="Opgelost"), {klaar})
+		self.assertEqual(namen(stand="Alle", mijn=1), {nieuw, door, klaar})
+		self.assertEqual(namen(stand="Doorgezet", project=self.project), {door})
+		rij = next(r for r in nazorg.overzicht({"bouwnummer": self.bn}) if r.name == door)
+		self.assertEqual((rij.stand, rij.te_laat, rij.project, rij.onderaannemer_naam.startswith("Proefloodgieter")), ("Doorgezet", 1, self.project, True))
+		# Het rapport zelf draait voor hem, met de vertaalde stand.
+		uit = run("Nazorgmeldingen", filters={"bouwnummer": self.bn, "stand": "Nieuw"})
+		self.assertEqual([(r["name"], r["stand"], r["ruimte"]) for r in uit["result"]], [(nieuw, "Nieuw", "Badkamer")])
+		# De melding lezen, doorzetten en oplossen gaat zonder de Issue te openen.
+		m = nazorg.melding(nieuw)
+		self.assertEqual((m["subject"], m["melder"], m["stand"], m["mag_issue"]), ("De ventilatie maakt lawaai.", "Een bewoner", "Nieuw", False))
+		self.assertEqual(nazorg.zet_door(nieuw, self.onderaannemer, add_days(today(), 5))["stand"], "Doorgezet")
+		self.assertEqual(nazorg.los_op(nieuw, "Ventilator vervangen.")["stand"], "Opgelost")
+		self.assertFalse(nazorg.woning(self.bn)["mag_issue"])
+		# In Nog te doen opent de melding in het rapport bij de woning.
+		groep = next(g for g in nogtedoen.lijst(begeleider)["groepen"] if g["sleutel"] == "nazorg")
+		self.assertEqual({p["route"] for p in groep["punten"]}, {f"/desk/query-report/Nazorgmeldingen?bouwnummer={self.bn}&stand=Alle"})
+		# Wie niets met de woningen doet, ziet niets; de koper ook niet.
+		frappe.set_user(self.koper)
+		self.assertRaises(frappe.PermissionError, nazorg.overzicht, {})
+		self.assertRaises(frappe.PermissionError, nazorg.melding, door)
+		# Wie de Issues wel mag openen, houdt die route.
+		frappe.set_user("Administrator")
+		self.assertEqual(nazorg.route(door, self.bn), f"/desk/issue/{door}")

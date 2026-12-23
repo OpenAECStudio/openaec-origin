@@ -4,6 +4,76 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.15.2 (24 december 2026): goedkeuringsstromen
+
+Goedkeuren was in 0.15.1 één stap met twee grenzen, alleen voor de inkooporder en de inkoopfactuur. Nu stelt een
+bedrijf zelf in wie er achter elkaar tekent, per soort document. Daarnaast twee herstellingen.
+
+- **Goedkeuringsstroom** (`goedkeuring.py`, doctype Goedkeuringsstroom met Goedkeuringsstap; menu Administratie →
+  Goedkeuringsstromen). Een stroom geldt voor één bedrijf en één soort document, desgewenst alleen tussen twee
+  bedragen, voor één afdeling of voor één project. De stappen staan in volgorde; per stap wie tekent (een vaste
+  gebruiker, iedereen met een rol, de projectleider van het project, de budgethouder van het bedrijf, het
+  afdelingshoofd of de leidinggevende van de aanvrager) en vanaf welk bedrag zonder btw de stap geldt: een klein
+  document slaat de latere stappen over. Gelden er meer stromen, dan gaat die van het project voor, dan die van de
+  afdeling, dan die met de hoogste ondergrens. Een stroom kan aanwijzen wie tekent als een stap niemand oplevert
+  (een project zonder projectleider met een account); anders kan het document niet verder en zegt de melding welke
+  stap dat is.
+- **Soorten documenten**: inkooporder, inkoopfactuur, materiaalaanvraag, offerte en declaratie. Ze staan als één
+  lijst in `goedkeuring.SOORTEN` (het doctype met het veld van het bedrag, het project, het bedrijf, de partij en de
+  datum); een soort erbij is één regel daar en een migratie. De module hangt met `*` aan elk document en doet alleen
+  iets bij een soort uit de lijst. Een materiaalaanvraag heeft geen totaal: het bedrag is de som van de regels.
+- **Niet indienen zonder akkoord op elke stap.** Akkoord vragen zet de eerste stap bij wie tekent in Nog te doen,
+  met een melding, en deelt het document met hem om te lezen; na een akkoord krijgt de volgende stap bericht.
+  Afwijzen vraagt een reden en stopt de stroom: de aanvrager ziet het in Nog te doen, past het document aan en
+  vraagt opnieuw. Verandert het bedrag terwijl de stroom loopt of klaar is (hoger of lager), dan begint hij opnieuw.
+  Wie zelf alle stappen die nog open staan mag tekenen en het document indient, tekent ze daarmee.
+- **Vier ogen** (per stroom): wie het document maakte of om akkoord vroeg, en bij een declaratie de medewerker zelf,
+  tekent niet, ook niet met de juiste rol en ook niet door in te dienen.
+- **Vervanger** (doctype Vervanging; menu Administratie → Vervangingen): wie afwezig is, wijst voor een periode een
+  vervanger aan. Die ziet in Nog te doen wat op de afwezige wacht (met voor wie) en mag tekenen; de afwezige zelf
+  ook nog. Een vervanger wijs je alleen voor jezelf aan; personeelszaken, de administratie en de beheerder mogen
+  het voor een ander.
+- **Spoor** (doctype Goedkeuringsbesluit; menu Administratie → Spoor van goedkeuringen): elke vraag, elk akkoord,
+  elke afwijzing, elke herinnering en elke keer dat een akkoord vervalt, is een eigen record met de stap, wie, voor
+  wie (bij een vervanger), wanneer en voor welk bedrag. Alleen de module schrijft het: geen rol heeft het recht een
+  besluit te maken, te wijzigen of te verwijderen, en het record weigert het ook van de beheerder via een formulier
+  of de API. Het spoor staat op het formulier onder Goedkeuring, met de stappen en wie ze tekent, ook na het
+  indienen. De stand op het document zelf (`xyz_akkoord_…`) wordt bij elk opslaan teruggezet naar wat er stond.
+- **Herinnering**: per stroom na hoeveel dagen wie tekent opnieuw bericht krijgt (dagelijkse taak); de herinnering
+  staat in het spoor, de volgende komt na weer zoveel dagen.
+- **Op het formulier** van alle vijf soorten: Akkoord vragen, Goedkeuren en Afwijzen, bovenaan en als grote knoppen
+  bij het spoor (voor de telefoon). Nog te doen heet voor dit onderdeel nu Goedkeuren en toont de stap, het bedrag
+  in de valuta van het bedrijf en voor wie je vervangt.
+- **Wat er was, blijft.** Een bedrijf zonder actieve stroom voor de inkooporder of de inkoopfactuur houdt de twee
+  grenzen uit de Bedrijfsinstellingen, met dezelfde velden, knoppen en meldingen als in 0.15.1; zodra er voor een
+  soort een stroom is, gaat die voor. De tests van 0.15.1 zijn niet gewijzigd. Nieuw voor iedereen: ook zonder
+  stroom komt elke vraag en elk besluit in het spoor.
+- **Nazorgmeldingen** (rapport, `nazorg.overzicht`). De menuregel opende de lijst Issues en gaf *Pagina niet
+  gevonden* voor wie de rol Support Team niet heeft. Het is nu een eigen overzicht van de meldingen bij de woningen
+  die iemand mag zien (de rechten van het bouwnummer), met filters op project, woning, stand en *alleen mijn
+  woningen*. Een klik op een melding toont haar, met doorzetten naar een onderaannemer en oplossen. De rechten van
+  Issue zijn niet verruimd en niemand krijgt er een rol bij: de klantenservice van het bedrijf blijft dicht voor de
+  kopersbegeleiding. Op het bouwnummer en in Nog te doen opent een melding in dit overzicht voor wie de Issue niet
+  mag openen.
+- **Demo**: `demo_goedkeuring` zet bij de aannemer drie stromen (inkoopfacturen langs projectleider, budgethouder
+  en directie; offertes vanaf € 50.000; declaraties), een vervanging en facturen in elk stadium.
+  `demo_dagelijks` geeft elk bedrijf van de groep een feestdagenlijst van Frappe HR voor dit en volgend jaar
+  (Holiday List Assignment op het bedrijf): vier bedrijven zonder cao hadden er geen, waardoor hun verlofaanvragen
+  werden overgeslagen. Een tweede keer draaien maakt die aanvragen alsnog.
+- **Wat het niet doet.** Een stap is klaar met één akkoord: geen stap waar twee mensen samen moeten tekenen, geen
+  stappen naast elkaar en geen meerderheid. Geen voorwaarden anders dan bedrag, afdeling en project (niet per
+  leverancier, kostensoort of budget dat overschreden wordt). De budgethouder is er één per bedrijf (die uit de
+  Bedrijfsinstellingen), niet per project of afdeling. Een vervanger heeft zelf geen vervanger, en een vervanging
+  geldt voor alle stromen. Er is geen escalatie naar een ander als een stap te lang wacht, alleen de herinnering.
+  Een ingediend document wordt niet teruggehaald als de stroom daarna verandert. Wie de stroom mag wijzigen
+  (administratie, beheerder), kan zichzelf een stap geven: de wijziging staat in de versies van de stroom, niet in
+  het spoor van het document. De declaratie houdt daarnaast de eigen goedkeuring van Frappe HR (de status
+  Goedgekeurd van de declaratiegoedkeurder); de stroom komt daar bovenop en vervangt haar niet. De wijziging met
+  goedkeuring uit de kopersbegeleiding (Goedkeuringsregel) is met rust gelaten: daar tekenen partijen naast elkaar,
+  ook de koper in het portaal, en er wordt niets ingediend. Het rapport Nazorgmeldingen toont de bijlagen en de
+  berichten bij een melding niet; daarvoor is de Issue zelf nodig. De feestdagenlijst per bedrijf is er alleen in
+  de demo: een echt bedrijf zonder cao stelt haar in Frappe HR in.
+
 ## 0.15.1 (23 december 2026): ronde 1, goedkeuren en opleveren
 
 Drie volgende onderdelen van ronde 1 uit de routekaart. In de boom van mogelijkheden staan ze niet meer op *komt*.

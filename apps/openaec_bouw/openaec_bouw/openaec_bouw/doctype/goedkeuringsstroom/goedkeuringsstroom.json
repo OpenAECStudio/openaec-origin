@@ -1,0 +1,196 @@
+{
+ "actions": [],
+ "creation": "2026-12-24 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-24 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "states": [],
+ "name": "Goedkeuringsstroom",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "titel",
+  "bedrijf",
+  "soort",
+  "actief",
+  "kolom_stroom",
+  "vier_ogen",
+  "herinnering_dagen",
+  "terugval",
+  "sectie_voorwaarde",
+  "bedrag_vanaf",
+  "bedrag_tot",
+  "kolom_voorwaarde",
+  "afdeling",
+  "project",
+  "sectie_stappen",
+  "stappen"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Link",
+   "label": "Soort document",
+   "options": "DocType",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Het document dat langs deze stroom gaat voordat het ingediend kan worden."
+  },
+  {
+   "fieldname": "actief",
+   "fieldtype": "Check",
+   "label": "Actief",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "kolom_stroom",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vier_ogen",
+   "fieldtype": "Check",
+   "label": "Vier ogen",
+   "default": "0",
+   "description": "Wie het document maakte of om akkoord vroeg, keurt het niet zelf goed."
+  },
+  {
+   "fieldname": "herinnering_dagen",
+   "fieldtype": "Int",
+   "label": "Herinnering na (dagen)",
+   "description": "Wie tekent, krijgt opnieuw bericht als de stap zo lang wacht. Leeg: geen herinnering."
+  },
+  {
+   "fieldname": "terugval",
+   "fieldtype": "Link",
+   "label": "Tekent als een stap niemand aanwijst",
+   "options": "User",
+   "description": "Bijvoorbeeld als het project geen projectleider met een account heeft. Leeg: het document kan dan niet verder tot de stap is aangevuld."
+  },
+  {
+   "fieldname": "sectie_voorwaarde",
+   "fieldtype": "Section Break",
+   "label": "Geldt voor",
+   "description": "Leeg: voor elk document van deze soort. Gelden er meer stromen, dan gaat die van het project voor, dan die van de afdeling, dan die met de hoogste ondergrens."
+  },
+  {
+   "fieldname": "bedrag_vanaf",
+   "fieldtype": "Currency",
+   "label": "Bedrag vanaf",
+   "options": "Company:bedrijf:default_currency",
+   "description": "Zonder btw."
+  },
+  {
+   "fieldname": "bedrag_tot",
+   "fieldtype": "Currency",
+   "label": "Bedrag tot",
+   "options": "Company:bedrijf:default_currency",
+   "description": "Zonder btw; leeg is zonder bovengrens."
+  },
+  {
+   "fieldname": "kolom_voorwaarde",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "afdeling",
+   "fieldtype": "Link",
+   "label": "Afdeling",
+   "options": "Department",
+   "description": "De afdeling op het document, anders die van wie het maakte."
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "sectie_stappen",
+   "fieldtype": "Section Break",
+   "label": "Stappen",
+   "description": "In deze volgorde. Een stap met een bedrag geldt alleen vanaf dat bedrag: een klein document slaat hem over."
+  },
+  {
+   "fieldname": "stappen",
+   "fieldtype": "Table",
+   "label": "Stappen",
+   "options": "Goedkeuringsstap",
+   "reqd": 1
+  }
+ ],
+ "autoname": "hash",
+ "title_field": "titel",
+ "show_title_field_in_link": 1,
+ "search_fields": "titel,soort,bedrijf",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Purchase Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ]
+}

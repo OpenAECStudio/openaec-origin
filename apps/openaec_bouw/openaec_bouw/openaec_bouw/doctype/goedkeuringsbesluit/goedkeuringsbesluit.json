@@ -1,0 +1,173 @@
+{
+ "actions": [],
+ "creation": "2026-12-24 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-24 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "states": [],
+ "name": "Goedkeuringsbesluit",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "soort_document",
+  "document",
+  "bedrijf",
+  "stroom",
+  "stap",
+  "stap_naam",
+  "kolom_besluit",
+  "besluit",
+  "door",
+  "namens",
+  "op",
+  "bedrag",
+  "opmerking"
+ ],
+ "fields": [
+  {
+   "fieldname": "soort_document",
+   "fieldtype": "Link",
+   "label": "Soort document",
+   "options": "DocType",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "document",
+   "fieldtype": "Data",
+   "label": "Document",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "stroom",
+   "fieldtype": "Link",
+   "label": "Goedkeuringsstroom",
+   "options": "Goedkeuringsstroom",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stap",
+   "fieldtype": "Int",
+   "label": "Stap van de stroom",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stap_naam",
+   "fieldtype": "Data",
+   "label": "Stap",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "kolom_besluit",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "besluit",
+   "fieldtype": "Select",
+   "label": "Besluit",
+   "options": "Gevraagd\nGoedgekeurd\nAfgewezen\nVervallen\nHerinnerd",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "door",
+   "fieldtype": "Link",
+   "label": "Door",
+   "options": "User",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "namens",
+   "fieldtype": "Link",
+   "label": "Als vervanger van",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "op",
+   "fieldtype": "Datetime",
+   "label": "Op",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bedrag",
+   "fieldtype": "Currency",
+   "label": "Bedrag (zonder btw)",
+   "options": "Company:bedrijf:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "opmerking",
+   "fieldtype": "Small Text",
+   "label": "Opmerking",
+   "read_only": 1
+  }
+ ],
+ "autoname": "hash",
+ "title_field": "document",
+ "in_create": 1,
+ "read_only": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Purchase Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}

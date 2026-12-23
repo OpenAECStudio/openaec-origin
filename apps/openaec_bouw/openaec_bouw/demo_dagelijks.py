@@ -71,19 +71,23 @@ def _mensen(bedrijf: str) -> list[frappe._dict]:
 
 
 def _verlof(rng: random.Random) -> dict:
-	"""Kalenders, startsaldo, opbouw en aanvragen. Overgeslagen als er al verlofboekingen staan."""
+	"""Feestdagenlijsten, kalenders, startsaldo, opbouw en aanvragen. Staan de verlofboekingen er al, dan alleen nog
+	de aanvragen van een bedrijf dat er geen heeft (een eerdere keer overgeslagen omdat de feestdagenlijst ontbrak)."""
 	uit = {"kalenders": 0, "startsaldo": 0, "opbouw": 0, "aanvragen": 0}
 	jaar = getdate(today()).year
+	uit["feestdagenlijsten"] = _feestdagenlijsten((jaar, jaar + 1))
 	for j in (jaar, jaar + 1):
 		personeel.kalenders_vooruit(j)
 	for naam in frappe.get_all("Bedrijfskalender", filters={"status": "Concept", "jaar": jaar}, pluck="name"):
 		personeel.kalender_vaststellen(naam)
 	uit["kalenders"] = frappe.db.count("Bedrijfskalender")
-	if frappe.db.exists("Verlofboeking", {"soort": "Startsaldo"}):
-		return uit | {"bestond_al": True}
 	wettelijk = next((s for s in personeel.SOORTEN_IN_UREN if frappe.db.exists("Leave Type", s)), None)
 	if not wettelijk:
 		return uit
+	if frappe.db.exists("Verlofboeking", {"soort": "Startsaldo"}):
+		achter = [b for b in _bedrijven() if not frappe.db.exists("Leave Application", {"company": b, "description": ("like", f"%({demo.MERK})")})]
+		_aanvragen(rng, achter, wettelijk, uit)
+		return uit | {"bestond_al": True, "alsnog": achter}
 	for bedrijf in _bedrijven():
 		for m in _mensen(bedrijf):
 			if not personeel.contract_op(m.name, today()):
@@ -92,7 +96,40 @@ def _verlof(rng: random.Random) -> dict:
 			uit["startsaldo"] += 1
 	for maand in range(1, getdate(today()).month + 1):
 		uit["opbouw"] += personeel.opbouw_maand(jaar, maand)
+	_aanvragen(rng, _bedrijven(), wettelijk, uit)
+	return uit
+
+
+def _feestdagenlijsten(jaren) -> int:
+	"""Elk bedrijf van de groep krijgt per jaar een feestdagenlijst van Frappe HR voor het hele bedrijf (Holiday List
+	Assignment op het bedrijf). Een medewerker met een cao heeft de lijst van zijn bedrijfskalender en die gaat voor;
+	wie geen cao heeft (de holding, de installateur, het materieelbedrijf, de sonderingen), valt op deze terug. Zonder
+	lijst weigert Frappe HR een verlofaanvraag."""
+	if not frappe.db.exists("DocType", "Holiday List Assignment"):
+		return 0
+	aantal = 0
 	for bedrijf in _bedrijven():
+		for jaar in jaren:
+			naam = f"Feestdagen {bedrijf} {jaar}"[:140]
+			if not frappe.db.exists("Holiday List", naam):
+				lijst = frappe.new_doc("Holiday List")
+				lijst.update({"holiday_list_name": naam, "from_date": f"{jaar}-01-01", "to_date": f"{jaar}-12-31"})
+				# Zonder cao: de algemeen erkende feestdagen. Goede Vrijdag is dat niet, Bevrijdingsdag alleen in een lustrumjaar.
+				lijst.set("holidays", [{"holiday_date": d, "description": n, "weekly_off": 0} for d, n in sorted(personeel.feestdagen_nl(jaar).items()) if n != "Goede Vrijdag" and (n != "Bevrijdingsdag" or jaar % 5 == 0)])
+				lijst.insert(ignore_permissions=True)
+			if frappe.db.exists("Holiday List Assignment", {"applicable_for": "Company", "assigned_to": bedrijf, "holiday_list": naam, "docstatus": 1}):
+				continue
+			toewijzing = frappe.get_doc({"doctype": "Holiday List Assignment", "applicable_for": "Company", "assigned_to": bedrijf, "holiday_list": naam, "from_date": f"{jaar}-01-01"})
+			toewijzing.insert(ignore_permissions=True)
+			toewijzing.submit()
+			aantal += 1
+	return aantal
+
+
+def _aanvragen(rng: random.Random, bedrijven: list[str], wettelijk: str, uit: dict) -> None:
+	"""Per bedrijf bij een derde van de mensen een opname in het verleden en bij de helft daarvan een open aanvraag."""
+	jaar = getdate(today()).year
+	for bedrijf in bedrijven:
 		mensen = [m for m in _mensen(bedrijf) if personeel.contract_op(m.name, today())]
 		for m in rng.sample(mensen, min(len(mensen), max(1, len(mensen) // 3))):
 			# Eén opname in het verleden (goedgekeurd), en bij de helft een aanvraag die nog open staat.
@@ -121,7 +158,6 @@ def _verlof(rng: random.Random) -> dict:
 					reden = frappe.utils.strip_html(str(fout))[:90]
 					uit.setdefault("overgeslagen", {})[reden] = uit.get("overgeslagen", {}).get(reden, 0) + 1
 					frappe.clear_messages()
-	return uit
 
 
 def _inkoop(rng: random.Random) -> dict:

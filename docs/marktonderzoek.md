@@ -79,7 +79,7 @@ CIS, JCT/NEC, VOB en HOAI kwamen in het onderzoek niet als pakketfunctie voor; v
 
 ## De onderdelen die nog komen
 
-Het onderzoek leverde 108 onderdelen op. Gebouwd sindsdien, en daarom niet meer in deze lijst: **Inhoudingen en bankgaranties**, **Vragen aan de ontwerpende partij** en **Liquiditeitsprognose** (0.15.0), en **Inkooporders en facturen goedkeuren**, **Oplevering met proces-verbaal** en **Garantie en nazorg** (0.15.1).
+Het onderzoek leverde 108 onderdelen op. Gebouwd sindsdien, en daarom niet meer in deze lijst: **Inhoudingen en bankgaranties**, **Vragen aan de ontwerpende partij** en **Liquiditeitsprognose** (0.15.0), en **Inkooporders en facturen goedkeuren**, **Oplevering met proces-verbaal** en **Garantie en nazorg** (0.15.1). Het goedkeuren is in 0.15.2 uitgebreid tot instelbare **goedkeuringsstromen**: meer stappen achter elkaar, ook voor de materiaalaanvraag, de offerte en de declaratie, met vier ogen, een vervanger en een spoor.
 
 De ronde zegt de volgorde: **ronde 1** is wat bijna elk bouwpakket heeft en een aannemer direct mist, **ronde 3** is voor een kleinere groep. *Deels* betekent dat een stuk er al is (in Origin zelf, in Z-Next of in standaard ERPNext); de kolom Omvang is S (velden of een overzicht op bestaande gegevens), M (een eigen record met scherm) of L (een eigen scherm met meerdere records of een koppeling naar buiten).
 

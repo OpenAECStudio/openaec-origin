@@ -1,8 +1,11 @@
 """Garantie en nazorg: na de oplevering een gebrek melden, per woning de termijnen, en de melding volgen tot zij af is.
 
 Een melding is een gewone **Issue** van ERPNext, met de woning erbij (`xyz_bouwnummer`), de plek in de woning, wie
-meldde en hoe (door het bedrijf, in het portaal of via de meldlink). Wie nazorg doet, werkt in de lijst Issues (soort
-Nazorg) en heeft daarvoor de rol Support Team; het overzicht per woning staat op het bouwnummer.
+meldde en hoe (door het bedrijf, in het portaal of via de meldlink). Wie nazorg doet, werkt in het rapport
+**Nazorgmeldingen** (`overzicht`, `melding`): de meldingen bij de woningen die hij mag zien, met doorzetten en
+oplossen. Dat vraagt geen rechten op de Issues van ERPNext: de rechten van de woning (het bouwnummer) bepalen wat
+iemand ziet, zodat de klantenservice van het bedrijf niet voor de hele kopersbegeleiding open hoeft. Wie de rol
+Support Team heeft, kan een melding ook als Issue openen; het overzicht per woning staat op het bouwnummer.
 
 - **Termijnen** (`termijnen`): de onderhoudstermijn van de woning uit de getekende oplevering (`oplevering.py`), de
   **garantietermijnen** van het project (doctype Garantietermijn: het onderdeel, het aantal maanden vanaf de
@@ -314,6 +317,7 @@ def woning(bouwnummer: str) -> dict:
 		"meldlink_op": bn.nazorg_link_op,
 		"termijnen": [{**t, "onderaannemer_naam": leveranciers.get(t["onderaannemer"])} for t in termijnen(bouwnummer)],
 		"meldingen": [{**m, "onderaannemer_naam": leveranciers.get(m.xyz_onderaannemer)} for m in lijst],
+		"mag_issue": mag_issue(),
 		"open": sum(m.stand != "Opgelost" for m in lijst),
 		"te_laat": sum(m.te_laat for m in lijst),
 	}
@@ -380,13 +384,88 @@ def los_op(melding: str, oplossing: str) -> dict:
 	return {"melding": doc.name, "stand": _stand(doc)}
 
 
+def mag_issue(gebruiker: str | None = None) -> bool:
+	"""Of de gebruiker de Issues van ERPNext zelf mag openen (de rol Support Team); anders werkt hij in het rapport."""
+	return bool(frappe.has_permission("Issue", "read", user=gebruiker or frappe.session.user))
+
+
+def route(melding: str, bouwnummer: str | None = None, gebruiker: str | None = None) -> str:
+	"""Waar een melding opent: de Issue voor wie dat mag, anders het rapport Nazorgmeldingen bij die woning."""
+	if mag_issue(gebruiker):
+		return f"/desk/issue/{melding}"
+	return "/desk/query-report/Nazorgmeldingen" + (f"?bouwnummer={frappe.utils.quote(bouwnummer)}&stand=Alle" if bouwnummer else "")
+
+
+def overzicht(filters: dict | None = None) -> list[frappe._dict]:
+	"""Voor het rapport Nazorgmeldingen: de meldingen bij de woningen die de gebruiker mag lezen (de rechten van het
+	bouwnummer, ook de beperking tot een project of bedrijf), de nieuwste eerst. `stand`: Open (nieuw en doorgezet),
+	Nieuw, Doorgezet, Opgelost of Alle; `mijn`: alleen de woningen waar de gebruiker de kopersbegeleider van is."""
+	_vereis()
+	filters = frappe._dict(filters or {})
+	if not frappe.db.has_column("Issue", "xyz_bouwnummer"):
+		return []
+	voorwaarden = {k: filters[k] for k in ("project",) if filters.get(k)}
+	if filters.get("bouwnummer"):
+		voorwaarden["name"] = filters.bouwnummer
+	if cint(filters.get("mijn")):
+		voorwaarden["kopersbegeleider"] = frappe.session.user
+	# `get_list` past de rechten van de gebruiker op het bouwnummer toe; de Issues zelf lezen we daarna voor hem.
+	woningen = {w.name: w for w in frappe.get_list("Bouwnummer", filters=voorwaarden, fields=["name", "nummer", "project", "adres"], limit=100000)}
+	if not woningen:
+		return []
+	rijen = frappe.get_all(
+		"Issue", filters={"xyz_bouwnummer": ("in", list(woningen))},
+		fields=["name", "subject", "status", "opening_date as gemeld_op", "xyz_bouwnummer as bouwnummer", "xyz_ruimte as ruimte", "xyz_termijn as termijn", "xyz_bron as bron", "xyz_onderaannemer", "xyz_herstel_voor as herstel_voor"],
+		order_by="opening_date desc, creation desc", limit=2000,
+	)
+	leveranciers = dict(frappe.get_all("Supplier", filters={"name": ("in", list({r.xyz_onderaannemer for r in rijen if r.xyz_onderaannemer}) or [""])}, fields=["name", "supplier_name"], as_list=True))
+	wil, uit = filters.get("stand") or "Open", []
+	for r in rijen:
+		r.stand = _stand(r)
+		if wil not in ("Alle", r.stand) and not (wil == "Open" and r.stand != "Opgelost"):
+			continue
+		r.te_laat = cint(r.stand == "Doorgezet" and bool(r.herstel_voor) and getdate(r.herstel_voor) < getdate(today()))
+		r.project = woningen[r.bouwnummer].project
+		r.onderaannemer_naam = leveranciers.get(r.xyz_onderaannemer)
+		uit.append(r)
+	return uit
+
+
+@frappe.whitelist()
+def melding(melding: str) -> dict:
+	"""Eén melding voor wie de woning mag zien: wat er gemeld is, door wie, de stand en de oplossing."""
+	doc = _melding(melding)
+	bn = _woning(doc.xyz_bouwnummer)
+	stand = _stand(doc)
+	return {
+		"name": doc.name,
+		"subject": doc.subject,
+		"omschrijving": frappe.utils.strip_html(doc.description or "").strip(),
+		"bouwnummer": bn.name,
+		"nummer": bn.nummer,
+		"adres": bn.adres,
+		"ruimte": doc.xyz_ruimte,
+		"stand": stand,
+		"te_laat": stand == "Doorgezet" and bool(doc.xyz_herstel_voor) and getdate(doc.xyz_herstel_voor) < getdate(today()),
+		"gemeld_op": doc.opening_date,
+		"termijn": doc.xyz_termijn,
+		"melder": doc.xyz_melder,
+		"telefoon": doc.xyz_melder_telefoon,
+		"onderaannemer": doc.xyz_onderaannemer,
+		"onderaannemer_naam": frappe.db.get_value("Supplier", doc.xyz_onderaannemer, "supplier_name") if doc.xyz_onderaannemer else None,
+		"herstel_voor": doc.xyz_herstel_voor,
+		"oplossing": frappe.utils.strip_html(doc.resolution_details or "").strip(),
+		"mag_issue": mag_issue(),
+	}
+
+
 def open_voor(gebruiker: str, rollen: set[str]) -> list:
 	"""De open meldingen voor de lijst nog te doen: voor wie de nazorg doet (Support Team) alle, voor een
-	kopersbegeleider die van zijn woningen."""
+	kopersbegeleider die van zijn woningen. `bouwnummer` gaat mee voor de route (`route`)."""
 	if not frappe.db.has_column("Issue", "xyz_bouwnummer"):
 		return []
 	rijen = frappe.db.sql(
-		"""select i.name, i.subject, i.opening_date, i.xyz_onderaannemer, i.xyz_herstel_voor, b.nummer, b.kopersbegeleider
+		"""select i.name, i.subject, i.opening_date, i.xyz_onderaannemer, i.xyz_herstel_voor, i.xyz_bouwnummer as bouwnummer, b.nummer, b.kopersbegeleider
 		from `tabIssue` i join `tabBouwnummer` b on b.name = i.xyz_bouwnummer
 		where i.status in %s order by i.opening_date limit 200""",
 		(OPEN,),

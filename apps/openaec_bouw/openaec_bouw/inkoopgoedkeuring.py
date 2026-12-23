@@ -22,6 +22,11 @@ hoger dan waarvoor akkoord is gegeven, of krijgt het document een andere goedkeu
 lezen (een projectleider heeft van zichzelf geen rechten op een inkoopfactuur). `keur` is zijn akkoord of zijn
 afwijzing met een reden. Een factuur die helemaal binnen een goedgekeurde, ingediende inkooporder valt, hoeft niet
 opnieuw langs als het bedrijf dat zo instelt.
+
+Sinds 0.15.2 is dit de regel voor een bedrijf dat **geen goedkeuringsstroom** heeft ingesteld. Wie meer stappen, andere
+soorten documenten, vier ogen of een vervanger wil, maakt een Goedkeuringsstroom (`goedkeuring.py`); die gaat dan voor
+deze grenzen. `goedkeuring.py` hangt aan de documenten en roept deze module aan zolang er geen stroom is. Ook hier
+komt elke vraag en elk besluit in het spoor (Goedkeuringsbesluit).
 """
 
 import frappe
@@ -39,7 +44,7 @@ def _velden(na: str) -> list[dict]:
 	return [
 		{"fieldname": "xyz_sectie_akkoord", "fieldtype": "Section Break", "label": "Goedkeuring", "insert_after": na, "collapsible": 1, "depends_on": "xyz_akkoord_status"},
 		{"fieldname": "xyz_akkoord_status", "fieldtype": "Select", "label": "Goedkeuring", "insert_after": "xyz_sectie_akkoord", "options": f"\n{NIET_NODIG}\n{NODIG}\n{WACHT}\n{GOED}\n{AF}", "read_only": 1, "no_copy": 1,
-		 "in_standard_filter": 1, "description": "Volgt uit de grenzen in de Bedrijfsinstellingen; boven de grens kan het document niet ingediend worden zonder akkoord."},
+		 "in_standard_filter": 1, "description": "Volgt uit de goedkeuringsstroom van het bedrijf, of zonder stroom uit de grenzen in de Bedrijfsinstellingen. Zonder akkoord kan het document niet ingediend worden."},
 		{"fieldname": "xyz_akkoord_van", "fieldtype": "Link", "label": "Akkoord van", "insert_after": "xyz_akkoord_status", "options": "User", "read_only": 1, "no_copy": 1, "ignore_user_permissions": 1},
 		{"fieldname": "xyz_akkoord_opmerking", "fieldtype": "Small Text", "label": "Opmerking bij de goedkeuring", "insert_after": "xyz_akkoord_van", "read_only": 1, "no_copy": 1},
 		{"fieldname": "xyz_kolom_akkoord", "fieldtype": "Column Break", "insert_after": "xyz_akkoord_opmerking"},
@@ -194,6 +199,13 @@ def _teken(doc, akkoord: bool, opmerking: str | None) -> None:
 	doc.xyz_akkoord_door, doc.xyz_akkoord_op = frappe.session.user, now_datetime()
 	doc.xyz_akkoord_bedrag = bedrag(doc) if akkoord else 0
 	doc.xyz_akkoord_opmerking = (opmerking or "").strip()[:500] or None
+	_spoor(doc, "Goedgekeurd" if akkoord else "Afgewezen", doc.xyz_akkoord_opmerking)
+
+
+def _spoor(doc, besluit: str, opmerking: str | None = None) -> None:
+	from openaec_bouw import goedkeuring
+
+	goedkeuring.schrijf_spoor(doc, besluit, opmerking=opmerking)
 
 
 # --- vragen en geven --------------------------------------------------------------------------------------------
@@ -234,6 +246,7 @@ def vraag(doctype: str, naam: str) -> dict:
 	doc.db_set({"xyz_akkoord_status": WACHT, "xyz_akkoord_van": r.van, "xyz_akkoord_door": None, "xyz_akkoord_op": None, "xyz_akkoord_bedrag": 0, "xyz_akkoord_opmerking": None})
 	if not frappe.has_permission(doctype, "read", doc=doc, user=r.van):
 		frappe.share.add_docshare(doctype, naam, user=r.van, read=1, flags={"ignore_share_permission": True})
+	_spoor(doc, "Gevraagd")
 	_meld(r.van, doc, _("Akkoord gevraagd: {0}").format(_omschrijving(doc)))
 	doc.add_comment("Info", _("Akkoord gevraagd aan {0}").format(frappe.utils.get_fullname(r.van)))
 	return {"status": WACHT, "van": r.van}
