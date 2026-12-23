@@ -8,6 +8,7 @@ dat gebeurt pas als de omgeving naar de nieuwe tag wijst.
 
 | Versie | Wat |
 |---|---|
+| 0.14.34 | **De routekaart uit het marktonderzoek**: de functies van ruim zestig bouwpakketten naast Origin gelegd; de 108 onderdelen die nog ontbreken staan als "komt" in de boom van mogelijkheden, in vijf nieuwe takken (calculatie, bouwplaats, koppelingen, duurzaamheid, prefab) en de bestaande |
 | 0.14.33 | **De naam is OpenAEC Origin**: XYZ was de werknaam; de schermteksten en de naam in de lijst van apps zijn omgezet, velden (`xyz_`) en de module blijven zoals ze zijn |
 | 0.14.32 | **De stand per land**: Nederland is compleet, elk ander land heeft de basis; het scherm Mogelijkheden zegt per land van je bedrijven waar het staat en wat er nog niet is |
 

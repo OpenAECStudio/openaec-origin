@@ -4,6 +4,21 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.34 (23 december 2026): de routekaart uit het marktonderzoek
+
+De functies van ruim zestig pakketten voor de bouw (Nederland, België en internationaal; 952 functies) zijn naast
+Origin gelegd. Het verslag staat in `docs/marktonderzoek.md`: de dekking per domein, waar Origin sterk is en de lijst
+van wat ontbreekt.
+
+- **108 onderdelen die nog komen** staan in de boom van mogelijkheden met de ronde erbij (`gepland`: ronde 1, 2 of 3).
+  Het scherm Mogelijkheden toont ze als *komt*, zodat een bedrijf ziet wat er aankomt.
+- **Vijf nieuwe takken**: Calculatie en aanbesteding, Uitvoering op de bouwplaats, Koppelingen en standaarden,
+  Duurzaamheid, Prefab en productie.
+- **Andere landen**: wat alleen in België, Duitsland, het Verenigd Koninkrijk of de Verenigde Staten geldt, heeft de
+  landcode en verschijnt alleen bij een bedrijf in dat land.
+- De stand per land telt alleen wat er staat: een onderdeel dat nog komt, telt niet mee als eigen onderdeel van een
+  land.
+
 ## 0.14.33 (23 december 2026): de naam is OpenAEC Origin
 
 XYZ was de werknaam; het geheel heet nu **OpenAEC Origin** (de repo `openaec-origin`). Deze app blijft `openaec_bouw`.

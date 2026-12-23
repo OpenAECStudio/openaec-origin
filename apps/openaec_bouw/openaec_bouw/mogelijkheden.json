@@ -18,6 +18,27 @@
    ]
   },
   {
+   "id": "calculatie",
+   "titel": "Calculatie en aanbesteding",
+   "icoon": "calculator",
+   "omschrijving": "Van de eerste raming tot de offerte: begroten, hoeveelheden bepalen, coderen en inschrijven.",
+   "onderdelen": [
+    {"id": "calculatie-werkbegroting", "titel": "Calculatie en werkbegroting", "omschrijving": "Een begroting per regel of per element opbouwen met hoeveelheden, normen, prijzen en staartkosten, in meerdere niveaus en varianten. Na de opdracht wordt zij de werkbegroting met bewakingscodes waar inkoop, uren en de projectbewaking op landen.", "gepland": "ronde 1"},
+    {"id": "recepten-en-normen", "titel": "Recepten, normen en middelenbestand", "omschrijving": "Een eigen bibliotheek met samengestelde posten (arbeid, materiaal, materieel), tijdnormen en actuele inkoopprijzen, waaruit de calculator regels en hele sjabloonbegrotingen overneemt.", "gepland": "ronde 2"},
+    {"id": "meten-op-tekening", "titel": "Uittrekstaat en meten op tekening", "omschrijving": "Hoeveelheden bepalen door lengtes, oppervlakken en aantallen te meten op een pdf-tekening op schaal; elke meting hangt aan een begrotingsregel en telt opnieuw als de tekening wijzigt.", "gepland": "ronde 2"},
+    {"id": "hoeveelheden-uit-model", "titel": "Hoeveelheden uit het model", "omschrijving": "De hoeveelheden uit het IFC-model overnemen in de begroting en de planning; verandert het model, dan ziet de calculator wat er in de begroting verschuift.", "gepland": "ronde 2"},
+    {"id": "codering-stabu-nlsfb", "land": "NL", "titel": "Codering volgens STABU en NL-SfB", "omschrijving": "Begrotingsregels, inkoop en gebreken indelen op STABU-hoofdstuk, NL-SfB-element of een eigen codering, zodat alles per bouwdeel en werksoort te volgen is.", "gepland": "ronde 2"},
+    {"id": "raw-bestek", "land": "NL", "titel": "RAW-bestek en besteksadministratie", "omschrijving": "Een RAW-bestek inlezen, erop calculeren, en tijdens het werk per bestekspost registreren, verrekenen en factureren volgens de RAW-systematiek.", "gepland": "ronde 3"},
+    {"id": "cuf-uitwisseling", "land": "NL", "titel": "Begroting uitwisselen als CUF", "omschrijving": "Een begroting uit een ander calculatiepakket inlezen als werkbegroting, en een eigen begroting als CUF-bestand uitgeven.", "gepland": "ronde 2"},
+    {"id": "kostenraming-kengetallen", "titel": "Raming en kengetallen", "omschrijving": "In de vroege fase een raming maken op elementen en kengetallen uit eerdere projecten, en de begroting toetsen aan eigen ervaringscijfers.", "gepland": "ronde 3"},
+    {"id": "bestek-en-specificaties", "titel": "Bestek en technische omschrijving", "omschrijving": "Een bestek of technische omschrijving opstellen uit vaste teksten per onderdeel, gekoppeld aan de begroting en het model, en op de bouwplaats per onderdeel terug te vinden.", "gepland": "ronde 3"},
+    {"id": "offerte-uit-calculatie", "titel": "Offerte uit de calculatie", "omschrijving": "Van een calculatie in één stap een offerte maken, zelf bepalen welke regels en bedragen de klant ziet, keuzes en afbeeldingen opnemen, en na akkoord zonder overtypen een project met budget en termijnen krijgen.", "gepland": "ronde 1"},
+    {"id": "aanbestedingen-volgen", "titel": "Aanbestedingen en inschrijvingen", "omschrijving": "De eigen inschrijvingen volgen van uitnodiging tot gunning, de aanbestedingsstukken laten doorlichten op eisen en risico's, en de inschrijfstaat doorrekenen.", "gepland": "ronde 2"},
+    {"id": "gaeb-uitwisseling", "land": "DE", "titel": "Uitwisseling volgens GAEB", "omschrijving": "Een Leistungsverzeichnis inlezen en geprijsd teruggeven in het Duitse uitwisselformaat, als basis voor aanbieding en afrekening.", "gepland": "ronde 3"},
+    {"id": "ereloon-architect", "land": "BE", "titel": "Ereloon en prijsvraag voor de architect", "omschrijving": "Het ereloon van de architect berekenen en namens de bouwheer prijzen opvragen en vergelijken.", "gepland": "ronde 3"}
+   ]
+  },
+  {
    "id": "projecten",
    "titel": "Projecten",
    "icoon": "folder-kanban",
@@ -68,7 +89,45 @@
     },
     {"id": "onderhanden-werk", "titel": "Onderhanden werk", "omschrijving": "De stand van het onderhanden werk per periode als document.", "altijd": true, "open": "/desk/onderhanden-werk"},
     {"id": "onderaanneming", "land": "NL", "titel": "Onderaanneming", "menu": ["Mandagenregister"], "omschrijving": "Wet ketenaansprakelijkheid: het dossier per onderaannemer met de verklaring betalingsgedrag en de G-rekening, een waarschuwing op de factuur en het mandagenregister per week.", "altijd": true, "open": "/desk/mandagenregister"},
-    {"id": "projectbewaking", "titel": "Projectbewaking", "menu": ["Projectbewaking"], "omschrijving": "Per kostensoort het budget tegen werkelijk en besteld, de prognose einde werk en het verwachte resultaat, als stand per peildatum.", "altijd": true, "open": "/desk/projectbewaking"}
+    {"id": "projectbewaking", "titel": "Projectbewaking", "menu": ["Projectbewaking"], "omschrijving": "Per kostensoort het budget tegen werkelijk en besteld, de prognose einde werk en het verwachte resultaat, als stand per peildatum.", "altijd": true, "open": "/desk/projectbewaking"},
+    {"id": "meer-en-minderwerk", "titel": "Meer- en minderwerk", "omschrijving": "Een mogelijke wijziging vroeg vastleggen, ook vanaf de bouwplaats, prijzen uit de calculatie of een offerte van de onderaannemer, laten tekenen door de opdrachtgever en daarna vanzelf in budget, termijnstaat en inkoop verwerken.", "gepland": "ronde 1"},
+    {"id": "termijnstaat-voortgang", "titel": "Termijnstaat en factureren op voortgang", "omschrijving": "De aanneemsom opdelen in termijnen of posten, per periode de voortgang als hoeveelheid, bedrag of percentage invullen, het factuurvoorstel door de opdrachtgever laten goedkeuren en dan factureren, met meerwerk apart zichtbaar.", "gepland": "ronde 1"},
+    {"id": "verrekenstaat-hoeveelheden", "titel": "Verrekenen op hoeveelheden en indexering", "omschrijving": "Werk afrekenen op gemeten hoeveelheden tegen eenheidsprijzen, met een staat van meer en minder per post, en prijswijzigingen verrekenen met indexcijfers.", "gepland": "ronde 2"},
+    {"id": "regiewerk-en-regiebon", "titel": "Regiewerk en regiebon", "omschrijving": "Extra werk op de bouwplaats vastleggen op een bon met uren, materiaal en materieel, laten aftekenen door de opdrachtgever en doorfactureren met de specificatie erbij, ook van een ontvangen inkoopfactuur.", "gepland": "ronde 1"},
+    {"id": "contractbeheer-termijnen", "titel": "Contract en contractuele termijnen", "omschrijving": "Per project het contract met zijn soort (UAV, UAV-gc, bouwteam, raamcontract), de stukken en de contractuele gebeurtenissen: meldingen, waarschuwingen en termijnen die niet gemist mogen worden.", "gepland": "ronde 2"},
+    {"id": "be-vorderingsstaat", "land": "BE", "titel": "Vorderingsstaat", "omschrijving": "De Belgische vorderingsstaat per periode, met meerdere btw-tarieven, de medecontractant-regeling en de staten van onderaannemers.", "gepland": "ronde 2"},
+    {"id": "us-betaalaanvraag", "land": "US", "titel": "Betaalaanvraag op Amerikaanse formulieren", "omschrijving": "De betaalaanvraag en het vervolgblad volgens de Amerikaanse standaardformulieren maken uit de posten van het contract, of in het eigen formulier van de hoofdaannemer.", "gepland": "ronde 3"},
+    {"id": "gb-betaalaanvraag", "land": "GB", "titel": "Betaalaanvraag en betaaltermijnen volgens de Britse wet", "omschrijving": "Betaalaanvragen en wijzigingen in één vaste vorm indienen en beoordelen, met de wettelijke termijnen en kennisgevingen en de inhouding tot het einde van de onderhoudstermijn.", "gepland": "ronde 3"},
+    {"id": "projectplanning", "titel": "Projectplanning met balken en afhankelijkheden", "omschrijving": "Een balkenplanning per project met fasen, relaties, het kritieke pad en een basisplanning om tegen te meten, opgebouwd uit de werkbegroting of een sjabloon, of ingelezen uit een planningspakket.", "gepland": "ronde 1"},
+    {"id": "capaciteitsplanning-planbord", "titel": "Capaciteitsplanning en planbord", "omschrijving": "Eén bord met mensen, ploegen, onderaannemers en materieel per dag, slepen om te plannen, de benodigde capaciteit uit de projecten naast wat beschikbaar is, en een waarschuwing als iemand zonder geldig certificaat of materieel zonder keuring wordt ingepland.", "gepland": "ronde 1"},
+    {"id": "leanplanning", "titel": "Leanplanning met de partners", "omschrijving": "Samen met de onderaannemers de komende weken plannen met kaartjes per partij, de planning direct delen, taken laten afvinken in een app en zien wie zijn afspraken haalt.", "gepland": "ronde 2"},
+    {"id": "locatie-en-taktplanning", "titel": "Planning per locatie en takt", "omschrijving": "Plannen per bouwdeel, verdieping of woning in een vast ritme, en voor lijnvormig werk als weg-tijddiagram.", "gepland": "ronde 3"},
+    {"id": "bewonersplanning", "titel": "Bewonersplanning bij renovatie", "omschrijving": "Per adres de taken, de afspraken en de berichten aan de bewoner, zodat de bewoner weet wanneer wie komt en de uitvoerder per woning de stand ziet.", "gepland": "ronde 3"},
+    {"id": "werkvergunningen", "titel": "Werkvergunningen", "omschrijving": "Voor werk met een bijzonder risico (heet werk, besloten ruimte, graven, hijsen) een vergunning aanvragen, laten beoordelen en met begin- en eindtijd afgeven en intrekken.", "gepland": "ronde 2"},
+    {"id": "veiligheidswaarnemingen", "titel": "Veiligheidswaarnemingen door iedereen", "omschrijving": "Iedereen op de bouwplaats, ook van een onderaannemer, meldt met een QR-code een onveilige of juist goede situatie met een foto; de trend staat op het KAM-overzicht.", "gepland": "ronde 2"},
+    {"id": "us-arbo-en-wagenpark", "land": "US", "titel": "Amerikaanse arbo- en wagenparkadministratie", "omschrijving": "Het wettelijke register van arbeidsongevallen en beroepsziekten uit de incidenten, en voor het wagenpark de dagelijkse voertuiginspectie, de rijtijden en de brandstofbelasting per staat.", "gepland": "ronde 3"}
+   ]
+  },
+  {
+   "id": "bouwplaats",
+   "titel": "Uitvoering op de bouwplaats",
+   "icoon": "hard-hat",
+   "omschrijving": "Wat de uitvoerder en de ploeg op het werk vastleggen: dagboek, punten, keuringen, vragen en de oplevering.",
+   "onderdelen": [
+    {"id": "materiaal-tot-montage", "titel": "Materiaal volgen van bestelling tot montage", "omschrijving": "Per project zien wat besteld, onderweg, geleverd en verwerkt is, leveringen op de bouwplaats inplannen per dag en losplek, en de ontvanger een bericht geven.", "gepland": "ronde 2"},
+    {"id": "dagboek-uitvoerder", "titel": "Dagboek van de uitvoerder", "omschrijving": "Per dag het weer, wie er was, wat er gedaan is, leveringen, bijzonderheden en foto's; grotendeels gevuld uit de uren en de aanwezigheid, met onwerkbare dagen apart en een weekrapport voor de opdrachtgever.", "gepland": "ronde 1"},
+    {"id": "productieregistratie", "titel": "Productie en voortgang registreren", "omschrijving": "Per week de verwerkte hoeveelheden per post invullen naast de bestede uren, zodat de productie per uur en het percentage gereed in de projectbewaking staan.", "gepland": "ronde 2"},
+    {"id": "opleverpunten-op-tekening", "titel": "Punten op de tekening", "omschrijving": "Een bevinding met foto op de plattegrond of in het model zetten, toewijzen aan een onderaannemer die bericht krijgt en via een link gereed meldt, met herinneringen en een overzicht van wat hoe lang open staat.", "gepland": "ronde 1"},
+    {"id": "oplevering-proces-verbaal", "titel": "Oplevering met proces-verbaal", "omschrijving": "De oplevering per woning of project in stappen (voorschouw door de koper, vooroplevering, oplevering) met de punten, meterstanden en sleutels, ter plekke ondertekend; het proces-verbaal volgt uit wat is vastgelegd en start de onderhoudstermijn.", "gepland": "ronde 1"},
+    {"id": "keuringsplan-en-checklists", "titel": "Keuringsplan en eigen checklists", "omschrijving": "Eigen checklists maken en hergebruiken, per project een keuringsplan met keuringen per fase, plek en partij, stoppunten waar het werk pas verder mag na akkoord, en een bundel van alle keuringen bij de oplevering.", "gepland": "ronde 1"},
+    {"id": "eigen-formulieren", "titel": "Eigen formulieren voor de bouwplaats", "omschrijving": "Zelf een formulier samenstellen met voorwaardelijke vragen, foto's en een handtekening, dat op de telefoon wordt ingevuld en bij het project wordt bewaard of een taak aanmaakt.", "gepland": "ronde 2"},
+    {"id": "vragen-en-antwoorden", "titel": "Vragen aan de ontwerpende partij", "omschrijving": "Een vraag van de bouwplaats met een plek op de tekening, een verantwoordelijke en een uiterste datum, met het antwoord erbij bewaard; een antwoord met gevolgen wordt een wijziging.", "gepland": "ronde 1"},
+    {"id": "ter-goedkeuring-indienen", "titel": "Stukken ter goedkeuring en verzendstaat", "omschrijving": "Werktekeningen, monsters en productbladen in rondes ter goedkeuring voorleggen aan architect of opdrachtgever, en vastleggen welke stukken wanneer aan wie zijn verzonden.", "gepland": "ronde 2"},
+    {"id": "aanwezigheid-en-toegang", "titel": "Aanwezigheid en toegang op de bouwplaats", "omschrijving": "Iedereen meldt zich bij aankomst aan met een QR-code; de uitvoerder ziet wie er nu is, het mandagenregister en het dagboek vullen zich, en een poort laat alleen binnen wie zijn instructie en papieren op orde heeft.", "gepland": "ronde 2"},
+    {"id": "projectintroductie", "titel": "Projectintroductie en poortinstructie", "omschrijving": "Wie voor het eerst op een project komt, volgt vooraf online de instructie in zijn eigen taal, beantwoordt de vragen en uploadt zijn certificaten; de uitvoerder ziet wie is toegelaten.", "gepland": "ronde 2"},
+    {"id": "be-checkinatwork", "land": "BE", "titel": "Aanwezigheidsregistratie Checkinatwork", "omschrijving": "De verplichte Belgische aanmelding van iedereen op de werf, vanaf telefoon of tablet doorgegeven aan de overheid.", "gepland": "ronde 2"},
+    {"id": "bouwplaats-app-zonder-bereik", "titel": "Bouwplaats-app die zonder bereik werkt", "omschrijving": "Eén app op de telefoon voor dagboek, punten, keuringen, uren en tekeningen, die doorwerkt zonder verbinding en later bijwerkt.", "gepland": "ronde 2"},
+    {"id": "inbedrijfstelling-en-overdracht", "titel": "Inbedrijfstelling en overdracht aan beheer", "omschrijving": "Installaties per stuk in bedrijf stellen met een testlijst, en bij de oplevering het dossier met handleidingen, garanties en gegevens per installatie overdragen aan de beheerder, ook als bestand voor zijn beheersysteem.", "gepland": "ronde 2"}
    ]
   },
   {
@@ -104,7 +163,16 @@
       {"id": "peppol", "titel": "Peppol", "menu": ["Peppolbericht"], "omschrijving": "Verkoopfacturen klaarzetten en versturen over het Peppol-netwerk, en ontvangen facturen als concept-inkoopfactuur. Versturen vraagt een toegangspunt; zonder staat de factuur klaar en zegt het scherm wat ontbreekt.", "open": "/desk/peppolbericht"}
      ]
     },
-    {"id": "koppelingen", "titel": "Koppeling met een boekhoudpakket", "menu": ["Boekhoudkoppeling"], "omschrijving": "De relaties, het rekeningschema met RGS-codes en de boekingen als bestanden voor Exact Online, AFAS of Twinfield; elke export gaat verder waar de vorige ophield. Rechtstreeks via de API van het pakket kan nog niet.", "altijd": true, "open": "/desk/boekhoudkoppeling"}
+    {"id": "koppelingen", "titel": "Koppeling met een boekhoudpakket", "menu": ["Boekhoudkoppeling"], "omschrijving": "De relaties, het rekeningschema met RGS-codes en de boekingen als bestanden voor Exact Online, AFAS of Twinfield; elke export gaat verder waar de vorige ophield. Rechtstreeks via de API van het pakket kan nog niet.", "altijd": true, "open": "/desk/boekhoudkoppeling"},
+    {"id": "betaling-vasthouden", "titel": "Betaling aan onderaannemers vasthouden of vervroegen", "omschrijving": "Een factuur van een onderaannemer wordt niet betaalbaar gesteld zolang een verplicht stuk ontbreekt of verlopen is; een controlelijst geeft de betaling vrij. Een goedgekeurde factuur kan tegen een korting eerder betaald worden.", "gepland": "ronde 2"},
+    {"id": "inhoudingen-en-bankgaranties", "titel": "Inhoudingen en bankgaranties", "omschrijving": "Per contract vastleggen welk percentage wordt ingehouden en tot wanneer, de inhouding op elke termijn en inkoopfactuur boeken en op de vervaldatum vrijgeven; afgegeven en ontvangen bankgaranties bewaken tot ze terug zijn.", "gepland": "ronde 1"},
+    {"id": "us-lien-waivers", "land": "US", "titel": "Afstandsverklaringen en retentierecht", "omschrijving": "Voorwaardelijke en onvoorwaardelijke afstandsverklaringen per betaling maken, laten tekenen en volgen, ook van onder-onderaannemers, en de termijnen van het retentierecht per staat bewaken.", "gepland": "ronde 3"},
+    {"id": "financieringsbronnen-bouwdepot", "titel": "Financieringsbronnen en bouwdepot", "omschrijving": "Vastleggen uit welke bron een project betaald wordt, opnames uit de bouwfinanciering aanvragen tegen het budget en aan de financier rapporteren.", "gepland": "ronde 3"},
+    {"id": "projectbewaking-op-bewakingscode", "titel": "Projectbewaking op bewakingscode", "omschrijving": "De projectbewaking zo fijn als het project vraagt: per bewakingscode of hoofdstuk budget, verplicht, werkelijk en prognose, doorklikken tot de boeking, en één scherm met de stand van alle projecten en een signaal bij afwijking.", "gepland": "ronde 1"},
+    {"id": "liquiditeitsprognose", "titel": "Liquiditeitsprognose", "omschrijving": "Per project en voor het bedrijf zien wanneer geld binnenkomt en uitgaat, uit de termijnen, de inkoopverplichtingen en de planning, met de verwachte facturering per maand.", "gepland": "ronde 1"},
+    {"id": "opbrengstverantwoording", "titel": "Resultaat nemen naar voortgang", "omschrijving": "Het resultaat van een project per periode nemen naar de voortgang, los van wat gefactureerd is, met de boeking van te veel of te weinig gefactureerd en de stand van eerdere perioden.", "gepland": "ronde 2"},
+    {"id": "bouwcombinatie", "titel": "Bouwcombinatie", "omschrijving": "Een werk dat met een ander bedrijf samen wordt uitgevoerd: een eigen administratie met het aandeel van elke partner in kosten, opbrengst en resultaat.", "gepland": "ronde 3"},
+    {"id": "sector-e-factuur", "land": "NL", "titel": "E-factuur volgens de bouwstandaard", "omschrijving": "De UBL-factuur aanvullen met de velden die de bouw vraagt: het loonkostendeel, de G-rekening, btw verlegd en de opdrachtbon of het inkoopordernummer van de opdrachtgever.", "gepland": "ronde 2"}
    ]
   },
   {
@@ -119,7 +187,14 @@
     {"id": "verlof", "land": "NL", "titel": "Verlof in uren", "omschrijving": "Opbouw, verval en aanvragen in uren in plaats van dagen.", "altijd": true},
     {"id": "kalender", "titel": "Bedrijfskalender", "omschrijving": "Feestdagen en collectieve dagen, een jaar vooruit.", "altijd": true, "open": "/desk/bedrijfskalender"},
     {"id": "uren", "titel": "Uren en weekstaat", "menu": ["Weekstaat"], "omschrijving": "Een week per medewerker met de uren per project naast het rooster, verlof en vrije dagen; indienen, goedkeuren door de leidinggevende, en doorbelasten aan de klant.", "altijd": true, "open": "/desk/weekstaat"},
-    {"id": "loonkoppeling", "land": "NL", "titel": "Loonkoppeling", "menu": ["Loonaanlevering"], "omschrijving": "Per periode de uren, het verlof, de vergoedingen en de mutaties als bestand naar het loonpakket, en de loonjournaalpost terug als concept. Een rechtstreekse stekker naar één pakket is er nog niet.", "altijd": true, "open": "/desk/loonaanlevering"}
+    {"id": "loonkoppeling", "land": "NL", "titel": "Loonkoppeling", "menu": ["Loonaanlevering"], "omschrijving": "Per periode de uren, het verlof, de vergoedingen en de mutaties als bestand naar het loonpakket, en de loonjournaalpost terug als concept. Een rechtstreekse stekker naar één pakket is er nog niet.", "altijd": true, "open": "/desk/loonaanlevering"},
+    {"id": "ploegstaat-uitvoerder", "titel": "Ploegstaat door de uitvoerder", "omschrijving": "De uitvoerder boekt in één scherm de uren van zijn hele ploeg, ook van inleners, per dag op project en bewakingscode.", "gepland": "ronde 1"},
+    {"id": "klokken", "titel": "Klokken en tijd bijhouden", "omschrijving": "Begin en einde van de werkdag vastleggen met een knop op de telefoon, op een gedeeld scherm in de keet of door een code te scannen, met de plek erbij en regels voor pauzes.", "gepland": "ronde 2"},
+    {"id": "uren-akkoord-klant", "titel": "Uren laten goedkeuren door de klant", "omschrijving": "De klant keurt de uren van de week goed via een link voordat ze gefactureerd worden; de specificatie gaat als bijlage mee.", "gepland": "ronde 2"},
+    {"id": "inleners-en-zzp", "titel": "Inleners en zzp'ers", "omschrijving": "Inleners en zzp'ers met een eigen tarief, hun beschikbaarheid opvragen, hun uren naast de factuur van het uitzendbureau leggen en de kosten per persoon op het project zien.", "gepland": "ronde 2"},
+    {"id": "cao-bouw-regelingen", "land": "NL", "titel": "Regelingen uit de cao Bouw & Infra", "omschrijving": "Het tijdspaarfonds, vorstverlet en de reisuren- en kilometerregeling uit de cao als looncomponenten per periode, klaar voor de loonaanlevering.", "gepland": "ronde 2"},
+    {"id": "be-loon-en-sociaal-secretariaat", "land": "BE", "titel": "Loongegevens voor het sociaal secretariaat", "omschrijving": "De prestaties met overuren, premies en mobiliteitsvergoeding per werknemer aanleveren aan het sociaal secretariaat naar keuze.", "gepland": "ronde 2"},
+    {"id": "us-loonadministratie", "land": "US", "titel": "Loonadministratie voor overheidswerk en vakbonden", "omschrijving": "Gecertificeerde loonstaten in de formaten van de overheid, het voorgeschreven loon per werk, vakbondstarieven en -afdrachten, en loon over meerdere staten.", "gepland": "ronde 3"}
    ]
   },
   {
@@ -142,7 +217,20 @@
      ]
     },
     {"id": "handel", "titel": "Handel", "menu": ["balie"], "omschrijving": "Afhalen of bezorgen op de verkooporder met een dagoverzicht voor de balie, zaagwerk op maat met een zaagstaat, zaag- en bezorgkosten vanzelf op de order, en prijslijsten per klantgroep.", "module": "handel", "open": "/desk/balie"},
-    {"id": "materieel", "titel": "Materieel", "menu": ["Materieel", "Materieeluitgifte"], "omschrijving": "Eigen materieel en gereedschap per stuk: wie heeft het, waar is het, wanneer moet het gekeurd. Uitgeven aan een project telt in de projectbewaking; verhuur aan een klant wordt een factuur.", "module": "materieel", "open": "/desk/materieel"}
+    {"id": "materieel", "titel": "Materieel", "menu": ["Materieel", "Materieeluitgifte"], "omschrijving": "Eigen materieel en gereedschap per stuk: wie heeft het, waar is het, wanneer moet het gekeurd. Uitgeven aan een project telt in de projectbewaking; verhuur aan een klant wordt een factuur.", "module": "materieel", "open": "/desk/materieel"},
+    {"id": "inkoopaanvraag-offertevergelijking", "titel": "Inkoopaanvraag en offertevergelijking", "omschrijving": "Per onderdeel van de begroting een aanvraag met de juiste stukken naar leveranciers en onderaannemers sturen, zien wie gereageerd heeft, de offertes per post naast elkaar leggen en de gekozen offerte omzetten in een contract of order.", "gepland": "ronde 1"},
+    {"id": "inkoop-tegen-begroting", "titel": "Inkopen tegen de begroting", "omschrijving": "Elke inkooporder en elk contract hangt aan een regel van de werkbegroting: je ziet het inkoopresultaat, wat nog ingekocht moet worden en wanneer, en een order boven het budget vraagt akkoord.", "gepland": "ronde 2"},
+    {"id": "goedkeuring-inkoop-facturen", "titel": "Inkooporders en facturen goedkeuren", "omschrijving": "Inkooporders en inkoopfacturen gaan langs de projectleider of budgethouder volgens instelbare grenzen; goedkeuren kan op de telefoon en staat in de lijst nog te doen.", "gepland": "ronde 1"},
+    {"id": "onderaannemerscontract", "titel": "Onderaannemerscontract met termijnen", "omschrijving": "Een contract met een onderaannemer vastleggen met de termijnen of posten, de voortgang per termijn accorderen, en alleen wat geaccordeerd is betaalbaar stellen; de onderaannemer dient zijn termijn zelf in.", "gepland": "ronde 1"},
+    {"id": "prekwalificatie-onderaannemers", "titel": "Toelating en dossier van onderaannemers", "omschrijving": "Voordat een onderaannemer begint, levert hij via een link zijn bewijzen aan (verzekering, certificaten, veiligheidsplan, verklaringen); het systeem bewaakt de vervaldata en vraagt zelf om een nieuwe versie.", "gepland": "ronde 2"},
+    {"id": "busvoorraad-monteur", "titel": "Voorraad in de bus van de monteur", "omschrijving": "Elke bus is een magazijn: wat de monteur op een werkbon verbruikt gaat van zijn voorraad af, en de aanvulling komt vanzelf op de bestellijst.", "gepland": "ronde 2"},
+    {"id": "bezorgplanning-handel", "titel": "Bezorgplanning, maatwerk en herkomst voor de handel", "omschrijving": "Bezorgingen over wagens en ritten verdelen, bestellingen van niet-voorraadartikelen volgen tot de klant, afspraken per aannemer en per werk vastleggen, en per partij hout de herkomst verantwoorden.", "gepland": "ronde 3"},
+    {"id": "materieel-onderhoud-werkplaats", "titel": "Onderhoud van materieel en de werkplaats", "omschrijving": "Onderhoud inplannen op periode, kilometers of draaiuren, schade en storingen laten melden door de gebruiker, en werkorders voor de werkplaats met uren, onderdelen en een controlelijst.", "gepland": "ronde 2"},
+    {"id": "materieelplanning", "titel": "Materieel reserveren en plannen", "omschrijving": "Materieel vooruit reserveren op een tijdlijn, los of als set, zonder dubbele boekingen; een project vraagt materieel aan en de beheerder wijst toe.", "gepland": "ronde 2"},
+    {"id": "verhuur-van-materieel", "titel": "Verhuur van materieel", "omschrijving": "Verhuren aan klanten van offerte en reservering tot contract, met facturen per dag, week of maand, doorverhuur van ingehuurd materieel, een inname-inspectie en een overzicht voor de klant.", "gepland": "ronde 2"},
+    {"id": "materieelexploitatie", "titel": "Exploitatie per stuk materieel", "omschrijving": "Per stuk de opbrengst uit doorbelasting en verhuur tegenover afschrijving, onderhoud en brandstof, de bezetting, en de vraag of houden nog loont.", "gepland": "ronde 2"},
+    {"id": "telematica-en-brandstof", "titel": "Plaats, draaiuren en brandstof uit de machine", "omschrijving": "De plaats, de draaiuren en de storingen van machines automatisch inlezen uit een volgsysteem of van de fabrikant, de kosten per project berekenen uit de werkelijke uren en het brandstofverbruik bijhouden.", "gepland": "ronde 3"},
+    {"id": "transportplanning", "titel": "Transport, containers en weegbrug", "omschrijving": "Ritten voor materieel, materiaal en containers plannen per wagen met een afleverbewijs, het gewicht van de weegbrug overnemen en de begeleidingsbrief op de tablet laten tekenen.", "gepland": "ronde 3"}
    ]
   },
   {
@@ -158,7 +246,13 @@
     {"id": "kopers", "titel": "Kopersbegeleiding", "menu": ["kopers", "Bouwnummer", "Woningtype", "Kopersoptie"], "omschrijving": "Woningtypen met een moedermodel en een optielijst, bouwnummers met een koper, opties kiezen en eigen wensen aanwijzen in het model; de koper ziet het in het portaal en geeft daar akkoord.", "altijd": true, "open": "/desk/kopers"},
     {"id": "koperswoning", "titel": "De koper kiest en richt in", "menu": ["Afwerking", "Regelpunt"], "omschrijving": "De koper kiest in het portaal zelf zijn opties, richt zijn woning in op de plattegrond en ziet haar in 3D, krijgt een lijst met wat hij nog moet regelen (met hoeveelheden uit de maten van zijn woning) en deelt zijn woning met een leverancier. Het bedrijf zet per project aan wat mag. Het model van elk bouwnummer staat als .ifcx op de Git-server.", "altijd": true, "open": "/desk/regelpunt"},
     {"id": "wijzigingen", "titel": "Wijzigingen met goedkeuring", "menu": ["Wijziging", "Goedkeuringsregel"], "omschrijving": "Een wijziging is eerst een voorstel: per soort stel je in of er eerst een prijs moet komen en welke partijen akkoord geven. Pas dan is zij definitief en hoort zij bij het model. Ook voor het model van een leverancier. Goedgekeurd meerwerk gaat met één knop op een conceptfactuur aan de koper.", "altijd": true, "open": "/desk/wijziging"},
-    {"id": "service", "titel": "Service en onderhoud", "menu": ["Werkbon", "Onderhoudscontract"], "omschrijving": "Onderhoudscontracten met terugkerend onderhoud, storingen met een responstijd, en werkbonnen die de monteur op zijn telefoon afrondt met bevindingen, materiaal en de handtekening van de klant.", "altijd": true, "open": "/desk/werkbon"}
+    {"id": "service", "titel": "Service en onderhoud", "menu": ["Werkbon", "Onderhoudscontract"], "omschrijving": "Onderhoudscontracten met terugkerend onderhoud, storingen met een responstijd, en werkbonnen die de monteur op zijn telefoon afrondt met bevindingen, materiaal en de handtekening van de klant.", "altijd": true, "open": "/desk/werkbon"},
+    {"id": "dienstplanning-en-routes", "titel": "Planbord en routes voor de buitendienst", "omschrijving": "Werkbonnen op een bord toewijzen aan monteurs naar vaardigheid en afstand, de routes van de dag bepalen en de bezetting en reistijd per monteur zien.", "gepland": "ronde 2"},
+    {"id": "garantie-en-nazorg", "titel": "Garantie en nazorg", "omschrijving": "Na de oplevering meldt de bewoner een gebrek met een QR-code of in het portaal; het bedrijf ziet per woning de lopende garanties en termijnen, zet de melding door naar de onderaannemer en volgt haar tot zij is opgelost.", "gepland": "ronde 1"},
+    {"id": "kopers-termijnen-en-sluitingsdata", "titel": "Sluitingsdata en termijnen voor kopers", "omschrijving": "Per bouwfase een datum tot wanneer een koper nog kan kiezen, een overzicht van wie nog niet gekozen heeft, stelposten per woning, en het kopersmeerwerk in termijnen gefactureerd met prijzen inclusief btw.", "gepland": "ronde 2"},
+    {"id": "woningen-online-verkopen", "titel": "Woningen online verkopen", "omschrijving": "De beschikbare bouwnummers op de website met prijs en status, inschrijven en een optie nemen, tot de koper in de kopersbegeleiding komt.", "gepland": "ronde 3"},
+    {"id": "klant-plant-afspraak", "titel": "De klant plant zelf een afspraak", "omschrijving": "De klant geeft een storing of onderhoudsbeurt online door, kiest een tijdvak, krijgt een bericht als de monteur onderweg is en kan na afloop een oordeel geven.", "gepland": "ronde 3"},
+    {"id": "vervolgwerk-uit-service", "titel": "Vervolgwerk uit een werkbon", "omschrijving": "Een bevinding van de monteur wordt een offerte voor vervolgwerk bij de klant, met een vaste prijs per handeling en een takenlijst per soort bezoek.", "gepland": "ronde 3"}
    ]
   },
   {
@@ -180,7 +274,9 @@
     {"id": "huisstijl", "titel": "Huisstijl per bedrijf", "omschrijving": "Logo en kleur op het klantenportaal en het intranet.", "altijd": true, "open": "/desk/bedrijfsinstellingen"},
     {"id": "website", "titel": "Website per bedrijf", "menu": ["Websitepagina"], "omschrijving": "Een voorpagina met de subpagina's eronder in de huisstijl van het bedrijf, met het klantenportaal en het intranet in het menu. Het adres is /w/ met de naam van het bedrijf; een eigen domein wijst daarheen.", "altijd": true, "open": "/desk/websitepagina"},
     {"id": "variant", "titel": "Eigen variant uit de Git-server", "menu": ["Websitevariant"], "omschrijving": "Het sjabloon en de stijl van de website als repository: een push publiceert, en een sjabloon met een fout wordt geweigerd. Voor de website; het portaal en het intranet volgen de huisstijl.", "altijd": true, "open": "/desk/websitevariant"},
-    {"id": "eigen-app", "titel": "Eigen app", "omschrijving": "Een eigen app op ERPNext, gebouwd in de code-omgeving; een push levert een nieuwe versie. Eigen Python vraagt een eigen bench per klant in de SuperCloud.", "gepland": ""}
+    {"id": "eigen-app", "titel": "Eigen app", "omschrijving": "Een eigen app op ERPNext, gebouwd in de code-omgeving; een push levert een nieuwe versie. Eigen Python vraagt een eigen bench per klant in de SuperCloud.", "gepland": ""},
+    {"id": "portaal-onderaannemer", "titel": "Portaal voor onderaannemers", "omschrijving": "Een onderaannemer ziet zonder licentie zijn opdrachten, de planning, de tekeningen, zijn open punten en de stand van zijn facturen, en meldt werk gereed met een foto.", "gepland": "ronde 2"},
+    {"id": "omgevingscommunicatie", "titel": "Berichten voor omwonenden", "omschrijving": "Omwonenden volgen het project op een eigen pagina met nieuws, verwachte hinder en een planning, kunnen een vraag of klacht sturen en krijgen een enquête.", "gepland": "ronde 3"}
    ]
   },
   {
@@ -198,7 +294,15 @@
       {"id": "keuringen", "titel": "Keuringen en inspecties", "menu": ["Keuring"], "omschrijving": "Keuringen met een vervaldatum en inspecties volgens NEN 2767, met een melding voordat ze verlopen.", "open": "/desk/keuring"}
      ]
     },
-    {"id": "installatietechniek", "titel": "Installatietechniek", "omschrijving": "Installaties bij een klant: een plek heeft een klant, een installatie het product van de groothandel, en een werkbon legt de keuring vast.", "altijd": true, "open": "/desk/gebouwelement"}
+    {"id": "installatietechniek", "titel": "Installatietechniek", "omschrijving": "Installaties bij een klant: een plek heeft een klant, een installatie het product van de groothandel, en een werkbon legt de keuring vast.", "altijd": true, "open": "/desk/gebouwelement"},
+    {"id": "f-gassen-en-installatieregistraties", "titel": "Koudemiddelen en registraties per installatiesoort", "omschrijving": "Per installatie de wettelijke registratie van koudemiddelen (vulling, bijvullen, lekcontrole) en de vaste controles voor warmtepompen, zonnepanelen en beveiliging, ingevuld op de werkbon.", "gepland": "ronde 2"},
+    {"id": "brandveiligheid-per-gebouw", "titel": "Brandveiligheid en wettelijke eisen per gebouw", "omschrijving": "Per gebouw de eisen uit wet- en regelgeving met de bijbehorende controles en gebreken, en een overzicht van wat niet op orde is.", "gepland": "ronde 3"},
+    {"id": "mjop-en-conditiemeting", "titel": "Meerjarenonderhoudsplan en conditiemeting", "omschrijving": "Per gebouw een onderhoudsplan over tien jaar of langer met de maatregelen, de kosten per jaar en de conditie per element met gebreken volgens NEN 2767, en scenario's om te vergelijken, ook met verduurzaming.", "gepland": "ronde 2"},
+    {"id": "huurcontracten-en-eenheden", "titel": "Verhuureenheden en huurcontracten", "omschrijving": "Een gebouw opdelen in verhuureenheden, per eenheid het huurcontract met huurprijs, indexering en looptijd, de huur periodiek factureren en leegstand en opbrengst per pand zien.", "gepland": "ronde 3"},
+    {"id": "energieprestatie-gebouwen", "titel": "Energieprestatie en energielabels", "omschrijving": "Per woning of gebouw het energielabel en de energieprestatie, het traject van opname tot registratie, en maatregelen doorrekenen op label, kosten en woonlasten.", "gepland": "ronde 3"},
+    {"id": "ruimten-reserveren-en-bezoekers", "titel": "Ruimten reserveren en bezoekers", "omschrijving": "Vergaderruimten en werkplekken reserveren met wat erbij hoort, en bezoekers aanmelden en ontvangen.", "gepland": "ronde 3"},
+    {"id": "ruimteprogramma", "titel": "Ruimteprogramma en inventaris per ruimte", "omschrijving": "Het programma van eisen per ruimte met oppervlakte en inventaris vastleggen met sjablonen, en het model eraan toetsen.", "gepland": "ronde 3"},
+    {"id": "grond-en-projectontwikkeling", "titel": "Grondposities en projectontwikkeling", "omschrijving": "Grondposities en ontwikkelprojecten met de verwerving, de haalbaarheid, het budget per ontwikkeling en de voortgang van het voortraject.", "gepland": "ronde 3"}
    ]
   },
   {
@@ -228,7 +332,11 @@
     {"id": "storage", "titel": "Storage", "omschrijving": "Bestanden in ruimten en mappen, delen met een link.", "app": "openaec_storage"},
     {"id": "projectmappen", "titel": "Projectmappen", "omschrijving": "Elk project krijgt vanzelf een map.", "app": "openaec_beheer"},
     {"id": "bim", "titel": "BIM", "omschrijving": "Modellen bekijken en uitwisselen.", "app": "openaec_bim"},
-    {"id": "werkplek", "titel": "Werkplek met tools", "omschrijving": "De OpenAEC-tools in de browser.", "app": "openaec_werkplek"}
+    {"id": "werkplek", "titel": "Werkplek met tools", "omschrijving": "De OpenAEC-tools in de browser.", "app": "openaec_werkplek"},
+    {"id": "tekeningen-op-de-bouwplaats", "titel": "Tekeningen op de bouwplaats", "omschrijving": "Een tekeningenlijst per project waarin de nieuwste versie vanzelf op de telefoon staat, met opmerkingen en maten op de tekening die het team deelt en een vergelijking tussen twee versies.", "gepland": "ronde 2"},
+    {"id": "digitaal-ondertekenen", "titel": "Digitaal ondertekenen", "omschrijving": "Een offerte, contract, meerwerkopdracht of proces-verbaal ter ondertekening sturen; de ander tekent op zijn telefoon met een controle per sms of e-mail, en het getekende stuk met het bewijs komt in het dossier.", "gepland": "ronde 2"},
+    {"id": "documentregister-en-beoordelingsrondes", "titel": "Documentregister met status en beoordelingsrondes", "omschrijving": "Een register van projectdocumenten met kenmerken, een status volgens een vaste naamgeving, beoordeling in rondes en een logboek van wie wat deed; na afloop een archief dat alleen te lezen is.", "gepland": "ronde 2"},
+    {"id": "modelcontrole-en-raakvlakken", "titel": "Modelcontrole en raakvlakken", "omschrijving": "Modellen van verschillende partijen over elkaar leggen, raakvlakken en fouten volgens regels opsporen, en elk punt als melding met een aanzicht uitwisselen met de modelleurs.", "gepland": "ronde 2"}
    ]
   },
   {
@@ -241,7 +349,8 @@
     {"id": "ai-werkplek", "titel": "AI in de werkplek", "omschrijving": "AI-sessies in de tools van de werkplek.", "app": "openaec_werkplek"},
     {"id": "gespreksverslag", "titel": "Gespreksverslag inspreken met het taalmodel", "omschrijving": "Praten in plaats van typen: de opname wordt tekst, en het taalmodel maakt er een verslag van met samenvatting, afspraken, deelnemers en actiepunten.", "app": "openaec_sso", "open": "/desk/vergaderverslag"},
     {"id": "voorboeken", "titel": "De assistent boekt voor", "omschrijving": "Een pdf-factuur laten lezen tot een concept-inkoopfactuur, en bij elke inkoopfactuur een voorstel voor het project, de rekening en de btw-code. Overnemen en boeken doet de boekhouder.", "altijd": true, "open": "/desk/purchase-invoice"},
-    {"id": "nog-te-doen", "titel": "Eén lijst nog te doen", "menu": ["nog-te-doen"], "omschrijving": "Wat op iemand wacht, uit alle onderdelen bij elkaar: weekstaten, verlof, wijzigingen, actiepunten, werkbonnen, telrondes en boekingsvoorstellen, met het dringendste bovenaan.", "altijd": true, "open": "/desk/nog-te-doen"}
+    {"id": "nog-te-doen", "titel": "Eén lijst nog te doen", "menu": ["nog-te-doen"], "omschrijving": "Wat op iemand wacht, uit alle onderdelen bij elkaar: weekstaten, verlof, wijzigingen, actiepunten, werkbonnen, telrondes en boekingsvoorstellen, met het dringendste bovenaan.", "altijd": true, "open": "/desk/nog-te-doen"},
+    {"id": "bevinding-uit-foto-en-spraak", "titel": "Bevinding inspreken of uit een foto", "omschrijving": "Een bevinding inspreken of een foto maken, waarna omschrijving, ruimte en verantwoordelijke worden voorgesteld.", "gepland": "ronde 3"}
    ]
   },
   {
@@ -264,7 +373,46 @@
    "omschrijving": "Cijfers over projecten, geld en mensen.",
    "onderdelen": [
     {"id": "afdelingen", "titel": "Dashboard per afdeling", "menu": ["afdeling"], "omschrijving": "Elke afdeling met een soort en een hoofd. Het hoofd ziet de cijfers waarop hij stuurt, met vorig jaar ernaast: verkoop de omzet, leads, de pijplijn en de scoringskans; uitvoering de lopende werken en de uren; financiën de debiteuren en DSO; personeelszaken het verloop en aflopende contracten; de directie het geheel van de groep.", "altijd": true, "open": "/desk/afdeling"},
-    {"id": "insights", "titel": "Eigen overzichten", "omschrijving": "Zelf grafieken en tabellen maken op de eigen gegevens (Frappe Insights).", "app": "insights", "open": "/insights"}
+    {"id": "insights", "titel": "Eigen overzichten", "omschrijving": "Zelf grafieken en tabellen maken op de eigen gegevens (Frappe Insights).", "app": "insights", "open": "/insights"},
+    {"id": "ketenanalyse-gebreken", "titel": "Terugkerende gebreken per partij en onderdeel", "omschrijving": "Uit alle punten en afwijkingen zien welke gebreken terugkomen, bij welke onderaannemer en welk bouwdeel, en hoe lang herstel duurt.", "gepland": "ronde 3"},
+    {"id": "voorspellen-en-vergelijken", "titel": "Vergelijken met eerdere projecten en voorspellen", "omschrijving": "Projecten naast elkaar op vaste kengetallen (marge, faalkosten, productie per uur, doorlooptijd) met het eigen gemiddelde als maat, en een waarschuwing als een project op grond van eerdere projecten dreigt uit te lopen.", "gepland": "ronde 3"}
+   ]
+  },
+  {
+   "id": "koppelingen",
+   "titel": "Koppelingen en standaarden",
+   "icoon": "plug",
+   "omschrijving": "Gegevens uitwisselen met de groothandel, het loon- en boekhoudpakket, opdrachtgevers en registers.",
+   "onderdelen": [
+    {"id": "groothandel-bestellen", "land": "NL", "titel": "Bestellen bij de groothandel", "omschrijving": "Vanuit de bestellijst rechtstreeks bij de groothandel bestellen, met orderbevestiging, pakbon en factuur als bericht terug en het project en afleveradres in de order.", "gepland": "ronde 2"},
+    {"id": "artikeldata-sectorpool", "land": "NL", "titel": "Artikelgegevens uit de sectorpool", "omschrijving": "Artikelen van fabrikanten en groothandels met kenmerken, afbeelding en classificatie ophalen en actueel houden, in plaats van zelf prijslijsten in te lezen.", "gepland": "ronde 2"},
+    {"id": "koppeling-kwaliteitsborger", "land": "NL", "titel": "Koppeling met het instrument van de kwaliteitsborger", "omschrijving": "De vragen van de kwaliteitsborger komen binnen in het borgingsplan en de antwoorden en het bewijs gaan terug, en de gegevens voor de waarborg gaan naar de verzekeraar.", "gepland": "ronde 3"},
+    {"id": "loonpakket-rechtstreeks", "land": "NL", "titel": "Rechtstreekse koppeling met het loonpakket", "omschrijving": "Uren, verlof en mutaties gaan zonder bestand naar het loonpakket en de loonjournaalpost komt vanzelf terug.", "gepland": "ronde 2"},
+    {"id": "boekhoudpakket-rechtstreeks", "titel": "Rechtstreekse koppeling met het boekhoudpakket", "omschrijving": "Relaties, facturen en boekingen gaan zonder bestand naar het boekhoudpakket van het bedrijf en de betalingen komen terug.", "gepland": "ronde 2"},
+    {"id": "opdrachten-van-corporaties", "land": "NL", "titel": "Opdrachten van woningcorporaties en platforms", "omschrijving": "Reparatieverzoeken en onderhoudsopdrachten van een woningcorporatie of verzekeraar komen als werkbon binnen met de vaste coderingen, en status en factuur gaan als bericht terug. Bij een huurderswissel wordt de woning opgenomen met een vaste lijst en geprijsd uit een prijsboek.", "gepland": "ronde 2"},
+    {"id": "handelsregister-opzoeken", "land": "NL", "titel": "Bedrijfsgegevens uit het handelsregister", "omschrijving": "Een klant of leverancier aanmaken door op naam of KvK-nummer te zoeken; adres en rechtsvorm worden overgenomen.", "gepland": "ronde 2"},
+    {"id": "planning-en-kwaliteit-koppelen", "titel": "Koppeling met bouwplaats- en planningspakketten", "omschrijving": "Projecten, relaties, punten en planning uitwisselen met de pakketten voor kwaliteit, planning en inkoop die partners gebruiken.", "gepland": "ronde 3"}
+   ]
+  },
+  {
+   "id": "duurzaamheid",
+   "titel": "Duurzaamheid",
+   "icoon": "leaf",
+   "omschrijving": "De milieubelasting van het gebouw en van het bouwen zelf, en wat er aan materialen in zit.",
+   "onderdelen": [
+    {"id": "milieuprestatie-gebouw", "land": "NL", "titel": "Milieuprestatie van het gebouw", "omschrijving": "De milieuprestatie (MPG) en de milieukosten (MKI) van een ontwerp berekenen uit de hoeveelheden van het model of de begroting met de Nationale Milieudatabase.", "gepland": "ronde 2"},
+    {"id": "co2-in-materialen", "titel": "CO2 van materialen en duurzaamheidskeurmerken", "omschrijving": "De uitstoot die in de materialen van een project zit berekenen uit begroting of model, alternatieven vergelijken, en per eis van een keurmerk voor duurzaam bouwen het bewijs bijhouden.", "gepland": "ronde 3"},
+    {"id": "materialenpaspoort", "titel": "Materialenpaspoort", "omschrijving": "Een overzicht van de materialen en producten in een gebouw uit het model, met de losmaakbaarheid, een maat voor circulariteit en de restwaarde.", "gepland": "ronde 3"},
+    {"id": "stikstof-bouwfase", "land": "NL", "titel": "Stikstofberekening van de bouwfase", "omschrijving": "De inzet van mobiele werktuigen en transport per project met het brandstofverbruik, als invoer voor de stikstofberekening.", "gepland": "ronde 3"}
+   ]
+  },
+  {
+   "id": "prefab",
+   "titel": "Prefab en productie",
+   "icoon": "factory",
+   "omschrijving": "Elementen in de eigen werkplaats of fabriek maken, volgen en op de bouw monteren.",
+   "onderdelen": [
+    {"id": "prefab-productie", "titel": "Productie van prefab-elementen", "omschrijving": "Elementen uit het model worden productieorders met een stuklijst en een zaaglijst; de werkplaats ziet de volgorde, meldt per station gereed met een scan en legt de keuring vast. Machines krijgen hun bestanden uit het model en een bord toont de stand en de stilstand.", "gepland": "ronde 3"}
    ]
   }
  ]
