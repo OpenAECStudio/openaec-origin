@@ -1,8 +1,8 @@
-# OpenAEC XYZ
+# OpenAEC Origin
 
 **ERPNext ingericht voor de bouw.** Eén laag op ERPNext voor de hele sector: van eenmanszaak en installatiebedrijf
 tot grote aannemer, houthandel en ingenieursbureau. De boekhouding, de projecten en het personeel blijven die van
-ERPNext en Frappe HR; XYZ voegt toe wat een Nederlands bouwbedrijf daarbovenop nodig heeft, in modules die per
+ERPNext en Frappe HR; Origin voegt toe wat een Nederlands bouwbedrijf daarbovenop nodig heeft, in modules die per
 omgeving en per bedrijf aan of uit kunnen.
 
 **English:** see [`README.en.md`](README.en.md). The app follows the language of ERPNext: Dutch is the source
@@ -18,10 +18,11 @@ de naam van de maker en de licentie erbij blijven staan ([`LICENSE`](LICENSE)).
 | **Draait op** | Frappe 16, ERPNext 16 en Frappe HR 16 |
 | **Taal** | Nederlands (brontaal) en Engels (compleet) |
 | **Land** | Nederland is compleet; elk ander land heeft de basis ([stand per land](#stand-per-land)) |
-| **Versie** | zie de [releases](https://github.com/OpenAECStudio/openaec-xyz/releases) en [`CHANGELOG.md`](CHANGELOG.md) |
+| **Versie** | zie de [releases](https://github.com/OpenAECStudio/openaec-origin/releases) en [`CHANGELOG.md`](CHANGELOG.md) |
 | **Beginnen** | [Beginnen op een nieuwe plek](#beginnen-op-een-nieuwe-plek) |
 
-XYZ is de werknaam. De beelden hieronder zijn van het demonstratiebedrijf, een verzonnen bouwgroep
+Origin heette tijdens de bouw XYZ, naar de drie delen X, Y en Z; die naam staat nog in de code (`xyz_`) en in
+oudere documenten. De beelden hieronder zijn van het demonstratiebedrijf, een verzonnen bouwgroep
 ([`docs/demonstratiebedrijf.md`](docs/demonstratiebedrijf.md)).
 
 ![De werkruimte Bouwbedrijf](docs/beelden/bouwbedrijf.png)
@@ -33,7 +34,7 @@ XYZ is de werknaam. De beelden hieronder zijn van het demonstratiebedrijf, een v
 
 ## Wat het kan
 
-XYZ bestaat uit drie delen:
+Origin is het punt waar X, Y en Z samenkomen. Het bestaat uit drie delen:
 
 - **X** is het model en de inrichting: de app `openaec_bouw` in `apps/openaec_bouw`. Hier staan alle gegevens.
 - **Y** is het scherm voor medewerkers (projecten, uren, agenda, mail): Y-Next.
@@ -200,7 +201,7 @@ Per bedrijf een intranet met nieuws en een handboek, en een portaal waar de klan
 
 ### De omgeving eromheen
 
-XYZ staat naast ERPNext, Frappe HR, Raven en wat een beheerder er verder bij zet (CRM, Insights, Helpdesk).
+Origin staat naast ERPNext, Frappe HR, Raven en wat een beheerder er verder bij zet (CRM, Insights, Helpdesk).
 Hoe dat samenhangt, staat in [`docs/inrichting-erpnext.md`](docs/inrichting-erpnext.md).
 
 ![Het startscherm](docs/beelden/startscherm.png)
@@ -225,12 +226,12 @@ is welkom.
 MIT, zie [`LICENSE`](LICENSE). Kort: vrij te gebruiken, aan te passen en te verspreiden, ook in een eigen product,
 zolang de copyrightregel en de licentietekst erbij blijven. Er is geen garantie.
 
-XYZ bouwt op [Frappe](https://github.com/frappe/frappe) (MIT), [ERPNext](https://github.com/frappe/erpnext) en
+Origin bouwt op [Frappe](https://github.com/frappe/frappe) (MIT), [ERPNext](https://github.com/frappe/erpnext) en
 [Frappe HR](https://github.com/frappe/hrms) (beide GPL-3.0); die houden hun eigen licentie.
 
 ## Meedoen
 
-- **Een fout of een wens:** open een [issue](https://github.com/OpenAECStudio/openaec-xyz/issues).
+- **Een fout of een wens:** open een [issue](https://github.com/OpenAECStudio/openaec-origin/issues).
 - **Een wijziging:** een pull request naar `main`, met een test erbij. De [afspraken](#afspraken) en
   [hoe de app in elkaar zit](#hoe-de-app-in-elkaar-zit) staan hieronder.
 - **Een land erbij:** zie [`docs/lokalisaties.md`](docs/lokalisaties.md).
@@ -257,7 +258,7 @@ Versie **0.14.32** (23 december 2026) is de laatste:
 
 - X, Y en Z delen één model. De doctypes van Y staan in X (`scherm_y.py`); de velden van Z zijn omgezet
   (`z_naar_model.py`).
-- **De laag van XYZ** (`laag.py`): ERPNext en Frappe HR eronder zoals ze zijn. Wat XYZ toevoegt, is een eigen doctype
+- **De laag van Origin** (`laag.py`): ERPNext en Frappe HR eronder zoals ze zijn. Wat Origin toevoegt, is een eigen doctype
   of een veld met het voorvoegsel `xyz_` op een standaard-doctype. Wat ERPNext al kent, wordt gebruikt zoals het is.
 - Instellingen per bedrijf staan in het doctype Bedrijfsinstellingen, nooit als veld op Company.
 - Y en Z vragen sinds deze versies `openaec_bouw` op de site (`required_apps`).
@@ -278,7 +279,7 @@ bench welke versie waar staat.
 | `z_naar_model.py`, `data/velden_z.json` | de velden van Z: naar standaard, naar X of Y, naar Bedrijfsinstellingen of in de laag |
 | `koppeling.py` | wat een koppeling met een ander pakket aanlevert, op de standaardplek van ERPNext zetten |
 | `profiel.py`, `modules/*.json` | modules met stamgegevens die per omgeving aan of uit kunnen |
-| `mogelijkheden.json` | de boom van alles wat XYZ kan; nieuw werk krijgt daar een regel |
+| `mogelijkheden.json` | de boom van alles wat Origin kan; nieuw werk krijgt daar een regel |
 | `openaec_bouw/doctype/` | de eigen doctypes (zonder voorvoegsel, in de module OpenAEC Bouw) |
 | `patches/` | eenmalige omzettingen |
 | `tests/` | de tests, één bestand per onderdeel |
@@ -296,9 +297,9 @@ Regels bij een nieuw veld of doctype:
 Je hebt een Frappe-bench nodig met **Frappe 16**, **ERPNext 16** en **Frappe HR 16** (`hrms`).
 
 ```bash
-git clone https://github.com/OpenAECStudio/openaec-xyz.git
+git clone https://github.com/OpenAECStudio/openaec-origin.git
 cd <je-bench>
-ln -s <pad-naar>/openaec-xyz/apps/openaec_bouw apps/openaec_bouw
+ln -s <pad-naar>/openaec-origin/apps/openaec_bouw apps/openaec_bouw
 ./env/bin/pip install -e apps/openaec_bouw
 echo openaec_bouw >> sites/apps.txt
 bench --site <site> install-app openaec_bouw
@@ -336,8 +337,8 @@ laat de symlink `apps/openaec_bouw` naar de worktree wijzen.
 De versie ligt dus in de bench vast en niet hier: een wijziging komt pas bij klanten als de bench naar de nieuwe tag
 wijst. Y en Z gaan op dezelfde manier via `images/bench/externe-apps.txt` in openaec-supercloud.
 
-Let op bij een versie die Y of Z raakt: alle omgevingen draaien op hetzelfde image. Een nieuwe Y die XYZ vraagt, kan
-pas uit als XYZ op elke omgeving met Y staat.
+Let op bij een versie die Y of Z raakt: alle omgevingen draaien op hetzelfde image. Een nieuwe Y die Origin vraagt, kan
+pas uit als Origin op elke omgeving met Y staat.
 
 ## Afspraken
 
@@ -352,11 +353,11 @@ pas uit als XYZ op elke omgeving met Y staat.
 
 | Stuk | Waarover |
 |---|---|
-| `docs/inrichting-erpnext.md` | Wat er in een omgeving staat (ERPNext, Frappe HR, Raven, CRM, Insights) en hoe XYZ erop aansluit |
+| `docs/inrichting-erpnext.md` | Wat er in een omgeving staat (ERPNext, Frappe HR, Raven, CRM, Insights) en hoe Origin erop aansluit |
 | `docs/koppelingen.md` | Wat een partij van buiten vraagt (loonpakket, boekhoudpakket, Peppol, Digipoort, sensoren): wat werkt en wat ontbreekt |
 | `docs/kopersbegeleiding.md` | Woningtypen, kopersopties en wensen in het model; wijzigingen die pas na goedkeuring definitief zijn |
 | `docs/voorraad-en-magazijn.md` | Het magazijn op de bouw: artikel en product, de scanner, bestellen en tellen |
-| `docs/voorstel-xyz.md` | XYZ als één app: assistent, post, bellen, intranet, installatietechniek, de lokale vorm |
+| `docs/voorstel-xyz.md` | Origin als één app: assistent, post, bellen, intranet, installatietechniek, de lokale vorm |
 | `docs/routekaart.md` | De versies van OpenAEC Bouw en de sectoren |
 | `docs/standaard-bouwinrichting.md` | Het ontwerp van de inrichting met modules |
 | `docs/openaec-bouw-fundament.md` | Wat in ERPNext goed moet staan vóór de eerste boeking |
@@ -364,7 +365,7 @@ pas uit als XYZ op elke omgeving met Y staat.
 | `docs/houtherkomst-en-werkstromen.md` | De Europese houtregels en de werkstromen in alle bedrijven |
 | `docs/velden-harmonisatie.md` | De eigen velden van X, Y en Z naast elkaar |
 | `docs/y-boekhouding-bevindingen.md` | Wat er in de boekhouding van Y niet klopt |
-| `docs/y-en-z-in-xyz.md` | Y en Z op één model: het ontwerp, de laag van XYZ en de versies 0.11 tot 0.14 |
+| `docs/y-en-z-in-xyz.md` | Y en Z op één model: het ontwerp, de laag van Origin en de versies 0.11 tot 0.14 |
 | `docs/klantenportaal.md` | Het klantenportaal: volg je project |
 | `docs/personeel-cao-verlof.md` | Personeel, cao's en verlof in uren |
 | `docs/vastgoed-en-beheer.md`, `docs/vastgoed-normen.md` | Vastgoed en beheer: van kaart tot installatie, en de normen |

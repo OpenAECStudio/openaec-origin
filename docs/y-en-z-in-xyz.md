@@ -19,7 +19,7 @@ opnieuw; dit stuk gaat over **hoe** de drie apps één worden, zonder dat een kl
 |---|---|---|---|
 | Wat | Inrichting en Nederlandse administratie, modules, voorraad, vastgoed, portaal, intranet | De werkschermen: projecten, uren, agenda, post, berichten, offertes, facturen, rapporten | Aannemersmaatwerk: planning, calculatie, termijnstaten, bouwdagboek, projectbewaking, Bouw7 |
 | Versie | 0.10.0 | 0.41.0 | 0.1.0 |
-| Bron | openaec-xyz | Y-app-ERPNext (Foundation), tak `brainstorm`; hier alleen het gebouwde resultaat | openaec-xyz |
+| Bron | openaec-origin | Y-app-ERPNext (Foundation), tak `brainstorm`; hier alleen het gebouwde resultaat | openaec-origin |
 | Eigen doctypes | ruim 30 | 17 | 46, waarvan 9 kindtabellen |
 | Eigen velden op ERPNext | enkele tientallen, in code | ruim 30, in code | 357, als fixture |
 | Gedrag | Python | Python (api, rechten, berichten) en een React-app van ruim 50 schermen | Server Scripts en Client Scripts |
@@ -419,7 +419,7 @@ Besloten op 3 december 2026:
 
 - Schermen apart (Y, Z, X), gegevens één model; eerst alles op klant0, dan uitrollen.
 - **De bron van het scherm van Y** blijft in de repo Y-app-ERPNext van de Foundation; alleen de doctypes verhuizen
-  naar openaec-xyz. Het scherm van Z komt in openaec-xyz.
+  naar openaec-origin. Het scherm van Z komt in openaec-origin.
 - **De namen zonder voorvoegsel**, zoals in de tabel hierboven.
 - **Vergunningen** met de soorten en velden van dit stuk; de module staat standaard aan voor aannemers en
   adviesbureaus, en is bij elk ander profiel aan te zetten.

@@ -1,12 +1,13 @@
-# OpenAEC XYZ
+# OpenAEC Origin
 
 **ERPNext set up for construction.** One layer on top of ERPNext for the whole sector: from a sole trader and an
 installation company to a large contractor, a timber merchant and an engineering firm. Accounting, projects and
-staff remain those of ERPNext and Frappe HR; XYZ adds what a construction company needs on top, in modules that can
+staff remain those of ERPNext and Frappe HR; Origin adds what a construction company needs on top, in modules that can
 be switched on or off per environment and per company.
 
 **Open source under the MIT licence:** you may use, change and redistribute it, commercially too, as long as the
-copyright notice and the licence stay with it ([`LICENSE`](LICENSE)). XYZ is a working name. The screenshots show a
+copyright notice and the licence stay with it ([`LICENSE`](LICENSE)). Origin was called XYZ while it was being built, after its three parts X, Y and Z; that name is still in the code
+(`xyz_`) and in older documents. The screenshots show a
 fictional construction group used for demonstration.
 
 | | |
@@ -92,13 +93,13 @@ with a handbook per company, and a customer portal.
 
 ## How it is built
 
-XYZ has three parts:
+Origin has three parts:
 
 - **X** is the model and the setup: the app `openaec_bouw` in `apps/openaec_bouw`. All data lives here.
 - **Y** is the work screen for employees (projects, hours, calendar, mail): Y-Next.
 - **Z** is the screen for contractors (planning, quotations, instalment schedules): Z-Next.
 
-ERPNext and Frappe HR stay as they are. What XYZ adds is either its own doctype or a field with the prefix `xyz_` on
+ERPNext and Frappe HR stay as they are. What Origin adds is either its own doctype or a field with the prefix `xyz_` on
 a standard doctype; what ERPNext already has is used as it is. Settings per company live in the doctype
 *Bedrijfsinstellingen* (Company Settings), never as fields on Company.
 
@@ -110,9 +111,9 @@ screens show the English name.
 You need a Frappe bench with **Frappe 16**, **ERPNext 16** and **Frappe HR 16** (`hrms`).
 
 ```bash
-git clone https://github.com/OpenAECStudio/openaec-xyz.git
+git clone https://github.com/OpenAECStudio/openaec-origin.git
 cd <your-bench>
-ln -s <path-to>/openaec-xyz/apps/openaec_bouw apps/openaec_bouw
+ln -s <path-to>/openaec-origin/apps/openaec_bouw apps/openaec_bouw
 ./env/bin/pip install -e apps/openaec_bouw
 echo openaec_bouw >> sites/apps.txt
 bench --site <site> install-app openaec_bouw
@@ -130,8 +131,8 @@ bench --site <site> run-tests --app openaec_bouw
 
 ## Licence and contributing
 
-MIT, see [`LICENSE`](LICENSE). XYZ builds on Frappe (MIT), ERPNext and Frappe HR (both GPL-3.0), which keep their
-own licences. Found a bug or have a wish? Open an [issue](https://github.com/OpenAECStudio/openaec-xyz/issues), or
+MIT, see [`LICENSE`](LICENSE). Origin builds on Frappe (MIT), ERPNext and Frappe HR (both GPL-3.0), which keep their
+own licences. Found a bug or have a wish? Open an [issue](https://github.com/OpenAECStudio/openaec-origin/issues), or
 send a pull request to `main` with a test.
 
 ## More

@@ -23,7 +23,7 @@ Bedoeld om Y-Next te proberen, te demonstreren of er als klein bureau lokaal mee
 ## Installeren
 
 1. Download `y-next-installer-v<versie>.zip` (Windows) of `.tar.gz` (Linux, macOS) van de
-   [releases](https://github.com/OpenAECStudio/openaec-xyz/releases) en pak het uit in een map waar het mag blijven
+   [releases](https://github.com/OpenAECStudio/openaec-origin/releases) en pak het uit in een map waar het mag blijven
    staan, bijvoorbeeld `Documenten/y-next`.
 2. Start Docker (Docker Desktop moet "running" tonen).
 3. Start de installer:
