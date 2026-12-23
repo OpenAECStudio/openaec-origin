@@ -1,4 +1,4 @@
-"""Het demonstratiebedrijf, deel mogelijkheden: elk bedrijf van de groep gebruikt zijn eigen deel van XYZ.
+"""Het demonstratiebedrijf, deel mogelijkheden: elk bedrijf van de groep gebruikt zijn eigen deel van Origin.
 
 Wat dit laat zien: één omgeving met zeven bedrijven, en geen twee gebruiken hetzelfde. De holding doet geen projecten,
 de aannemer gebruikt bijna alles, het adviesbureau ontwerpt en vraagt vergunningen aan maar staat niet op de

@@ -6,8 +6,8 @@ Z (`z_next`) zette 370 eigen velden op standaard-doctypes, als fixture. Ze gaan 
   voortgang, adres, contactpersoon, bankrekening, betaalvoorwaarde, tarieven per uursoort);
 - **een veld van X of Y** dat hetzelfde betekent (`xyz_aanneemsom`, `xyz_klantreferentie`, `xyz_kvk_nummer`);
 - **Bedrijfsinstellingen**, voor de 93 velden op het bedrijf (`bedrijfsinstellingen.neem_z_over`);
-- **de laag van XYZ** (`xyz_…`) voor wat geen standaard heeft. De definities staan in `data/velden_z.json`, één
-  keer gemaakt uit de fixture van Z en sindsdien van XYZ;
+- **de laag van Origin** (`xyz_…`) voor wat geen standaard heeft. De definities staan in `data/velden_z.json`, één
+  keer gemaakt uit de fixture van Z en sindsdien van Origin;
 - of ze blijven nog even staan: de velden van een **klantmodule** (Bouw7, de overgang uit Exact en Basecone, de
   correcties voor Power BI, de map in Dropbox) en die op de **eigen doctypes van Z**, die in 0.15 met hun doctype
   meeverhuizen.

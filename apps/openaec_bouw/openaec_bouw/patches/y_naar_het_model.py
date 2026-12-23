@@ -1,10 +1,10 @@
-"""De doctypes van Y gaan op in het model (0.12): eigen namen zonder voorvoegsel, in de module van XYZ.
+"""De doctypes van Y gaan op in het model (0.12): eigen namen zonder voorvoegsel, in de module van Origin.
 
 Draait vóór het synchroniseren van de doctypes, zodat de tabel van het oude doctype de tabel van het nieuwe wordt: er
 wordt geen rij gekopieerd. `rename_doc` hernoemt de tabel en zet alle verwijzingen om (koppelvelden, kindtabellen,
 de tijdlijn, versies). Per doctype telt de patch de rijen voor en na; klopt dat niet, dan stopt de migratie.
 
-Op een site zonder Y doet hij niets: daar maakt het synchroniseren de doctypes gewoon aan. Wie XYZ op een site met Y
+Op een site zonder Y doet hij niets: daar maakt het synchroniseren de doctypes gewoon aan. Wie Origin op een site met Y
 installeert (`install-app`), krijgt de patch niet als patch maar na de installatie (`na_installatie`): dan staan de
 nieuwe doctypes er al, leeg, en maken ze plaats voor de oude.
 """

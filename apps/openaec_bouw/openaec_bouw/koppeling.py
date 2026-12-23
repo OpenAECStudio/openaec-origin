@@ -3,7 +3,7 @@
 Een koppeling (zoals die van een klantmodule met een bouwadministratie) kent een relatie met een e-mailadres, een
 telefoonnummer en een IBAN, en een project met een werkadres, een categorie en een projectleider. In het model zijn
 dat geen velden op de relatie of het project, maar records van ERPNext: een contact, een bankrekening, een adres, een
-projecttype, een vestiging (`docs/y-en-z-in-xyz.md`, De laag van XYZ). Deze module zet ze daar neer, zodat een
+projecttype, een vestiging (`docs/y-en-z-in-xyz.md`, De laag van Origin). Deze module zet ze daar neer, zodat een
 koppeling het model niet hoeft te kennen. De functies zijn aan te roepen uit een Server Script (`frappe.call`).
 
 Bijwerken gebeurt alleen waar de koppeling het record zelf heeft gemaakt of waar het nog leeg is: wat iemand in

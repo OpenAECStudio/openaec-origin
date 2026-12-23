@@ -120,7 +120,7 @@ SOORTEN = [
 STAPPEN = (
 	"Wie verantwoordelijk is en wanneer het proces begint.",
 	"Uitvoeren volgens de werkinstructie in het handboek; afwijken alleen met akkoord van de proceseigenaar.",
-	"Controleren en vastleggen in XYZ; afwijkingen worden een Non Conformance.",
+	"Controleren en vastleggen in Origin; afwijkingen worden een Non Conformance.",
 )
 BEVINDINGEN = (
 	"Een paar documenten in omloop waren niet de laatste versie.",

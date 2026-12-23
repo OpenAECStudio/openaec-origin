@@ -1,4 +1,4 @@
-/* Mogelijkheden: de boom van alles wat XYZ kan. Takken als vakken, onderdelen ingesprongen naar hun diepte. */
+/* Mogelijkheden: de boom van alles wat Origin kan. Takken als vakken, onderdelen ingesprongen naar hun diepte. */
 .mo { display: grid; gap: 16px; }
 .mo-uitleg { max-width: 52rem; margin: 0; color: var(--text-muted); }
 .mo-balk { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }

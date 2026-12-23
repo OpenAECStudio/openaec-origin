@@ -10,7 +10,7 @@ Het model: uit een IFC- of IFCX-bestand komen per bouwdeel de momenten, met de G
 terug als een eigen laag (`oxyz::borging`) die over het model valt, zonder het model zelf te veranderen.
 
 Wat deze module niet doet: het toegelaten instrument van de kwaliteitsborger vervangen. De borger toetst met zijn eigen
-instrument; XYZ levert het bewijs en houdt bij wat hij vond.
+instrument; Origin levert het bewijs en houdt bij wat hij vond.
 """
 
 import json
@@ -333,7 +333,7 @@ DOSSIER = [
 	("Consument", "3", "De gebruiksfuncties"),
 	("Consument", "4", "Informatie voor het gebruik en het onderhoud"),
 ]
-# Welke onderdelen XYZ zelf kan aantonen: (code, aspecten van de momenten die allemaal gedaan moeten zijn).
+# Welke onderdelen Origin zelf kan aantonen: (code, aspecten van de momenten die allemaal gedaan moeten zijn).
 UIT_MOMENTEN = {"e": None, "g": ("Constructieve veiligheid", "Gezondheid", "Energiezuinigheid en milieu"), "h": ("Brandveiligheid",)}
 
 
@@ -562,7 +562,7 @@ def project_dashboard(data: dict) -> dict:
 
 # --- het model (IFC en IFCX) ---------------------------------------------------------------------------------------
 
-LAAG = "oxyz::borging"  # de namespace van XYZ in IFCX, zoals ocss:: en oses:: bij de andere programma's
+LAAG = "oxyz::borging"  # de namespace van Origin in IFCX, zoals ocss:: en oses:: bij de andere programma's
 LAAG_SCHEMA = {
 	"value": {
 		"dataType": "Object",
@@ -715,7 +715,7 @@ def maak_borgingslaag(plan: str) -> dict:
 			del d["attributes"][LAAG]["laatst"]
 	laag = {
 		"header": {"id": f"oxyz:borging:{doc.name}", "ifcxVersion": "ifcx_alpha", "dataVersion": "1.0.0",
-			"author": "OpenAEC XYZ", "timestamp": now_datetime().isoformat()},
+			"author": "OpenAEC Origin", "timestamp": now_datetime().isoformat()},
 		"imports": [],
 		"schemas": {LAAG: LAAG_SCHEMA},
 		"data": data,

@@ -1,5 +1,5 @@
 app_name = "openaec_bouw"
-app_title = "OpenAEC Bouw"
+app_title = "OpenAEC Origin"
 app_publisher = "OpenAEC Studio BV"
 app_description = "OpenAEC-inrichting van ERPNext voor de bouw: modules met stamgegevens die aan en uit kunnen"
 app_email = "openaecstudio@gmail.com"

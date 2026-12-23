@@ -1,4 +1,4 @@
-"""De boom van mogelijkheden: alles wat XYZ kan, in takken, met per onderdeel of het aan staat.
+"""De boom van mogelijkheden: alles wat Origin kan, in takken, met per onderdeel of het aan staat.
 
 De boom staat in `mogelijkheden.json`: takken (Financiën, Voorraad en inkoop, AI, ...) met onderdelen, en onderdelen
 mogen zelf weer onderdelen hebben. Een onderdeel zegt zelf waar het vandaan komt; zonder zo'n bron volgt het zijn
