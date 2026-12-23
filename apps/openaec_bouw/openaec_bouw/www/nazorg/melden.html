@@ -1,0 +1,48 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<div style="max-width:640px;margin:0 auto">
+{% if geen_toegang %}
+	<h2>{{ _("Deze link is niet geldig") }}</h2>
+	<p>{{ _("Vraag het bedrijf dat uw woning heeft opgeleverd om een nieuwe link.") }}</p>
+{% else %}
+	<h2>{{ _("Een gebrek melden") }}</h2>
+	<p class="text-muted">{% if bedrijf %}{{ bedrijf | e }} · {% endif %}{{ _("Beschrijf wat er aan de hand is en waar; we nemen contact met u op.") }}</p>
+	<form id="melding" style="margin-top:16px">
+		<label>{{ _("Wat is er aan de hand?") }}</label>
+		<textarea class="form-control" name="omschrijving" rows="4" maxlength="2000" required></textarea>
+		<label style="margin-top:12px">{{ _("Waar in de woning?") }}</label>
+		<input class="form-control" type="text" name="ruimte" maxlength="140">
+		<label style="margin-top:12px">{{ _("Uw naam") }}</label>
+		<input class="form-control" type="text" name="naam" maxlength="140" required>
+		<label style="margin-top:12px">{{ _("Telefoon") }}</label>
+		<input class="form-control" type="tel" name="telefoon" maxlength="40">
+		<label style="margin-top:12px">{{ _("E-mail") }}</label>
+		<input class="form-control" type="email" name="email" maxlength="140">
+		<label style="margin-top:12px">{{ _("Foto (mag, hoeft niet)") }}</label>
+		<input class="form-control" type="file" name="bestand" accept="image/*,application/pdf">
+		<button class="btn btn-primary" style="margin-top:16px" type="submit">{{ _("Melding versturen") }}</button>
+	</form>
+	<p id="klaar" style="display:none;margin-top:16px" class="text-success"><b>{{ _("Dank u. Uw melding is ontvangen; we nemen contact met u op.") }}</b></p>
+{% endif %}
+</div>
+<script>
+const formulier = document.getElementById("melding");
+formulier && formulier.addEventListener("submit", (e) => {
+	e.preventDefault();
+	const knop = formulier.querySelector("button");
+	const args = { sleutel: {{ sleutel | tojson }}, omschrijving: formulier.omschrijving.value, ruimte: formulier.ruimte.value, naam: formulier.naam.value, telefoon: formulier.telefoon.value, email: formulier.email.value };
+	const stuur = () => {
+		knop.disabled = true;
+		frappe.call({ method: "openaec_bouw.nazorg.meld", args })
+			.then(() => { formulier.style.display = "none"; document.getElementById("klaar").style.display = "block"; })
+			.catch(() => (knop.disabled = false));
+	};
+	const bestand = formulier.bestand.files[0];
+	if (!bestand) return stuur();
+	if (bestand.size > 8 * 1024 * 1024) { alert("{{ _('Het bestand is groter dan 8 MB') }}"); return; }
+	const lezer = new FileReader();
+	lezer.onload = () => { args.bestandsnaam = bestand.name; args.inhoud = lezer.result; stuur(); };
+	lezer.readAsDataURL(bestand);
+});
+</script>
+{% endblock %}

@@ -4,6 +4,80 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.15.1 (23 december 2026): ronde 1, goedkeuren en opleveren
+
+Drie volgende onderdelen van ronde 1 uit de routekaart. In de boom van mogelijkheden staan ze niet meer op *komt*.
+
+- **Inkooporders en inkoopfacturen goedkeuren** (`inkoopgoedkeuring.py`). In de Bedrijfsinstellingen (tab Inkoop en
+  offertes) per bedrijf of inkooporders en inkoopfacturen langs een goedkeurder gaan, vanaf welk bedrag zonder btw de
+  projectleider van het project akkoord geeft, vanaf welk bedrag de budgethouder, en wie de budgethouder is. Op de
+  inkooporder en de inkoopfactuur staat de stand (Niet nodig, Akkoord nodig, Wacht op akkoord, Goedgekeurd,
+  Afgekeurd), van wie het akkoord moet komen, wie tekende, wanneer en voor welk bedrag. **Boven de grens kan het
+  document niet ingediend worden zonder akkoord.** Akkoord vragen geeft de goedkeurder een melding, deelt het
+  document met hem om te lezen en zet het in zijn Nog te doen; goedkeuren of afkeuren (met een reden) doet hij met een
+  knop op het formulier, ook op de telefoon. De velden van het akkoord zet alleen de module: wat een formulier of de
+  API meestuurt, wordt teruggezet. Wordt het bedrag hoger dan waarvoor akkoord is gegeven, of krijgt het document een
+  andere goedkeurder, dan vervalt het akkoord. Een factuur die helemaal binnen een goedgekeurde, ingediende
+  inkooporder valt (met de eerdere facturen op die order erbij), hoeft niet opnieuw langs als het bedrijf dat aanzet.
+  Zonder fixtures en zonder Workflow: eigen velden `xyz_akkoord_…` en instellingen.
+- **Oplevering** (`oplevering.py`, doctype Oplevering met Opleverpunt, Oplevering Meterstand en Oplevering Sleutel).
+  Eén opname per stap: de voorschouw door de koper, de vooroplevering en de oplevering, bij een bouwnummer of (zonder
+  bouwnummer) bij het hele project. Bij de opname de punten (gebrek, nog uit te voeren of opmerking, met de plek, de
+  onderaannemer en een foto), de meterstanden en de sleutels. Ondertekenen gebeurt op het scherm door de koper of
+  opdrachtgever en het bedrijf (een vooroplevering tekent alleen het bedrijf) en legt de opname vast: daarna
+  verandert alleen nog het herstel van de punten. Een oplevering is Aanvaard, Aanvaard met punten of Niet aanvaard.
+  **Volgende stap** maakt de volgende opname met de punten die nog open staan. `oplevering.overzicht` geeft per
+  project de stand per woning en de open punten per onderaannemer; in Nog te doen staan de getekende opnames waarvan
+  de punten binnen een week hersteld moeten zijn.
+- **Het proces-verbaal** (`oplevering.proces_verbaal`, knop *Proces-verbaal (pdf)*) volgt uit wat is vastgelegd:
+  partijen, uitkomst, punten, meterstanden, sleutels, de onderhoudstermijn en de handtekeningen. Een opname die nog
+  niet getekend is, geeft een concept zonder handtekeningen.
+- **De onderhoudstermijn** begint op de datum van een getekende, aanvaarde oplevering en duurt het aantal maanden op
+  de oplevering, anders dat uit de Bedrijfsinstellingen, anders zes. Het bouwnummer gaat op Opgeleverd met de datum
+  en het einde van de termijn; bij een oplevering van het project komt de datum op het project
+  (`xyz_opleverdatum`, als dat veld er is) en, als die nog leeg is, in *Inhouding valt vrij op*.
+- **Garantie en nazorg** (`nazorg.py`, doctype Garantietermijn, eigen velden op Issue). Per project de
+  garantietermijnen (onderdeel, maanden vanaf de oplevering, wie de garantie geeft); per woning staan op het
+  bouwnummer de onderhoudstermijn, de garantietermijnen, de garantie van de installaties op de plek van de woning
+  (`garantie_tot` op het gebouwelement) en de meldingen. Een melding is een Issue van ERPNext (soort Nazorg) met het
+  bouwnummer, de plek, de melder en waar zij op de dag van de melding onder valt. Het bedrijf zet haar door naar een
+  onderaannemer met een datum van herstel (desgewenst met een e-mail, zonder de gegevens van de bewoner), ziet wat
+  te laat is en legt de oplossing vast. In Nog te doen: de open meldingen, voor wie de rol Support Team heeft en
+  voor de kopersbegeleider van de woning.
+- **Melden door de bewoner.** In het klantenportaal ziet de koper na de oplevering bij zijn woning de termijnen en
+  zijn meldingen met de stand, en meldt hij een gebrek. Zonder account kan het met een **meldlink of QR-code per
+  woning** (`/nazorg/<sleutel>`): de sleutel is niet te raden (256 bits), alleen de hash wordt bewaard, de pagina
+  toont niets van de woning en het antwoord zegt alleen dat de melding is ontvangen. Begrensd op tien verzoeken per
+  uur per adres op het internet, vijf meldingen per woning per dag en vijfentwintig open meldingen per woning; een
+  foto of pdf tot 8 MB wordt afgeschermd bewaard.
+- In het menu staan Opleveringen, Garantietermijnen en Nazorgmeldingen; op het bouwnummer de knoppen onder
+  *Oplevering en nazorg*.
+- **Demonstratiebedrijf** (`demo_oplevering.maak`): de grenzen en een twintigtal conceptfacturen in elke stand van
+  de goedkeuring, elf opnames in de woonwijk van `demo_kopers` (drie woningen opgeleverd), zes garantietermijnen,
+  een meldlink per opgeleverde woning en negen meldingen.
+
+Wat het niet doet:
+
+- **Goedkeuren**: één goedkeurder per document, geen keten van twee handtekeningen en geen vervanger bij afwezigheid
+  (de budgethouder mag wel altijd in plaats van de projectleider tekenen). Het is een bevoegdheidsgrens, geen
+  vier-ogenprincipe: een goedkeurder mag zijn eigen document goedkeuren, en als hij het zelf indient, is dat zijn
+  akkoord. Er is geen toets tegen het budget van het project, en geen eigen scherm voor de telefoon: goedkeuren
+  gebeurt op het gewone formulier. Een concept dat er al stond toen de instelling aanging, krijgt zijn stand bij het
+  eerstvolgende opslaan; indienen zonder akkoord kan ook dan niet. Goedkeuren zegt niets over betaalbaar stellen.
+- **Oplevering**: punten staan in een lijst, niet op de tekening of in het model, en een onderaannemer krijgt geen
+  bericht of link om een punt gereed te melden (dat is het onderdeel *Punten op de tekening*). De koper vult de
+  voorschouw niet zelf in het portaal in; de begeleider legt haar vast. De handtekening is een getekende
+  handtekening op het scherm, geen gekwalificeerde elektronische handtekening. Het proces-verbaal wordt niet als
+  bestand bij de opname bewaard: het wordt steeds opnieuw gemaakt uit de vastgelegde opname. De tekst is algemeen
+  en volgt geen model van een garantie-instituut.
+- **Garantie en nazorg**: waar een melding onder valt, volgt alleen uit de datums; of een gebrek onder de garantie
+  valt, beoordeelt het bedrijf. De garantietermijnen gelden per project, niet per woning. De meldlink is alleen
+  bij het maken te zien (een nieuwe link maakt de oude ongeldig) en staat dus niet vanzelf op het proces-verbaal.
+  Via de meldlink ziet de bewoner zijn meldingen niet terug en krijgt hij geen bevestiging per e-mail; in het
+  portaal ziet hij de stand wel. Een melding zonder e-mailadres staat in de Issue op naam van de gast. De
+  onderaannemer meldt niet zelf gereed, en er wordt geen werkbon voor een eigen monteur gemaakt. Wie de Issue zelf
+  opent, heeft de rol Support Team van ERPNext nodig; het overzicht op het bouwnummer werkt ook zonder.
+
 ## 0.15.0 (23 december 2026): ronde 1, contractgeld en vragen
 
 De eerste drie onderdelen van ronde 1 uit de routekaart. In de boom van mogelijkheden staan ze niet meer op *komt*.

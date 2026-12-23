@@ -27,8 +27,8 @@ add_to_apps_screen = [
 # kolom erbij ("Row size too large"), en de stappen daarna zetten er velden op.
 # Daarna Frappe HR afmaken als de installatie daarop gestrand was (`maak_hr_af`): het profiel zet records die de velden
 # van Frappe HR nodig hebben. Bij een migratie loopt `neem_z_over` al eerder, als patch, vóór de fixtures.
-after_install = ["openaec_bouw.patches.y_naar_het_model.execute", "openaec_bouw.bedrijfsinstellingen.neem_z_over", "openaec_bouw.personeel.maak_hr_af", "openaec_bouw.laag.na_migratie", "openaec_bouw.z_naar_model.na_migratie", "openaec_bouw.boekhouding.na_migratie", "openaec_bouw.onderaanneming.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_installatie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.functiehuis.na_migratie", "openaec_bouw.kam.na_migratie", "openaec_bouw.kam_systeem.na_migratie", "openaec_bouw.iso9001.na_migratie", "openaec_bouw.afdelingen.na_migratie", "openaec_bouw.juridisch.na_migratie", "openaec_bouw.inhoudingen.na_migratie", "openaec_bouw.btw_verlegd.na_migratie", "openaec_bouw.uren.na_migratie", "openaec_bouw.handel.na_migratie", "openaec_bouw.voorboeken.na_migratie", "openaec_bouw.incasso.na_migratie", "openaec_bouw.peppol.na_migratie", "openaec_bouw.kopers.na_migratie", "openaec_bouw.woning.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.keuringen.na_migratie", "openaec_bouw.voorraad.na_migratie", "openaec_bouw.intranet.na_migratie", "openaec_bouw.scherm_y.na_migratie"]
-after_migrate = ["openaec_bouw.bedrijfsinstellingen.neem_z_over", "openaec_bouw.personeel.maak_hr_af", "openaec_bouw.laag.na_migratie", "openaec_bouw.z_naar_model.na_migratie", "openaec_bouw.boekhouding.na_migratie", "openaec_bouw.onderaanneming.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_migratie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.functiehuis.na_migratie", "openaec_bouw.kam.na_migratie", "openaec_bouw.kam_systeem.na_migratie", "openaec_bouw.iso9001.na_migratie", "openaec_bouw.afdelingen.na_migratie", "openaec_bouw.juridisch.na_migratie", "openaec_bouw.inhoudingen.na_migratie", "openaec_bouw.btw_verlegd.na_migratie", "openaec_bouw.uren.na_migratie", "openaec_bouw.handel.na_migratie", "openaec_bouw.voorboeken.na_migratie", "openaec_bouw.incasso.na_migratie", "openaec_bouw.peppol.na_migratie", "openaec_bouw.kopers.na_migratie", "openaec_bouw.woning.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.keuringen.na_migratie", "openaec_bouw.voorraad.na_migratie", "openaec_bouw.intranet.na_migratie", "openaec_bouw.scherm_y.na_migratie"]
+after_install = ["openaec_bouw.patches.y_naar_het_model.execute", "openaec_bouw.bedrijfsinstellingen.neem_z_over", "openaec_bouw.personeel.maak_hr_af", "openaec_bouw.laag.na_migratie", "openaec_bouw.z_naar_model.na_migratie", "openaec_bouw.boekhouding.na_migratie", "openaec_bouw.onderaanneming.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_installatie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.functiehuis.na_migratie", "openaec_bouw.kam.na_migratie", "openaec_bouw.kam_systeem.na_migratie", "openaec_bouw.iso9001.na_migratie", "openaec_bouw.afdelingen.na_migratie", "openaec_bouw.juridisch.na_migratie", "openaec_bouw.inhoudingen.na_migratie", "openaec_bouw.inkoopgoedkeuring.na_migratie", "openaec_bouw.nazorg.na_migratie", "openaec_bouw.btw_verlegd.na_migratie", "openaec_bouw.uren.na_migratie", "openaec_bouw.handel.na_migratie", "openaec_bouw.voorboeken.na_migratie", "openaec_bouw.incasso.na_migratie", "openaec_bouw.peppol.na_migratie", "openaec_bouw.kopers.na_migratie", "openaec_bouw.woning.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.keuringen.na_migratie", "openaec_bouw.voorraad.na_migratie", "openaec_bouw.intranet.na_migratie", "openaec_bouw.scherm_y.na_migratie"]
+after_migrate = ["openaec_bouw.bedrijfsinstellingen.neem_z_over", "openaec_bouw.personeel.maak_hr_af", "openaec_bouw.laag.na_migratie", "openaec_bouw.z_naar_model.na_migratie", "openaec_bouw.boekhouding.na_migratie", "openaec_bouw.onderaanneming.na_migratie", "openaec_bouw.bedrijfsinstellingen.na_migratie", "openaec_bouw.profiel.na_migratie", "openaec_bouw.boekhouding.na_profiel", "openaec_bouw.personeel.na_migratie", "openaec_bouw.functiehuis.na_migratie", "openaec_bouw.kam.na_migratie", "openaec_bouw.kam_systeem.na_migratie", "openaec_bouw.iso9001.na_migratie", "openaec_bouw.afdelingen.na_migratie", "openaec_bouw.juridisch.na_migratie", "openaec_bouw.inhoudingen.na_migratie", "openaec_bouw.inkoopgoedkeuring.na_migratie", "openaec_bouw.nazorg.na_migratie", "openaec_bouw.btw_verlegd.na_migratie", "openaec_bouw.uren.na_migratie", "openaec_bouw.handel.na_migratie", "openaec_bouw.voorboeken.na_migratie", "openaec_bouw.incasso.na_migratie", "openaec_bouw.peppol.na_migratie", "openaec_bouw.kopers.na_migratie", "openaec_bouw.woning.na_migratie", "openaec_bouw.portaal.na_migratie", "openaec_bouw.vastgoed.na_migratie", "openaec_bouw.keuringen.na_migratie", "openaec_bouw.voorraad.na_migratie", "openaec_bouw.intranet.na_migratie", "openaec_bouw.scherm_y.na_migratie"]
 
 # Op het bedrijf: de auditfile downloaden en het Nederlandse rekeningschema zetten.
 doctype_js = {
@@ -42,6 +42,7 @@ doctype_js = {
 	"Customer": "public/js/customer.js",
 	"Quality Goal": "public/js/quality_goal.js",
 	"Purchase Invoice": "public/js/purchase_invoice.js",
+	"Issue": "public/js/issue.js",
 }
 # Op de lijsten: een bankafschrift (CAMT.053) inlezen, een UBL-factuur inlezen en een SEPA-betaalbestand maken.
 doctype_list_js = {
@@ -53,7 +54,8 @@ doctype_list_js = {
 # Het menu en het overzicht Bouwbedrijf volgen wat het bedrijf van de gebruiker aan heeft (mogelijkheden per bedrijf).
 extend_bootinfo = ["openaec_bouw.mogelijkheden.boot", "openaec_bouw.spraak.boot"]
 # Op elk formulier: de verslagen die erbij horen, en een gespreksverslag inspreken.
-app_include_js = ["/assets/openaec_bouw/js/gespreksverslag.js", "/assets/openaec_bouw/js/werkruimte.js"]
+# Op een inkooporder en een inkoopfactuur: akkoord vragen en geven (één script voor beide).
+app_include_js = ["/assets/openaec_bouw/js/gespreksverslag.js", "/assets/openaec_bouw/js/werkruimte.js", "/assets/openaec_bouw/js/inkoopakkoord.js"]
 override_whitelisted_methods = {"frappe.desk.desktop.get_desktop_page": "openaec_bouw.mogelijkheden.werkruimte"}
 # Het deel van een factuur dat naar de G-rekening gaat, wordt bij het opslaan gevuld en bewaakt; een factuur van een
 # onderaannemer met een gat in zijn dossier krijgt een waarschuwing.
@@ -70,7 +72,11 @@ doc_events = {
 		"on_submit": "openaec_bouw.personeel.aanvraag_goedgekeurd",
 		"on_cancel": "openaec_bouw.personeel.aanvraag_geannuleerd",
 	},
-	"Purchase Invoice": {"validate": ["openaec_bouw.sepa.vul_g_bedrag", "openaec_bouw.onderaanneming.inkoopfactuur", "openaec_bouw.btw_verlegd.factuur", "openaec_bouw.inhoudingen.inkoopfactuur"], "before_update_after_submit": ["openaec_bouw.inhoudingen.vrijgave"]},
+	"Purchase Invoice": {"validate": ["openaec_bouw.sepa.vul_g_bedrag", "openaec_bouw.onderaanneming.inkoopfactuur", "openaec_bouw.btw_verlegd.factuur", "openaec_bouw.inhoudingen.inkoopfactuur", "openaec_bouw.inkoopgoedkeuring.beoordeel"], "before_submit": ["openaec_bouw.inkoopgoedkeuring.voor_indienen"], "before_update_after_submit": ["openaec_bouw.inhoudingen.vrijgave"]},
+	# Boven de grens uit de Bedrijfsinstellingen niet indienen zonder akkoord van de projectleider of de budgethouder.
+	"Purchase Order": {"validate": ["openaec_bouw.inkoopgoedkeuring.beoordeel"], "before_submit": ["openaec_bouw.inkoopgoedkeuring.voor_indienen"]},
+	# Een melding bij een woning (nazorg) krijgt het project, de koper en de termijn waar zij onder valt.
+	"Issue": {"validate": ["openaec_bouw.nazorg.issue"]},
 	"Sales Invoice": {"validate": ["openaec_bouw.sepa.controleer_g_verkoop", "openaec_bouw.scherm_y.referentie_van_het_project", "openaec_bouw.btw_verlegd.factuur", "openaec_bouw.inhoudingen.verkoopfactuur"], "before_update_after_submit": ["openaec_bouw.inhoudingen.vrijgave"], "before_submit": ["openaec_bouw.btw_verlegd.voor_boeken"], "on_submit": ["openaec_bouw.concern.verkoopfactuur_geboekt", "openaec_bouw.peppol.verkoopfactuur_geboekt"], "on_trash": ["openaec_bouw.uren.factuur_weg", "openaec_bouw.kopers.factuur_weg"], "on_cancel": ["openaec_bouw.uren.factuur_weg", "openaec_bouw.kopers.factuur_weg"]},
 	"Sales Order": {"before_validate": "openaec_bouw.handel.order"},
 	"Bedrijfsinstellingen": {"validate": "openaec_bouw.website.instellingen"},
@@ -110,6 +116,8 @@ website_route_rules = [
 	{"from_route": "/intranet/h/<naam>", "to_route": "intranet/handboek"},
 	{"from_route": "/borging/<sleutel>", "to_route": "borging/plan"},
 	{"from_route": "/herstel/<sleutel>", "to_route": "herstel/afwijking"},
+	# De bewoner meldt na de oplevering een gebrek, zonder account: de sleutel hoort bij één woning.
+	{"from_route": "/nazorg/<sleutel>", "to_route": "nazorg/melden"},
 	# Het adres op een QR-sticker: magazijn, installatie, ruimte of artikel.
 	{"from_route": "/c/<soort>/<path:naam>", "to_route": "c"},
 	# Een stuk materieel op de telefoon: wie heeft het, meenemen en terugbrengen.

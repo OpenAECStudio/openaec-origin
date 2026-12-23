@@ -3,7 +3,7 @@
  "creation": "2026-11-27 12:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-12-18 09:00:00.000000",
+ "modified": "2026-12-23 16:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -56,6 +56,14 @@
   "projectinfo_io",
   "projectinfo_oa",
   "projectnummer_uitvoerdersbon",
+  "sectie_inkoopakkoord",
+  "inkoop_akkoord_order",
+  "inkoop_akkoord_factuur",
+  "inkoop_factuur_op_order_vrij",
+  "kolom_inkoopakkoord",
+  "inkoop_grens_projectleider",
+  "inkoop_grens_budgethouder",
+  "inkoop_budgethouder",
   "sectie_offertes",
   "handtekening_positie",
   "ondertekening_positie",
@@ -64,6 +72,7 @@
   "projectnummer_voorvoegsel",
   "projectstatus_bij_aanmaken",
   "opleveringstekst",
+  "onderhoudstermijn_maanden",
   "kolom_projecten",
   "projectadres_automatisch",
   "categorie_verplicht",
@@ -391,6 +400,52 @@
    "default": "0"
   },
   {
+   "fieldname": "sectie_inkoopakkoord",
+   "fieldtype": "Section Break",
+   "label": "Goedkeuring van inkoop"
+  },
+  {
+   "fieldname": "inkoop_akkoord_order",
+   "fieldtype": "Check",
+   "label": "Inkooporders goedkeuren",
+   "default": "0"
+  },
+  {
+   "fieldname": "inkoop_akkoord_factuur",
+   "fieldtype": "Check",
+   "label": "Inkoopfacturen goedkeuren",
+   "default": "0"
+  },
+  {
+   "fieldname": "inkoop_factuur_op_order_vrij",
+   "fieldtype": "Check",
+   "label": "Een factuur binnen een goedgekeurde inkooporder hoeft niet opnieuw langs",
+   "default": "0"
+  },
+  {
+   "fieldname": "kolom_inkoopakkoord",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "inkoop_grens_projectleider",
+   "fieldtype": "Currency",
+   "label": "Akkoord nodig vanaf",
+   "description": "Het bedrag zonder btw vanaf waar de projectleider van het project akkoord geeft. Leeg: elk bedrag."
+  },
+  {
+   "fieldname": "inkoop_grens_budgethouder",
+   "fieldtype": "Currency",
+   "label": "Akkoord van de budgethouder vanaf",
+   "description": "Vanaf dit bedrag zonder btw keurt de budgethouder in plaats van de projectleider. Leeg: alleen als het project geen projectleider heeft."
+  },
+  {
+   "fieldname": "inkoop_budgethouder",
+   "fieldtype": "Link",
+   "label": "Budgethouder",
+   "options": "User",
+   "description": "Keurt boven de tweede grens, en alles waar geen projectleider met een account bij hoort."
+  },
+  {
    "fieldname": "sectie_offertes",
    "fieldtype": "Section Break",
    "label": "Offertes"
@@ -437,6 +492,12 @@
    "fieldname": "opleveringstekst",
    "fieldtype": "Text",
    "label": "Standaard opleveringstekst"
+  },
+  {
+   "fieldname": "onderhoudstermijn_maanden",
+   "fieldtype": "Int",
+   "label": "Onderhoudstermijn na de oplevering (maanden)",
+   "description": "Het voorstel op een oplevering; leeg is zes maanden."
   },
   {
    "fieldname": "kolom_projecten",

@@ -89,11 +89,20 @@ banktransacties tegen de facturen. Pas dan zijn de jaarrekeningen, de grafieken 
     bench --site <site> execute openaec_bouw.demo_service.maak
     bench --site <site> execute openaec_bouw.demo_kopers.maak
     bench --site <site> execute openaec_bouw.demo_dagelijks.maak
+    bench --site <site> execute openaec_bouw.demo_oplevering.maak
 
 `demo_dagelijks` vult wat in standaard ERPNext en Frappe HR anders leeg blijft: verlof (kalenders, saldo, opbouw en
 aanvragen), offerteaanvragen met offertes van leveranciers, meldingen van klanten, vacatures met sollicitanten, het
 wagenpark, opleidingen, flexplekken en de aanlevering voor het loonpakket. Draai het na `demo_uren` en de demo van
 het functiehuis, want verlof en loon rekenen met de contracten en de weekstaten.
+
+`demo_oplevering` hoort na `demo_kopers`: het zet bij de aannemer de grenzen voor het goedkeuren van inkoop met een
+budgethouder en drie projectleiders met een account (adressen op `noorderkade.example`) en een twintigtal
+conceptfacturen in elke stand van de goedkeuring; in Woonwijk Noorderveld elf opnames (drie woningen opgeleverd met
+een getekend proces-verbaal, één met de oplevering gepland, twee in de voorschouw); zes garantietermijnen; en negen
+meldingen van bewoners, nieuw, doorgezet en opgelost. De wijk krijgt een begindatum die bij de opleveringen past.
+De sleutel van een meldlink wordt niet bewaard: maak op het bouwnummer een nieuwe link om de pagina zonder inloggen
+te laten zien.
 
 De eerste maakt wat er nog niet is; de tweede geeft per bedrijf en per jaar de omzet, de inkoop, de lonen en het
 resultaat uit de concepten. Een startgetal (`zaad`) bepaalt de gegevens; hetzelfde getal geeft hetzelfde bedrijf.

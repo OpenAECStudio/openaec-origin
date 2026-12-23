@@ -1,0 +1,132 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-23 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "states": [],
+ "name": "Garantietermijn",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "project",
+  "onderdeel",
+  "maanden",
+  "kolom_garantie",
+  "garantiegever",
+  "onderaannemer",
+  "sectie_voorwaarden",
+  "voorwaarden"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "onderdeel",
+   "fieldtype": "Data",
+   "label": "Onderdeel",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Waar de garantie over gaat: het dak, het schilderwerk, de installatie."
+  },
+  {
+   "fieldname": "maanden",
+   "fieldtype": "Int",
+   "label": "Termijn in maanden",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Vanaf de oplevering van de woning of het project."
+  },
+  {
+   "fieldname": "kolom_garantie",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "garantiegever",
+   "fieldtype": "Select",
+   "label": "Garantie van",
+   "options": "Eigen bedrijf\nOnderaannemer\nFabrikant\nWaarborgregeling",
+   "default": "Eigen bedrijf",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "onderaannemer",
+   "fieldtype": "Link",
+   "label": "Onderaannemer of leverancier",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "sectie_voorwaarden",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "voorwaarden",
+   "fieldtype": "Small Text",
+   "label": "Voorwaarden"
+  }
+ ],
+ "autoname": "hash",
+ "title_field": "onderdeel",
+ "show_title_field_in_link": 1,
+ "search_fields": "onderdeel,project",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Kopersbegeleider",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ]
+}

@@ -138,6 +138,34 @@
 	</section>
 	{% endif %}
 
+	{% if nazorg %}
+	<section>
+		<h2>{{ _("Garantie en nazorg") }}</h2>
+		<p class="portaal-leeg">{{ _("Uw woning is opgeleverd op {0}. Ziet u een gebrek, meld het hier; u ziet hieronder wat ermee gebeurt.").format(frappe.format(nazorg.opgeleverd_op, {"fieldtype": "Date"})) }}</p>
+		{% if nazorg.termijnen %}
+		<table class="woning-tabel">
+			{% for t in nazorg.termijnen %}
+			<tr><td>{{ t.onderdeel | e }}</td><td class="r">{% if t.lopend %}{{ _("tot en met {0}").format(frappe.format(t.tot, {"fieldtype": "Date"})) }}{% else %}{{ _("afgelopen op {0}").format(frappe.format(t.tot, {"fieldtype": "Date"})) }}{% endif %}</td></tr>
+			{% endfor %}
+		</table>
+		{% endif %}
+		{% if nazorg.meldingen %}
+		<table class="woning-tabel">
+			{% for m in nazorg.meldingen %}
+			<tr><td>{{ m.onderwerp | e }}<small>{{ frappe.format(m.datum, {"fieldtype": "Date"}) }}{% if m.ruimte %} · {{ m.ruimte | e }}{% endif %}</small></td><td class="r">{{ _(m.stand) }}</td></tr>
+			{% endfor %}
+		</table>
+		{% endif %}
+		{% if soort == "klant" %}
+		<form id="woning-melding" class="woning-paneel">
+			<label>{{ _("Wat is er aan de hand?") }}<textarea name="omschrijving" rows="3" maxlength="2000" required style="width:100%"></textarea></label>
+			<label>{{ _("Waar in de woning?") }}<input type="text" name="ruimte" maxlength="140"></label>
+			<button class="portaal-knop" type="submit">{{ _("Melding versturen") }}</button>
+		</form>
+		{% endif %}
+	</section>
+	{% endif %}
+
 	<script>
 	(() => {
 		const bouwnummer = {{ woning.name | tojson }};
@@ -145,6 +173,21 @@
 			if (knop) knop.disabled = true;
 			frappe.call({ method: "openaec_bouw.woning." + method, args: { bouwnummer, ...args }, callback: (r) => klaar(r.message || {}), always: () => { if (knop) knop.disabled = false; } });
 		};
+
+		// Een gebrek melden na de oplevering.
+		const melding = document.getElementById("woning-melding");
+		if (melding)
+			melding.addEventListener("submit", (e) => {
+				e.preventDefault();
+				const knop = melding.querySelector("button");
+				knop.disabled = true;
+				frappe.call({
+					method: "openaec_bouw.nazorg.portaal_meld",
+					args: { bouwnummer, omschrijving: melding.omschrijving.value, ruimte: melding.ruimte.value },
+					callback: () => window.location.reload(),
+					always: () => { knop.disabled = false; },
+				});
+			});
 
 		// Opties kiezen en weghalen.
 		document.querySelectorAll("button[data-optie]").forEach((knop) =>

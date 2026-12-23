@@ -1,0 +1,319 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-23 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "states": [],
+ "name": "Oplevering",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "titel",
+  "project",
+  "bouwnummer",
+  "stap",
+  "kolom_status",
+  "status",
+  "datum",
+  "bedrijf",
+  "open_punten",
+  "sectie_partijen",
+  "klant",
+  "klant_naam",
+  "kolom_partijen",
+  "adres",
+  "aanwezig",
+  "sectie_punten",
+  "punten",
+  "sectie_meters",
+  "meterstanden",
+  "sleutels",
+  "sectie_uitkomst",
+  "uitkomst",
+  "herstel_voor",
+  "opmerking",
+  "kolom_uitkomst",
+  "onderhoudstermijn_maanden",
+  "onderhoudstermijn_tot",
+  "sectie_ondertekening",
+  "ondertekenaar_klant",
+  "handtekening_klant",
+  "kolom_ondertekening",
+  "ondertekenaar_bedrijf",
+  "handtekening_bedrijf",
+  "getekend_op"
+ ],
+ "fields": [
+  {
+   "fieldname": "titel",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bouwnummer",
+   "fieldtype": "Link",
+   "label": "Bouwnummer",
+   "options": "Bouwnummer",
+   "in_standard_filter": 1,
+   "in_list_view": 1,
+   "description": "Leeg: de oplevering van het hele project."
+  },
+  {
+   "fieldname": "stap",
+   "fieldtype": "Select",
+   "label": "Stap",
+   "options": "Voorschouw\nVooroplevering\nOplevering",
+   "default": "Oplevering",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1,
+   "description": "De voorschouw doet de koper, de vooroplevering het bedrijf zelf; de oplevering is de overdracht."
+  },
+  {
+   "fieldname": "kolom_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Gepland\nOpgenomen\nGetekend\nVervallen",
+   "default": "Gepland",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1,
+   "no_copy": 1,
+   "description": "Getekend legt de opname vast: daarna verandert alleen nog het herstel van de punten."
+  },
+  {
+   "fieldname": "datum",
+   "fieldtype": "Date",
+   "label": "Datum",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "open_punten",
+   "fieldtype": "Int",
+   "label": "Open punten",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sectie_partijen",
+   "fieldtype": "Section Break",
+   "label": "Wie en waar"
+  },
+  {
+   "fieldname": "klant",
+   "fieldtype": "Link",
+   "label": "Koper of opdrachtgever",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "klant_naam",
+   "fieldtype": "Data",
+   "label": "Naam van de koper of opdrachtgever"
+  },
+  {
+   "fieldname": "kolom_partijen",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "adres",
+   "fieldtype": "Data",
+   "label": "Adres"
+  },
+  {
+   "fieldname": "aanwezig",
+   "fieldtype": "Small Text",
+   "label": "Aanwezig"
+  },
+  {
+   "fieldname": "sectie_punten",
+   "fieldtype": "Section Break",
+   "label": "Punten"
+  },
+  {
+   "fieldname": "punten",
+   "fieldtype": "Table",
+   "label": "Opleverpunten",
+   "options": "Opleverpunt"
+  },
+  {
+   "fieldname": "sectie_meters",
+   "fieldtype": "Section Break",
+   "label": "Meterstanden en sleutels"
+  },
+  {
+   "fieldname": "meterstanden",
+   "fieldtype": "Table",
+   "label": "Meterstanden",
+   "options": "Oplevering Meterstand"
+  },
+  {
+   "fieldname": "sleutels",
+   "fieldtype": "Table",
+   "label": "Sleutels",
+   "options": "Oplevering Sleutel"
+  },
+  {
+   "fieldname": "sectie_uitkomst",
+   "fieldtype": "Section Break",
+   "label": "Uitkomst"
+  },
+  {
+   "fieldname": "uitkomst",
+   "fieldtype": "Select",
+   "label": "Uitkomst",
+   "options": "\nAanvaard\nAanvaard met punten\nNiet aanvaard",
+   "no_copy": 1,
+   "depends_on": "eval:doc.stap=='Oplevering'"
+  },
+  {
+   "fieldname": "herstel_voor",
+   "fieldtype": "Date",
+   "label": "Punten hersteld vóór"
+  },
+  {
+   "fieldname": "opmerking",
+   "fieldtype": "Small Text",
+   "label": "Opmerking"
+  },
+  {
+   "fieldname": "kolom_uitkomst",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "onderhoudstermijn_maanden",
+   "fieldtype": "Int",
+   "label": "Onderhoudstermijn (maanden)",
+   "depends_on": "eval:doc.stap=='Oplevering'",
+   "description": "Leeg: de termijn uit de Bedrijfsinstellingen, anders zes maanden."
+  },
+  {
+   "fieldname": "onderhoudstermijn_tot",
+   "fieldtype": "Date",
+   "label": "Onderhoudstermijn tot en met",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "eval:doc.stap=='Oplevering'"
+  },
+  {
+   "fieldname": "sectie_ondertekening",
+   "fieldtype": "Section Break",
+   "label": "Ondertekening"
+  },
+  {
+   "fieldname": "ondertekenaar_klant",
+   "fieldtype": "Data",
+   "label": "Naam van wie tekent voor de koper of opdrachtgever",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "handtekening_klant",
+   "fieldtype": "Signature",
+   "label": "Handtekening koper of opdrachtgever",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "kolom_ondertekening",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ondertekenaar_bedrijf",
+   "fieldtype": "Data",
+   "label": "Naam van wie tekent voor het bedrijf",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "handtekening_bedrijf",
+   "fieldtype": "Signature",
+   "label": "Handtekening bedrijf",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "getekend_op",
+   "fieldtype": "Datetime",
+   "label": "Getekend op",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "autoname": "format:OPL-{YYYY}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "titel",
+ "show_title_field_in_link": 1,
+ "search_fields": "titel,adres,klant_naam",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Kopersbegeleider",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ]
+}

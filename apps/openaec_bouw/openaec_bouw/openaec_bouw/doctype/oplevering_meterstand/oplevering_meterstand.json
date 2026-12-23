@@ -1,0 +1,56 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-23 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "states": [],
+ "name": "Oplevering Meterstand",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "meter",
+  "meternummer",
+  "stand",
+  "eenheid"
+ ],
+ "fields": [
+  {
+   "fieldname": "meter",
+   "fieldtype": "Select",
+   "label": "Meter",
+   "options": "Elektra normaal\nElektra dal\nElektra teruglevering\nWater\nWarmte\nGas\nAnders",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "meternummer",
+   "fieldtype": "Data",
+   "label": "Meternummer",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "stand",
+   "fieldtype": "Float",
+   "label": "Meterstand",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "eenheid",
+   "fieldtype": "Data",
+   "label": "Eenheid",
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}
