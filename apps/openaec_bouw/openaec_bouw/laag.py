@@ -1,11 +1,11 @@
-"""De laag van XYZ op ERPNext. Ontwerp: `docs/y-en-z-in-xyz.md`, de velden per geval: `docs/velden-harmonisatie.md`.
+"""De laag van Origin op ERPNext. Ontwerp: `docs/y-en-z-in-xyz.md`, de velden per geval: `docs/velden-harmonisatie.md`.
 
 Eronder ligt ERPNext zoals het is, met Frappe HR: wat ERPNext al kent (een referentie van de klant op de factuur,
-het bedrijf van een postvak, een bankrekening, een betaalvoorwaarde), gebruikt XYZ zoals ERPNext het
-heeft. Daarbovenop legt XYZ één laag:
+het bedrijf van een postvak, een bankrekening, een betaalvoorwaarde), gebruikt Origin zoals ERPNext het
+heeft. Daarbovenop legt Origin één laag:
 
-- **eigen doctypes** in de module van XYZ (Vergaderverslag, Borgingsplan, Bedrijfsinstellingen), zonder voorvoegsel;
-- **eigen velden op standaard-doctypes**, allemaal met het voorvoegsel `xyz_`, zodat te zien is wat van XYZ is en een
+- **eigen doctypes** in de module van Origin (Vergaderverslag, Borgingsplan, Bedrijfsinstellingen), zonder voorvoegsel;
+- **eigen velden op standaard-doctypes**, allemaal met het voorvoegsel `xyz_`, zodat te zien is wat van Origin is en een
   nieuw veld van ERPNext nooit botst;
 - **instellingen** (parameters) per bedrijf in Bedrijfsinstellingen, niet als velden op het bedrijf.
 
@@ -95,7 +95,7 @@ VERVALT = [("Company", "custom_signature_section"), ("Company", "custom_signatur
 
 
 def per_onderdeel() -> dict:
-	"""De velden die XYZ op standaard-doctypes zet, per onderdeel en doctype."""
+	"""De velden die Origin op standaard-doctypes zet, per onderdeel en doctype."""
 	from openaec_bouw import afdelingen, boekhouding, btw_verlegd, functiehuis, handel, incasso, iso9001, juridisch, kam, kam_systeem, onderaanneming, peppol, personeel, portaal, scherm_y, uren, vastgoed, voorboeken, voorraad, woning, z_naar_model
 
 	return {
@@ -124,7 +124,7 @@ def per_onderdeel() -> dict:
 
 
 def velden() -> dict:
-	"""Alle velden die XYZ op standaard-doctypes zet, per doctype."""
+	"""Alle velden die Origin op standaard-doctypes zet, per doctype."""
 	uit: dict[str, list] = {}
 	for bron in per_onderdeel().values():
 		for doctype, rijen in bron.items():
@@ -133,7 +133,7 @@ def velden() -> dict:
 
 
 def zonder_voorvoegsel() -> list[str]:
-	"""Velden van XYZ zonder het voorvoegsel; hoort leeg te zijn."""
+	"""Velden van Origin zonder het voorvoegsel; hoort leeg te zijn."""
 	return [f"{dt}.{v['fieldname']}" for dt, rijen in velden().items() for v in rijen if not v["fieldname"].startswith(VOORVOEGSEL)]
 
 
@@ -213,7 +213,7 @@ def hernoem(doctype: str, oud: str, nieuw: str) -> bool:
 		return True
 	if kolom(doctype, oud) and not kolom(doctype, nieuw):
 		frappe.db.rename_column(doctype, oud, nieuw)
-	# Van XYZ voortaan: de fixture van de oude app neemt het niet meer mee.
+	# Van Origin voortaan: de fixture van de oude app neemt het niet meer mee.
 	frappe.db.set_value("Custom Field", veld.name, {"fieldname": nieuw, "module": "OpenAEC Bouw"}, update_modified=False)
 	# De naam volgt het veld (`<doctype>-<veld>`). Niets verwijst naar de naam van een Custom Field, dus een gewone
 	# update; rename_doc zou alle dynamische links nalopen met de meta van vóór het hernoemen.

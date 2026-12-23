@@ -4,6 +4,18 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.33 (23 december 2026): de naam is OpenAEC Origin
+
+XYZ was de werknaam; het geheel heet nu **OpenAEC Origin** (de repo `openaec-origin`). Deze app blijft `openaec_bouw`.
+
+- De teksten in de schermen en in de code zeggen Origin in plaats van XYZ; de app heet in de lijst van apps OpenAEC
+  Origin (`app_title`).
+- De werkruimte, de zijbalk en de tegel **Bouwbedrijf** heten op het scherm **Origin**, in het Nederlands en het
+  Engels. Het record en het adres (`/desk/bouwbedrijf`) blijven zoals ze zijn, zodat koppelingen en eigen zijbalken
+  blijven werken; de vertaling zet de naam om.
+- Ongewijzigd: de module OpenAEC Bouw, het voorvoegsel `xyz_` op velden en de namespace `oxyz::` in IFCX. Die staan in
+  de database en in bestanden van omgevingen.
+
 ## 0.14.32 (23 december 2026): de stand per land
 
 De app is voor elk land, maar alleen Nederland is helemaal ingericht. Dat staat nu in het scherm zelf.

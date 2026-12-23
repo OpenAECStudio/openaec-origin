@@ -1,4 +1,4 @@
-// Mogelijkheden: de boom van alles wat XYZ kan, met per onderdeel of het op deze omgeving aan staat.
+// Mogelijkheden: de boom van alles wat Origin kan, met per onderdeel of het op deze omgeving aan staat.
 // De boom zelf staat in mogelijkheden.json; dit scherm tekent hem en zet modules aan of uit: voor de hele omgeving (de
 // groep), of bij één bedrijf.
 
@@ -136,7 +136,7 @@ class Mogelijkheden {
 				: "";
 		const uitleg = this.d.bedrijf
 			? __("Wat {0} gebruikt. Zet uit wat dit bedrijf niet nodig heeft; de andere bedrijven houden het, en er gaat niets weg. Een module voor de hele groep aan- of uitzetten doe je bij Hele groep.", [esc(this.d.bedrijf)])
-			: __("Alles wat XYZ kan, per tak. Wat aan staat gebruik je; wat uit staat zet een beheerder aan; wat nog komt staat erbij, zodat je ziet waar het heen gaat.");
+			: __("Alles wat Origin kan, per tak. Wat aan staat gebruik je; wat uit staat zet een beheerder aan; wat nog komt staat erbij, zodat je ziet waar het heen gaat.");
 		// De stand per land: Nederland is compleet, een ander land heeft de basis. Zo ziet een bedrijf buiten Nederland
 		// waar het staat, in plaats van alleen wat er niet is.
 		const landen = (this.d.lokalisatie || [])

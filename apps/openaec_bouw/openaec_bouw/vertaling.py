@@ -162,8 +162,8 @@ def schrijf(nieuw: dict[str, str] | None = None) -> int:
 #
 # Frappe, ERPNext en Frappe HR zijn in het Engels geschreven; hun Nederlandse vertaling is onvolledig en wisselend
 # ("Asset" is daar "aanwinst", "Timesheet" "Rooster"). `translations/nl.csv` vult dat aan en verbetert het: Frappe
-# laadt de vertalingen van de apps in de volgorde waarin ze zijn geïnstalleerd, dus die van XYZ gaan voor die van
-# ERPNext. Het bestand heeft Engelse bronteksten; de eigen teksten van XYZ zijn al Nederlands en staan er niet in.
+# laadt de vertalingen van de apps in de volgorde waarin ze zijn geïnstalleerd, dus die van Origin gaan voor die van
+# ERPNext. Het bestand heeft Engelse bronteksten; de eigen teksten van Origin zijn al Nederlands en staan er niet in.
 
 NL_CSV = APP / "translations" / "nl.csv"
 NL_APPS = ("frappe", "erpnext", "hrms")
