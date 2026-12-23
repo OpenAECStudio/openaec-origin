@@ -88,6 +88,12 @@ banktransacties tegen de facturen. Pas dan zijn de jaarrekeningen, de grafieken 
     bench --site <site> execute openaec_bouw.demo_materieel.maak
     bench --site <site> execute openaec_bouw.demo_service.maak
     bench --site <site> execute openaec_bouw.demo_kopers.maak
+    bench --site <site> execute openaec_bouw.demo_dagelijks.maak
+
+`demo_dagelijks` vult wat in standaard ERPNext en Frappe HR anders leeg blijft: verlof (kalenders, saldo, opbouw en
+aanvragen), offerteaanvragen met offertes van leveranciers, meldingen van klanten, vacatures met sollicitanten, het
+wagenpark, opleidingen, flexplekken en de aanlevering voor het loonpakket. Draai het na `demo_uren` en de demo van
+het functiehuis, want verlof en loon rekenen met de contracten en de weekstaten.
 
 De eerste maakt wat er nog niet is; de tweede geeft per bedrijf en per jaar de omzet, de inkoop, de lonen en het
 resultaat uit de concepten. Een startgetal (`zaad`) bepaalt de gegevens; hetzelfde getal geeft hetzelfde bedrijf.

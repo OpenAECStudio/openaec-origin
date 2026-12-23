@@ -16,6 +16,9 @@ van wat ontbreekt.
   Duurzaamheid, Prefab en productie.
 - **Andere landen**: wat alleen in België, Duitsland, het Verenigd Koninkrijk of de Verenigde Staten geldt, heeft de
   landcode en verschijnt alleen bij een bedrijf in dat land.
+- **Demonstratiebedrijf, dagelijks werk** (`demo_dagelijks`): verlof in uren met kalenders, saldo, opbouw en
+  aanvragen, offerteaanvragen met offertes van leveranciers, meldingen van klanten, vacatures en sollicitanten, het
+  wagenpark, opleidingen, flexplekken en de loonaanlevering. Daarmee is geen lijst in de demonstratie meer leeg.
 - De stand per land telt alleen wat er staat: een onderdeel dat nog komt, telt niet mee als eigen onderdeel van een
   land.
 

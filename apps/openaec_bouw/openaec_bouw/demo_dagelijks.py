@@ -1,0 +1,332 @@
+"""Het demonstratiebedrijf, deel dagelijks werk: wat er op een gewone week langs kantoor komt.
+
+De andere delen vullen de projecten, de boekhouding en de bouwplaats. Dit deel vult wat daartussen zit en in standaard
+ERPNext en Frappe HR al bestaat, zodat geen lijst in de demonstratie leeg is:
+
+- **verlof**: de bedrijfskalenders van dit en volgend jaar, per medewerker een startsaldo en de opbouw per maand, en
+  verlofaanvragen (goedgekeurd, open en een afgewezen);
+- **inkoop**: offerteaanvragen bij drie leveranciers met hun offertes ernaast;
+- **meldingen van klanten** (Issue): vragen, klachten en serviceverzoeken in elke stand;
+- **werving**: vacatures met sollicitanten;
+- **wagenpark**: de bedrijfsauto's met kenteken, kilometerstand en bestuurder;
+- **opleidingen**: geplande en gegeven cursussen met deelnemers;
+- **flexplekken**: de werkplekken op kantoor en wie er de komende twee weken zit;
+- **loon**: de aanlevering voor het loonpakket van de afgelopen maanden.
+
+Alles is verzonnen, net als de bedrijven.
+
+    bench --site <site> execute openaec_bouw.demo_dagelijks.maak
+"""
+
+import random
+
+import frappe
+from frappe.utils import add_days, add_months, get_first_day, get_last_day, getdate, today
+
+from openaec_bouw import demo, personeel
+
+DOMEIN = "noorderkade.example"
+VRAGEN = (
+	("Vraag", "Wanneer start de dakdekker bij ons?", "Low"),
+	("Vraag", "Kunnen wij de planning van de komende maand ontvangen?", "Low"),
+	("Klacht", "Bouwverkeer parkeert voor de inrit van de buren", "Medium"),
+	("Klacht", "Factuur wijkt af van de opdrachtbevestiging", "Medium"),
+	("Klacht", "Geluidsoverlast vóór zeven uur", "High"),
+	("Serviceverzoek", "Deur van de berging klemt na oplevering", "Medium"),
+	("Serviceverzoek", "Lekkage bij de dakgoot aan de achterzijde", "High"),
+	("Serviceverzoek", "Thermostaat reageert niet", "Medium"),
+	("Serviceverzoek", "Scheur in het stucwerk van de woonkamer", "Low"),
+	("Vraag", "Graag een kopie van het opleverdossier", "Low"),
+)
+AANVRAGEN = (
+	("Kozijnen en deuren woningen", ["Kozijnen en deuren"]),
+	("Staalconstructie hal", ["Staalconstructie volgens tekening"]),
+	("Betonmortel fundering en vloeren", ["Betonmortel C30/37"]),
+	("Dakbedekking en lood", ["Dakbedekking en lood"]),
+	("Isolatie gevel en dak", ["Isolatieplaten en folie"]),
+	("Metselwerk blok A", ["Metselwerk volgens opdracht"]),
+	("Stukadoorswerk en plafonds", ["Stukadoorswerk"]),
+	("Schilderwerk buiten", ["Schilderwerk"]),
+)
+VACATURES = ("Uitvoerder woningbouw", "Werkvoorbereider", "Allround timmerman", "Servicemonteur installaties", "Calculator", "Financieel medewerker")
+AUTOS = (("Volkswagen", "Transporter", "Diesel"), ("Ford", "Transit Custom", "Diesel"), ("Renault", "Trafic E-Tech", "Electric"), ("Toyota", "Proace", "Diesel"), ("Skoda", "Octavia Combi", "Petrol"), ("Kia", "Niro EV", "Electric"), ("Mercedes-Benz", "Sprinter", "Diesel"))
+CURSUSSEN = (
+	("VCA Basis", "Seminar", "Erkend opleider veiligheid"),
+	("VCA VOL voor leidinggevenden", "Seminar", "Erkend opleider veiligheid"),
+	("Bedrijfshulpverlening herhaling", "Workshop", "Opleider bedrijfshulpverlening"),
+	("Veilig werken op hoogte", "Workshop", "Erkend opleider veiligheid"),
+	("Steigerbouw: controle en gebruik", "Workshop", "Leverancier steigermaterieel"),
+	("Werken met het BIM-model op de bouwplaats", "Workshop", "Eigen BIM-coördinator"),
+	("Kwaliteitsborging in de praktijk", "Seminar", "Kwaliteitsborger"),
+	("Verreiker en hoogwerker", "Workshop", "Erkend opleider veiligheid"),
+)
+
+
+def _bedrijven() -> list[str]:
+	return [b["naam"] for b in demo.BEDRIJVEN if frappe.db.exists("Company", b["naam"])]
+
+
+def _mensen(bedrijf: str) -> list[frappe._dict]:
+	return frappe.get_all("Employee", filters={"company": bedrijf, "status": "Active"}, fields=["name", "employee_name", "department", "reports_to", "user_id"], order_by="name")
+
+
+def _verlof(rng: random.Random) -> dict:
+	"""Kalenders, startsaldo, opbouw en aanvragen. Overgeslagen als er al verlofboekingen staan."""
+	uit = {"kalenders": 0, "startsaldo": 0, "opbouw": 0, "aanvragen": 0}
+	jaar = getdate(today()).year
+	for j in (jaar, jaar + 1):
+		personeel.kalenders_vooruit(j)
+	for naam in frappe.get_all("Bedrijfskalender", filters={"status": "Concept", "jaar": jaar}, pluck="name"):
+		personeel.kalender_vaststellen(naam)
+	uit["kalenders"] = frappe.db.count("Bedrijfskalender")
+	if frappe.db.exists("Verlofboeking", {"soort": "Startsaldo"}):
+		return uit | {"bestond_al": True}
+	wettelijk = next((s for s in personeel.SOORTEN_IN_UREN if frappe.db.exists("Leave Type", s)), None)
+	if not wettelijk:
+		return uit
+	for bedrijf in _bedrijven():
+		for m in _mensen(bedrijf):
+			if not personeel.contract_op(m.name, today()):
+				continue
+			personeel.boek(m.name, wettelijk, "Startsaldo", f"{jaar}-01-01", rng.choice((0, 8, 16, 24, 40)), opbouwjaar=jaar - 1, reden=demo.MERK)
+			uit["startsaldo"] += 1
+	for maand in range(1, getdate(today()).month + 1):
+		uit["opbouw"] += personeel.opbouw_maand(jaar, maand)
+	for bedrijf in _bedrijven():
+		mensen = [m for m in _mensen(bedrijf) if personeel.contract_op(m.name, today())]
+		for m in rng.sample(mensen, min(len(mensen), max(1, len(mensen) // 3))):
+			# Eén opname in het verleden (goedgekeurd), en bij de helft een aanvraag die nog open staat.
+			for toekomst in (False, True):
+				if toekomst and rng.random() < 0.5:
+					continue
+				start = add_days(today(), rng.randint(7, 60) if toekomst else -rng.randint(20, 200))
+				start = add_days(start, -getdate(start).weekday())  # maandag
+				eind = add_days(start, rng.choice((0, 1, 4, 4, 9, 11)))
+				if getdate(start).year != jaar and not toekomst:
+					continue
+				status = "Open" if toekomst else rng.choices(("Approved", "Rejected"), (9, 1))[0]
+				# Een aanvraag die Frappe HR weigert (overlap, te weinig saldo) slaan we over.
+				frappe.db.savepoint("verlof")
+				try:
+					doc = frappe.get_doc(
+						{"doctype": "Leave Application", "employee": m.name, "company": bedrijf, "leave_type": wettelijk, "from_date": start, "to_date": eind, "status": status, "description": rng.choice(("Vakantie", "Lang weekend", "Verhuizing", "Schoolvakantie", "Vrije dag")) + f" ({demo.MERK})", "posting_date": add_days(start, -rng.randint(10, 40)), "follow_via_email": 0}
+					)
+					doc.flags.ignore_permissions = True
+					doc.insert()
+					if status != "Open":
+						doc.submit()
+					uit["aanvragen"] += 1
+				except frappe.ValidationError as fout:
+					frappe.db.rollback(save_point="verlof")
+					reden = frappe.utils.strip_html(str(fout))[:90]
+					uit.setdefault("overgeslagen", {})[reden] = uit.get("overgeslagen", {}).get(reden, 0) + 1
+					frappe.clear_messages()
+	return uit
+
+
+def _inkoop(rng: random.Random) -> dict:
+	"""Per aanvraag drie leveranciers, twee of drie met een offerte: zo is er iets te vergelijken."""
+	uit = {"offerteaanvragen": 0, "leveranciersoffertes": 0}
+	if frappe.db.exists("Request for Quotation", {"message_for_supplier": ("like", f"%{demo.MERK}%")}):
+		return uit | {"bestond_al": True}
+	bouw = next((b["naam"] for b in demo.BEDRIJVEN if b["sleutel"] == "bouw" and frappe.db.exists("Company", b["naam"])), None)
+	leveranciers = frappe.get_all("Supplier", filters={"disabled": 0}, pluck="name", order_by="name")
+	projecten = frappe.get_all("Project", filters={"company": bouw, "status": "Open"}, pluck="name", order_by="name") if bouw else []
+	magazijn = (frappe.db.get_value("Warehouse", {"company": bouw, "is_group": 0, "warehouse_type": ("!=", "Transit")}, "name") or frappe.db.get_value("Warehouse", {"company": bouw, "is_group": 0}, "name")) if bouw else None
+	if not bouw or len(leveranciers) < 3 or not projecten or not magazijn:
+		return uit
+	for nummer, (titel, artikelen) in enumerate(AANVRAGEN):
+		codes = [demo._artikel(a) for a in artikelen]
+		project, datum = projecten[nummer % len(projecten)], add_days(today(), -rng.randint(3, 45))
+		gekozen = rng.sample(leveranciers, 3)
+		hoeveel = {c: rng.choice((1, 1, 12, 40, 120)) for c in codes}
+		eenheid = {c: frappe.db.get_value("Item", c, "stock_uom") for c in codes}
+		rfq = frappe.get_doc(
+			{
+				"doctype": "Request for Quotation", "company": bouw, "transaction_date": datum, "schedule_date": add_days(datum, 21), "message_for_supplier": f"{titel}. Graag uw prijs en levertijd. ({demo.MERK})",
+				"suppliers": [{"supplier": s} for s in gekozen],
+				"items": [{"item_code": c, "qty": hoeveel[c], "schedule_date": add_days(datum, 21), "warehouse": magazijn, "project_name": project, "uom": eenheid[c], "stock_uom": eenheid[c], "conversion_factor": 1} for c in codes],
+			}
+		)
+		rfq.flags.ignore_permissions = True
+		rfq.insert()
+		uit["offerteaanvragen"] += 1
+		basis = rng.randint(1800, 42000)
+		for s in gekozen[: rng.choice((2, 3, 3))]:
+			sq = frappe.get_doc(
+				{
+					"doctype": "Supplier Quotation", "company": bouw, "supplier": s, "transaction_date": add_days(datum, rng.randint(2, 12)), "valid_till": add_days(datum, 60), "title": titel,
+					"items": [{"item_code": c, "qty": hoeveel[c], "rate": round(basis * rng.uniform(0.9, 1.18) / hoeveel[c], 2), "warehouse": magazijn, "project": project, "request_for_quotation": rfq.name, "uom": eenheid[c], "stock_uom": eenheid[c], "conversion_factor": 1} for c in codes],
+				}
+			)
+			sq.flags.ignore_permissions = True
+			sq.insert()
+			uit["leveranciersoffertes"] += 1
+	return uit
+
+
+def _meldingen(rng: random.Random) -> dict:
+	if frappe.db.exists("Issue", {"description": ("like", f"%{demo.MERK}%")}):
+		return {"bestond_al": True}
+	for soort in {v[0] for v in VRAGEN}:
+		if not frappe.db.exists("Issue Type", soort):
+			frappe.get_doc({"doctype": "Issue Type", "__newname": soort}).insert(ignore_permissions=True)
+	aantal = 0
+	for bedrijf in _bedrijven():
+		klanten = frappe.get_all("Project", filters={"company": bedrijf, "customer": ("is", "set")}, fields=["name", "customer"], order_by="name", limit=40)
+		for p in rng.sample(klanten, min(len(klanten), 6)):
+			soort, onderwerp, prioriteit = rng.choice(VRAGEN)
+			dagen = rng.randint(0, 120)
+			status = "Open" if dagen < 6 else rng.choices(("Closed", "Resolved", "Replied", "On Hold"), (6, 2, 2, 1))[0]
+			doc = frappe.get_doc(
+				{"doctype": "Issue", "subject": onderwerp, "company": bedrijf, "customer": p.customer, "project": p.name, "issue_type": soort, "priority": prioriteit if frappe.db.exists("Issue Priority", prioriteit) else None, "status": status, "opening_date": add_days(today(), -dagen), "description": f"{onderwerp}. ({demo.MERK})"}
+			)
+			doc.flags.ignore_permissions = True
+			doc.insert()
+			aantal += 1
+	return {"meldingen": aantal}
+
+
+def _werving(rng: random.Random) -> dict:
+	if frappe.db.exists("Job Opening", {"description": ("like", f"%{demo.MERK}%")}):
+		return {"bestond_al": True}
+	uit = {"vacatures": 0, "sollicitanten": 0}
+	bedrijven = _bedrijven()
+	for nummer, titel in enumerate(VACATURES):
+		bedrijf = bedrijven[(nummer + 1) % len(bedrijven)]
+		if not frappe.db.exists("Designation", titel):
+			frappe.get_doc({"doctype": "Designation", "designation_name": titel}).insert(ignore_permissions=True)
+		vacature = frappe.get_doc(
+			{"doctype": "Job Opening", "job_title": titel, "company": bedrijf, "designation": titel, "status": "Open", "posted_on": add_days(today(), -rng.randint(10, 90)), "description": f"Wij zoeken een {titel.lower()} voor onze vestiging. ({demo.MERK})"}
+		)
+		vacature.flags.ignore_permissions = True
+		vacature.insert()
+		uit["vacatures"] += 1
+		for _i in range(rng.randint(2, 5)):
+			vrouw = rng.random() < 0.3
+			voornaam, achternaam = rng.choice(demo.VOORNAMEN_V if vrouw else demo.VOORNAMEN_M), rng.choice(demo.ACHTERNAMEN)
+			adres = f"{frappe.scrub(voornaam)}.{frappe.scrub(achternaam).replace('_', '')}{rng.randint(10, 99)}@{DOMEIN}"
+			if frappe.db.exists("Job Applicant", {"email_id": adres}):
+				continue
+			doc = frappe.get_doc(
+				{"doctype": "Job Applicant", "applicant_name": f"{voornaam} {achternaam}", "email_id": adres, "job_title": vacature.name, "designation": titel, "status": rng.choices(("Open", "Replied", "Hold", "Accepted", "Rejected"), (4, 3, 1, 1, 3))[0], "cover_letter": f"Sollicitatie op de vacature {titel}. ({demo.MERK})"}
+			)
+			doc.flags.ignore_permissions = True
+			doc.insert()
+			uit["sollicitanten"] += 1
+		if nummer >= 4:  # vervuld: sluiten kan pas als de sollicitanten erin staan
+			vacature.db_set("status", "Closed")
+	return uit
+
+
+def _wagenpark(rng: random.Random) -> dict:
+	if frappe.db.exists("Vehicle", {"location": ("like", f"%{demo.MERK}%")}):
+		return {"bestond_al": True}
+	aantal = 0
+	for bedrijf in _bedrijven():
+		mensen = _mensen(bedrijf)
+		for m in rng.sample(mensen, min(len(mensen), max(1, len(mensen) // 4))):
+			merk, model, brandstof = rng.choice(AUTOS)
+			# Een kenteken dat niet kan bestaan: de reeks DM- (demonstratie) is nooit uitgegeven in deze vorm.
+			kenteken = f"DM-{rng.randint(100, 999)}-{rng.choice('BDFGHJKLNPRSTVXZ')}{rng.choice('BDFGHJKLNPRSTVXZ')}"
+			if frappe.db.exists("Vehicle", kenteken):
+				continue
+			doc = frappe.get_doc(
+				{"doctype": "Vehicle", "license_plate": kenteken, "make": merk, "model": model, "company": bedrijf, "last_odometer": rng.randint(8000, 190000), "uom": "Km" if frappe.db.exists("UOM", "Km") else frappe.db.get_value("UOM", {}, "name"), "fuel_type": brandstof, "employee": m.name, "acquisition_date": add_months(today(), -rng.randint(6, 70)), "location": f"Zwolle ({demo.MERK})", "vehicle_value": rng.randint(18000, 52000)}
+			)
+			doc.flags.ignore_permissions = True
+			doc.insert()
+			aantal += 1
+	return {"voertuigen": aantal}
+
+
+def _opleidingen(rng: random.Random) -> dict:
+	if frappe.db.exists("Training Event", {"introduction": ("like", f"%{demo.MERK}%")}):
+		return {"bestond_al": True}
+	aantal = 0
+	bedrijven = _bedrijven()
+	for nummer, (naam, soort, opleider) in enumerate(CURSUSSEN):
+		bedrijf = bedrijven[(nummer + 1) % len(bedrijven)]
+		mensen = _mensen(bedrijf)
+		if not mensen:
+			continue
+		dag = add_days(today(), rng.randint(-150, 60))
+		doc = frappe.get_doc(
+			{
+				"doctype": "Training Event", "event_name": f"{naam} {getdate(dag).strftime('%Y-%m')} {bedrijf.split(' ')[1]}", "company": bedrijf, "type": soort, "level": "Beginner", "trainer_name": opleider, "location": "Kantine hoofdkantoor",
+				"start_time": f"{dag} 08:30:00", "end_time": f"{dag} 16:00:00", "event_status": "Scheduled" if getdate(dag) >= getdate(today()) else "Completed", "introduction": f"{naam}. ({demo.MERK})",
+				"employees": [{"employee": m.name, "status": "Open" if getdate(dag) >= getdate(today()) else "Completed"} for m in rng.sample(mensen, min(len(mensen), rng.randint(4, 9)))],
+			}
+		)
+		doc.flags.ignore_permissions = True
+		doc.flags.ignore_mandatory = True
+		doc.insert()
+		aantal += 1
+	return {"opleidingen": aantal}
+
+
+def _flexplekken(rng: random.Random) -> dict:
+	if frappe.db.exists("Flexplek", {}):
+		return {"bestond_al": True}
+	holding = next((b["naam"] for b in demo.BEDRIJVEN if b["sleutel"] == "holding" and frappe.db.exists("Company", b["naam"])), None)
+	advies = next((b["naam"] for b in demo.BEDRIJVEN if b["sleutel"] == "advies" and frappe.db.exists("Company", b["naam"])), None)
+	mensen = [m for b in (holding, advies) if b for m in _mensen(b)][:18]
+	personen = []
+	for nummer, m in enumerate(mensen):
+		dagen = {f"dag_{d}": rng.choices(("Kantoor", "Thuis", "Keuze"), (5, 2, 2))[0] for d in ("ma", "di", "wo", "do", "vr")}
+		if frappe.db.exists("Flexplek Persoon", m.employee_name):
+			continue
+		frappe.get_doc({"doctype": "Flexplek Persoon", "naam": m.employee_name, "gebruiker": m.user_id, "actief": 1, "volgorde": nummer, **dagen}).insert(ignore_permissions=True)
+		personen.append(m.employee_name)
+	plekken = []
+	for ruimte, aantal in (("Kantoortuin", 8), ("Stilteruimte", 2), ("Projectkamer", 4)):
+		for i in range(1, aantal + 1):
+			plek = f"{ruimte} {i}"
+			frappe.get_doc({"doctype": "Flexplek", "plek": plek, "ruimte": ruimte, "omschrijving": "Twee schermen en een zit-stabureau" if ruimte == "Kantoortuin" else "", "actief": 1, "volgorde": len(plekken)}).insert(ignore_permissions=True)
+			plekken.append(plek)
+	boekingen = 0
+	for d in range(0, 14):
+		dag = add_days(today(), d)
+		if getdate(dag).weekday() > 4:
+			continue
+		vrij = plekken[:]
+		rng.shuffle(vrij)
+		for p in personen:
+			status = rng.choices(("Kantoor", "Thuis", "Afwezig"), (6, 3, 1))[0]
+			frappe.get_doc({"doctype": "Flexplekboeking", "persoon": p, "datum": dag, "status": status, "werkplek": vrij.pop() if status == "Kantoor" and vrij else None}).insert(ignore_permissions=True)
+			boekingen += 1
+	return {"personen": len(personen), "plekken": len(plekken), "boekingen": boekingen}
+
+
+def _loon() -> dict:
+	"""De aanlevering voor het loonpakket van de drie afgelopen maanden, per bedrijf met weekstaten."""
+	from openaec_bouw import loonkoppeling
+
+	if frappe.db.exists("Loonaanlevering", {}):
+		return {"bestond_al": True}
+	aantal = 0
+	for bedrijf in _bedrijven():
+		if not frappe.db.exists("Weekstaat", {"bedrijf": bedrijf}):
+			continue
+		for terug in (3, 2, 1):
+			maand = add_months(today(), -terug)
+			gemaakt = loonkoppeling.maak(bedrijf=bedrijf, van=str(get_first_day(maand)), tot=str(get_last_day(maand)))
+			if not gemaakt["regels"]:  # geen weekstaten in die maand: een lege aanlevering laat niets zien
+				frappe.delete_doc("Loonaanlevering", gemaakt["naam"], ignore_permissions=True, force=True)
+				continue
+			aantal += 1
+	return {"aanleveringen": aantal}
+
+
+def maak(zaad: int = 2026) -> dict:
+	"""Vult wat nog leeg is; elk deel slaat zichzelf over als het er al staat."""
+	frappe.only_for("System Manager")
+	if not _bedrijven():
+		frappe.throw("Het demonstratiebedrijf staat er nog niet: draai eerst openaec_bouw.demo.maak")
+	uit = {}
+	for naam, deel in (("verlof", _verlof), ("inkoop", _inkoop), ("meldingen", _meldingen), ("werving", _werving), ("wagenpark", _wagenpark), ("opleidingen", _opleidingen), ("flexplekken", _flexplekken)):
+		uit[naam] = deel(random.Random(f"{zaad}-dagelijks-{naam}"))
+		frappe.db.commit()
+	uit["loon"] = _loon()
+	frappe.db.commit()
+	return uit
