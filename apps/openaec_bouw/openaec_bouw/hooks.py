@@ -3,7 +3,7 @@ app_title = "OpenAEC Bouw"
 app_publisher = "OpenAEC Studio BV"
 app_description = "OpenAEC-inrichting van ERPNext voor de bouw: modules met stamgegevens die aan en uit kunnen"
 app_email = "openaecstudio@gmail.com"
-app_license = "agpl-3.0"
+app_license = "mit"
 
 # Frappe HR hoort er altijd bij: personeel, verlof en feestdagen bouwen erop (besluit 27 november 2026).
 required_apps = ["frappe", "erpnext", "hrms"]

@@ -9,7 +9,19 @@ omgeving en per bedrijf aan of uit kunnen.
 language, English is complete, and what is specific to the Netherlands is marked as such
 ([`docs/lokalisaties.md`](docs/lokalisaties.md)).
 
-Deze repo is openbaar. De beelden hieronder zijn van het demonstratiebedrijf, een verzonnen bouwgroep
+**Open source onder de MIT-licentie:** je mag het gebruiken, aanpassen en verder verspreiden, ook zakelijk, zolang
+de naam van de maker en de licentie erbij blijven staan ([`LICENSE`](LICENSE)).
+
+| | |
+|---|---|
+| **Voor wie** | bouwbedrijven, installateurs, ingenieurs- en architectenbureaus, handel en verhuur, en groepen met meerdere bedrijven |
+| **Draait op** | Frappe 16, ERPNext 16 en Frappe HR 16 |
+| **Taal** | Nederlands (brontaal) en Engels (compleet) |
+| **Land** | Nederland is compleet; elk ander land heeft de basis ([stand per land](#stand-per-land)) |
+| **Versie** | zie de [releases](https://github.com/OpenAECStudio/openaec-xyz/releases) en [`CHANGELOG.md`](CHANGELOG.md) |
+| **Beginnen** | [Beginnen op een nieuwe plek](#beginnen-op-een-nieuwe-plek) |
+
+XYZ is de werknaam. De beelden hieronder zijn van het demonstratiebedrijf, een verzonnen bouwgroep
 ([`docs/demonstratiebedrijf.md`](docs/demonstratiebedrijf.md)).
 
 ![De werkruimte Bouwbedrijf](docs/beelden/bouwbedrijf.png)
@@ -195,9 +207,33 @@ Hoe dat samenhangt, staat in [`docs/inrichting-erpnext.md`](docs/inrichting-erpn
 
 ![Een project in ERPNext](docs/beelden/project.png)
 
+## Stand per land
+
+De app is voor de bouw in elk land, maar niet elk land is even ver.
+
+| Land | Stand | Wat dat betekent |
+|---|---|---|
+| Nederland | **compleet** | met de eigen onderdelen: btw-aangifte en opgaaf ICP, rekeningschema met RGS, auditfile, Wkb, vergunningen, onderaanneming volgens de Wet ketenaansprakelijkheid, cao's, verlof in uren en de loonkoppeling |
+| Elk ander land | **basis** | alles wat voor elk land geldt werkt: projecten, uren, magazijn, materieel, service, vastgoed, KAM, portaal en intranet. Belasting, rekeningschema en loon komen uit standaard ERPNext en Frappe HR |
+
+Het scherm **Mogelijkheden** laat dit per bedrijf zien: een bedrijf buiten Nederland ziet welke onderdelen er voor zijn
+land nog niet zijn. Een land toevoegen is beschreven in [`docs/lokalisaties.md`](docs/lokalisaties.md); hulp daarbij
+is welkom.
+
 ## Licentie
 
-`openaec_bouw` is uitgegeven onder AGPL-3.0 (`app_license` in `apps/openaec_bouw/openaec_bouw/hooks.py`).
+MIT, zie [`LICENSE`](LICENSE). Kort: vrij te gebruiken, aan te passen en te verspreiden, ook in een eigen product,
+zolang de copyrightregel en de licentietekst erbij blijven. Er is geen garantie.
+
+XYZ bouwt op [Frappe](https://github.com/frappe/frappe) (MIT), [ERPNext](https://github.com/frappe/erpnext) en
+[Frappe HR](https://github.com/frappe/hrms) (beide GPL-3.0); die houden hun eigen licentie.
+
+## Meedoen
+
+- **Een fout of een wens:** open een [issue](https://github.com/OpenAECStudio/openaec-xyz/issues).
+- **Een wijziging:** een pull request naar `main`, met een test erbij. De [afspraken](#afspraken) en
+  [hoe de app in elkaar zit](#hoe-de-app-in-elkaar-zit) staan hieronder.
+- **Een land erbij:** zie [`docs/lokalisaties.md`](docs/lokalisaties.md).
 
 ## Waar staat wat
 
@@ -217,7 +253,7 @@ gebouwd en niet bijgewerkt; werk aan Y en Z in hun eigen repo. De kopie van Z is
 
 ## Stand
 
-Versie **0.14.21** (17 december 2026) is de laatste:
+Versie **0.14.32** (23 december 2026) is de laatste:
 
 - X, Y en Z delen één model. De doctypes van Y staan in X (`scherm_y.py`); de velden van Z zijn omgezet
   (`z_naar_model.py`).

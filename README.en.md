@@ -5,8 +5,16 @@ installation company to a large contractor, a timber merchant and an engineering
 staff remain those of ERPNext and Frappe HR; XYZ adds what a construction company needs on top, in modules that can
 be switched on or off per environment and per company.
 
-This repository is public. The app `openaec_bouw` is released under AGPL-3.0. The screenshots show a fictional
-construction group used for demonstration.
+**Open source under the MIT licence:** you may use, change and redistribute it, commercially too, as long as the
+copyright notice and the licence stay with it ([`LICENSE`](LICENSE)). XYZ is a working name. The screenshots show a
+fictional construction group used for demonstration.
+
+| | |
+|---|---|
+| **For** | contractors, installers, engineering and architecture firms, trade and rental, and groups of companies |
+| **Runs on** | Frappe 16, ERPNext 16 and Frappe HR 16 |
+| **Language** | Dutch (source) and English (complete) |
+| **Country** | the Netherlands is complete; every other country has the basics (see below) |
 
 ![The Construction company workspace](docs/beelden/en/bouwbedrijf.png)
 
@@ -20,6 +28,12 @@ construction group used for demonstration.
   to the Netherlands (the VAT return, the RGS chart of accounts, chain liability, statutory quality assurance,
   collective labour agreements) is marked as such and only applies to a company in the Netherlands. A German
   subsidiary in the same group does not see it.
+
+**Status per country.** The Netherlands is *complete*: its own parts are there (VAT return, RGS chart of accounts,
+audit file, chain liability, collective labour agreements, payroll export). Every other country is *basic*:
+everything that applies to every country works, and tax, chart of accounts and payroll come from standard ERPNext
+and Frappe HR. The **Capabilities** screen shows, per country of your companies, where that country stands and
+which parts are not there yet. Help with adding a country is welcome.
 
 The details are in [`docs/lokalisaties.md`](docs/lokalisaties.md) (Dutch).
 
@@ -113,6 +127,12 @@ of the company. For another country that part of the setup still has to look at 
 ```bash
 bench --site <site> run-tests --app openaec_bouw
 ```
+
+## Licence and contributing
+
+MIT, see [`LICENSE`](LICENSE). XYZ builds on Frappe (MIT), ERPNext and Frappe HR (both GPL-3.0), which keep their
+own licences. Found a bug or have a wish? Open an [issue](https://github.com/OpenAECStudio/openaec-xyz/issues), or
+send a pull request to `main` with a test.
 
 ## More
 
