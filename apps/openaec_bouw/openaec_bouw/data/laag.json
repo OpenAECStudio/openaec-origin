@@ -512,6 +512,123 @@
    }
   ]
  },
+ "inhoudingen": {
+  "Project": [
+   {
+    "collapsible": 1,
+    "fieldname": "xyz_sectie_inhouding",
+    "fieldtype": "Section Break",
+    "insert_after": "per_gross_margin",
+    "label": "Inhouding (retentie)"
+   },
+   {
+    "description": "Het deel van elke termijn dat de opdrachtgever inhoudt. Een verkoopfactuur op dit project krijgt het als voorstel.",
+    "fieldname": "xyz_inhouding_percentage",
+    "fieldtype": "Percent",
+    "insert_after": "xyz_sectie_inhouding",
+    "label": "Inhouding (%)"
+   },
+   {
+    "description": "Het hoogste bedrag dat over het hele werk wordt ingehouden; leeg is zonder maximum.",
+    "fieldname": "xyz_inhouding_maximum",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_inhouding_percentage",
+    "label": "Maximum van de inhouding"
+   },
+   {
+    "fieldname": "xyz_kolom_inhouding",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_inhouding_maximum"
+   },
+   {
+    "description": "Het einde van de onderhoudstermijn.",
+    "fieldname": "xyz_inhouding_vrijval",
+    "fieldtype": "Date",
+    "insert_after": "xyz_kolom_inhouding",
+    "label": "Inhouding valt vrij op"
+   }
+  ],
+  "Purchase Invoice": [
+   {
+    "collapsible": 1,
+    "fieldname": "xyz_sectie_inhouding",
+    "fieldtype": "Section Break",
+    "insert_after": "outstanding_amount",
+    "label": "Inhouding (retentie)"
+   },
+   {
+    "description": "Wat op deze factuur wordt ingehouden tot het einde van de onderhoudstermijn. Een register: er wordt niets mee geboekt.",
+    "fieldname": "xyz_inhouding_bedrag",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_sectie_inhouding",
+    "label": "Ingehouden bedrag",
+    "no_copy": 1,
+    "options": "currency"
+   },
+   {
+    "fieldname": "xyz_kolom_inhouding",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_inhouding_bedrag"
+   },
+   {
+    "allow_on_submit": 1,
+    "fieldname": "xyz_inhouding_vrijgegeven",
+    "fieldtype": "Check",
+    "insert_after": "xyz_kolom_inhouding",
+    "label": "Inhouding vrijgegeven",
+    "no_copy": 1
+   },
+   {
+    "allow_on_submit": 1,
+    "depends_on": "xyz_inhouding_vrijgegeven",
+    "fieldname": "xyz_inhouding_vrijgegeven_op",
+    "fieldtype": "Date",
+    "insert_after": "xyz_inhouding_vrijgegeven",
+    "label": "Vrijgegeven op",
+    "no_copy": 1
+   }
+  ],
+  "Sales Invoice": [
+   {
+    "collapsible": 1,
+    "fieldname": "xyz_sectie_inhouding",
+    "fieldtype": "Section Break",
+    "insert_after": "outstanding_amount",
+    "label": "Inhouding (retentie)"
+   },
+   {
+    "description": "Wat op deze factuur wordt ingehouden tot het einde van de onderhoudstermijn. Een register: er wordt niets mee geboekt.",
+    "fieldname": "xyz_inhouding_bedrag",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_sectie_inhouding",
+    "label": "Ingehouden bedrag",
+    "no_copy": 1,
+    "options": "currency"
+   },
+   {
+    "fieldname": "xyz_kolom_inhouding",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_inhouding_bedrag"
+   },
+   {
+    "allow_on_submit": 1,
+    "fieldname": "xyz_inhouding_vrijgegeven",
+    "fieldtype": "Check",
+    "insert_after": "xyz_kolom_inhouding",
+    "label": "Inhouding vrijgegeven",
+    "no_copy": 1
+   },
+   {
+    "allow_on_submit": 1,
+    "depends_on": "xyz_inhouding_vrijgegeven",
+    "fieldname": "xyz_inhouding_vrijgegeven_op",
+    "fieldtype": "Date",
+    "insert_after": "xyz_inhouding_vrijgegeven",
+    "label": "Vrijgegeven op",
+    "no_copy": 1
+   }
+  ]
+ },
  "iso9001": {
   "Quality Procedure": [
    {

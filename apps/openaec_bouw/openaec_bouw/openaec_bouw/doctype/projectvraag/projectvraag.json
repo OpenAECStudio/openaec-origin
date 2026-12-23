@@ -1,0 +1,265 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-23 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "states": [],
+ "name": "Projectvraag",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "project",
+  "nummer",
+  "onderwerp",
+  "discipline",
+  "kolom_status",
+  "status",
+  "antwoord_voor",
+  "gesteld_door",
+  "gesteld_op",
+  "sectie_vraag",
+  "vraag",
+  "verwijzing",
+  "element",
+  "sectie_aan",
+  "aan_soort",
+  "aan",
+  "kolom_aan",
+  "aan_naam",
+  "contact",
+  "sectie_antwoord",
+  "antwoord",
+  "kolom_antwoord",
+  "beantwoord_door",
+  "beantwoord_op",
+  "doorlooptijd",
+  "sectie_gevolgen",
+  "gevolg_kosten",
+  "gevolg_planning",
+  "kolom_gevolgen",
+  "gevolgen_toelichting"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "nummer",
+   "fieldtype": "Int",
+   "label": "Nummer",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "description": "Oplopend per project; wordt bij het aanmaken gezet."
+  },
+  {
+   "fieldname": "onderwerp",
+   "fieldtype": "Data",
+   "label": "Onderwerp",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "discipline",
+   "fieldtype": "Select",
+   "label": "Discipline",
+   "options": "Bouwkundig\nConstructie\nInstallaties\nOverig",
+   "default": "Bouwkundig",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Concept\nGesteld\nBeantwoord\nGesloten\nVervallen",
+   "default": "Concept",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "antwoord_voor",
+   "fieldtype": "Date",
+   "label": "Antwoord nodig vóór",
+   "in_list_view": 1,
+   "description": "Een gestelde vraag zonder antwoord is na deze datum te laat."
+  },
+  {
+   "fieldname": "gesteld_door",
+   "fieldtype": "Link",
+   "label": "Gesteld door",
+   "options": "User"
+  },
+  {
+   "fieldname": "gesteld_op",
+   "fieldtype": "Date",
+   "label": "Gesteld op"
+  },
+  {
+   "fieldname": "sectie_vraag",
+   "fieldtype": "Section Break",
+   "label": "Vraag"
+  },
+  {
+   "fieldname": "vraag",
+   "fieldtype": "Text",
+   "label": "Vraag",
+   "reqd": 1
+  },
+  {
+   "fieldname": "verwijzing",
+   "fieldtype": "Data",
+   "label": "Verwijzing",
+   "description": "De tekening of het document waar de vraag over gaat, met het nummer en de versie."
+  },
+  {
+   "fieldname": "element",
+   "fieldtype": "Link",
+   "label": "Element",
+   "options": "Gebouwelement",
+   "description": "Het element in het gebouw waar de vraag over gaat, als dat er is."
+  },
+  {
+   "fieldname": "sectie_aan",
+   "fieldtype": "Section Break",
+   "label": "Aan"
+  },
+  {
+   "fieldname": "aan_soort",
+   "fieldtype": "Link",
+   "label": "Soort partij",
+   "options": "DocType",
+   "description": "Klant of leverancier."
+  },
+  {
+   "fieldname": "aan",
+   "fieldtype": "Dynamic Link",
+   "label": "Aan",
+   "options": "aan_soort"
+  },
+  {
+   "fieldname": "kolom_aan",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "aan_naam",
+   "fieldtype": "Data",
+   "label": "Naam partij",
+   "in_list_view": 1,
+   "description": "Ook voor een partij die geen klant of leverancier is, zoals de architect van de opdrachtgever."
+  },
+  {
+   "fieldname": "contact",
+   "fieldtype": "Data",
+   "label": "Contactpersoon of e-mail"
+  },
+  {
+   "fieldname": "sectie_antwoord",
+   "fieldtype": "Section Break",
+   "label": "Antwoord"
+  },
+  {
+   "fieldname": "antwoord",
+   "fieldtype": "Text",
+   "label": "Antwoord"
+  },
+  {
+   "fieldname": "kolom_antwoord",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "beantwoord_door",
+   "fieldtype": "Data",
+   "label": "Beantwoord door"
+  },
+  {
+   "fieldname": "beantwoord_op",
+   "fieldtype": "Date",
+   "label": "Beantwoord op"
+  },
+  {
+   "fieldname": "doorlooptijd",
+   "fieldtype": "Int",
+   "label": "Doorlooptijd (dagen)",
+   "read_only": 1,
+   "description": "Van gesteld tot beantwoord."
+  },
+  {
+   "fieldname": "sectie_gevolgen",
+   "fieldtype": "Section Break",
+   "label": "Gevolgen"
+  },
+  {
+   "fieldname": "gevolg_kosten",
+   "fieldtype": "Check",
+   "label": "Gevolgen voor de kosten"
+  },
+  {
+   "fieldname": "gevolg_planning",
+   "fieldtype": "Check",
+   "label": "Gevolgen voor de planning"
+  },
+  {
+   "fieldname": "kolom_gevolgen",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gevolgen_toelichting",
+   "fieldtype": "Small Text",
+   "label": "Toelichting op de gevolgen"
+  }
+ ],
+ "naming_rule": "By script",
+ "title_field": "onderwerp",
+ "show_title_field_in_link": 1,
+ "search_fields": "onderwerp,aan_naam,verwijzing",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Projects User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ]
+}

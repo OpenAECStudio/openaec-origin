@@ -1,0 +1,243 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-23 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "states": [],
+ "name": "Bankgarantie",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "bedrijf",
+  "soort",
+  "richting",
+  "status",
+  "kolom_partij",
+  "partij_soort",
+  "partij",
+  "partij_naam",
+  "project",
+  "sectie_garantie",
+  "bank",
+  "garantienummer",
+  "bedrag",
+  "kolom_looptijd",
+  "ingangsdatum",
+  "looptijd",
+  "einddatum",
+  "sectie_kosten",
+  "provisie",
+  "kolom_kosten",
+  "kosten_per_jaar",
+  "sectie_overig",
+  "bijlage",
+  "opmerking"
+ ],
+ "fields": [
+  {
+   "fieldname": "bedrijf",
+   "fieldtype": "Link",
+   "label": "Bedrijf",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "soort",
+   "fieldtype": "Select",
+   "label": "Soort",
+   "options": "Bankgarantie\nConcerngarantie\nBorgtocht\nWaarborgsom",
+   "default": "Bankgarantie",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "richting",
+   "fieldtype": "Select",
+   "label": "Richting",
+   "options": "Afgegeven aan opdrachtgever\nOntvangen van onderaannemer of leverancier",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Afgegeven: het bedrijf staat garant tegenover de opdrachtgever. Ontvangen: een onderaannemer of leverancier staat garant tegenover het bedrijf."
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Aangevraagd\nLopend\nVrijgegeven\nIngeroepen\nVerlopen",
+   "default": "Aangevraagd",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kolom_partij",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "partij_soort",
+   "fieldtype": "Link",
+   "label": "Soort partij",
+   "options": "DocType",
+   "description": "Klant of leverancier; het formulier kiest dit uit de richting."
+  },
+  {
+   "fieldname": "partij",
+   "fieldtype": "Dynamic Link",
+   "label": "Partij",
+   "options": "partij_soort"
+  },
+  {
+   "fieldname": "partij_naam",
+   "fieldtype": "Data",
+   "label": "Naam partij",
+   "in_list_view": 1,
+   "description": "Ook voor een partij die geen klant of leverancier is."
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sectie_garantie",
+   "fieldtype": "Section Break",
+   "label": "Garantie"
+  },
+  {
+   "fieldname": "bank",
+   "fieldtype": "Link",
+   "label": "Bank",
+   "options": "Bank",
+   "description": "De bank of verzekeraar die de garantie heeft gesteld; leeg bij een concerngarantie of waarborgsom."
+  },
+  {
+   "fieldname": "garantienummer",
+   "fieldtype": "Data",
+   "label": "Garantienummer"
+  },
+  {
+   "fieldname": "bedrag",
+   "fieldtype": "Currency",
+   "label": "Bedrag",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "kolom_looptijd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ingangsdatum",
+   "fieldtype": "Date",
+   "label": "Ingangsdatum",
+   "default": "Today"
+  },
+  {
+   "fieldname": "looptijd",
+   "fieldtype": "Select",
+   "label": "Loopt",
+   "options": "Tot een einddatum\nTot de oplevering\nTot het einde van de onderhoudstermijn",
+   "default": "Tot een einddatum",
+   "reqd": 1
+  },
+  {
+   "fieldname": "einddatum",
+   "fieldtype": "Date",
+   "label": "Einddatum",
+   "in_list_view": 1,
+   "description": "Een lopende garantie tot een einddatum gaat na deze datum op Verlopen; de eigenaar krijgt 30 dagen vooraf een melding. Bij een garantie tot de oplevering of het einde van de onderhoudstermijn: de verwachte datum, als die bekend is; die garantie verloopt niet vanzelf."
+  },
+  {
+   "fieldname": "sectie_kosten",
+   "fieldtype": "Section Break",
+   "label": "Kosten"
+  },
+  {
+   "fieldname": "provisie",
+   "fieldtype": "Percent",
+   "label": "Provisie per jaar (%)",
+   "description": "Wat de bank per jaar over het bedrag rekent."
+  },
+  {
+   "fieldname": "kolom_kosten",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "kosten_per_jaar",
+   "fieldtype": "Currency",
+   "label": "Kosten per jaar",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sectie_overig",
+   "fieldtype": "Section Break",
+   "label": "Bijlage en opmerking"
+  },
+  {
+   "fieldname": "bijlage",
+   "fieldtype": "Attach",
+   "label": "Bijlage"
+  },
+  {
+   "fieldname": "opmerking",
+   "fieldtype": "Small Text",
+   "label": "Opmerking"
+  }
+ ],
+ "autoname": "format:BG-{YYYY}-{####}",
+ "title_field": "partij_naam",
+ "show_title_field_in_link": 1,
+ "search_fields": "partij_naam,garantienummer,project",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "email": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ]
+}
