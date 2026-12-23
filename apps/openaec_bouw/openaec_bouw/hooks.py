@@ -8,12 +8,13 @@ app_license = "mit"
 # Frappe HR hoort er altijd bij: personeel, verlof en feestdagen bouwen erop (besluit 27 november 2026).
 required_apps = ["frappe", "erpnext", "hrms"]
 
-# De tegel op het startscherm: opent de werkruimte Bouwbedrijf met de zijbalk van de module.
+# De tegel op het startscherm: opent de werkruimte met de zijbalk van de module. Op het scherm heet die Origin; het
+# record heet Bouwbedrijf (de route en de koppelingen hangen daaraan), de vertaling zet de naam om (`translations/`).
 add_to_apps_screen = [
 	{
 		"name": app_name,
 		"logo": "/assets/openaec_bouw/images/bouwbedrijf.svg",
-		"title": "Bouwbedrijf",
+		"title": "Origin",
 		"route": "/desk/bouwbedrijf",
 		"has_permission": "openaec_bouw.start.mag_zien",
 		"sequence_id": 0,

@@ -10,6 +10,9 @@ XYZ was de werknaam; het geheel heet nu **OpenAEC Origin** (de repo `openaec-ori
 
 - De teksten in de schermen en in de code zeggen Origin in plaats van XYZ; de app heet in de lijst van apps OpenAEC
   Origin (`app_title`).
+- De werkruimte, de zijbalk en de tegel **Bouwbedrijf** heten op het scherm **Origin**, in het Nederlands en het
+  Engels. Het record en het adres (`/desk/bouwbedrijf`) blijven zoals ze zijn, zodat koppelingen en eigen zijbalken
+  blijven werken; de vertaling zet de naam om.
 - Ongewijzigd: de module OpenAEC Bouw, het voorvoegsel `xyz_` op velden en de namespace `oxyz::` in IFCX. Die staan in
   de database en in bestanden van omgevingen.
 

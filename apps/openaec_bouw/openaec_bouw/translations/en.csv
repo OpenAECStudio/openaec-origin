@@ -540,7 +540,7 @@
 "Borgingswaarneming","Assurance observation",""
 "Bouw- en sloopafval gemengd","Mixed construction and demolition waste",""
 "Bouwactiviteit in gevolgklasse 1: bouwmelding en gereedmelding, met een kwaliteitsborger.","Construction activity in consequence class 1: construction notification and completion notification, with a quality assurer.",""
-"Bouwbedrijf","Construction company",""
+"Bouwbedrijf","Origin",""
 "Bouwdeel","Building component",""
 "Bouwdelen koppelen","Link building components",""
 "Bouwdelen uit het model geven borgingsmomenten met hun GlobalId","Building components from the model provide assurance checkpoints with their GlobalId",""

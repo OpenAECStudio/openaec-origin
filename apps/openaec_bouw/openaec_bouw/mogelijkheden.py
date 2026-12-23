@@ -377,6 +377,7 @@ def kies_bedrijfstype(bedrijf: str, soort: str) -> dict:
 # --- het menu en het overzicht volgen het bedrijf ------------------------------------------------------------------
 
 # De zijbalk en de werkruimte van deze app; die van ERPNext zelf blijven zoals ze zijn.
+# Dit is de naam van het record; op het scherm heet het Origin (de vertaling zet de naam om).
 MENU = "Bouwbedrijf"
 
 
