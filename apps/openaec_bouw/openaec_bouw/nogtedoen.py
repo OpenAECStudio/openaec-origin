@@ -180,6 +180,33 @@ def _incasso(w: _Wie) -> list[dict]:
 	return [_punt(_("Incassobatch {0}").format(r.name), _("{0} incasso's, nog niet naar de bank").format(r.aantal), _route("Incassobatch", r.name), r.incassodatum) for r in rijen]
 
 
+def _projectvragen(w: _Wie) -> list[dict]:
+	"""De vragen die de gebruiker stelde: wachten op antwoord (te laat na "antwoord nodig vóór"), of beantwoord en nog te sluiten."""
+	rijen = frappe.get_all("Projectvraag", filters={"gesteld_door": w.gebruiker, "status": ("in", ("Gesteld", "Beantwoord"))}, fields=["name", "project", "nummer", "onderwerp", "status", "aan_naam", "contact", "antwoord_voor"], limit=200)
+	uit = []
+	for r in rijen:
+		if r.status == "Gesteld":
+			uit.append(_punt(r.onderwerp, _("Vraag {0} op {1}: wacht op antwoord van {2}").format(r.nummer, r.project, r.aan_naam or r.contact or "?"), _route("Projectvraag", r.name), r.antwoord_voor))
+		else:
+			uit.append(_punt(r.onderwerp, _("Vraag {0} op {1}: beantwoord, nog verwerken en sluiten").format(r.nummer, r.project), _route("Projectvraag", r.name)))
+	return uit
+
+
+def _garanties(w: _Wie) -> list[dict]:
+	"""Een garantie die binnen 30 dagen afloopt (voor de eigenaar en de administratie) en een inhouding die vrijvalt."""
+	from openaec_bouw import inhoudingen
+
+	administratie = w.heeft("Accounts User", "Accounts Manager")
+	uit = []
+	for g in inhoudingen.verloopt_binnenkort():
+		if administratie or g.owner == w.gebruiker:
+			uit.append(_punt(_("{0} van {1} loopt af").format(_(g.soort), g.partij_naam), frappe.utils.fmt_money(g.bedrag, currency="EUR"), _route("Bankgarantie", g.name), g.einddatum))
+	if administratie:
+		for p in inhoudingen.vrij_te_geven():
+			uit.append(_punt(_("Inhouding opvragen: {0}").format(p.project_name), _("{0} staat nog bij de opdrachtgever").format(frappe.utils.fmt_money(p.bedrag, currency="EUR")), _route("Project", p.name), p.vrijval))
+	return uit
+
+
 # (sleutel, de doctypes die er moeten zijn, de functie); de kop staat in `_koppen`
 BRONNEN = (
 	("toegewezen", ("ToDo",), _toegewezen),
@@ -196,6 +223,8 @@ BRONNEN = (
 	("bestellijst", ("Bestelregel",), _bestellijst),
 	("voorstellen", ("Purchase Invoice",), _voorstellen),
 	("incasso", ("Incassobatch",), _incasso),
+	("garanties", ("Bankgarantie",), _garanties),
+	("projectvragen", ("Projectvraag",), _projectvragen),
 	("certificaten", ("Certificaat",), _certificaten),
 	("materieel", ("Materieel",), _materieel),
 )
@@ -216,6 +245,8 @@ def _koppen() -> dict:
 		"bestellijst": _("Bestellen"),
 		"voorstellen": _("Boekingsvoorstellen nakijken"),
 		"incasso": _("Incasso"),
+		"garanties": _("Garanties en inhoudingen"),
+		"projectvragen": _("Vragen aan de ontwerpende partij"),
 		"certificaten": _("Je certificaten"),
 		"materieel": _("Materieel bij jou"),
 	}

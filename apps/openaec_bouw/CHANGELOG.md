@@ -4,6 +4,41 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.15.0 (23 december 2026): ronde 1, contractgeld en vragen
+
+De eerste drie onderdelen van ronde 1 uit de routekaart. In de boom van mogelijkheden staan ze niet meer op *komt*.
+
+- **Inhoudingen** (`inhoudingen.py`). Op het project het percentage dat wordt ingehouden, het maximum over het hele
+  werk en de datum waarop de inhouding vrijvalt (het einde van de onderhoudstermijn). Op de verkoop- en de
+  inkoopfactuur het ingehouden bedrag en een vinkje met datum voor de vrijgave; vrijgeven kan ook na het boeken. Een
+  nieuwe verkoopfactuur op een project met een percentage krijgt een voorstel (over het bedrag zonder btw, tot het
+  maximum van het project); wie zelf een bedrag invult, houdt dat. `inhoudingen.overzicht` geeft per project wat er
+  bij opdrachtgevers staat, wat er op onderaannemers is ingehouden, wat is vrijgegeven en wat wanneer vrijvalt.
+  **Er wordt niets in het grootboek geboekt**: het is een register naast de facturen.
+- **Bankgarantie** (nieuw doctype): bankgarantie, concerngarantie, borgtocht of waarborgsom, afgegeven aan een
+  opdrachtgever of ontvangen van een onderaannemer of leverancier, met bank, nummer, bedrag, looptijd (tot een
+  einddatum, tot de oplevering of tot het einde van de onderhoudstermijn), provisie en bijlage. Een lopende garantie
+  tot een einddatum gaat na die datum op Verlopen; de eigenaar krijgt 30 dagen vooraf een melding. In Nog te doen: de garantie die
+  binnen 30 dagen afloopt en de inhouding die vrijvalt.
+- **Vragen aan de ontwerpende partij** (`projectvragen.py`, doctype Projectvraag; elders een RFI): doorgenummerd per
+  project, met onderwerp, discipline, de tekening of het element waar het om gaat, aan wie, wanneer het antwoord
+  nodig is, het antwoord en de gevolgen voor kosten en planning. Een gestelde vraag is na de datum te laat: dat staat
+  in de lijst, op het formulier en in Nog te doen van wie de vraag stelde. `projectvragen.overzicht` telt per project
+  de open en te late vragen en de gemiddelde doorlooptijd. Een antwoord met gevolgen wordt nog geen meerwerk.
+- **Liquiditeitsprognose** (rapport, `liquiditeit.py`): per week voor de komende dertien weken het beginsaldo van de
+  bank uit het grootboek, de openstaande verkoop- en inkoopfacturen op hun vervaldatum, de nog niet gefactureerde
+  termijnen van verkooporders en bestelde inkoop, lonen en vaste lasten als gemiddelde van drie maanden
+  journaalposten, de btw uit de laatste kwartaalaangifte (alleen een Nederlands bedrijf) en het eindsaldo. Wat over
+  de vervaldatum is, staat in de eerste week; conceptfacturen tellen mee met het filter *Met concepten*. Het
+  rekenwerk is een functie zonder database (`liquiditeit.prognose`).
+- Bij een project staan de garanties en de vragen onder de verbindingen; in het menu staan Projectvragen, Garanties
+  en de Liquiditeitsprognose.
+- **Demonstratiebedrijf** (`demo_contractgeld.maak`): bij de aannemer inhoudingen op zeven werken (alleen op
+  conceptfacturen), twaalf garanties en vijfentwintig projectvragen in elke stand.
+
+Nog niet: de inhouding telt niet mee in de liquiditeitsprognose (een factuur staat er met het hele openstaande
+bedrag), en een garantie tot de oplevering verloopt niet vanzelf.
+
 ## 0.14.34 (23 december 2026): de routekaart uit het marktonderzoek
 
 De functies van ruim zestig pakketten voor de bouw (Nederland, België en internationaal; 952 functies) zijn naast
