@@ -4,6 +4,17 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.14.32 (23 december 2026): de stand per land
+
+De app is voor elk land, maar alleen Nederland is helemaal ingericht. Dat staat nu in het scherm zelf.
+
+- **Stand per land** (`landen` in `mogelijkheden.json`): Nederland is *compleet*; elk ander land is *basis*: alles wat
+  voor elk land geldt werkt, en wat per land verschilt (belasting, rekeningschema, personeel en loon) komt uit
+  standaard ERPNext.
+- **Mogelijkheden** toont bovenaan per land van de bedrijven waar dat land staat. Een bedrijf buiten Nederland ziet
+  welke onderdelen er voor zijn land nog niet zijn, in plaats van alleen *Alleen in NL* per regel.
+- `mogelijkheden.overzicht` geeft `lokalisatie`; `stand_van_land(code)` zegt het voor code.
+
 ## 0.14.31 (18 december 2026): ISO 9001, juridische zaken en een dashboard per afdeling
 
 Wat ISO 9001 verder vraagt, op KAM (`iso9001`):

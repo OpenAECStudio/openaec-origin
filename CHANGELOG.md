@@ -4,6 +4,12 @@ De app `openaec_bouw` begon op 20 november 2026. Dit is het overzicht per week; 
 [`apps/openaec_bouw/CHANGELOG.md`](apps/openaec_bouw/CHANGELOG.md). Een versie hier is nog geen versie bij een klant:
 dat gebeurt pas als de omgeving naar de nieuwe tag wijst.
 
+## Week 52 (21 tot en met 25 december)
+
+| Versie | Wat |
+|---|---|
+| 0.14.32 | **De stand per land**: Nederland is compleet, elk ander land heeft de basis; het scherm Mogelijkheden zegt per land van je bedrijven waar het staat en wat er nog niet is |
+
 ## Week 51 (14 tot en met 18 december)
 
 | Versie | Wat |

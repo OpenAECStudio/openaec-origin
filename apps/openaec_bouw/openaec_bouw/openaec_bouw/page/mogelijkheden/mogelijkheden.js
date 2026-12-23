@@ -137,8 +137,25 @@ class Mogelijkheden {
 		const uitleg = this.d.bedrijf
 			? __("Wat {0} gebruikt. Zet uit wat dit bedrijf niet nodig heeft; de andere bedrijven houden het, en er gaat niets weg. Een module voor de hele groep aan- of uitzetten doe je bij Hele groep.", [esc(this.d.bedrijf)])
 			: __("Alles wat XYZ kan, per tak. Wat aan staat gebruik je; wat uit staat zet een beheerder aan; wat nog komt staat erbij, zodat je ziet waar het heen gaat.");
+		// De stand per land: Nederland is compleet, een ander land heeft de basis. Zo ziet een bedrijf buiten Nederland
+		// waar het staat, in plaats van alleen wat er niet is.
+		const landen = (this.d.lokalisatie || [])
+			.map((l) => {
+				const compleet = l.stand === "compleet";
+				const wie = this.d.bedrijf || l.bedrijven.length < 2 ? "" : ` <small>${esc(l.bedrijven.join(", "))}</small>`;
+				const tekst = compleet
+					? __("Compleet: {0} onderdelen speciaal voor dit land (belasting, rekeningschema, personeel en loon).", [l.eigen])
+					: __("Basis: alles wat voor elk land geldt werkt. Wat per land verschilt (belasting, rekeningschema, personeel en loon) is voor dit land nog niet opgezet; daarvoor gebruik je standaard ERPNext.");
+				const elders = !compleet && l.elders.length ? `<small>${__("Nog niet voor dit land: {0}", [esc(l.elders.join(", "))])}</small>` : "";
+				return `<div class="mo-land mo-land-${compleet ? "compleet" : "basis"}">
+					<span class="mo-merk ${compleet ? "mo-aan" : "mo-komt"}">${esc(l.naam)}</span>
+					<div><span>${tekst}</span>${wie}${elders}</div>
+				</div>`;
+			})
+			.join("");
 		this.$body.html(`
 			<p class="mo-uitleg">${uitleg}</p>
+			${landen ? `<div class="mo-landen">${landen}</div>` : ""}
 			<div class="mo-balk">
 				${kies}
 				${soort}

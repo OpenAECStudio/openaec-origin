@@ -313,3 +313,24 @@ class TestLand(IntegrationTestCase):
 			for pad, onderdeel in mogelijkheden.loop(tak["onderdelen"], (tak["id"],)):
 				for code in mogelijkheden._land(onderdeel):
 					self.assertRegex(code, r"^[A-Z]{2}$", "/".join(pad))
+
+	def test_stand_per_land(self):
+		"""Nederland is compleet; een ander land heeft de basis en ziet wat er voor dat land nog niet is."""
+		self.assertEqual(mogelijkheden.stand_van_land("NL"), "compleet")
+		self.assertEqual(mogelijkheden.stand_van_land("DE"), "basis")
+		for code in mogelijkheden.landen():
+			self.assertRegex(code, r"^[A-Z]{2}$")
+
+		frappe.db.set_value("Company", self.bedrijf, "country", "Netherlands")
+		(nl,) = mogelijkheden.overzicht(self.bedrijf)["lokalisatie"]
+		self.assertEqual((nl["land"], nl["stand"], nl["bedrijven"], nl["elders"]), ("NL", "compleet", [self.bedrijf], []))
+		self.assertGreaterEqual(nl["eigen"], 10)
+
+		frappe.db.set_value("Company", self.bedrijf, "country", "Germany")
+		(de,) = mogelijkheden.overzicht(self.bedrijf)["lokalisatie"]
+		self.assertEqual((de["land"], de["stand"], de["eigen"]), ("DE", "basis", 0))
+		self.assertIn("Btw", de["elders"])
+		self.assertEqual(len(de["elders"]), nl["eigen"])
+
+		frappe.db.set_value("Company", self.bedrijf, "country", None)
+		self.assertEqual(mogelijkheden.overzicht(self.bedrijf)["lokalisatie"], [])

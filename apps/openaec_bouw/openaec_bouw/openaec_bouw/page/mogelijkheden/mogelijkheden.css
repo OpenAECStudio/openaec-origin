@@ -33,3 +33,6 @@
 .mo-wacht { color: var(--text-muted); font-size: var(--text-sm); }
 .mo-leeg { color: var(--text-muted); }
 .mo-bedrijf { flex: none; width: auto; max-width: 22rem; }
+.mo-landen { display: grid; gap: 8px; max-width: 52rem; }
+.mo-land { display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); background: var(--card-bg); font-size: var(--text-sm); }
+.mo-land small { display: block; color: var(--text-muted); }
