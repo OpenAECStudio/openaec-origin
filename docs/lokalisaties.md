@@ -55,6 +55,17 @@ Een onderdeel met `land` geldt, met alles wat eronder hangt, alleen voor een bed
 
 In een groep met een Nederlandse en een Duitse dochter ziet elk bedrijf dus zijn eigen deel.
 
+## De stand per land
+
+Niet elk land is even ver. `landen` in `mogelijkheden.json` zegt het per landcode:
+
+- **compleet**: de eigen onderdelen van het land zijn er. Dat is nu alleen Nederland.
+- **basis**: elk land dat er niet staat. Alles wat voor elk land geldt werkt (projecten, uren, voorraad, portaal, KAM);
+  wat per land verschilt (belasting, rekeningschema, personeel en loon) komt uit standaard ERPNext.
+
+Het scherm **Mogelijkheden** toont dit bovenaan, per land van de bedrijven op de omgeving. Bij een land met de basis
+staat erbij welke onderdelen andere landen wel hebben en dit land nog niet.
+
 ## Een land erbij
 
 1. **Stamgegevens**: een module per land voor wat verschilt (`modules/<land>_<onderwerp>.json`): het
@@ -62,6 +73,7 @@ In een groep met een Nederlandse en een Duitse dochter ziet elk bedrijf dus zijn
 2. **De boom**: de onderdelen van dat land krijgen `"land": "<code>"`. Wat twee landen delen, krijgt een lijst.
 3. **Taal**: een bestand `translations/<taal>.csv`, als de taal er nog niet is.
 4. **Code**: wat alleen voor dat land rekent, staat in een eigen bestand en vraagt `staat_aan`.
+5. **De stand**: is het land af, dan krijgt het `"stand": "compleet"` onder `landen`.
 
 ## Wat nog niet gescheiden is
 

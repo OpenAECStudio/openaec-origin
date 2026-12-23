@@ -1,4 +1,7 @@
 {
+ "landen": {
+  "NL": {"stand": "compleet"}
+ },
  "takken": [
   {
    "id": "bedrijf",

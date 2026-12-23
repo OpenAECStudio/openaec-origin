@@ -15,6 +15,11 @@ alles eronder, alleen voor een bedrijf in dat land (het land van het bedrijf in 
 stand `land`: het staat niet in het menu en `staat_aan` zegt nee. Een bedrijf zonder land telt overal mee.
 `docs/lokalisaties.md` zegt wat gedeeld is en wat bij een land hoort.
 
+**Stand per land.** `landen` in het bestand zegt hoe ver een land is: `compleet` (de eigen onderdelen van dat land
+zijn er: btw, rekeningschema, loon) of, voor elk land dat er niet staat, `basis` (alles wat voor elk land geldt werkt;
+wat per land verschilt komt uit standaard ERPNext). `overzicht` geeft het per land van de bedrijven mee
+(`lokalisatie`), zodat een bedrijf buiten Nederland ziet waar het staat in plaats van alleen wat er niet is.
+
 Daarnaast `per_bedrijf` (een vinkje in de Bedrijfsinstellingen: het onderdeel geldt alleen voor bedrijven die het aan
 hebben) en `open` (waar het onderdeel te vinden is), en `menu` (de doctypes, pagina's en rapporten in het menu en het overzicht
 Bouwbedrijf die bij het onderdeel horen).
@@ -69,6 +74,52 @@ BEDRIJFSTYPEN = {
 	# Bestuurt en rekent door: geen projecten, geen bouwplaats, geen klantenportaal. Wel de panden van de groep.
 	"Holding": {"uit": ["projecten/projecten", "projecten/ontwerp", *_BOUWPLAATS, *_KANTOOR, "projecten/onderhanden-werk", "website/portaal"]},
 }
+
+
+# De stand van een land: de eigen onderdelen zijn er, of alleen wat voor elk land geldt.
+COMPLEET, BASIS = "compleet", "basis"
+
+
+def landen() -> dict[str, dict]:
+	"""De landen met een eigen stand, op landcode; een land dat er niet staat, is `basis`."""
+	return json.loads(BESTAND.read_text(encoding="utf-8")).get("landen") or {}
+
+
+def stand_van_land(code: str) -> str:
+	return (landen().get(code) or {}).get("stand") or BASIS
+
+
+def _lokalisatie(o: "_Omgeving") -> list[dict]:
+	"""Per land van de bedrijven (of van het gekozen bedrijf): hoe ver dat land is, hoeveel eigen onderdelen het heeft
+	en wat andere landen wel hebben en dit land nog niet. Een bedrijf zonder land staat er niet in."""
+	eigen: dict[str, list[str]] = {}
+	for tak in boom():
+		# Alleen de bovenste onderdelen met een land: wat eronder hangt, hoort erbij.
+		def bovenste(onderdelen, geerfd):
+			for onderdeel in onderdelen:
+				land = _land(onderdeel, geerfd)
+				if land and not geerfd:
+					for code in land:
+						eigen.setdefault(code, []).append(_(onderdeel["titel"]))
+				bovenste(onderdeel.get("onderdelen") or [], land)
+
+		bovenste(tak["onderdelen"], _land(tak))
+	namen = {(c.code or "").upper(): c.name for c in frappe.get_all("Country", fields=["name", "code"])}
+	bedrijven = [o.bedrijf] if o.bedrijf else o.bedrijven
+	uit = []
+	for code in sorted({o.landen.get(b) for b in bedrijven} - {"", None}):
+		elders = sorted({titel for ander, titels in eigen.items() if ander != code for titel in titels} - set(eigen.get(code, [])))
+		uit.append(
+			{
+				"land": code,
+				"naam": _(namen.get(code, code)),
+				"stand": stand_van_land(code),
+				"bedrijven": [b for b in bedrijven if o.landen.get(b) == code],
+				"eigen": len(eigen.get(code, [])),
+				"elders": elders,
+			}
+		)
+	return uit
 
 
 def boom() -> list[dict]:
@@ -231,7 +282,7 @@ def overzicht(bedrijf: str | None = None) -> dict:
 	soort = frappe.db.get_value("Bedrijfsinstellingen", doel, "bedrijfstype") if doel and frappe.db.has_column("Bedrijfsinstellingen", "bedrijfstype") else None
 	return {
 		"takken": takken, "telling": telling, "beheerder": o.beheerder, "bedrijven": o.bedrijven, "bedrijf": o.bedrijf, "land": o.landen.get(o.bedrijf) if o.bedrijf else None,
-		"bedrijfstypen": list(BEDRIJFSTYPEN), "bedrijfstype": soort, "doel": doel,
+		"bedrijfstypen": list(BEDRIJFSTYPEN), "bedrijfstype": soort, "doel": doel, "lokalisatie": _lokalisatie(o),
 	}
 
 
