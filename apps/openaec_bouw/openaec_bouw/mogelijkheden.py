@@ -98,7 +98,8 @@ def _lokalisatie(o: "_Omgeving") -> list[dict]:
 		def bovenste(onderdelen, geerfd):
 			for onderdeel in onderdelen:
 				land = _land(onderdeel, geerfd)
-				if land and not geerfd:
+				# Wat nog komt, telt niet mee: een land is zo ver als wat er staat.
+				if land and not geerfd and _bron(onderdeel) != "gepland":
 					for code in land:
 						eigen.setdefault(code, []).append(_(onderdeel["titel"]))
 				bovenste(onderdeel.get("onderdelen") or [], land)
