@@ -166,7 +166,7 @@ class TestVerlofbewaking(VerlofHulp, IntegrationTestCase):
 			alleen = run("Verlofbewaking", filters={"company": self.bedrijf, "alleen_aandacht": 1})
 		self.assertEqual(len(uit["result"]), 12)
 		eerste = uit["result"][0]  # fout staat bovenaan
-		self.assertEqual((eerste["code"], eerste["ernst_code"], eerste["aantal"], eerste["doctype"]), ("zonder_contract", "fout", 1, "Employee"))
+		self.assertEqual((eerste["code"], eerste["ernst_code"], eerste["aantal"], eerste["soort_record"]), ("zonder_contract", "fout", 1, "Employee"))
 		self.assertEqual(frappe.parse_json(eerste["namen"]), [zonder_contract])
 		self.assertEqual([r["code"] for r in alleen["result"]], ["zonder_contract"])
 		samenvatting = {s["label"]: s["value"] for s in uit["report_summary"]}

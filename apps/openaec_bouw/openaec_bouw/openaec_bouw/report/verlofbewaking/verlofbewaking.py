@@ -19,7 +19,8 @@ def execute(filters=None):
 	if filters.alleen_aandacht:
 		rijen = [r for r in rijen if r.ernst != verlofbewaking.IN_ORDE]
 	for r in rijen:
-		r.ernst_code, r.ernst, r.namen = r.ernst, verlofbewaking.ernst_tekst(r.ernst), json.dumps(r.namen[:500])
+		# Een rij met de sleutel `doctype` ziet het raster aan voor een document en tekent het dan niet.
+		r.ernst_code, r.ernst, r.namen, r.soort_record = r.ernst, verlofbewaking.ernst_tekst(r.ernst), json.dumps(r.namen[:500]), r.pop("doctype")
 	s = stand["samenvatting"]
 	dag = lambda d: frappe.format(d, "Date") if d else _("nog niet")  # noqa: E731
 	samenvatting = [
@@ -40,6 +41,6 @@ def _kolommen():
 		{"fieldname": "aantal", "label": _("Aantal"), "fieldtype": "Int", "width": 80},
 		{"fieldname": "toelichting", "label": _("Toelichting"), "fieldtype": "Data", "width": 620},
 		{"fieldname": "ernst_code", "fieldtype": "Data", "hidden": 1},
-		{"fieldname": "doctype", "fieldtype": "Data", "hidden": 1},
+		{"fieldname": "soort_record", "fieldtype": "Data", "hidden": 1},
 		{"fieldname": "namen", "fieldtype": "Data", "hidden": 1},
 	]

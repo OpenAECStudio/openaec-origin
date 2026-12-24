@@ -12,7 +12,7 @@ frappe.query_reports["Verlofbewaking"] = {
 			const kleur = { fout: "red", "let op": "orange", "in orde": "green" }[data.ernst_code] || "gray";
 			return `<span class="indicator-pill ${kleur}">${tekst}</span>`;
 		}
-		if (column.fieldname === "aantal" && data.aantal) return `<a href="#" data-soort="${frappe.utils.escape_html(data.doctype)}" data-namen="${frappe.utils.escape_html(data.namen || "[]")}">${tekst}</a>`;
+		if (column.fieldname === "aantal" && data.aantal) return `<a href="#" data-soort="${frappe.utils.escape_html(data.soort_record)}" data-namen="${frappe.utils.escape_html(data.namen || "[]")}">${tekst}</a>`;
 		return tekst;
 	},
 	onload(report) {
