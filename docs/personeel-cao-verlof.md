@@ -126,7 +126,8 @@ De waarheid is een grootboek van **verlofboekingen** in uren, per medewerker en 
 |---|---|---|
 | Startsaldo | Bij indienst of overgang, met een reden | Wat je invult, ook meer dan nul |
 | Opbouw | Elke maand, op de laatste dag (achteraf) | Jaaruren van de cao-periode × contractfactor / 12, naar rato van de dagen in dienst in die maand |
-| Opbouw per gewerkt uur | Bij nul-uren en oproep, bij goedgekeurde uren | Gewerkte uren × percentage uit de cao-periode |
+| Opbouw zonder cao | Als er geen cao-periode met verlofrechten geldt | Het wettelijke minimum: 4 × de uren per week per jaar, / 12, naar rato van de dagen |
+| Opbouw per gewerkt uur | Bij nul-uren en oproep, bij goedgekeurde uren | Gewerkte uren × percentage uit de cao-periode (zonder cao: 4/52) |
 | Opname | Bij een goedgekeurde verlofaanvraag | − de uren uit het werkpatroon op die dagen, min feestdagen die vrij zijn |
 | Verval | Op de vervaldatum per soort | − wat nog over is van die opbouw |
 | Uitbetaling | Bij uitdienst of een keuze (bijv. via het individueel budget) | − uren, met een verwijzing naar de loonmutatie |
@@ -142,6 +143,48 @@ De waarheid is een grootboek van **verlofboekingen** in uren, per medewerker en 
   Leave Allocation in dagen meer.
 - **Zichtbaar**: per medewerker het saldo per soort met "waarvan vervalt op …", en een rapport
   **Verlofsaldo** per bedrijf (beginsaldo, opbouw, opname, verval, eindsaldo, in uren en in dagen van het contract).
+
+Sinds 0.15.3:
+
+- **Inhaalslag.** Draait de planner niet op de laatste dag van de maand, dan boekt hij de maand de eerstvolgende dag
+  alsnog: elke volledig afgelopen maand waarin nog niemand opbouw kreeg, hooguit twaalf maanden terug en nooit vóór
+  de eerste opbouwboeking van de site (`personeel.opbouw_inhalen`).
+- **Zonder cao** bouwt een medewerker het wettelijke minimum op, op de verlofsoort uit de Bedrijfsinstellingen
+  (leeg: Vakantie (wettelijk)) en met de vervalregel van daar (standaard zes maanden na het jaar). Uit te zetten per
+  bedrijf. Inhuur en stage bouwen zonder cao niets op.
+- **Uit dienst** stopt de opbouw op de datum uit dienst van de medewerker, ook als het contract geen einddatum heeft.
+- **Afronding**: een boeking bewaart vier decimalen, het saldo toont er twee; een heel jaar telt op tot het jaarrecht.
+- **Een aanvraag toetst vooruit**: beschikbaar = saldo op de begindatum + de opbouw die tot dan nog komt − de uren
+  van andere open aanvragen van dezelfde soort. Staat er later al verlof (goedgekeurd of aangevraagd), dan geldt de
+  krapste van die dagen. Opbouw per gewerkt uur is niet te voorzien en telt niet mee.
+
+### Verlofbewaking
+
+Het rapport **Verlofbewaking** (menu; HR Manager, HR User, System Manager) is de plek waar personeelszaken ziet of
+het goed gaat. Per bedrijf twaalf signalen, elk met een ernst, een aantal en een klik naar de records:
+
+| Signaal | Ernst | Wat te doen |
+|---|---|---|
+| Opbouw van een afgelopen maand ontbreekt | fout | Knop *Opbouw inhalen* |
+| Opbouw wijkt af van de herberekening | fout | Een contract, cao-periode of urenstaat is achteraf gewijzigd: corrigeren met een correctieboeking |
+| Actieve medewerker zonder lopend contract | fout | Arbeidscontract invoeren |
+| Contract zonder cao-periode met verlofrechten | let op (fout als het minimum uit staat) | Cao kiezen, of het is zo bedoeld |
+| Geen feestdagenlijst | fout | Bedrijfskalender vaststellen of een lijst aan het bedrijf toewijzen |
+| Negatief saldo | fout | Alleen bij een soort die niet onder nul mag |
+| Saldo hoger dan anderhalf keer het jaarrecht | let op | Afspreken wanneer het wordt opgenomen |
+| Uren vervallen binnen negentig dagen | let op | De medewerker laten opnemen |
+| Uit dienst met een restsaldo | let op | Uitbetalen of verrekenen (boeking Uitbetaling) |
+| Aanvraag langer dan een week open | let op | Goedkeuren of afwijzen |
+| Goedgekeurde aanvraag zonder verlofboeking | fout | Annuleren en opnieuw goedkeuren |
+| Opname zonder goedgekeurde aanvraag | fout | Nagaan waar de boeking vandaan komt |
+
+Bovenaan staan de aantallen per ernst en de datum van de laatste opbouw en het laatste verval. De logica staat in
+`verlofbewaking.stand(bedrijf=None)`; de herberekening rekent de opbouw van de maanden in het venster van de inhaalslag
+opnieuw uit contract, cao en uren, zonder te boeken. *Opbouw inhalen* (HR Manager, System Manager) boekt in dat
+venster de opbouw van wie die in een maand mist; wat al geboekt is, blijft zoals het is.
+
+Nog open: een startsaldo zonder cao-periode vervalt nooit; uren die vóór een toekomstige vakantie vervallen, telt de
+aanvraag nog mee; een afwijkende maand opnieuw boeken kan alleen met `personeel.opbouw_maand` of een correctie.
 
 Rekenvoorbeeld: 200 uur per jaar, 32 uur in de week bij een cao met 40 normuren → 200 × 0,8 / 12 = 13,33 uur per
 maand. Indienst op 16 maart → maart 13,33 × 16/31 = 6,88 uur.
@@ -209,7 +252,7 @@ stilzwijgende verlenging.
 
 1. **Uren zijn de enige waarheid.** Frappe HR doet het aanvragen en goedkeuren; het saldo staat in de
    verlofboekingen.
-2. **Opbouw achteraf**, op de laatste dag van de maand.
+2. **Opbouw achteraf**, op de laatste dag van de maand (sinds 0.15.3 met een inhaalslag voor een gemiste dag).
 3. **Frappe HR zit altijd standaard in onze ERPNext.** Alles bouwt daarop voort. Wat Z (en Y) zelf doen en Frappe HR
    of ERPNext al doet, wordt herontworpen tot één geheel; zie het hoofdstuk Personeel in `velden-harmonisatie.md`.
 

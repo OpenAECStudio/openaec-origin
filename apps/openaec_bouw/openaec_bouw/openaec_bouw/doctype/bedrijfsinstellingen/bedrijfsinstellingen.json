@@ -3,7 +3,7 @@
  "creation": "2026-11-27 12:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "modified": "2026-12-24 10:00:00.000000",
+ "modified": "2026-12-24 16:00:00.000000",
  "modified_by": "Administrator",
  "module": "OpenAEC Bouw",
  "owner": "Administrator",
@@ -105,6 +105,11 @@
   "weekstaat_maken",
   "kolom_weekstaat",
   "weekstaat_activiteit",
+  "sectie_verlof",
+  "wettelijk_minimum_zonder_cao",
+  "verlofsoort_wettelijk",
+  "kolom_verlof",
+  "verval_zonder_cao",
   "tab_documenten",
   "bestandstype_financieel",
   "bestandstype_inkoop",
@@ -676,6 +681,38 @@
    "label": "Activiteit voor ingeplande uren",
    "options": "Activity Type",
    "description": "De activiteit op een regel die uit de planning komt, als de medewerker op dat project nog niet eerder schreef."
+  },
+  {
+   "fieldname": "sectie_verlof",
+   "fieldtype": "Section Break",
+   "label": "Verlof zonder cao"
+  },
+  {
+   "fieldname": "wettelijk_minimum_zonder_cao",
+   "fieldtype": "Check",
+   "label": "Wettelijk minimum opbouwen zonder cao",
+   "default": "1",
+   "description": "Wie geen cao-periode met verlofrechten heeft, bouwt per maand het wettelijke minimum op: vier keer de uren per week per jaar."
+  },
+  {
+   "fieldname": "verlofsoort_wettelijk",
+   "fieldtype": "Link",
+   "label": "Verlofsoort voor het wettelijke minimum",
+   "options": "Leave Type",
+   "depends_on": "wettelijk_minimum_zonder_cao",
+   "description": "Leeg: Vakantie (wettelijk)."
+  },
+  {
+   "fieldname": "kolom_verlof",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "verval_zonder_cao",
+   "fieldtype": "Select",
+   "label": "Verval van het wettelijke minimum",
+   "options": "Zes maanden na het jaar\nVijf jaar na het jaar\nEinde van het jaar\nNooit",
+   "default": "Zes maanden na het jaar",
+   "depends_on": "wettelijk_minimum_zonder_cao"
   },
   {
    "fieldname": "tab_documenten",

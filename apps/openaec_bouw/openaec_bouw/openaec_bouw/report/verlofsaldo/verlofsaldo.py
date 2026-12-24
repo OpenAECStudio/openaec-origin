@@ -56,7 +56,7 @@ def _eerst_vervallend(medewerker, soort, datum):
 		rest = stand["jaren"][jaar]
 		if rest <= 0:
 			continue
-		grens = personeel.vervaldatum(personeel._verval_regel(soort, stand["regels"].get(jaar)), jaar)
+		grens = personeel.verval_op(medewerker, soort, stand, jaar)
 		if grens:
 			return grens, rest
 	return None, 0

@@ -71,10 +71,12 @@ def _mensen(bedrijf: str) -> list[frappe._dict]:
 
 
 def _verlof(rng: random.Random) -> dict:
-	"""Feestdagenlijsten, kalenders, startsaldo, opbouw en aanvragen. Staan de verlofboekingen er al, dan alleen nog
-	de aanvragen van een bedrijf dat er geen heeft (een eerdere keer overgeslagen omdat de feestdagenlijst ontbrak)."""
-	uit = {"kalenders": 0, "startsaldo": 0, "opbouw": 0, "aanvragen": 0}
-	jaar = getdate(today()).year
+	"""Feestdagenlijsten, kalenders, startsaldo, opbouw en aanvragen. Staan de verlofboekingen er al, dan haalt een
+	volgende keer de opbouw in van wie haar in een afgelopen maand mist (wie geen cao heeft, bouwde eerder niets op) en
+	maakt daarna de aanvragen van een bedrijf dat er nog te weinig heeft. De uitvoer telt wat er is gemaakt."""
+	uit = {"kalenders": 0, "startsaldo": 0, "opbouw": 0, "ingehaald": 0, "aanvragen": 0}
+	vandaag = getdate(today())
+	jaar = vandaag.year
 	uit["feestdagenlijsten"] = _feestdagenlijsten((jaar, jaar + 1))
 	for j in (jaar, jaar + 1):
 		personeel.kalenders_vooruit(j)
@@ -84,20 +86,25 @@ def _verlof(rng: random.Random) -> dict:
 	wettelijk = next((s for s in personeel.SOORTEN_IN_UREN if frappe.db.exists("Leave Type", s)), None)
 	if not wettelijk:
 		return uit
-	if frappe.db.exists("Verlofboeking", {"soort": "Startsaldo"}):
-		achter = [b for b in _bedrijven() if not frappe.db.exists("Leave Application", {"company": b, "description": ("like", f"%({demo.MERK})")})]
-		_aanvragen(rng, achter, wettelijk, uit)
-		return uit | {"bestond_al": True, "alsnog": achter}
-	for bedrijf in _bedrijven():
-		for m in _mensen(bedrijf):
-			if not personeel.contract_op(m.name, today()):
-				continue
-			personeel.boek(m.name, wettelijk, "Startsaldo", f"{jaar}-01-01", rng.choice((0, 8, 16, 24, 40)), opbouwjaar=jaar - 1, reden=demo.MERK)
-			uit["startsaldo"] += 1
-	for maand in range(1, getdate(today()).month + 1):
-		uit["opbouw"] += personeel.opbouw_maand(jaar, maand)
-	_aanvragen(rng, _bedrijven(), wettelijk, uit)
-	return uit
+	bestond = bool(frappe.db.exists("Verlofboeking", {"soort": "Startsaldo"}))
+	if not bestond:
+		for bedrijf in _bedrijven():
+			for m in _mensen(bedrijf):
+				if not personeel.contract_op(m.name, today()):
+					continue
+				personeel.boek(m.name, wettelijk, "Startsaldo", f"{jaar}-01-01", rng.choice((0, 8, 16, 24, 40)), opbouwjaar=jaar - 1, reden=demo.MERK)
+				uit["startsaldo"] += 1
+	# Een eerdere versie gaf wie geen cao heeft het wettelijke recht in één correctie; de app bouwt het nu zelf op.
+	frappe.db.delete("Verlofboeking", {"soort": "Correctie", "reden": ("like", f"Wettelijk recht %, geen cao ({demo.MERK})")})
+	# De volle maanden van dit jaar; de lopende maand boekt de planner op de laatste dag. Wie de maand al heeft, blijft.
+	for maand in range(1, vandaag.month + (vandaag == getdate(get_last_day(vandaag)))):
+		uit["ingehaald" if bestond else "opbouw"] += personeel.opbouw_maand(jaar, maand, alleen_ontbrekend=True)
+	if not bestond:
+		_aanvragen(rng, _bedrijven(), wettelijk, uit)
+		return uit
+	achter = [b for b in _bedrijven() if frappe.db.count("Leave Application", {"company": b, "description": ("like", f"%({demo.MERK})")}) < 2]
+	_aanvragen(rng, achter, wettelijk, uit)
+	return uit | {"bestond_al": True, "alsnog": achter}
 
 
 def _feestdagenlijsten(jaren) -> int:
