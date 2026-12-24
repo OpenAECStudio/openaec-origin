@@ -1,0 +1,73 @@
+{
+ "actions": [],
+ "creation": "2026-12-24 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-24 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "states": [],
+ "name": "Goedkeuringsstap",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "omschrijving",
+  "wie",
+  "gebruiker",
+  "rol",
+  "vanaf_bedrag"
+ ],
+ "fields": [
+  {
+   "fieldname": "omschrijving",
+   "fieldtype": "Data",
+   "label": "Stap",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Hoe de stap op het document heet; leeg: wie tekent."
+  },
+  {
+   "fieldname": "wie",
+   "fieldtype": "Select",
+   "label": "Wie tekent",
+   "options": "Vaste gebruiker\nRol\nProjectleider van het project\nBudgethouder\nAfdelingshoofd\nLeidinggevende van de aanvrager",
+   "default": "Projectleider van het project",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "gebruiker",
+   "fieldtype": "Link",
+   "label": "Gebruiker",
+   "options": "User",
+   "in_list_view": 1,
+   "columns": 2,
+   "depends_on": "eval:doc.wie=='Vaste gebruiker'",
+   "mandatory_depends_on": "eval:doc.wie=='Vaste gebruiker'"
+  },
+  {
+   "fieldname": "rol",
+   "fieldtype": "Link",
+   "label": "Rol",
+   "options": "Role",
+   "in_list_view": 1,
+   "columns": 1,
+   "depends_on": "eval:doc.wie=='Rol'",
+   "mandatory_depends_on": "eval:doc.wie=='Rol'",
+   "description": "Iedereen met deze rol mag de stap tekenen; één akkoord is genoeg."
+  },
+  {
+   "fieldname": "vanaf_bedrag",
+   "fieldtype": "Currency",
+   "label": "Vanaf bedrag",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Zonder btw. Leeg: de stap geldt voor elk bedrag."
+  }
+ ],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}

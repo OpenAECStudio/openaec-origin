@@ -41,7 +41,7 @@ frappe.ui.form.on("Bouwnummer", {
 						{ fieldname: "melder", fieldtype: "Data", label: __("Naam van de melder") },
 						{ fieldname: "telefoon", fieldtype: "Data", label: __("Telefoon van de melder") },
 					],
-					(v) => frappe.call({ method: "openaec_bouw.nazorg.meld_bij_woning", args: { bouwnummer: frm.doc.name, ...v }, freeze: true }).then((r) => frappe.set_route("Form", "Issue", r.message)),
+					(v) => frappe.call({ method: "openaec_bouw.nazorg.meld_bij_woning", args: { bouwnummer: frm.doc.name, ...v }, freeze: true }).then((r) => (frappe.model.can_read("Issue") ? frappe.set_route("Form", "Issue", r.message) : frm.reload_doc())),
 					__("Melding vastleggen"),
 				),
 			__("Oplevering en nazorg"),
@@ -81,8 +81,10 @@ function toon_nazorg(frm) {
 				<td>${t.lopend ? `<span class="indicator-pill green">${__("loopt nog {0} dagen", [t.dagen])}</span>` : `<span class="indicator-pill gray">${__("afgelopen")}</span>`}</td></tr>`)
 			.join("");
 		const kleur = { Nieuw: "orange", Doorgezet: "blue", Opgelost: "green" };
+		// Zonder rechten op de Issues van ERPNext opent een melding in het rapport Nazorgmeldingen (doorzetten, oplossen).
+		const rapport = "/desk/query-report/Nazorgmeldingen?bouwnummer=" + encodeURIComponent(frm.doc.name) + "&stand=Alle";
 		const meldingen = n.meldingen
-			.map((m) => `<tr><td><a href="/desk/issue/${encodeURIComponent(m.name)}">${esc(m.subject)}</a></td><td>${dag(m.opening_date)}</td><td>${esc(__(m.xyz_termijn || ""))}</td>
+			.map((m) => `<tr><td><a href="${n.mag_issue ? "/desk/issue/" + encodeURIComponent(m.name) : rapport}">${esc(m.subject)}</a></td><td>${dag(m.opening_date)}</td><td>${esc(__(m.xyz_termijn || ""))}</td>
 				<td><span class="indicator-pill ${m.te_laat ? "red" : kleur[m.stand]}">${esc(__(m.stand))}${m.onderaannemer_naam ? ": " + esc(m.onderaannemer_naam) : ""}${m.te_laat ? " · " + __("te laat") : ""}</span></td></tr>`)
 			.join("");
 		veld.$wrapper.html(`

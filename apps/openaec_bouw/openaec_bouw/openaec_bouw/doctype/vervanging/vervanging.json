@@ -1,0 +1,115 @@
+{
+ "actions": [],
+ "creation": "2026-12-24 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "modified": "2026-12-24 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OpenAEC Bouw",
+ "owner": "Administrator",
+ "states": [],
+ "name": "Vervanging",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "gebruiker",
+  "vervanger",
+  "kolom_vervanging",
+  "afwezig_van",
+  "afwezig_tot",
+  "reden"
+ ],
+ "fields": [
+  {
+   "fieldname": "gebruiker",
+   "fieldtype": "Link",
+   "label": "Wie is afwezig",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "__user"
+  },
+  {
+   "fieldname": "vervanger",
+   "fieldtype": "Link",
+   "label": "Vervanger",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Ziet in die periode wat op het akkoord van de afwezige wacht en mag ervoor tekenen; in het spoor staat voor wie."
+  },
+  {
+   "fieldname": "kolom_vervanging",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "afwezig_van",
+   "fieldtype": "Date",
+   "label": "Afwezig van",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "afwezig_tot",
+   "fieldtype": "Date",
+   "label": "Afwezig tot en met",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reden",
+   "fieldtype": "Data",
+   "label": "Reden"
+  }
+ ],
+ "autoname": "hash",
+ "title_field": "gebruiker",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Desk User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "if_owner": 1
+  }
+ ]
+}

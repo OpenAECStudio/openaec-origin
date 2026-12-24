@@ -337,6 +337,480 @@
    }
   ]
  },
+ "goedkeuring": {
+  "Expense Claim": [
+   {
+    "collapsible": 1,
+    "depends_on": "xyz_akkoord_status",
+    "fieldname": "xyz_sectie_akkoord",
+    "fieldtype": "Section Break",
+    "insert_after": "total_amount_reimbursed",
+    "label": "Goedkeuring"
+   },
+   {
+    "description": "Volgt uit de goedkeuringsstroom van het bedrijf, of zonder stroom uit de grenzen in de Bedrijfsinstellingen. Zonder akkoord kan het document niet ingediend worden.",
+    "fieldname": "xyz_akkoord_status",
+    "fieldtype": "Select",
+    "in_standard_filter": 1,
+    "insert_after": "xyz_sectie_akkoord",
+    "label": "Goedkeuring",
+    "no_copy": 1,
+    "options": "\nNiet nodig\nAkkoord nodig\nWacht op akkoord\nGoedgekeurd\nAfgekeurd",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_van",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_akkoord_status",
+    "label": "Akkoord van",
+    "no_copy": 1,
+    "options": "User",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_opmerking",
+    "fieldtype": "Small Text",
+    "insert_after": "xyz_akkoord_van",
+    "label": "Opmerking bij de goedkeuring",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_kolom_akkoord",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_akkoord_opmerking"
+   },
+   {
+    "fieldname": "xyz_akkoord_door",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_kolom_akkoord",
+    "label": "Beoordeeld door",
+    "no_copy": 1,
+    "options": "User",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_op",
+    "fieldtype": "Datetime",
+    "insert_after": "xyz_akkoord_door",
+    "label": "Beoordeeld op",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_bedrag",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_akkoord_op",
+    "label": "Akkoord voor (zonder btw)",
+    "no_copy": 1,
+    "options": "Company:company:default_currency",
+    "read_only": 1
+   },
+   {
+    "description": "De stap van de goedkeuringsstroom die aan de beurt is.",
+    "fieldname": "xyz_akkoord_wacht_op",
+    "fieldtype": "Data",
+    "insert_after": "xyz_akkoord_van",
+    "label": "Stap",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_gevraagd_door",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_akkoord_bedrag",
+    "label": "Akkoord gevraagd door",
+    "no_copy": 1,
+    "options": "User",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_stroom",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_akkoord_gevraagd_door",
+    "label": "Goedkeuringsstroom",
+    "no_copy": 1,
+    "options": "Goedkeuringsstroom",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_stap",
+    "fieldtype": "Int",
+    "hidden": 1,
+    "insert_after": "xyz_akkoord_stroom",
+    "label": "Stap van de stroom",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "depends_on": "xyz_akkoord_status",
+    "fieldname": "xyz_sectie_akkoord_spoor",
+    "fieldtype": "Section Break",
+    "hide_border": 1,
+    "insert_after": "xyz_akkoord_stap"
+   },
+   {
+    "fieldname": "xyz_akkoord_spoor",
+    "fieldtype": "HTML",
+    "insert_after": "xyz_sectie_akkoord_spoor",
+    "label": "Spoor van de goedkeuring"
+   }
+  ],
+  "Material Request": [
+   {
+    "collapsible": 1,
+    "depends_on": "xyz_akkoord_status",
+    "fieldname": "xyz_sectie_akkoord",
+    "fieldtype": "Section Break",
+    "insert_after": "items",
+    "label": "Goedkeuring"
+   },
+   {
+    "description": "Volgt uit de goedkeuringsstroom van het bedrijf, of zonder stroom uit de grenzen in de Bedrijfsinstellingen. Zonder akkoord kan het document niet ingediend worden.",
+    "fieldname": "xyz_akkoord_status",
+    "fieldtype": "Select",
+    "in_standard_filter": 1,
+    "insert_after": "xyz_sectie_akkoord",
+    "label": "Goedkeuring",
+    "no_copy": 1,
+    "options": "\nNiet nodig\nAkkoord nodig\nWacht op akkoord\nGoedgekeurd\nAfgekeurd",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_van",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_akkoord_status",
+    "label": "Akkoord van",
+    "no_copy": 1,
+    "options": "User",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_opmerking",
+    "fieldtype": "Small Text",
+    "insert_after": "xyz_akkoord_van",
+    "label": "Opmerking bij de goedkeuring",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_kolom_akkoord",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_akkoord_opmerking"
+   },
+   {
+    "fieldname": "xyz_akkoord_door",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_kolom_akkoord",
+    "label": "Beoordeeld door",
+    "no_copy": 1,
+    "options": "User",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_op",
+    "fieldtype": "Datetime",
+    "insert_after": "xyz_akkoord_door",
+    "label": "Beoordeeld op",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_bedrag",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_akkoord_op",
+    "label": "Akkoord voor (zonder btw)",
+    "no_copy": 1,
+    "options": "Company:company:default_currency",
+    "read_only": 1
+   },
+   {
+    "description": "De stap van de goedkeuringsstroom die aan de beurt is.",
+    "fieldname": "xyz_akkoord_wacht_op",
+    "fieldtype": "Data",
+    "insert_after": "xyz_akkoord_van",
+    "label": "Stap",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_gevraagd_door",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_akkoord_bedrag",
+    "label": "Akkoord gevraagd door",
+    "no_copy": 1,
+    "options": "User",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_stroom",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_akkoord_gevraagd_door",
+    "label": "Goedkeuringsstroom",
+    "no_copy": 1,
+    "options": "Goedkeuringsstroom",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_stap",
+    "fieldtype": "Int",
+    "hidden": 1,
+    "insert_after": "xyz_akkoord_stroom",
+    "label": "Stap van de stroom",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "depends_on": "xyz_akkoord_status",
+    "fieldname": "xyz_sectie_akkoord_spoor",
+    "fieldtype": "Section Break",
+    "hide_border": 1,
+    "insert_after": "xyz_akkoord_stap"
+   },
+   {
+    "fieldname": "xyz_akkoord_spoor",
+    "fieldtype": "HTML",
+    "insert_after": "xyz_sectie_akkoord_spoor",
+    "label": "Spoor van de goedkeuring"
+   }
+  ],
+  "Purchase Invoice": [
+   {
+    "description": "De stap van de goedkeuringsstroom die aan de beurt is.",
+    "fieldname": "xyz_akkoord_wacht_op",
+    "fieldtype": "Data",
+    "insert_after": "xyz_akkoord_van",
+    "label": "Stap",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_gevraagd_door",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_akkoord_bedrag",
+    "label": "Akkoord gevraagd door",
+    "no_copy": 1,
+    "options": "User",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_stroom",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_akkoord_gevraagd_door",
+    "label": "Goedkeuringsstroom",
+    "no_copy": 1,
+    "options": "Goedkeuringsstroom",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_stap",
+    "fieldtype": "Int",
+    "hidden": 1,
+    "insert_after": "xyz_akkoord_stroom",
+    "label": "Stap van de stroom",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "depends_on": "xyz_akkoord_status",
+    "fieldname": "xyz_sectie_akkoord_spoor",
+    "fieldtype": "Section Break",
+    "hide_border": 1,
+    "insert_after": "xyz_akkoord_stap"
+   },
+   {
+    "fieldname": "xyz_akkoord_spoor",
+    "fieldtype": "HTML",
+    "insert_after": "xyz_sectie_akkoord_spoor",
+    "label": "Spoor van de goedkeuring"
+   }
+  ],
+  "Purchase Order": [
+   {
+    "description": "De stap van de goedkeuringsstroom die aan de beurt is.",
+    "fieldname": "xyz_akkoord_wacht_op",
+    "fieldtype": "Data",
+    "insert_after": "xyz_akkoord_van",
+    "label": "Stap",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_gevraagd_door",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_akkoord_bedrag",
+    "label": "Akkoord gevraagd door",
+    "no_copy": 1,
+    "options": "User",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_stroom",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_akkoord_gevraagd_door",
+    "label": "Goedkeuringsstroom",
+    "no_copy": 1,
+    "options": "Goedkeuringsstroom",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_stap",
+    "fieldtype": "Int",
+    "hidden": 1,
+    "insert_after": "xyz_akkoord_stroom",
+    "label": "Stap van de stroom",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "depends_on": "xyz_akkoord_status",
+    "fieldname": "xyz_sectie_akkoord_spoor",
+    "fieldtype": "Section Break",
+    "hide_border": 1,
+    "insert_after": "xyz_akkoord_stap"
+   },
+   {
+    "fieldname": "xyz_akkoord_spoor",
+    "fieldtype": "HTML",
+    "insert_after": "xyz_sectie_akkoord_spoor",
+    "label": "Spoor van de goedkeuring"
+   }
+  ],
+  "Quotation": [
+   {
+    "collapsible": 1,
+    "depends_on": "xyz_akkoord_status",
+    "fieldname": "xyz_sectie_akkoord",
+    "fieldtype": "Section Break",
+    "insert_after": "in_words",
+    "label": "Goedkeuring"
+   },
+   {
+    "description": "Volgt uit de goedkeuringsstroom van het bedrijf, of zonder stroom uit de grenzen in de Bedrijfsinstellingen. Zonder akkoord kan het document niet ingediend worden.",
+    "fieldname": "xyz_akkoord_status",
+    "fieldtype": "Select",
+    "in_standard_filter": 1,
+    "insert_after": "xyz_sectie_akkoord",
+    "label": "Goedkeuring",
+    "no_copy": 1,
+    "options": "\nNiet nodig\nAkkoord nodig\nWacht op akkoord\nGoedgekeurd\nAfgekeurd",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_van",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_akkoord_status",
+    "label": "Akkoord van",
+    "no_copy": 1,
+    "options": "User",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_opmerking",
+    "fieldtype": "Small Text",
+    "insert_after": "xyz_akkoord_van",
+    "label": "Opmerking bij de goedkeuring",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_kolom_akkoord",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_akkoord_opmerking"
+   },
+   {
+    "fieldname": "xyz_akkoord_door",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_kolom_akkoord",
+    "label": "Beoordeeld door",
+    "no_copy": 1,
+    "options": "User",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_op",
+    "fieldtype": "Datetime",
+    "insert_after": "xyz_akkoord_door",
+    "label": "Beoordeeld op",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_bedrag",
+    "fieldtype": "Currency",
+    "insert_after": "xyz_akkoord_op",
+    "label": "Akkoord voor (zonder btw)",
+    "no_copy": 1,
+    "options": "Company:company:default_currency",
+    "read_only": 1
+   },
+   {
+    "description": "De stap van de goedkeuringsstroom die aan de beurt is.",
+    "fieldname": "xyz_akkoord_wacht_op",
+    "fieldtype": "Data",
+    "insert_after": "xyz_akkoord_van",
+    "label": "Stap",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_gevraagd_door",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_akkoord_bedrag",
+    "label": "Akkoord gevraagd door",
+    "no_copy": 1,
+    "options": "User",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_stroom",
+    "fieldtype": "Link",
+    "ignore_user_permissions": 1,
+    "insert_after": "xyz_akkoord_gevraagd_door",
+    "label": "Goedkeuringsstroom",
+    "no_copy": 1,
+    "options": "Goedkeuringsstroom",
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_akkoord_stap",
+    "fieldtype": "Int",
+    "hidden": 1,
+    "insert_after": "xyz_akkoord_stroom",
+    "label": "Stap van de stroom",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "depends_on": "xyz_akkoord_status",
+    "fieldname": "xyz_sectie_akkoord_spoor",
+    "fieldtype": "Section Break",
+    "hide_border": 1,
+    "insert_after": "xyz_akkoord_stap"
+   },
+   {
+    "fieldname": "xyz_akkoord_spoor",
+    "fieldtype": "HTML",
+    "insert_after": "xyz_sectie_akkoord_spoor",
+    "label": "Spoor van de goedkeuring"
+   }
+  ]
+ },
  "handel": {
   "Sales Order": [
    {
@@ -640,7 +1114,7 @@
     "label": "Goedkeuring"
    },
    {
-    "description": "Volgt uit de grenzen in de Bedrijfsinstellingen; boven de grens kan het document niet ingediend worden zonder akkoord.",
+    "description": "Volgt uit de goedkeuringsstroom van het bedrijf, of zonder stroom uit de grenzen in de Bedrijfsinstellingen. Zonder akkoord kan het document niet ingediend worden.",
     "fieldname": "xyz_akkoord_status",
     "fieldtype": "Select",
     "in_standard_filter": 1,
@@ -711,7 +1185,7 @@
     "label": "Goedkeuring"
    },
    {
-    "description": "Volgt uit de grenzen in de Bedrijfsinstellingen; boven de grens kan het document niet ingediend worden zonder akkoord.",
+    "description": "Volgt uit de goedkeuringsstroom van het bedrijf, of zonder stroom uit de grenzen in de Bedrijfsinstellingen. Zonder akkoord kan het document niet ingediend worden.",
     "fieldname": "xyz_akkoord_status",
     "fieldtype": "Select",
     "in_standard_filter": 1,

@@ -90,9 +90,10 @@ banktransacties tegen de facturen. Pas dan zijn de jaarrekeningen, de grafieken 
     bench --site <site> execute openaec_bouw.demo_kopers.maak
     bench --site <site> execute openaec_bouw.demo_dagelijks.maak
     bench --site <site> execute openaec_bouw.demo_oplevering.maak
+    bench --site <site> execute openaec_bouw.demo_goedkeuring.maak
 
-`demo_dagelijks` vult wat in standaard ERPNext en Frappe HR anders leeg blijft: verlof (kalenders, saldo, opbouw en
-aanvragen), offerteaanvragen met offertes van leveranciers, meldingen van klanten, vacatures met sollicitanten, het
+`demo_dagelijks` vult wat in standaard ERPNext en Frappe HR anders leeg blijft: verlof (een feestdagenlijst per
+bedrijf voor wie geen cao heeft, kalenders, saldo, opbouw en aanvragen), offerteaanvragen met offertes van leveranciers, meldingen van klanten, vacatures met sollicitanten, het
 wagenpark, opleidingen, flexplekken en de aanlevering voor het loonpakket. Draai het na `demo_uren` en de demo van
 het functiehuis, want verlof en loon rekenen met de contracten en de weekstaten.
 
@@ -103,6 +104,13 @@ een getekend proces-verbaal, één met de oplevering gepland, twee in de voorsch
 meldingen van bewoners, nieuw, doorgezet en opgelost. De wijk krijgt een begindatum die bij de opleveringen past.
 De sleutel van een meldlink wordt niet bewaard: maak op het bouwnummer een nieuwe link om de pagina zonder inloggen
 te laten zien.
+
+`demo_goedkeuring` hoort na `demo_oplevering`: het zet bij de aannemer drie goedkeuringsstromen (inkoopfacturen langs
+de projectleider, vanaf € 25.000 de budgethouder en vanaf € 100.000 de directie, met vier ogen; offertes vanaf
+€ 50.000 langs het hoofd verkoop; declaraties langs de leidinggevende), een vervanging (de directie tekent deze week
+voor de budgethouder) en een twaalftal conceptfacturen in elk stadium, met hun spoor. De conceptfacturen die onder de
+grenzen van `demo_oplevering` al gevraagd of beoordeeld waren, beginnen onder de stroom opnieuw; de inkooporder
+heeft geen stroom en houdt de grenzen.
 
 De eerste maakt wat er nog niet is; de tweede geeft per bedrijf en per jaar de omzet, de inkoop, de lonen en het
 resultaat uit de concepten. Een startgetal (`zaad`) bepaalt de gegevens; hetzelfde getal geeft hetzelfde bedrijf.

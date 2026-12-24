@@ -208,14 +208,23 @@ def _garanties(w: _Wie) -> list[dict]:
 
 
 def _inkoopakkoord(w: _Wie) -> list[dict]:
-	"""Inkooporders en inkoopfacturen die op het akkoord van de gebruiker wachten, en zijn eigen afgekeurde concepten."""
-	from openaec_bouw import inkoopgoedkeuring
+	"""De documenten die op het akkoord van de gebruiker wachten (de stap van een goedkeuringsstroom die aan de beurt
+	is, ook als vervanger, of de goedkeurder uit de Bedrijfsinstellingen), en zijn eigen afgekeurde concepten."""
+	from openaec_bouw import goedkeuring
+
+	def geld(r) -> str:
+		return frappe.utils.fmt_money(r.bedrag, currency=frappe.get_cached_value("Company", r.bedrijf, "default_currency") or "EUR")
 
 	uit = []
-	for r in inkoopgoedkeuring.wacht_op(w.gebruiker):
-		uit.append(_punt(_("Akkoord geven: {0} van {1}").format(_(r.doctype), r.supplier_name or "?"), _("{0}, {1} zonder btw").format(r.name, frappe.utils.fmt_money(r.base_net_total, currency="EUR")), _route(r.doctype, r.name), r.datum))
-	for r in inkoopgoedkeuring.afgekeurd_van(w.gebruiker):
-		uit.append(_punt(_("Afgekeurd: {0} van {1}").format(_(r.doctype), r.supplier_name or "?"), r.opmerking or r.name, _route(r.doctype, r.name)))
+	for r in goedkeuring.wacht_op(w.gebruiker):
+		uitleg = _("{0}, {1} zonder btw").format(r.name, geld(r))
+		if r.stap:
+			uitleg += " · " + r.stap
+		if r.namens:
+			uitleg += " · " + _("als vervanger van {0}").format(frappe.utils.get_fullname(r.namens))
+		uit.append(_punt(_("Akkoord geven: {0} van {1}").format(_(r.doctype), r.partij or "?"), uitleg, _route(r.doctype, r.name), r.datum))
+	for r in goedkeuring.afgekeurd_van(w.gebruiker):
+		uit.append(_punt(_("Afgekeurd: {0} van {1}").format(_(r.doctype), r.partij or "?"), r.opmerking or r.name, _route(r.doctype, r.name)))
 	return uit
 
 
@@ -235,11 +244,17 @@ def _nazorg(w: _Wie) -> list[dict]:
 	from openaec_bouw import nazorg
 
 	uit = []
+	issue = nazorg.mag_issue(w.gebruiker)
+
+	def route(r) -> str:
+		# Zonder rechten op de Issues van ERPNext opent de melding in het rapport Nazorgmeldingen bij die woning.
+		return _route("Issue", r.name) if issue else nazorg.route(r.name, r.bouwnummer, w.gebruiker)
+
 	for r in nazorg.open_voor(w.gebruiker, w.rollen):
 		if r.xyz_onderaannemer:
-			uit.append(_punt(r.subject, _("Bouwnummer {0}: doorgezet, volgen tot het hersteld is").format(r.nummer), _route("Issue", r.name), r.xyz_herstel_voor))
+			uit.append(_punt(r.subject, _("Bouwnummer {0}: doorgezet, volgen tot het hersteld is").format(r.nummer), route(r), r.xyz_herstel_voor))
 		else:
-			uit.append(_punt(r.subject, _("Bouwnummer {0}: nieuwe melding, nog beoordelen en doorzetten").format(r.nummer), _route("Issue", r.name)))
+			uit.append(_punt(r.subject, _("Bouwnummer {0}: nieuwe melding, nog beoordelen en doorzetten").format(r.nummer), route(r)))
 	return uit
 
 
@@ -284,7 +299,7 @@ def _koppen() -> dict:
 		"bestellijst": _("Bestellen"),
 		"voorstellen": _("Boekingsvoorstellen nakijken"),
 		"incasso": _("Incasso"),
-		"inkoopakkoord": _("Inkoop goedkeuren"),
+		"inkoopakkoord": _("Goedkeuren"),
 		"opleveringen": _("Opleverpunten"),
 		"nazorg": _("Garantie en nazorg"),
 		"garanties": _("Garanties en inhoudingen"),
