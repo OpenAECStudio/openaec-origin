@@ -6,8 +6,11 @@ verlofsoort in uren (vinkje `xyz_in_uren` op de verlofsoort) slaat de verlofaanv
 
 - Welk contract en welke cao-periode gelden, volgt altijd uit de datum. Wisselt er iets midden in een maand, dan
   wordt die maand in stukken gerekend.
-- Opbouw achteraf, op de laatste dag van de maand: jaaruren × contractfactor / 12, naar rato van de dagen.
+- Opbouw achteraf, op de laatste dag van de maand: jaaruren × contractfactor / 12, naar rato van de dagen. Een maand
+  die de planner miste, haalt `opbouw_inhalen` de volgende dag in.
+- Wie geen cao-periode met verlofrechten heeft, bouwt het wettelijke minimum op: vier keer de uren per week per jaar.
 - Verval per opbouwjaar, oudste eerst.
+- Een aanvraag toetst tegen het saldo, de opbouw die tot de begindatum nog komt en wat andere open aanvragen vragen.
 """
 
 import calendar
@@ -19,6 +22,12 @@ from frappe.utils import add_days, add_months, cint, flt, get_last_day, getdate,
 
 WEEKDAGEN = ("Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag", "Zondag")
 ZONDER_ROOSTER = ("Nulurencontract", "Oproepcontract")
+# Wettelijk minimum (art. 7:634 BW): vier keer de arbeidsduur per week, per jaar. Voor wie geen cao-periode heeft.
+WETTELIJKE_WEKEN = 4
+WETTELIJK = "Vakantie (wettelijk)"
+# Geen arbeidsovereenkomst, dus geen wettelijke vakantie-uren: inhuur (zzp, uitzend) en stage.
+GEEN_MINIMUM = ("Inhuur", "Stage")
+INHALEN_MAANDEN = 12
 
 # Naam in de bibliotheek `holidays` (Nederlands) → feestdag in de cao.
 FEESTDAG_NAMEN = {
@@ -161,7 +170,7 @@ def saldo(medewerker: str, verlofsoort: str | None = None, datum=None) -> dict:
 def boek(medewerker, verlofsoort, soort, datum, uren, **extra):
 	doc = frappe.get_doc({
 		"doctype": "Verlofboeking", "medewerker": medewerker, "verlofsoort": verlofsoort, "soort": soort,
-		"datum": getdate(datum), "uren": flt(uren, 2), **extra,
+		"datum": getdate(datum), "uren": flt(uren, 4), **extra,
 	})
 	doc.flags.door_systeem = True
 	doc.insert(ignore_permissions=True)
@@ -171,38 +180,73 @@ def boek(medewerker, verlofsoort, soort, datum, uren, **extra):
 # --- Opbouw -----------------------------------------------------------------------------------------------------
 
 
-def _stukken(medewerker: str, begin: date, eind: date):
-	"""Deelt een periode op in stukken met hetzelfde contract en dezelfde cao-periode."""
+def _stukken(medewerker: str, begin: date, eind: date, geheugen: dict | None = None):
+	"""Deelt een periode op in stukken met hetzelfde contract en dezelfde cao-periode (die er ook niet kan zijn). Na
+	de datum uit dienst van de medewerker loopt er niets meer, ook als het contract geen einddatum heeft."""
+	geheugen = {} if geheugen is None else geheugen
+	if ("contracten", medewerker) not in geheugen:
+		geheugen["contracten", medewerker] = frappe.get_all(
+			"Arbeidscontract", filters={"medewerker": medewerker},
+			fields=["name", "soort", "van", "tot", "uren_per_week", "cao", "werknemersgroep", "bedrijf"], order_by="van desc",
+		)
+		status, uit_dienst = frappe.db.get_value("Employee", medewerker, ["status", "relieving_date"]) or (None, None)
+		# Een oude datum uit dienst bij wie weer actief is (opnieuw in dienst), telt niet.
+		geheugen["uit_dienst", medewerker] = None if uit_dienst and status == "Active" and getdate(uit_dienst) < getdate(today()) else uit_dienst
+	contracten = [c for c in geheugen["contracten", medewerker] if getdate(c.van) <= eind and (not c.tot or getdate(c.tot) >= begin)]
+	if not contracten:
+		return []
+	if geheugen["uit_dienst", medewerker]:
+		eind = min(eind, getdate(geheugen["uit_dienst", medewerker]))
 	stukken, dag = [], begin
 	while dag <= eind:
-		contract = contract_op(medewerker, dag)
-		periode = periode_op(contract.cao, contract.werknemersgroep, dag) if contract else None
+		contract = next((c for c in contracten if getdate(c.van) <= dag and (not c.tot or getdate(c.tot) >= dag)), None)
+		periode = _periode_uit(geheugen, contract.cao, contract.werknemersgroep, dag) if contract and contract.cao else None
 		sleutel = (contract.name if contract else None, periode)
 		if stukken and stukken[-1]["sleutel"] == sleutel:
 			stukken[-1]["tot"] = dag
 		else:
 			stukken.append({"sleutel": sleutel, "contract": contract, "periode": periode, "van": dag, "tot": dag})
 		dag += timedelta(days=1)
-	return [s for s in stukken if s["contract"] and s["periode"]]
+	return [s for s in stukken if s["contract"]]
 
 
-def opbouw_maand(jaar: int, maand: int, medewerker: str | None = None) -> int:
-	"""Boekt de opbouw van een maand, op de laatste dag. Opnieuw draaien vervangt de opbouw van die maand."""
+def _periode_uit(geheugen: dict, cao: str, groep: str, dag: date) -> str | None:
+	"""Als `periode_op`, maar de periodes van een cao en groep worden per ronde één keer gelezen."""
+	sleutel = ("periodes", cao, groep)
+	if sleutel not in geheugen:
+		geheugen[sleutel] = frappe.get_all("Cao Periode", filters={"cao": cao, "werknemersgroep": groep}, fields=["name", "geldig_van", "geldig_tot"], order_by="geldig_van desc")
+	return next((p.name for p in geheugen[sleutel] if getdate(p.geldig_van) <= dag and (not p.geldig_tot or getdate(p.geldig_tot) >= dag)), None)
+
+
+def wettelijk_minimum(bedrijf: str | None, geheugen: dict | None = None) -> frappe._dict | None:
+	"""De verlofsoort en de vervalregel voor wie geen cao-periode met verlofrechten heeft; None als het bedrijf dat in
+	de Bedrijfsinstellingen heeft uitgezet of de verlofsoort er niet (in uren) is."""
+	geheugen = {} if geheugen is None else geheugen
+	sleutel = ("minimum", bedrijf)
+	if sleutel not in geheugen:
+		rij = frappe.db.get_value("Bedrijfsinstellingen", bedrijf, ["wettelijk_minimum_zonder_cao", "verlofsoort_wettelijk", "verval_zonder_cao"], as_dict=True) if bedrijf else None
+		soort = (rij and rij.verlofsoort_wettelijk) or WETTELIJK
+		if (rij and not rij.wettelijk_minimum_zonder_cao) or not frappe.db.exists("Leave Type", soort) or not in_uren(soort):
+			geheugen[sleutel] = None
+		else:
+			geheugen[sleutel] = frappe._dict(soort=soort, verval=(rij and rij.verval_zonder_cao) or "Zes maanden na het jaar")
+	return geheugen[sleutel]
+
+
+def bereken_maand(medewerker: str, jaar: int, maand: int, geheugen: dict | None = None) -> dict:
+	"""De opbouw van één maand voor één medewerker, zonder te boeken: (verlofsoort, contract, cao-periode) → uren.
+	Een stuk zonder cao-periode, of met een periode zonder verlofrechten, bouwt het wettelijke minimum op."""
+	geheugen = {} if geheugen is None else geheugen
 	begin, eind = date(jaar, maand, 1), date(jaar, maand, calendar.monthrange(jaar, maand)[1])
 	dagen_in_maand = (eind - begin).days + 1
-	medewerkers = [medewerker] if medewerker else frappe.get_all(
-		"Arbeidscontract", filters={"van": ("<=", eind)}, or_filters=[["tot", "is", "not set"], ["tot", ">=", begin]],
-		pluck="medewerker", distinct=True,
-	)
-	aantal = 0
-	for mw in medewerkers:
-		frappe.db.delete("Verlofboeking", {"medewerker": mw, "soort": "Opbouw", "datum": eind})
-		totaal = {}
-		for stuk in _stukken(mw, begin, eind):
-			contract, periode = stuk["contract"], frappe.get_cached_doc("Cao Periode", stuk["periode"])
-			deel = ((stuk["tot"] - stuk["van"]).days + 1) / dagen_in_maand
+	totaal = {}
+	for stuk in _stukken(medewerker, begin, eind, geheugen):
+		contract = stuk["contract"]
+		periode = frappe.get_cached_doc("Cao Periode", stuk["periode"]) if stuk["periode"] else None
+		deel = ((stuk["tot"] - stuk["van"]).days + 1) / dagen_in_maand
+		gewerkt = _gewerkte_uren(medewerker, stuk["van"], stuk["tot"]) if contract.soort in ZONDER_ROOSTER else 0
+		if periode and periode.verlofrechten:
 			factor = contractfactor(contract, periode.name)
-			gewerkt = _gewerkte_uren(mw, stuk["van"], stuk["tot"]) if contract.soort in ZONDER_ROOSTER else 0
 			for recht in periode.verlofrechten:
 				if contract.soort in ZONDER_ROOSTER:
 					uren = gewerkt * flt(recht.per_gewerkt_uur) / 100
@@ -210,11 +254,86 @@ def opbouw_maand(jaar: int, maand: int, medewerker: str | None = None) -> int:
 					uren = flt(recht.uren_per_jaar) * factor / 12 * deel
 				sleutel = (recht.verlofsoort, contract.name, periode.name)
 				totaal[sleutel] = totaal.get(sleutel, 0) + uren
-		for (verlofsoort, contract, periode), uren in totaal.items():
-			if flt(uren, 2):
-				boek(mw, verlofsoort, "Opbouw", eind, uren, opbouwjaar=jaar, contract=contract, cao_periode=periode)
-				aantal += 1
+			continue
+		minimum = wettelijk_minimum(contract.bedrijf, geheugen)
+		if not minimum or contract.soort in GEEN_MINIMUM:
+			continue
+		if contract.soort in ZONDER_ROOSTER:
+			uren = gewerkt * WETTELIJKE_WEKEN / 52
+		else:
+			uren = WETTELIJKE_WEKEN * flt(contract.uren_per_week) / 12 * deel
+		sleutel = (minimum.soort, contract.name, None)
+		totaal[sleutel] = totaal.get(sleutel, 0) + uren
+	return {sleutel: uren for sleutel, uren in totaal.items() if flt(uren, 2)}
+
+
+def opbouw_maand(jaar: int, maand: int, medewerker: str | None = None, alleen_ontbrekend: bool = False) -> int:
+	"""Boekt de opbouw van een maand, op de laatste dag. Opnieuw draaien vervangt de opbouw van die maand; met
+	`alleen_ontbrekend` blijft wie die maand al opbouw heeft, zoals hij is."""
+	begin, eind = date(jaar, maand, 1), date(jaar, maand, calendar.monthrange(jaar, maand)[1])
+	medewerkers = [medewerker] if medewerker else frappe.get_all(
+		"Arbeidscontract", filters={"van": ("<=", eind)}, or_filters=[["tot", "is", "not set"], ["tot", ">=", begin]],
+		pluck="medewerker", distinct=True,
+	)
+	aantal, geheugen = 0, {}
+	for mw in medewerkers:
+		if alleen_ontbrekend and frappe.db.exists("Verlofboeking", {"medewerker": mw, "soort": "Opbouw", "datum": eind}):
+			continue
+		frappe.db.delete("Verlofboeking", {"medewerker": mw, "soort": "Opbouw", "datum": eind})
+		for (verlofsoort, contract, periode), uren in bereken_maand(mw, jaar, maand, geheugen).items():
+			boek(mw, verlofsoort, "Opbouw", eind, uren, opbouwjaar=jaar, contract=contract, cao_periode=periode)
+			aantal += 1
 	return aantal
+
+
+def maanden_in_te_halen(vandaag=None) -> list[tuple[int, int]]:
+	"""De volledig afgelopen maanden waarover de inhaalslag gaat: niet verder terug dan twaalf maanden en nooit vóór
+	de eerste opbouwboeking van de site. Een site die nog nooit opbouw had, heeft niets in te halen: die begint bij de
+	eerstvolgende maandafsluiting, zodat niemand ongevraagd boekingen met terugwerkende kracht krijgt."""
+	vandaag = getdate(vandaag or today())
+	eerste = frappe.db.sql("select min(datum) from `tabVerlofboeking` where soort = 'Opbouw'")[0][0]
+	if not eerste:
+		return []
+	begin = max(getdate(eerste).replace(day=1), getdate(add_months(vandaag.replace(day=1), -INHALEN_MAANDEN)))
+	maanden, dag = [], begin
+	while dag < vandaag.replace(day=1):
+		maanden.append((dag.year, dag.month))
+		dag = getdate(add_months(dag, 1))
+	return maanden
+
+
+def opbouw_inhalen(vandaag=None, alleen_ontbrekend: bool = False) -> dict:
+	"""Boekt de opbouw van afgelopen maanden die haar missen (de planner draaide die dag niet). Elke dag: alleen een
+	maand waarin niemand opbouw kreeg. Met `alleen_ontbrekend` (de knop in de Verlofbewaking): in elke maand ook de
+	medewerkers die er die maand geen hebben, bijvoorbeeld omdat hun contract later is ingevoerd."""
+	uit = {}
+	for jaar, maand in maanden_in_te_halen(vandaag):
+		eind = date(jaar, maand, calendar.monthrange(jaar, maand)[1])
+		if not alleen_ontbrekend and frappe.db.exists("Verlofboeking", {"soort": "Opbouw", "datum": eind}):
+			continue
+		aantal = opbouw_maand(jaar, maand, alleen_ontbrekend=alleen_ontbrekend)
+		if aantal:
+			uit[f"{jaar}-{maand:02d}"] = aantal
+	return uit
+
+
+def verwachte_opbouw(medewerker: str, verlofsoort: str, tot, vandaag=None, geheugen: dict | None = None) -> list[tuple[date, float]]:
+	"""De opbouw die tot en met `tot` nog geboekt gaat worden, per maandeinde: de maanden vanaf vandaag die nog geen
+	opbouw hebben, gerekend met de contracten en cao-periodes zoals ze nu bekend zijn. Opbouw per gewerkt uur
+	(nul-uren, oproep) is niet te voorzien en telt niet mee."""
+	vandaag, tot = getdate(vandaag or today()), getdate(tot)
+	geboekt = set(frappe.get_all("Verlofboeking", filters={"medewerker": medewerker, "soort": "Opbouw", "datum": (">=", vandaag)}, pluck="datum"))
+	uit, dag, geheugen = [], vandaag.replace(day=1), {} if geheugen is None else geheugen
+	for _maand in range(36):
+		eind = getdate(get_last_day(dag))
+		if eind > tot:
+			break
+		if eind not in geboekt:
+			uren = sum(u for (soort, _c, _p), u in bereken_maand(medewerker, dag.year, dag.month, geheugen).items() if soort == verlofsoort)
+			if uren:
+				uit.append((eind, flt(uren, 4)))
+		dag = getdate(add_months(dag, 1))
+	return uit
 
 
 def _gewerkte_uren(medewerker: str, van: date, tot: date) -> float:
@@ -248,6 +367,18 @@ def _verval_regel(verlofsoort: str, cao_periode: str | None) -> str:
 	return "Nooit"
 
 
+def verval_op(medewerker: str, verlofsoort: str, stand: dict, jaar: int) -> date | None:
+	"""Wanneer het saldo van een opbouwjaar vervalt: volgens de cao-periode van de opbouw, en voor opbouw zonder
+	cao-periode (het wettelijke minimum) volgens de Bedrijfsinstellingen."""
+	if stand["regels"].get(jaar):
+		return vervaldatum(_verval_regel(verlofsoort, stand["regels"][jaar]), jaar)
+	if jaar in stand.get("zonder_cao", ()):
+		minimum = wettelijk_minimum(frappe.db.get_value("Employee", medewerker, "company"))
+		if minimum and minimum.soort == verlofsoort:
+			return vervaldatum(minimum.verval, jaar)
+	return None
+
+
 def per_opbouwjaar(medewerker: str, verlofsoort: str, datum=None) -> dict:
 	"""Wat er per opbouwjaar nog over is: opname en uitbetaling gaan eerst van het oudste jaar af."""
 	rijen = frappe.get_all(
@@ -256,13 +387,15 @@ def per_opbouwjaar(medewerker: str, verlofsoort: str, datum=None) -> dict:
 		fields=["soort", "uren", "opbouwjaar", "datum", "cao_periode"],
 		order_by="datum asc, creation asc",
 	)
-	jaren, regels, af = {}, {}, 0.0
+	jaren, regels, zonder_cao, af = {}, {}, set(), 0.0
 	for r in rijen:
 		jaar = cint(r.opbouwjaar) or getdate(r.datum).year
 		if r.uren > 0:
 			jaren[jaar] = jaren.get(jaar, 0) + r.uren
 			if r.cao_periode:
 				regels[jaar] = r.cao_periode
+			elif r.soort == "Opbouw":
+				zonder_cao.add(jaar)
 		elif r.soort == "Verval":
 			jaren[jaar] = jaren.get(jaar, 0) + r.uren
 		else:
@@ -271,7 +404,7 @@ def per_opbouwjaar(medewerker: str, verlofsoort: str, datum=None) -> dict:
 		gebruikt = min(max(jaren[jaar], 0), af)
 		jaren[jaar] -= gebruikt
 		af -= gebruikt
-	return {"jaren": {j: flt(u, 2) for j, u in jaren.items()}, "regels": regels, "tekort": flt(af, 2)}
+	return {"jaren": {j: flt(u, 2) for j, u in jaren.items()}, "regels": regels, "zonder_cao": zonder_cao, "tekort": flt(af, 2)}
 
 
 def verval(datum=None) -> int:
@@ -281,7 +414,7 @@ def verval(datum=None) -> int:
 	for mw, soort in frappe.get_all("Verlofboeking", fields=["medewerker", "verlofsoort"], distinct=True, as_list=True):
 		stand = per_opbouwjaar(mw, soort, datum)
 		for jaar, rest in stand["jaren"].items():
-			grens = vervaldatum(_verval_regel(soort, stand["regels"].get(jaar)), jaar)
+			grens = verval_op(mw, soort, stand, jaar)
 			if grens and grens <= datum and rest > 0:
 				boek(mw, soort, "Verval", grens, -rest, opbouwjaar=jaar)
 				aantal += 1
@@ -313,9 +446,42 @@ def aanvraag_controleren(doc, method=None):
 		frappe.throw(_("Op deze dagen staan geen werkuren in het rooster: hier is geen verlof voor nodig."))
 	if frappe.get_cached_value("Leave Type", doc.leave_type, "xyz_negatief_in_uren"):
 		return
-	beschikbaar = saldo(doc.employee, doc.leave_type, doc.to_date).get(doc.leave_type, 0)
-	if doc.docstatus == 0 and doc.status != "Rejected" and flt(doc.xyz_uren) > beschikbaar + 0.005:
-		frappe.throw(_("Te weinig saldo voor {0}: {1} uur nodig, {2} uur beschikbaar.").format(doc.leave_type, flt(doc.xyz_uren, 2), flt(beschikbaar, 2)))
+	if doc.docstatus != 0 or doc.status == "Rejected":
+		return
+	ruimte = beschikbaar(doc.employee, doc.leave_type, doc.from_date, behalve=doc.name)
+	if flt(doc.xyz_uren) > ruimte.beschikbaar + 0.005:
+		frappe.throw(
+			_("Te weinig saldo voor {0}: {1} uur nodig, {2} uur beschikbaar op {3} (saldo {4} uur, verwachte opbouw tot dan {5} uur, andere open aanvragen {6} uur).").format(
+				doc.leave_type, flt(doc.xyz_uren, 2), ruimte.beschikbaar, frappe.format(ruimte.peildatum, "Date"), ruimte.saldo, ruimte.opbouw, ruimte.gereserveerd
+			)
+		)
+
+
+def beschikbaar(medewerker: str, verlofsoort: str, begindatum, behalve: str | None = None, vandaag=None) -> frappe._dict:
+	"""Wat er voor een aanvraag vanaf `begindatum` beschikbaar is: het saldo op die dag, plus de opbouw die tot dan nog
+	komt, min de uren van andere open aanvragen. Staat er later al verlof (goedgekeurd of aangevraagd), dan geldt de
+	krapste van die dagen: wat nu wordt opgenomen, mag een latere opname niet onder nul brengen."""
+	begindatum = getdate(begindatum)
+	boekingen = frappe.get_all("Verlofboeking", filters={"medewerker": medewerker, "verlofsoort": verlofsoort}, fields=["datum", "uren"])
+	filters = {"employee": medewerker, "leave_type": verlofsoort, "docstatus": 0, "status": ("in", ("Open", "Approved"))}
+	if behalve:
+		filters["name"] = ("!=", behalve)
+	open_aanvragen = frappe.get_all("Leave Application", filters=filters, fields=["from_date", "xyz_uren"])
+	later = {getdate(b.datum) for b in boekingen if b.uren < 0 and getdate(b.datum) > begindatum} | {getdate(a.from_date) for a in open_aanvragen if getdate(a.from_date) > begindatum}
+	peildata = [begindatum, *sorted(later)]
+	opbouw = verwachte_opbouw(medewerker, verlofsoort, peildata[-1], vandaag)
+	krapst = None
+	for peil in peildata:
+		stand = frappe._dict(
+			peildatum=peil,
+			saldo=flt(sum(b.uren for b in boekingen if getdate(b.datum) <= peil), 2),
+			opbouw=flt(sum(u for eind, u in opbouw if eind <= peil), 2),
+			gereserveerd=flt(sum(flt(a.xyz_uren) for a in open_aanvragen if getdate(a.from_date) <= peil), 2),
+		)
+		stand.beschikbaar = flt(stand.saldo + stand.opbouw - stand.gereserveerd, 2)
+		if krapst is None or stand.beschikbaar < krapst.beschikbaar:
+			krapst = stand
+	return krapst
 
 
 def aanvraag_goedgekeurd(doc, method=None):
@@ -404,9 +570,11 @@ def _medewerkers_met_cao(bedrijf, cao, groep, jaar) -> list[str]:
 # --- Elke dag ---------------------------------------------------------------------------------------------------
 
 
-def dagelijks():
-	"""Opbouw op de laatste dag van de maand, verval, status van contracten en cao-periodes, kalenders vooruit."""
-	vandaag = getdate(today())
+def dagelijks(vandaag=None):
+	"""Opbouw op de laatste dag van de maand (en van een maand die gemist is), verval, status van contracten en
+	cao-periodes, kalenders vooruit."""
+	vandaag = getdate(vandaag or today())
+	opbouw_inhalen(vandaag)
 	if vandaag == getdate(get_last_day(vandaag)):
 		opbouw_maand(vandaag.year, vandaag.month)
 	verval(vandaag)

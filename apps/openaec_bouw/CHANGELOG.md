@@ -4,6 +4,50 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.15.3 (24 december 2026): verlof doorgelicht en Verlofbewaking
+
+Het verlof in uren is breed getest (twee cao's, elke soort contract, in en uit dienst, wissels, verval, aanvragen) en
+waar het stuk was hersteld. Personeelszaken krijgt één plek die laat zien of het goed gaat.
+
+- **Inhaalslag** (`personeel.opbouw_inhalen`). De opbouw werd alleen geboekt als de planner op de laatste dag van de
+  maand draaide; viel die dag uit (uitrol, storing), dan kwam de maand nooit meer. De dagelijkse taak boekt nu elke
+  volledig afgelopen maand waarin nog niemand opbouw kreeg. Begrensd: hooguit twaalf maanden terug en nooit vóór de
+  eerste opbouwboeking van de site. Een site die nog nooit opbouw had, begint bij de eerstvolgende maandafsluiting
+  en krijgt niets met terugwerkende kracht.
+- **Wettelijk minimum zonder cao.** Een contract zonder cao, of met een cao-periode zonder verlofrechten, bouwde niets
+  op. Nu bouwt het per maand het wettelijke minimum op: vier keer de uren per week per jaar, naar rato van de dagen;
+  bij nul-uren en oproep 4/52 per gewerkt uur. Inhuur en stage bouwen zonder cao niets op. In de
+  Bedrijfsinstellingen (tab Werktijden en planning → Verlof zonder cao): aan of uit (standaard aan), de verlofsoort
+  (leeg: Vakantie (wettelijk)) en de vervalregel (standaard zes maanden na het jaar). **Verandert voor bestaande
+  omgevingen**: wie geen cao heeft, bouwt vanaf de eerstvolgende maandafsluiting op; eerdere maanden alleen als
+  personeelszaken op *Opbouw inhalen* drukt.
+- **Uit dienst.** Een medewerker met een datum uit dienst en een contract zonder einddatum bouwde door. De opbouw
+  stopt nu op de datum uit dienst.
+- **Afronding.** Elke maand werd op twee decimalen afgerond: twaalf keer 13,33 is 159,96 en geen 160. Een boeking
+  bewaart nu vier decimalen; het saldo blijft op twee en een heel jaar telt op tot het jaarrecht.
+- **Aanvraag** (`personeel.beschikbaar`). De toets keek alleen naar wat geboekt was: in januari kon je de
+  zomervakantie niet aanvragen, en twee open aanvragen die elk pasten gingen er samen door. Beschikbaar is nu het
+  saldo op de begindatum, plus de opbouw die tot dan nog komt, min de uren van andere open aanvragen van dezelfde
+  soort; staat er later al verlof, dan geldt de krapste van die dagen. De melding noemt de drie getallen. Een
+  verlofsoort die onder nul mag, wordt niet getoetst, zoals voorheen.
+- **Verlofbewaking** (rapport, `verlofbewaking.stand`; menu Verlofbewaking, voor HR Manager, HR User en System
+  Manager). Per bedrijf twaalf signalen met ernst (fout, let op, in orde), aantal en een klik naar de betrokken
+  medewerkers, aanvragen of boekingen: opbouw van een afgelopen maand ontbreekt; opbouw wijkt af van de herberekening;
+  actieve medewerker zonder lopend contract; contract zonder cao-periode met verlofrechten; geen feestdagenlijst;
+  negatief saldo; saldo boven anderhalf keer het jaarrecht; uren die binnen negentig dagen vervallen; uit dienst met
+  een restsaldo; aanvraag langer dan een week open; goedgekeurde aanvraag zonder verlofboeking; opname zonder
+  goedgekeurde aanvraag. Bovenaan de aantallen per ernst en de datum van de laatste opbouw en het laatste verval.
+  De knop **Opbouw inhalen** (HR Manager en System Manager) boekt binnen het venster van de inhaalslag de opbouw
+  van wie die in een maand mist; wat al geboekt is, blijft zoals het is.
+- Het rapport **Verlofsaldo** stond niet in het menu; het staat er nu, naast de Verlofbewaking.
+- **Demo**: `demo_dagelijks` haalt op een bestaande site de ontbrekende opbouw in en maakt daarna de ontbrekende
+  aanvragen; de uitvoer telt startsaldo, opbouw, ingehaald en aanvragen. De opbouw loopt tot en met de laatste volle
+  maand.
+- Tests: `test_verlof_breed` (33), `test_verlofbewaking` (11) en een test van de demo.
+
+Niet gewijzigd, wel gezien: een startsaldo zonder cao-periode vervalt nooit, en uren die vóór een toekomstige
+vakantie vervallen, telt de aanvraag nog mee (de Verlofbewaking meldt wat binnen negentig dagen vervalt).
+
 ## 0.15.2 (24 december 2026): goedkeuringsstromen
 
 Goedkeuren was in 0.15.1 één stap met twee grenzen, alleen voor de inkooporder en de inkoopfactuur. Nu stelt een
