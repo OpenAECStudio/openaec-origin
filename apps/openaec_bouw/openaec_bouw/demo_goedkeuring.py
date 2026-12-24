@@ -103,6 +103,8 @@ def maak() -> dict:
 	"""De goedkeuringsstromen van de aannemer van het demonstratiebedrijf, een vervanging en facturen in elk stadium.
 	Herhaalbaar."""
 	frappe.only_for("System Manager")
+	# De teksten in het spoor en de reacties worden bewaard zoals ze geschreven zijn: schrijf ze in de brontaal.
+	frappe.local.lang = "nl"
 	bedrijf = next((b["naam"] for b in demo.BEDRIJVEN if b["sleutel"] == "bouw" and frappe.db.exists("Company", b["naam"])), None)
 	if not bedrijf:
 		frappe.throw("Het demonstratiebedrijf staat er nog niet: draai eerst openaec_bouw.demo.maak")
