@@ -49,7 +49,19 @@ AANVRAGEN = (
 	("Stukadoorswerk en plafonds", ["Stukadoorswerk"]),
 	("Schilderwerk buiten", ["Schilderwerk"]),
 )
-VACATURES = ("Uitvoerder woningbouw", "Werkvoorbereider", "Allround timmerman", "Servicemonteur installaties", "Calculator", "Financieel medewerker")
+VACATURES = (
+	"Uitvoerder woningbouw", "Werkvoorbereider", "Allround timmerman", "Servicemonteur installaties", "Calculator", "Financieel medewerker",
+	"Projectleider utiliteitsbouw", "Metselaar", "Monteur elektrotechniek", "Engineer installaties", "Constructeur", "Adviseur bouwfysica",
+	"Sondeermeester", "Verkoper binnendienst", "Chauffeur", "Monteur materieel", "HR-adviseur",
+)
+# Het bedrijf van een vacature (sleutel uit demo.BEDRIJVEN); de eerste zes kregen er een op volgorde.
+VACATURE_BEDRIJF = {
+	"Projectleider utiliteitsbouw": "bouw", "Metselaar": "bouw", "Monteur elektrotechniek": "installatie", "Engineer installaties": "installatie",
+	"Constructeur": "advies", "Adviseur bouwfysica": "advies", "Sondeermeester": "sonderingen", "Verkoper binnendienst": "hout", "Chauffeur": "hout",
+	"Monteur materieel": "materieel", "HR-adviseur": "holding",
+}
+# Vacatures die al vervuld zijn; de rest staat open.
+VERVULD = ("Calculator", "Financieel medewerker", "Constructeur", "Chauffeur")
 # Het functieprofiel van elke vacature: de competenties (Skill) bij de functie.
 COMPETENTIES = {
 	"Uitvoerder woningbouw": ("Leidinggeven", "Planning en organisatie", "Veilig werken", "Bouwtechniek", "Communicatie"),
@@ -58,6 +70,17 @@ COMPETENTIES = {
 	"Servicemonteur installaties": ("Installatietechniek", "Storingen zoeken", "Klantgerichtheid", "Veilig werken", "Zelfstandigheid"),
 	"Calculator": ("Calculeren", "Bouwtechniek", "Nauwkeurigheid", "Inkoop en onderhandelen", "Communicatie"),
 	"Financieel medewerker": ("Boekhouden", "Nauwkeurigheid", "Systeemkennis ERP", "Communicatie", "Samenwerken"),
+	"Projectleider utiliteitsbouw": ("Leidinggeven", "Projectbeheersing", "Klantgerichtheid", "Communicatie", "Inkoop en onderhandelen"),
+	"Metselaar": ("Vakmanschap metselwerk", "Tekeninglezen en BIM", "Veilig werken", "Samenwerken", "Nauwkeurigheid"),
+	"Monteur elektrotechniek": ("Installatietechniek", "NEN 3140", "Storingen zoeken", "Veilig werken", "Samenwerken"),
+	"Engineer installaties": ("Installatietechniek", "Tekeninglezen en BIM", "Berekenen en ontwerpen", "Communicatie", "Nauwkeurigheid"),
+	"Constructeur": ("Berekenen en ontwerpen", "Bouwtechniek", "Tekeninglezen en BIM", "Nauwkeurigheid", "Communicatie"),
+	"Adviseur bouwfysica": ("Bouwfysica", "Berekenen en ontwerpen", "Rapporteren", "Klantgerichtheid", "Communicatie"),
+	"Sondeermeester": ("Meettechniek", "Veilig werken", "Zelfstandigheid", "Rijbewijs en materieel", "Nauwkeurigheid"),
+	"Verkoper binnendienst": ("Klantgerichtheid", "Productkennis hout", "Systeemkennis ERP", "Communicatie", "Commercieel inzicht"),
+	"Chauffeur": ("Rijbewijs en materieel", "Veilig werken", "Klantgerichtheid", "Zelfstandigheid", "Laden en lossen"),
+	"Monteur materieel": ("Storingen zoeken", "Hydrauliek en motoren", "Veilig werken", "Zelfstandigheid", "Nauwkeurigheid"),
+	"HR-adviseur": ("Arbeidsrecht en cao", "Communicatie", "Advieskracht", "Vertrouwelijkheid", "Samenwerken"),
 }
 GESPREKSRONDES = ("Eerste gesprek", "Tweede gesprek")
 VERVOLGACTIES = (
@@ -258,11 +281,11 @@ def _meldingen(rng: random.Random) -> dict:
 
 
 def _werving(rng: random.Random) -> dict:
-	"""Vacatures met sollicitanten; staan ze er al, dan vult `_gesprekken` aan wat er nog niet is."""
-	if frappe.db.exists("Job Opening", {"description": ("like", f"%{demo.MERK}%")}):
-		uit = {"bestond_al": True}
-	else:
-		uit = _vacatures(rng)
+	"""Vacatures met sollicitanten, en daarbij de gesprekken, beoordelingen, assessments en vervolgacties. Een volgende
+	keer komt erbij wat nog ontbreekt: een vacature uit de lijst die er niet is, sollicitanten tot het aantal van de
+	vacature, en gesprekken voor wie er nog geen heeft."""
+	uit = {"bestond_al": True} if frappe.db.exists("Job Opening", {"description": ("like", f"%{demo.MERK}%")}) else {}
+	uit.update(_vacatures(rng))
 	uit.update(_gesprekken())
 	return uit
 
@@ -270,31 +293,47 @@ def _werving(rng: random.Random) -> dict:
 def _vacatures(rng: random.Random) -> dict:
 	uit = {"vacatures": 0, "sollicitanten": 0}
 	bedrijven = _bedrijven()
+	sleutels = {b["sleutel"]: b["naam"] for b in demo.BEDRIJVEN if b["naam"] in bedrijven}
 	for nummer, titel in enumerate(VACATURES):
-		bedrijf = bedrijven[(nummer + 1) % len(bedrijven)]
 		if not frappe.db.exists("Designation", titel):
 			frappe.get_doc({"doctype": "Designation", "designation_name": titel}).insert(ignore_permissions=True)
-		vacature = frappe.get_doc(
-			{"doctype": "Job Opening", "job_title": titel, "company": bedrijf, "designation": titel, "status": "Open", "posted_on": add_days(today(), -rng.randint(10, 90)), "description": f"Wij zoeken een {titel.lower()} voor onze vestiging. ({demo.MERK})"}
-		)
-		vacature.flags.ignore_permissions = True
-		vacature.insert()
-		uit["vacatures"] += 1
-		for _i in range(rng.randint(2, 5)):
-			vrouw = rng.random() < 0.3
-			voornaam, achternaam = rng.choice(demo.VOORNAMEN_V if vrouw else demo.VOORNAMEN_M), rng.choice(demo.ACHTERNAMEN)
-			adres = f"{frappe.scrub(voornaam)}.{frappe.scrub(achternaam).replace('_', '')}{rng.randint(10, 99)}@{DOMEIN}"
-			if frappe.db.exists("Job Applicant", {"email_id": adres}):
-				continue
-			doc = frappe.get_doc(
-				{"doctype": "Job Applicant", "applicant_name": f"{voornaam} {achternaam}", "email_id": adres, "job_title": vacature.name, "designation": titel, "status": rng.choices(("Open", "Replied", "Hold", "Accepted", "Rejected"), (4, 3, 1, 1, 3))[0], "cover_letter": f"Sollicitatie op de vacature {titel}. ({demo.MERK})"}
+		naam = frappe.db.get_value("Job Opening", {"designation": titel, "description": ("like", f"%{demo.MERK}%")}, "name")
+		nieuw = not naam
+		if nieuw:
+			bedrijf = sleutels.get(VACATURE_BEDRIJF.get(titel)) or bedrijven[(nummer + 1) % len(bedrijven)]
+			vacature = frappe.get_doc(
+				{"doctype": "Job Opening", "job_title": titel, "company": bedrijf, "designation": titel, "status": "Open", "posted_on": add_days(today(), -rng.randint(10, 90)), "description": f"Wij zoeken een {titel.lower()} voor onze vestiging. ({demo.MERK})"}
 			)
-			doc.flags.ignore_permissions = True
-			doc.insert()
-			uit["sollicitanten"] += 1
-		if nummer >= 4:  # vervuld: sluiten kan pas als de sollicitanten erin staan
-			vacature.db_set("status", "Closed")
+			vacature.flags.ignore_permissions = True
+			vacature.insert()
+			naam = vacature.name
+			uit["vacatures"] += 1
+		uit["sollicitanten"] += _sollicitanten(naam, titel)
+		if nieuw and titel in VERVULD:  # vervuld: sluiten kan pas als de sollicitanten erin staan
+			frappe.db.set_value("Job Opening", naam, "status", "Closed")
 	return uit
+
+
+def _sollicitanten(vacature: str, titel: str) -> int:
+	"""Vult de vacature aan tot haar aantal sollicitanten (zes tot veertien, per vacature vast). Elke sollicitant heeft
+	een eigen reeks, zodat dezelfde vacature altijd dezelfde mensen krijgt."""
+	doel = random.Random(f"werving-aantal-{titel}").randint(6, 14)
+	er = frappe.db.count("Job Applicant", {"job_title": vacature})
+	gemaakt = 0
+	for nummer in range(er, doel):
+		eigen = random.Random(f"werving-{titel}-{nummer}")
+		vrouw = eigen.random() < 0.3
+		voornaam, achternaam = eigen.choice(demo.VOORNAMEN_V if vrouw else demo.VOORNAMEN_M), eigen.choice(demo.ACHTERNAMEN)
+		basis = f"{frappe.scrub(voornaam)}.{frappe.scrub(achternaam).replace('_', '')}"
+		adres = next(a for a in (f"{basis}{eigen.randint(10, 99)}@{DOMEIN}" for _i in range(50)) if not frappe.db.exists("Job Applicant", {"email_id": a}))
+		status = eigen.choices(("Open", "Replied", "Hold", "Accepted", "Rejected"), (4, 3, 1, 1, 3))[0]
+		doc = frappe.get_doc(
+			{"doctype": "Job Applicant", "applicant_name": f"{voornaam} {achternaam}", "email_id": adres, "job_title": vacature, "designation": titel, "status": status, "cover_letter": f"Sollicitatie op de vacature {titel}. ({demo.MERK})"}
+		)
+		doc.flags.ignore_permissions = True
+		doc.insert()
+		gemaakt += 1
+	return gemaakt
 
 
 def _profiel(functie: str) -> list[str]:

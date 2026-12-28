@@ -143,8 +143,8 @@ def open_acties(sollicitant: str, zonder: str | None = None) -> list[frappe._dic
 
 
 def _actie_tekst(actie) -> str:
-	tekst = f"{actie.actie} ({actie.wie_naam or actie.wie}"
-	return tekst + (_(", uiterlijk {0}").format(formatdate(actie.uiterlijk)) if actie.uiterlijk else "") + ")"
+	# Opgeslagen tekst, dus zonder vertaalde woorden: wie hem leest, kan een andere taal hebben dan wie hem schreef.
+	return " · ".join(str(d) for d in (actie.actie, actie.wie_naam or actie.wie, formatdate(actie.uiterlijk) if actie.uiterlijk else None) if d)
 
 
 def bijwerken(sollicitant: str | None, zonder: str | None = None) -> None:
