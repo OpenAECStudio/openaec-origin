@@ -368,5 +368,6 @@ pas uit als Origin op elke omgeving met Y staat.
 | `docs/y-en-z-in-xyz.md` | Y en Z op één model: het ontwerp, de laag van Origin en de versies 0.11 tot 0.14 |
 | `docs/klantenportaal.md` | Het klantenportaal: volg je project |
 | `docs/personeel-cao-verlof.md` | Personeel, cao's en verlof in uren |
+| `docs/werving.md` | Werving: sollicitanten naast het functieprofiel, assessments en vervolgacties uit gesprekken |
 | `docs/vastgoed-en-beheer.md`, `docs/vastgoed-normen.md` | Vastgoed en beheer: van kaart tot installatie, en de normen |
 | `docs/website-portaal-intranet.md` | Website, portaal en intranet per bedrijf |

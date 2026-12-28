@@ -7,7 +7,8 @@ ERPNext en Frappe HR al bestaat, zodat geen lijst in de demonstratie leeg is:
   verlofaanvragen (goedgekeurd, open en een afgewezen);
 - **inkoop**: offerteaanvragen bij drie leveranciers met hun offertes ernaast;
 - **meldingen van klanten** (Issue): vragen, klachten en serviceverzoeken in elke stand;
-- **werving**: vacatures met sollicitanten;
+- **werving**: vacatures met sollicitanten; competenties bij de functies, gesprekken met interviewers, hun beoordeling
+  per competentie, assessments en vervolgacties bij medewerkers (vult aan als de vacatures er al staan);
 - **wagenpark**: de bedrijfsauto's met kenteken, kilometerstand en bestuurder;
 - **opleidingen**: geplande en gegeven cursussen met deelnemers;
 - **flexplekken**: de werkplekken op kantoor en wie er de komende twee weken zit;
@@ -49,6 +50,26 @@ AANVRAGEN = (
 	("Schilderwerk buiten", ["Schilderwerk"]),
 )
 VACATURES = ("Uitvoerder woningbouw", "Werkvoorbereider", "Allround timmerman", "Servicemonteur installaties", "Calculator", "Financieel medewerker")
+# Het functieprofiel van elke vacature: de competenties (Skill) bij de functie.
+COMPETENTIES = {
+	"Uitvoerder woningbouw": ("Leidinggeven", "Planning en organisatie", "Veilig werken", "Bouwtechniek", "Communicatie"),
+	"Werkvoorbereider": ("Tekeninglezen en BIM", "Planning en organisatie", "Bouwtechniek", "Inkoop en onderhandelen", "Nauwkeurigheid"),
+	"Allround timmerman": ("Vakmanschap timmerwerk", "Tekeninglezen en BIM", "Veilig werken", "Samenwerken", "Zelfstandigheid"),
+	"Servicemonteur installaties": ("Installatietechniek", "Storingen zoeken", "Klantgerichtheid", "Veilig werken", "Zelfstandigheid"),
+	"Calculator": ("Calculeren", "Bouwtechniek", "Nauwkeurigheid", "Inkoop en onderhandelen", "Communicatie"),
+	"Financieel medewerker": ("Boekhouden", "Nauwkeurigheid", "Systeemkennis ERP", "Communicatie", "Samenwerken"),
+}
+GESPREKSRONDES = ("Eerste gesprek", "Tweede gesprek")
+VERVOLGACTIES = (
+	"Referenties nagaan",
+	"Tweede gesprek inplannen",
+	"Voorstel arbeidsvoorwaarden opstellen",
+	"Proefdag op de bouw regelen",
+	"Assessment aanvragen",
+	"Kopie diploma's en VCA opvragen",
+	"Afwijzing met toelichting bellen",
+)
+AANBIEDERS = ("Toetsbureau Noord", "Praktijkcentrum Bouw", "Bureau Loopbaan en Selectie")
 AUTOS = (("Volkswagen", "Transporter", "Diesel"), ("Ford", "Transit Custom", "Diesel"), ("Renault", "Trafic E-Tech", "Electric"), ("Toyota", "Proace", "Diesel"), ("Skoda", "Octavia Combi", "Petrol"), ("Kia", "Niro EV", "Electric"), ("Mercedes-Benz", "Sprinter", "Diesel"))
 CURSUSSEN = (
 	("VCA Basis", "Seminar", "Erkend opleider veiligheid"),
@@ -237,8 +258,16 @@ def _meldingen(rng: random.Random) -> dict:
 
 
 def _werving(rng: random.Random) -> dict:
+	"""Vacatures met sollicitanten; staan ze er al, dan vult `_gesprekken` aan wat er nog niet is."""
 	if frappe.db.exists("Job Opening", {"description": ("like", f"%{demo.MERK}%")}):
-		return {"bestond_al": True}
+		uit = {"bestond_al": True}
+	else:
+		uit = _vacatures(rng)
+	uit.update(_gesprekken())
+	return uit
+
+
+def _vacatures(rng: random.Random) -> dict:
 	uit = {"vacatures": 0, "sollicitanten": 0}
 	bedrijven = _bedrijven()
 	for nummer, titel in enumerate(VACATURES):
@@ -266,6 +295,141 @@ def _werving(rng: random.Random) -> dict:
 		if nummer >= 4:  # vervuld: sluiten kan pas als de sollicitanten erin staan
 			vacature.db_set("status", "Closed")
 	return uit
+
+
+def _profiel(functie: str) -> list[str]:
+	"""De competenties van de functie: wat er nog niet bij staat, komt erbij (en de Skill zelf als die er niet is)."""
+	doc = frappe.get_doc("Designation", functie)
+	er = {r.skill for r in doc.skills}
+	nieuw = [s for s in COMPETENTIES.get(functie, ()) if s not in er]
+	for skill in nieuw:
+		if not frappe.db.exists("Skill", skill):
+			frappe.get_doc({"doctype": "Skill", "skill_name": skill, "description": f"{skill} ({demo.MERK})"}).insert(ignore_permissions=True)
+		doc.append("skills", {"skill": skill})
+	if nieuw:
+		doc.save(ignore_permissions=True)
+	return [r.skill for r in doc.skills]
+
+
+def _gespreksronde(ronde: str, functie: str, profiel: list[str]) -> str:
+	"""Een soort gesprek van Frappe HR per ronde en functie, met de competenties van de functie als verwachte set: zo
+	toont het beoordelingsvenster van een gesprek de competenties van het functieprofiel."""
+	naam = f"{ronde} {functie}"
+	if not frappe.db.exists("Interview Type", naam):
+		frappe.get_doc(
+			{"doctype": "Interview Type", "interview_type_name": naam, "designation": functie, "description": f"{ronde} voor de functie {functie}. ({demo.MERK})", "expected_skill_set": [{"skill": s} for s in profiel]}
+		).insert(ignore_permissions=True)
+	return naam
+
+
+def _gebruikers(bedrijf: str) -> list[str]:
+	"""Actieve medewerkers van het bedrijf met een gebruiker die aan staat: interviewers en wie een actie oppakt."""
+	return frappe.db.sql_list(
+		"""select distinct e.user_id from `tabEmployee` e join `tabUser` u on u.name = e.user_id where e.company = %s and e.status = 'Active' and u.enabled = 1 order by e.user_id""",
+		bedrijf,
+	)
+
+
+def _score(rng: random.Random, sterk: bool) -> float:
+	"""Een score in tienden tussen nul en één, zoals de sterren van Frappe HR (halve sterren)."""
+	return round(min(1.0, max(0.1, rng.gauss(0.78 if sterk else 0.52, 0.14))), 1)
+
+
+def _gesprekken() -> dict:
+	"""Per vacature van de demo: het functieprofiel, en per sollicitant zonder gesprek de gesprekken met 1–2
+	interviewers, hun beoordeling per competentie en vervolgacties; bij een deel een assessment. Wie al een gesprek of
+	een assessment heeft, wordt overgeslagen: een tweede keer maakt niets dubbel."""
+	uit = {"competenties": 0, "gesprekken": 0, "beoordelingen": 0, "assessments": 0, "vervolgacties": 0}
+	vandaag = getdate(today())
+	for v in frappe.get_all("Job Opening", filters={"description": ("like", f"%{demo.MERK}%")}, fields=["name", "company", "designation"], order_by="name"):
+		if not v.designation:
+			continue
+		voor = frappe.db.count("Designation Skill", {"parent": v.designation, "parenttype": "Designation"})
+		profiel = _profiel(v.designation)
+		uit["competenties"] += len(profiel) - voor
+		if not profiel:
+			continue
+		rondes = [_gespreksronde(r, v.designation, profiel) for r in GESPREKSRONDES]
+		mensen = _gebruikers(v.company)
+		for s in frappe.get_all("Job Applicant", filters={"job_title": v.name}, fields=["name", "status"], order_by="name"):
+			# Per sollicitant een eigen reeks: of hij een gesprek of een assessment krijgt, valt elke keer hetzelfde uit.
+			eigen = random.Random(f"werving-{s.name}")
+			sterk = s.status in ("Accepted", "Replied", "Shortlisted")
+			aantal = _aantal_gesprekken(eigen, s.status)
+			assessment = s.status in ("Replied", "Hold", "Accepted", "Shortlisted") and eigen.random() < 0.6
+			if aantal and not frappe.db.exists("Interview", {"job_applicant": s.name}):
+				for nummer in range(aantal):
+					beoordelingen, acties = _gesprek(eigen, s, v, rondes[nummer], profiel, mensen, sterk, eerste=nummer == 0 and aantal > 1)
+					uit["gesprekken"] += 1
+					uit["beoordelingen"] += beoordelingen
+					uit["vervolgacties"] += acties
+			if assessment and not frappe.db.exists("Assessment", {"sollicitant": s.name}):
+				_assessment(eigen, s, v, profiel, sterk, vandaag)
+				uit["assessments"] += 1
+	return uit
+
+
+def _aantal_gesprekken(rng: random.Random, status: str) -> int:
+	return {"Accepted": 2, "Replied": 1, "Hold": 1, "Rejected": 1, "Shortlisted": 2}.get(status, 1 if rng.random() < 0.5 else 0)
+
+
+def _gesprek(rng, s, v, ronde, profiel, mensen, sterk, eerste=False) -> tuple[int, int]:
+	"""Eén gesprek. Wie nog open staat, krijgt een gesprek in de komende twee weken; de anderen een gesprek dat geweest
+	is, met een beoordeling per interviewer (het eerste van twee ruim voor het tweede). Een afgerond gesprek (aangenomen
+	of afgewezen) wordt ingediend."""
+	toekomst = s.status == "Open"
+	dag = add_days(today(), rng.randint(2, 14) if toekomst else -rng.randint(25, 45) if eerste else -rng.randint(3, 20))
+	interviewers = rng.sample(mensen, min(len(mensen), rng.choice((1, 2)))) if mensen else []
+	status = "Pending" if toekomst else {"Accepted": "Cleared", "Rejected": "Rejected"}.get(s.status, "Under Review")
+	van, tot = rng.choice((("09:00:00", "10:00:00"), ("10:30:00", "11:30:00"), ("13:30:00", "14:30:00"), ("15:00:00", "16:00:00")))
+	doc = frappe.get_doc(
+		{
+			"doctype": "Interview", "interview_type": ronde, "job_applicant": s.name, "job_opening": v.name, "scheduled_on": dag, "from_time": van, "to_time": tot,
+			"status": status, "interview_details": [{"interviewer": u} for u in interviewers], "interview_summary": f"Gesprek over de functie {v.designation}. ({demo.MERK})",
+		}
+	)
+	acties = 0
+	if not toekomst and mensen:
+		for actie in rng.sample(VERVOLGACTIES[:-1] if s.status != "Rejected" else VERVOLGACTIES[-1:], 1 if s.status == "Rejected" else rng.choice((1, 2))):
+			gedaan = status in ("Cleared", "Rejected") and rng.random() < 0.6
+			doc.append("xyz_vervolgacties", {"actie": actie, "wie": rng.choice(mensen), "uiterlijk": add_days(today(), rng.randint(-5, 10)), "status": "Gedaan" if gedaan else "Open", "opmerking": f"({demo.MERK})"})
+			acties += 1
+	doc.flags.ignore_permissions = True
+	doc.insert()
+	beoordelingen = 0
+	if not toekomst:
+		for u in interviewers:
+			# Soms laat een interviewer een competentie open: die staat dan als nog niet beoordeeld bij de sollicitant.
+			overslaan = rng.choice(profiel) if rng.random() < 0.3 else None
+			fb = frappe.get_doc(
+				{
+					"doctype": "Interview Feedback", "interview": doc.name, "interviewer": u, "job_applicant": s.name, "interview_type": ronde, "result": "Rejected" if s.status == "Rejected" else "Cleared",
+					"skill_assessment": [{"skill": sk, "rating": _score(rng, sterk)} for sk in profiel if sk != overslaan], "feedback": f"Indruk uit het gesprek. ({demo.MERK})",
+				}
+			)
+			fb.flags.ignore_permissions = True
+			fb.insert()
+			fb.submit()
+			beoordelingen += 1
+	if status in ("Cleared", "Rejected"):
+		doc.reload()
+		doc.submit()
+	return beoordelingen, acties
+
+
+def _assessment(rng, s, v, profiel, sterk, vandaag) -> None:
+	soort = rng.choice(("Capaciteiten", "Persoonlijkheid", "Vakkennis", "Praktijkproef", "Referentiecheck"))
+	scores = [{"skill": sk, "rating": _score(rng, sterk)} for sk in rng.sample(profiel, min(len(profiel), rng.randint(2, 4)))]
+	gemiddelde = sum(r["rating"] for r in scores) / len(scores)
+	doc = frappe.get_doc(
+		{
+			"doctype": "Assessment", "sollicitant": s.name, "vacature": v.name, "functie": v.designation, "soort": soort, "aanbieder": rng.choice(AANBIEDERS), "datum": add_days(vandaag, -rng.randint(1, 30)),
+			"uitslag": "Geschikt" if gemiddelde >= 0.7 else "Twijfel" if gemiddelde >= 0.5 else "Niet geschikt", "scores": scores, "advies": f"Advies van de aanbieder op basis van de {soort.lower()}. ({demo.MERK})",
+		}
+	)
+	doc.flags.ignore_permissions = True
+	doc.insert()
+	doc.submit()
 
 
 def _wagenpark(rng: random.Random) -> dict:

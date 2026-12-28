@@ -94,7 +94,7 @@ banktransacties tegen de facturen. Pas dan zijn de jaarrekeningen, de grafieken 
     bench --site <site> execute openaec_bouw.demo_goedkeuring.maak
 
 `demo_dagelijks` vult wat in standaard ERPNext en Frappe HR anders leeg blijft: verlof (een feestdagenlijst per
-bedrijf voor wie geen cao heeft, kalenders, saldo, opbouw en aanvragen), offerteaanvragen met offertes van leveranciers, meldingen van klanten, vacatures met sollicitanten, het
+bedrijf voor wie geen cao heeft, kalenders, saldo, opbouw en aanvragen), offerteaanvragen met offertes van leveranciers, meldingen van klanten, vacatures met sollicitanten (met competenties bij de functies, gesprekken met interviewers uit het bedrijf, hun beoordeling, assessments en vervolgacties; een tweede keer vult aan zonder iets dubbel te maken), het
 wagenpark, opleidingen, flexplekken en de aanlevering voor het loonpakket. Draai het na `demo_uren` en de demo van
 het functiehuis, want verlof en loon rekenen met de contracten en de weekstaten. Wie dan nog geen arbeidscontract
 heeft, krijgt er een (`demo_contracten`, ook los te draaien): met de cao van zijn bedrijf, een contractsoort die bij
