@@ -308,7 +308,9 @@ def _vacatures(rng: random.Random) -> dict:
 			vacature.insert()
 			naam = vacature.name
 			uit["vacatures"] += 1
-		uit["sollicitanten"] += _sollicitanten(naam, titel)
+		# Frappe HR neemt op een gesloten vacature geen sollicitant meer aan: die blijft zoals ze is.
+		if frappe.db.get_value("Job Opening", naam, "status") == "Open":
+			uit["sollicitanten"] += _sollicitanten(naam, titel)
 		if nieuw and titel in VERVULD:  # vervuld: sluiten kan pas als de sollicitanten erin staan
 			frappe.db.set_value("Job Opening", naam, "status", "Closed")
 	return uit
