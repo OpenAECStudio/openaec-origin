@@ -2532,6 +2532,81 @@
    }
   ]
  },
+ "werving": {
+  "Interview": [
+   {
+    "description": "Wat uit het gesprek komt en bij wie het ligt. Elke open actie staat als taak bij die gebruiker.",
+    "fieldname": "xyz_sectie_vervolg",
+    "fieldtype": "Section Break",
+    "insert_after": "interview_summary",
+    "label": "Vervolgacties"
+   },
+   {
+    "allow_on_submit": 1,
+    "fieldname": "xyz_vervolgacties",
+    "fieldtype": "Table",
+    "insert_after": "xyz_sectie_vervolg",
+    "label": "Vervolgacties",
+    "options": "Vervolgactie"
+   }
+  ],
+  "Job Applicant": [
+   {
+    "collapsible": 0,
+    "fieldname": "xyz_sectie_match",
+    "fieldtype": "Section Break",
+    "insert_after": "applicant_rating",
+    "label": "Match met het functieprofiel"
+   },
+   {
+    "description": "Het gemiddelde over de competenties van de functie die een score hebben, uit beoordelingen van gesprekken en assessments.",
+    "fieldname": "xyz_match",
+    "fieldtype": "Percent",
+    "in_list_view": 1,
+    "insert_after": "xyz_sectie_match",
+    "label": "Match",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_beoordeelde_competenties",
+    "fieldtype": "Int",
+    "insert_after": "xyz_match",
+    "label": "Beoordeelde competenties",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_kolom_match",
+    "fieldtype": "Column Break",
+    "insert_after": "xyz_beoordeelde_competenties"
+   },
+   {
+    "description": "De datum van het laatst geplande gesprek dat niet is geannuleerd.",
+    "fieldname": "xyz_laatste_gesprek",
+    "fieldtype": "Date",
+    "insert_after": "xyz_kolom_match",
+    "label": "Laatste gesprek",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "description": "De open vervolgactie met de vroegste datum, en bij wie zij ligt.",
+    "fieldname": "xyz_volgende_actie",
+    "fieldtype": "Small Text",
+    "insert_after": "xyz_laatste_gesprek",
+    "label": "Volgende actie",
+    "no_copy": 1,
+    "read_only": 1
+   },
+   {
+    "fieldname": "xyz_profiel_html",
+    "fieldtype": "HTML",
+    "insert_after": "xyz_volgende_actie",
+    "label": "Per competentie"
+   }
+  ]
+ },
  "woning": {
   "Project": [
    {

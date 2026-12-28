@@ -8,6 +8,7 @@ dat gebeurt pas als de omgeving naar de nieuwe tag wijst.
 
 | Versie | Wat |
 |---|---|
+| 0.15.5 | **Werving en sollicitatiegesprekken**: per sollicitant een match met het functieprofiel (per competentie van de functie de scores uit de beoordelingen van gesprekken en uit assessments, en wat nog niet beoordeeld is), het assessment als eigen document met soort, aanbieder, uitslag, advies en rapport, vervolgacties per gesprek die als taak bij de juiste persoon staan, en het overzicht Werving per vacature, de beste match bovenaan |
 | 0.15.4 | **Een contract voor elke demomedewerker**: in de demo had driekwart van de medewerkers geen arbeidscontract, dus geen rooster en geen verlof. Nu krijgt iedereen er een, met de cao van zijn bedrijf (vier verschillende, en geen cao bij de holding, het materieelbedrijf en de directie), bepaalde tijd voor wie korter dan twee jaar in dienst is, een oproep-, min-max- en inhuurcontract, deeltijd, en schaal en trede uit het functiehuis; daarna een startsaldo en de opbouw van dit jaar |
 
 ## Week 52 (21 tot en met 25 december)

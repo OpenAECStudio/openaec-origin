@@ -4,6 +4,39 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.15.5 (28 december 2026): werving en sollicitatiegesprekken
+
+Sollicitatiegesprekken als object: een functie met sollicitanten, hun score ten opzichte van het functieprofiel, een
+assessment erbij, de datum van het gesprek en de vervolgacties met bij wie ze liggen. Zoveel mogelijk Frappe HR: de
+functie is de `Designation` met zijn competenties (Skills), de vacature de `Job Opening`, de sollicitant de
+`Job Applicant`, het gesprek het `Interview` met de interviewers en de beoordeling per interviewer de
+`Interview Feedback` met een score per competentie. Uitleg in `docs/werving.md`.
+
+- **Match met het functieprofiel** (`werving.match`): per competentie van de functie het gemiddelde van alle scores uit
+  ingediende beoordelingen en assessments, daarna het gemiddelde over de competenties met een score. Wat nog geen score
+  heeft, telt niet mee en staat apart als nog niet beoordeeld; een lege ster (nul) telt niet. Op de sollicitant in de
+  laag: `xyz_match`, `xyz_beoordeelde_competenties`, `xyz_laatste_gesprek` en `xyz_volgende_actie`, bijgewerkt bij
+  indienen en annuleren van een beoordeling of assessment, bij elk gesprek en bij een andere functie. Op het formulier
+  per competentie een balk met de score, wat nog niet beoordeeld is, de open vervolgacties en de assessments.
+- **Assessment** (eigen doctype, indienbaar): sollicitant, vacature, functie en bedrijf (opgehaald), soort
+  (persoonlijkheid, capaciteiten, vakkennis, praktijkproef, referentiecheck, anders), aanbieder, datum, uitslag
+  (geschikt, twijfel, niet geschikt; nodig om in te dienen), scores per competentie in de tabel Skill Assessment van
+  Frappe HR, advies en rapport. De scores beginnen met de competenties van de functie. Voor HR Manager, HR User en
+  System Manager.
+- **Vervolgacties** per gesprek (`xyz_vervolgacties`, tabel Vervolgactie, ook na indienen te wijzigen): actie, wie,
+  uiterlijk, status, opmerking. Elke open actie is een ToDo van Frappe voor die gebruiker met het gesprek als
+  referentie (in de toewijzingen en in Nog te doen); zo nodig wordt het gesprek met hem gedeeld om te lezen. Gedaan
+  sluit de ToDo, een verwijderde regel of een geannuleerd gesprek annuleert haar, een andere persoon krijgt een nieuwe;
+  wie de ToDo zelf sluit of heropent, zet de actie op Gedaan of Open.
+- **Rapport Werving**: per vacature de sollicitanten met status, match, beoordeelde competenties, aantal gesprekken,
+  laatste en volgend gesprek, uitslag van het laatste assessment en de open vervolgacties met bij wie; filters bedrijf,
+  vacature, functie en status. In het menu naast Verlofbewaking, met Assessments, en in de boom van mogelijkheden.
+- **Demo** (`demo_dagelijks`, deel werving): zeventien vacatures verspreid over de bedrijven (vier al vervuld), elk met
+  zes tot veertien sollicitanten; competenties bij de functies van de vacatures, per functie een eerste
+  en tweede gesprek als soort (met de competenties als verwachte set), per sollicitant gesprekken met een of twee
+  interviewers uit het bedrijf en hun beoordeling, assessments en vervolgacties bij medewerkers met een gebruiker. Vult
+  ook aan als de vacatures er al staan, en maakt bij een tweede keer niets dubbel.
+
 ## 0.15.4 (28 december 2026): een contract voor elke demomedewerker
 
 Op de demo-omgeving had driekwart van de medewerkers geen arbeidscontract: de demo voor de uren gaf alleen een paar
