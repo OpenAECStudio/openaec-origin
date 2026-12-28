@@ -4,10 +4,17 @@ De app `openaec_bouw` begon op 20 november 2026. Dit is het overzicht per week; 
 [`apps/openaec_bouw/CHANGELOG.md`](apps/openaec_bouw/CHANGELOG.md). Een versie hier is nog geen versie bij een klant:
 dat gebeurt pas als de omgeving naar de nieuwe tag wijst.
 
+## Week 53 (28 december tot en met 1 januari)
+
+| Versie | Wat |
+|---|---|
+| 0.15.4 | **Een contract voor elke demomedewerker**: in de demo had driekwart van de medewerkers geen arbeidscontract, dus geen rooster en geen verlof. Nu krijgt iedereen er een, met de cao van zijn bedrijf (vier verschillende, en geen cao bij de holding, het materieelbedrijf en de directie), bepaalde tijd voor wie korter dan twee jaar in dienst is, een oproep-, min-max- en inhuurcontract, deeltijd, en schaal en trede uit het functiehuis; daarna een startsaldo en de opbouw van dit jaar |
+
 ## Week 52 (21 tot en met 25 december)
 
 | Versie | Wat |
 |---|---|
+| 0.15.3 | **Verlof doorgelicht en Verlofbewaking**: gemiste maanden opbouw worden ingehaald, zonder cao bouwt een contract het wettelijke minimum op, de opbouw stopt bij uit dienst, de aanvraag telt de opbouw die nog komt en andere open aanvragen mee; het rapport Verlofbewaking laat personeelszaken per bedrijf twaalf signalen zien. Het blok om goed te keuren staat bovenaan het formulier, ook op een telefoon |
 | 0.15.2 | **Goedkeuringsstromen**: per bedrijf en per soort document (inkooporder, inkoopfactuur, materiaalaanvraag, offerte, declaratie) instellen wie er achter elkaar tekent, elk vanaf een eigen bedrag; niet indienen voor elke stap akkoord is, vier ogen, een vervanger bij afwezigheid, een herinnering en een spoor van elk besluit dat niet te wijzigen is. Zonder stroom blijven de grenzen van 0.15.1 gelden. Verder: het overzicht Nazorgmeldingen voor wie de woningen mag zien (zonder rechten op de Issues), en in de demo een feestdagenlijst voor elk bedrijf |
 | 0.15.1 | **Ronde 1, goedkeuren en opleveren**: inkooporders en inkoopfacturen boven een grens niet indienen zonder akkoord van de projectleider of de budgethouder (grenzen per bedrijf, in Nog te doen); de oplevering per woning of project in stappen met punten, meterstanden, sleutels en handtekeningen, het proces-verbaal als pdf en de start van de onderhoudstermijn; garantie en nazorg met termijnen per woning, melden in het portaal of zonder account via een link of QR-code, en doorzetten naar de onderaannemer |
 | 0.15.0 | **Ronde 1, contractgeld en vragen**: inhoudingen per project en per factuur met een voorstel en vrijgave (een register, er wordt niets geboekt), bankgaranties met een melding voor ze aflopen, vragen aan de ontwerpende partij per project doorgenummerd met te laat en doorlooptijd, en de liquiditeitsprognose per week als rapport |
