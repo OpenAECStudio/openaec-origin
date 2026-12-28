@@ -537,9 +537,14 @@ def maak(zaad: int = 2026) -> dict:
 	if not _bedrijven():
 		frappe.throw("Het demonstratiebedrijf staat er nog niet: draai eerst openaec_bouw.demo.maak")
 	uit = {}
-	for naam, deel in (("verlof", _verlof), ("inkoop", _inkoop), ("meldingen", _meldingen), ("werving", _werving), ("wagenpark", _wagenpark), ("opleidingen", _opleidingen), ("flexplekken", _flexplekken)):
-		uit[naam] = deel(random.Random(f"{zaad}-dagelijks-{naam}"))
+	# Verzonnen gegevens mailen niemand: de taken van de vervolgacties en de verlofaanvragen sturen geen e-mail.
+	stil, frappe.flags.mute_emails = frappe.flags.mute_emails, True
+	try:
+		for naam, deel in (("verlof", _verlof), ("inkoop", _inkoop), ("meldingen", _meldingen), ("werving", _werving), ("wagenpark", _wagenpark), ("opleidingen", _opleidingen), ("flexplekken", _flexplekken)):
+			uit[naam] = deel(random.Random(f"{zaad}-dagelijks-{naam}"))
+			frappe.db.commit()
+		uit["loon"] = _loon()
 		frappe.db.commit()
-	uit["loon"] = _loon()
-	frappe.db.commit()
+	finally:
+		frappe.flags.mute_emails = stil
 	return uit
