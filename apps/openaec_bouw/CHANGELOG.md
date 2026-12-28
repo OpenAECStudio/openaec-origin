@@ -4,6 +4,23 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.15.4 (28 december 2026): een contract voor elke demomedewerker
+
+Op de demo-omgeving had driekwart van de medewerkers geen arbeidscontract: de demo voor de uren gaf alleen een paar
+mensen per bedrijf er een. Zonder contract is er geen rooster en geen opbouw, en Verlofbewaking meldde ze terecht als
+fout.
+
+- **`demo_contracten`** geeft elke actieve medewerker zonder contract er een. Cao per bedrijf: de aannemer en de
+  sonderingen Bouw & Infra (bouwplaats of UTA naar de functie), de installateur Technisch Installatiebedrijf, de
+  houthandel Houthandel, het adviesbureau Architectenbureaus; de holding, het materieelbedrijf en de directie hebben
+  geen cao en bouwen het wettelijke minimum op. Wie korter dan twee jaar in dienst is, heeft bepaalde tijd (een of
+  twee jaar, het lopende jaar van de keten); een leerling heeft BBL; bij de houthandel een oproep- en een
+  min-maxcontract, bij het materieelbedrijf een ingehuurde kracht. Uren: voltijd, 38 of 36 uur, vier of drie dagen.
+  Wie een functie uit het functiehuis heeft binnen de cao van zijn bedrijf, krijgt schaal en trede. Wie al een
+  contract heeft, blijft zoals hij is.
+- **`demo_dagelijks`** roept dat eerst aan, geeft iedereen met een contract zonder startsaldo er een, boekt de opbouw
+  van de afgelopen maanden van dit jaar en maakt aanvragen bij de bedrijven met nieuwe contracten.
+
 ## 0.15.3 (24 december 2026): verlof doorgelicht en Verlofbewaking
 
 Het verlof in uren is breed getest (twee cao's, elke soort contract, in en uit dienst, wissels, verval, aanvragen) en
