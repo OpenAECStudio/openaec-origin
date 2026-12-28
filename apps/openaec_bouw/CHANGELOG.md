@@ -31,7 +31,8 @@ functie is de `Designation` met zijn competenties (Skills), de vacature de `Job 
 - **Rapport Werving**: per vacature de sollicitanten met status, match, beoordeelde competenties, aantal gesprekken,
   laatste en volgend gesprek, uitslag van het laatste assessment en de open vervolgacties met bij wie; filters bedrijf,
   vacature, functie en status. In het menu naast Verlofbewaking, met Assessments, en in de boom van mogelijkheden.
-- **Demo** (`demo_dagelijks`, deel werving): competenties bij de zes functies van de vacatures, per functie een eerste
+- **Demo** (`demo_dagelijks`, deel werving): zeventien vacatures verspreid over de bedrijven (vier al vervuld), elk met
+  zes tot veertien sollicitanten; competenties bij de functies van de vacatures, per functie een eerste
   en tweede gesprek als soort (met de competenties als verwachte set), per sollicitant gesprekken met een of twee
   interviewers uit het bedrijf en hun beoordeling, assessments en vervolgacties bij medewerkers met een gebruiker. Vult
   ook aan als de vacatures er al staan, en maakt bij een tweede keer niets dubbel.
