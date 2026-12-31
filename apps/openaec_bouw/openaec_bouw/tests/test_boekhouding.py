@@ -47,6 +47,74 @@ class TestBoekhouding(IntegrationTestCase):
 		self.assertEqual(frappe.db.get_value("Account", rekening, "xyz_rgs_code"), "EIGEN")
 		self.assertFalse(frappe.get_all("Account", filters={"company": bedrijf, "xyz_rgs_code": ("is", "not set")}))
 
+	def _regels(self, sjabloon: str, regel: str, veld: str, bedrijf: str) -> dict[str, list[str]]:
+		"""Per sjabloon van het bedrijf de rekeningen van alle regels in de database."""
+		return {
+			naam: frappe.get_all(regel, filters={"parenttype": sjabloon, "parent": naam}, pluck=veld)
+			for naam in frappe.get_all(sjabloon, filters={"company": bedrijf}, pluck="name")
+		}
+
+	def test_nieuw_schema_laat_een_regel_per_btw_sjabloon(self):
+		bedrijf = self._bedrijf()
+		profiel.zet_module("basis", 1)
+		oud = f"BTW 21% - {bedrijf.abbr}"
+		soorten = (("Sales Taxes and Charges Template", "Sales Taxes and Charges"), ("Purchase Taxes and Charges Template", "Purchase Taxes and Charges"))
+		for sjabloon, regel in soorten:
+			self.assertEqual(self._regels(sjabloon, regel, "account_head", bedrijf.name)[oud], [oud], "het bedrijf heeft de sjablonen al")
+
+		boekhouding.zet_rekeningschema(bedrijf.name)
+
+		titels = {f"{r['naam']} - {bedrijf.abbr}" for r in profiel.modules()["basis"]["records"] if r.get("soort") == "btw"}
+		for sjabloon, regel in soorten:
+			regels = self._regels(sjabloon, regel, "account_head", bedrijf.name)
+			self.assertEqual(set(regels), titels)
+			for naam, rekeningen in regels.items():
+				self.assertEqual(len(rekeningen), 1, f"{sjabloon} {naam}: {rekeningen}")
+				self.assertTrue(frappe.db.get_value("Account", rekeningen[0], "account_number"), f"{sjabloon} {naam}: {rekeningen}")
+
+	def test_nieuw_schema_ruimt_btw_sjablonen_van_artikelen_op(self):
+		bedrijf = self._bedrijf()
+		sjabloon = frappe.get_all("Item Tax Template", filters={"company": bedrijf.name}, pluck="name")[0]
+		groep = frappe.get_all("Item Group", filters={"is_group": 0}, pluck="name", limit=1)[0]
+		artikel = frappe.get_doc(
+			{"doctype": "Item", "item_code": "Schematest " + frappe.generate_hash(length=5), "item_group": groep, "stock_uom": "Nos", "is_stock_item": 0, "taxes": [{"item_tax_template": sjabloon}]}
+		).insert()
+
+		boekhouding.zet_rekeningschema(bedrijf.name)
+
+		self.assertFalse(frappe.get_all("Item Tax Template", filters={"company": bedrijf.name}, pluck="name"))
+		self.assertFalse(frappe.get_all("Item Tax Template Detail", filters={"parent": sjabloon}, pluck="tax_type"))
+		artikel.reload()
+		self.assertFalse(artikel.taxes)
+		artikel.save()  # geen verwijzing meer naar een sjabloon dat weg is
+
+	def test_onkostendeclaraties_onder_personeelskosten(self):
+		if not frappe.db.exists("DocType", "Expense Claim Type"):
+			self.skipTest("Frappe HR staat niet op deze site")
+		bedrijf = self._bedrijf()
+		boekhouding.zet_rekeningschema(bedrijf.name)
+		# Frappe HR zoekt of maakt bij elke opslag van het bedrijf een rekening voor de declaratiesoorten.
+		frappe.get_doc("Company", bedrijf.name).save()
+
+		soorten = frappe.get_all("Expense Claim Type", pluck="name")
+		rijen = frappe.get_all("Expense Claim Account", filters={"company": bedrijf.name}, fields=["parent", "default_account"])
+		self.assertEqual(sorted(r.parent for r in rijen), sorted(soorten))
+		rekeningen = {r.default_account for r in rijen}
+		self.assertEqual(len(rekeningen), 1)
+		rekening = frappe.db.get_value("Account", rekeningen.pop(), ["account_name", "account_number", "xyz_rgs_code", "parent_account"], as_dict=True)
+		self.assertEqual((rekening.account_name, rekening.account_number, rekening.xyz_rgs_code), ("Onkostendeclaraties", "4060", "WPer"))
+		self.assertEqual(frappe.db.get_value("Account", rekening.parent_account, "account_number"), "4000")
+		self.assertFalse(frappe.get_all("Account", filters={"company": bedrijf.name, "is_group": 0, "account_number": ("is", "not set")}, pluck="name"))
+
+	def test_schema_aanvullen_dubbelt_geen_rekening_met_dezelfde_naam(self):
+		bedrijf = self._bedrijf()
+		boekhouding.zet_rekeningschema(bedrijf.name)
+		# Een bedrijf van een eerdere versie: de rekening staat er al, zonder nummer.
+		rekening = frappe.db.get_value("Account", {"company": bedrijf.name, "account_name": "Onkostendeclaraties"}, "name")
+		self.assertTrue(rekening)
+		frappe.db.set_value("Account", rekening, "account_number", None)
+		self.assertEqual(boekhouding.vul_schema_aan(bedrijf.name), [])
+
 	def test_rekeningschema_factuur_en_auditfile(self):
 		bedrijf = self._bedrijf()
 		uit = boekhouding.zet_rekeningschema(bedrijf.name)
