@@ -107,6 +107,7 @@
   ["4030", "Pensioenlasten", "4000", "Expense Account", "WPerPen"],
   ["4040", "Overige personeelskosten", "4000", "Expense Account", "WPer"],
   ["4050", "Reis- en verblijfkosten", "4000", "Expense Account", "WPer"],
+  ["4060", "Onkostendeclaraties", "4000", "Expense Account", "WPer"],
   ["4100", "Afschrijvingen", "K", "", "WAfs"],
   ["4110", "Afschrijving materiële vaste activa", "4100", "Depreciation", "WAfs"],
   ["4200", "Overige bedrijfskosten", "K", "", "WBed"],

@@ -67,6 +67,9 @@ RGS_PER_TYPE = {
 }
 RGS_PER_HOOFDTYPE = {"Asset": "BVor", "Liability": "BSch", "Equity": "BEiv", "Income": "WOmz", "Expense": "WBed"}
 
+# De rekening uit ons schema waar de declaratiesoorten van Frappe HR op boeken.
+DECLARATIEREKENING = "4060"
+
 
 def _velden() -> dict:
 	def code(soort: str) -> dict:
@@ -272,6 +275,7 @@ def zet_rekeningschema(bedrijf: str) -> dict:
 			"record": ("like", f"% - {afkorting}"),
 		},
 	)
+	_verwijder_btw_sjablonen(bedrijf)
 	unset_existing_data(bedrijf)
 	frappe.local.flags.ignore_root_company_validation = True
 	create_charts(bedrijf, custom_chart=_boom(gegevens["rekeningen"]))
@@ -303,6 +307,19 @@ def neem_schema_over(bedrijf: str) -> dict:
 	return _werk_schema_af(bedrijf, gegevens)
 
 
+def _verwijder_btw_sjablonen(bedrijf: str) -> None:
+	"""Vóór het wisselen van schema: de btw-sjablonen van het bedrijf, met hun regels. `unset_existing_data` (gezien in
+	ERPNext 16.51) haalt alleen de sjablonen voor verkoop en inkoop weg en laat de regels staan; een nieuw sjabloon met
+	dezelfde naam krijgt die er dan weer bij. De sjablonen voor artikelen laat het helemaal staan, met rekeningen die er
+	niet meer zijn."""
+	artikelsjablonen = frappe.get_all("Item Tax Template", filters={"company": bedrijf}, pluck="name")
+	if artikelsjablonen:
+		frappe.db.delete("Item Tax", {"item_tax_template": ("in", artikelsjablonen)})
+	for sjabloon in ("Sales Taxes and Charges Template", "Purchase Taxes and Charges Template", "Item Tax Template"):
+		for naam in frappe.get_all(sjabloon, filters={"company": bedrijf}, pluck="name"):
+			frappe.delete_doc(sjabloon, naam, force=True, ignore_permissions=True)
+
+
 def _ruim_landinrichting_op(bedrijf: str) -> None:
 	"""ERPNext zet bij een nieuw Nederlands bedrijf eigen btw-rekeningen en -sjablonen neer (VAT 21%, VAT 6%). Die
 	staan buiten ons schema en dubbelen onze sjablonen; zolang er niet op geboekt is, gaan ze eruit."""
@@ -332,6 +349,8 @@ def vul_schema_aan(bedrijf: str) -> list[str]:
 	for nummer, naam, ouder, soort, rgs in gegevens["rekeningen"]:
 		if ouder is None or frappe.db.exists("Account", {"company": wortel, "account_number": nummer}):
 			continue
+		if frappe.db.exists("Account", {"company": wortel, "account_name": naam, "is_group": 0}):
+			continue  # staat er al onder een ander nummer of zonder nummer; geen tweede ernaast
 		bovenliggend = frappe.db.get_value("Account", {"company": wortel, "account_number": ouder}, "name")
 		if not bovenliggend:
 			continue
@@ -370,6 +389,7 @@ def _werk_schema_af(bedrijf: str, gegevens: dict) -> dict:
 	_ruim_verwijzingen_op(bedrijf)
 
 	toegepast = profiel.pas_toe() if profiel.ingeschakeld() else {}
+	_zet_declaratierekening(bedrijf, per_nummer.get(DECLARATIEREKENING))
 	zet_btw_codes()
 	if not frappe.flags.in_test:
 		frappe.db.commit()
@@ -387,6 +407,20 @@ def _ruim_verwijzingen_op(bedrijf: str) -> None:
 		for rij in frappe.get_all("Expense Claim Account", filters={"company": bedrijf}, fields=["name", "default_account"]):
 			if rij.default_account and not frappe.db.exists("Account", rij.default_account):
 				frappe.db.delete("Expense Claim Account", {"name": rij.name})
+
+
+def _zet_declaratierekening(bedrijf: str, rekening: str | None) -> None:
+	"""Geeft elke declaratiesoort van Frappe HR zonder rekening voor dit bedrijf die van ons schema. Anders maakt Frappe HR
+	er bij de volgende opslag van het bedrijf zelf een aan: zonder nummer en RGS-code, onder een willekeurige groep."""
+	if not rekening or not frappe.db.exists("DocType", "Expense Claim Type"):
+		return
+	for soort in frappe.get_all("Expense Claim Type", pluck="name"):
+		if frappe.db.exists("Expense Claim Account", {"parent": soort, "company": bedrijf}):
+			continue
+		# Alleen de regel, niet de hele soort opslaan: een regel van een ander bedrijf mag dit niet tegenhouden.
+		doc = frappe.get_doc("Expense Claim Type", soort)
+		doc.append("accounts", {"company": bedrijf, "default_account": rekening}).db_insert()
+		frappe.clear_document_cache("Expense Claim Type", soort)
 
 
 def zet_btw_codes() -> int:

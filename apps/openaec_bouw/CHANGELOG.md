@@ -4,6 +4,24 @@ Elke stap van de inrichting is een versie van deze app. Een versie komt eerst op
 (`model.cloud.open-aec.eu`), daarna met de gewone uitrol bij elke omgeving die de app heeft. De routekaart staat in
 `docs/routekaart.md`.
 
+## 0.15.6 (31 december 2026): schoon wisselen van rekeningschema
+
+Een bedrijf dat al btw-sjablonen had en daarna het Nederlandse rekeningschema kreeg (`zet_rekeningschema`), hield per
+sjabloon twee btw-regels over: de nieuwe op bijvoorbeeld 1510, en de oude op een rekening die er niet meer was. ERPNext
+haalt bij het wisselen de sjablonen weg maar niet hun regels, en een nieuw sjabloon met dezelfde naam kreeg die er weer
+bij.
+
+- **Btw-sjablonen** voor verkoop en inkoop gaan nu met hun regels weg voordat het schema wisselt; daarna heeft elk
+  sjabloon één regel, op een rekening van het nieuwe schema.
+- **Btw-sjablonen voor artikelen** (Item Tax Template, bijvoorbeeld de VAT 21% en VAT 6% die ERPNext zelf zet) gaan mee
+  weg, net als de verwijzing ernaar op artikelen en artikelgroepen. Ze wezen naar rekeningen die niet meer bestonden.
+- **4060 Onkostendeclaraties** staat in het schema, onder 4000 Personeelskosten en met RGS-code, en de
+  declaratiesoorten van Frappe HR boeken erop. Eerst maakte Frappe HR die rekening zelf aan, zonder nummer en onder
+  9900 Belastingen. Een bedrijf dat al een rekening met die naam heeft, krijgt er bij het aanvullen van het schema geen
+  tweede naast.
+
+Een bedrijf waar het schema al eerder is gewisseld, wordt hiermee niet hersteld: kijk daar de btw-sjablonen na.
+
 ## 0.15.5 (28 december 2026): werving en sollicitatiegesprekken
 
 Sollicitatiegesprekken als object: een functie met sollicitanten, hun score ten opzichte van het functieprofiel, een
